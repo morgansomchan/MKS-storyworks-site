@@ -1111,3 +1111,13 @@ img,svg{ display:block; max-width:100%; }
 @media (max-width:520px){
   .nav-link{ display:none; }   /* the page is one tap from the footer anyway */
 }
+
+/* Sits under the case study title: tells a winery owner why they are
+   reading about a Bangkok restaurant before they wonder. */
+.case-note{
+  margin:0 0 clamp(26px,3.2vw,38px);
+  padding-left:clamp(16px,1.8vw,22px);
+  border-left:1px solid var(--accent);
+  max-width:62ch; color:var(--dim);
+  font-size:clamp(.92rem,.89rem + .16vw,1rem); line-height:1.65;
+}
