@@ -104,6 +104,29 @@
     });
   });
 
+  /* ----------------------------------------------- reach bars --
+     Grow the before/after bars once the figure is on screen.        */
+  var reachFig = document.querySelector('.reach');
+  if (reachFig) {
+    var growBars = function () {
+      reachFig.querySelectorAll('.reach-bar').forEach(function (b) {
+        b.style.width = b.getAttribute('data-w') || '0';
+      });
+    };
+    if (!('IntersectionObserver' in window) || reduce) {
+      growBars();
+    } else {
+      var reachObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          growBars();
+          reachObs.unobserve(e.target);
+        });
+      }, { threshold: 0.35 });
+      reachObs.observe(reachFig);
+    }
+  }
+
   /* ------------------------------------------------- gallery: tabs --
      Two rails behind one set of arrows. The arrows always drive
      whichever pane is showing.                                      */
