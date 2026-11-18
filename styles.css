@@ -1030,9 +1030,9 @@ img,svg{ display:block; max-width:100%; }
   font-size:clamp(.96rem,.92rem + .2vw,1.06rem); line-height:1.65;
 }
 
-/* "Claim your free strategy session" wraps to two lines in the nav on a
-   phone and crowds the wordmark. The hero button carries the full promise;
-   the nav only needs to name the thing. */
+/* The full label wraps to two lines in the nav on a phone and crowds the
+   wordmark. The hero button carries the full promise; the nav only needs to
+   name the thing. */
 .nav-cta-compact{ display:none; }
 @media (max-width:680px){
   .nav-cta-full{ display:none; }
