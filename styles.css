@@ -1175,3 +1175,28 @@ img,svg{ display:block; max-width:100%; }
 @media (max-width:560px){
   .reach-row{ grid-template-columns:3.8rem minmax(0,1fr) auto; gap:10px; }
 }
+
+/* ---------------------------------------------------- cookie notice --
+   Only appears when a Google tag ID is set (see assets/js/tags.js). */
+.consent{
+  position:fixed; left:16px; right:16px; bottom:16px; z-index:60;
+  max-width:560px; margin-inline:auto;
+  display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  padding:14px 16px 14px 20px;
+  background:var(--ink-2); color:var(--paper);
+  border:1px solid var(--line); border-radius:14px;
+  font-size:.84rem; line-height:1.5;
+  transition:opacity .35s ease, transform .35s ease;
+}
+.consent.gone{ opacity:0; transform:translateY(8px); }
+.consent p{ flex:1 1 260px; margin:0; color:var(--dim); }
+.consent-btns{ display:flex; gap:8px; }
+.consent button{
+  font:inherit; font-weight:500; cursor:pointer;
+  padding:.6em 1.15em; border-radius:999px;
+  border:1px solid var(--line); background:transparent; color:var(--paper);
+}
+.consent .consent-yes{ background:var(--paper); border-color:var(--paper); color:var(--ink); }
+.consent button:hover{ border-color:var(--paper); }
+@media (pointer:coarse){ .consent button{ min-height:44px; } }
+@media (prefers-reduced-motion: reduce){ .consent{ transition:none; } }

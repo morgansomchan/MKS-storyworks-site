@@ -22,10 +22,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+<link rel="preload" as="image" href="assets/img/hero.jpg" fetchpriority="high" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,400;1,6..72,300&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
+<script src="assets/js/tag-config.js"></script>
+<script src="assets/js/tags.js" defer></script>
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
@@ -49,7 +52,7 @@
      and --hero-shift in styles.css.
 ============================================================== -->
 <section class="hero" id="top">
-  <img class="hero-img" src="assets/img/hero.jpg" alt=""
+  <img class="hero-img" src="assets/img/hero.jpg" alt="" fetchpriority="high"
        onerror="this.closest('.hero').classList.add('no-img')" />
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="hero-slot" aria-hidden="true">
