@@ -1,0 +1,20 @@
+# The site has no build step. The one command below only writes the
+# Google tag IDs from environment variables into assets/js/tag-config.js.
+[build]
+  publish = "."
+  command = "sh scripts/tag-config.sh"
+
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
