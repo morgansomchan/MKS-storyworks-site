@@ -97,7 +97,7 @@
     }
   }
 
-  // Clicks on the email address and on any "Get my free roadmap" button.
+  // Clicks on the email address and on any "Get my free growth plan" link.
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a');
     if (!a || !T.ga4) return;
