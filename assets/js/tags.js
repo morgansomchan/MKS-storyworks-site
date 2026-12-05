@@ -79,11 +79,23 @@
     }
   });
 
-  // Free audit form: a lead, counted before Netlify takes the POST.
+  // The growth plan form is the main conversion. Submitting flags the
+  // session; the thank-you page fires the lead and the Ads conversion once,
+  // so a visit straight to that URL never counts.
   document.addEventListener('submit', function (e) {
     var f = e.target;
-    if (T.ga4 && f && f.getAttribute('name') === 'audit') gtag('event', 'generate_lead', { form: 'audit' });
+    if (f && f.getAttribute('name') === 'growth-plan') {
+      try { sessionStorage.setItem('mks-lead', f.querySelector('[name=type]:checked') ? f.querySelector('[name=type]:checked').value : '1'); } catch (err) {}
+    }
   });
+  if (document.body && document.body.classList.contains('lead-thanks')) {
+    var lead = null;
+    try { lead = sessionStorage.getItem('mks-lead'); sessionStorage.removeItem('mks-lead'); } catch (err) {}
+    if (lead) {
+      if (T.ga4) gtag('event', 'generate_lead', { form: 'growth_plan', lead_type: lead });
+      if (T.ads && T.adsLeadLabel) gtag('event', 'conversion', { send_to: T.ads + '/' + T.adsLeadLabel });
+    }
+  }
 
   // Clicks on the email address and on any "Get my free roadmap" button.
   document.addEventListener('click', function (e) {
@@ -91,6 +103,6 @@
     if (!a || !T.ga4) return;
     var href = a.getAttribute('href') || '';
     if (href.indexOf('mailto:') === 0) gtag('event', 'email_click');
-    else if (/(^|\/)book(\.html)?$/.test(href)) gtag('event', 'roadmap_click', { link_text: a.textContent.trim().slice(0, 40) });
+    else if (/(^|\/)growth-plan(\.html)?$/.test(href)) gtag('event', 'cta_click', { link_text: a.textContent.trim().slice(0, 40) });
   });
 })();

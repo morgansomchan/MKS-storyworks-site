@@ -4,5 +4,6 @@ window.MKS_TAGS = {
   ga4: "",
   ads: "",
   adsBookingLabel: "",
+  adsLeadLabel: "",
   consent: "opt-in"
 };
