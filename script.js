@@ -273,3 +273,28 @@
     });
   }, 2600);
 })();
+
+/* Review carousel: arrow buttons scroll one card; swipe and keyboard work natively. */
+(function () {
+  document.querySelectorAll('[data-carousel]').forEach(function (track) {
+    var wrap = track.parentElement;
+    var prev = wrap.querySelector('[data-car="prev"]');
+    var next = wrap.querySelector('[data-car="next"]');
+    function step() {
+      var card = track.querySelector('.tq-card');
+      if (!card) return track.clientWidth;
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return card.getBoundingClientRect().width + gap;
+    }
+    function update() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = track.scrollLeft >= max;
+    }
+    if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    if (next) next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+})();
