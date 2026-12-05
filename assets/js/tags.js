@@ -79,6 +79,12 @@
     }
   });
 
+  // Free audit form: a lead, counted before Netlify takes the POST.
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (T.ga4 && f && f.getAttribute('name') === 'audit') gtag('event', 'generate_lead', { form: 'audit' });
+  });
+
   // Clicks on the email address and on any "Get my free roadmap" button.
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a');

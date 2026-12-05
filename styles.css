@@ -1388,3 +1388,34 @@ img,svg{ display:block; max-width:100%; }
 .doc:hover .mock{ transform:translateY(-4px); }
 .mock{ transition:transform .35s ease; }
 .mock::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:22%; background:linear-gradient(180deg, rgba(246,244,239,0), #f6f4ef); }
+
+/* -------------------------------------------------- testimonials -- */
+.tq{ border-top:1px solid var(--line-2); }
+.tq-big{ margin:clamp(14px,2vw,22px) 0 0; max-width:62rem; }
+.tq-big blockquote{ margin:0; }
+.tq-big blockquote p{ margin:0; font-family:var(--f-display); font-weight:300; font-size:clamp(1.45rem,1.1rem + 1.4vw,2.35rem); line-height:1.3; letter-spacing:-.01em; color:var(--paper); }
+.tq-big blockquote p::before{ content:"\201C"; } .tq-big blockquote p::after{ content:"\201D"; }
+.tq figcaption{ margin-top:clamp(16px,2vw,24px); display:flex; flex-direction:column; gap:4px; }
+.tq-who{ font-size:.8rem; letter-spacing:.18em; text-transform:uppercase; color:var(--paper); }
+.tq-where{ font-size:.85rem; color:var(--mute); }
+.tq-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,2vw,24px); margin-top:clamp(26px,3.4vw,40px); }
+.tq-card{ margin:0; background:var(--card); border:1px solid var(--card-line); border-radius:18px; padding:clamp(22px,2.6vw,32px); display:flex; flex-direction:column; justify-content:space-between; }
+.tq-card blockquote{ margin:0; }
+.tq-card blockquote p{ margin:0; font-family:var(--f-display); font-weight:300; font-size:clamp(1.05rem,.98rem + .35vw,1.25rem); line-height:1.45; color:var(--paper); }
+.tq-card blockquote p::before{ content:"\201C"; } .tq-card blockquote p::after{ content:"\201D"; }
+@media (max-width:760px){ .tq-grid{ grid-template-columns:1fr; } }
+
+/* ------------------------------------------------------ free audit -- */
+.audit{ border-top:1px solid var(--line-2); }
+.audit-grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(28px,5vw,80px); align-items:start; }
+.audit-p{ color:var(--dim); margin-top:clamp(12px,1.6vw,18px); max-width:36rem; }
+.audit-list{ list-style:none; padding:0; margin:clamp(18px,2.4vw,26px) 0 0; display:grid; grid-template-columns:1fr 1fr; gap:10px 20px; color:var(--dim); font-size:.92rem; }
+.audit-list li::before{ content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent); margin-right:10px; vertical-align:2px; }
+.audit-form{ background:var(--card); border:1px solid var(--card-line); border-radius:18px; padding:clamp(22px,3vw,36px); display:grid; gap:14px; }
+.audit-form label{ display:grid; gap:6px; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); }
+.audit-form input{ font:inherit; font-size:1rem; letter-spacing:0; text-transform:none; color:var(--paper); background:var(--ink); border:1px solid var(--card-line); border-radius:10px; padding:12px 14px; }
+.audit-form input:focus{ outline:none; border-color:var(--accent); }
+.audit-form .btn{ justify-self:start; margin-top:6px; }
+.audit-fine{ margin:0; font-size:.78rem; color:var(--mute); }
+.audit-form .hp{ position:absolute; left:-9999px; }
+@media (max-width:900px){ .audit-grid{ grid-template-columns:1fr; } }
