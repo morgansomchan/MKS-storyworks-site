@@ -1251,3 +1251,39 @@ img,svg{ display:block; max-width:100%; }
 .lg-pair figure{ margin:0; aspect-ratio:4/5; overflow:hidden; border-radius:18px; background:var(--ink); }
 .lg-pair img{ width:100%; height:100%; object-fit:cover; display:block; }
 #longuard .results-photo img{ object-position:50% 25%; }
+
+/* ------------------------------------------------- creators hero -- */
+/* The photo is portrait with the subject centred, so it sits on the left
+   and fades into ink, leaving the right side clear for the type. */
+.cre-hero{
+  position:relative; isolation:isolate; overflow:hidden; background:var(--ink);
+  min-height:92svh; display:grid; align-content:center;
+  padding-block:clamp(120px,16vh,170px) clamp(56px,9vh,96px);
+}
+.cre-hero-img{
+  position:absolute; top:0; left:0; z-index:-2; width:62%; height:100%;
+  object-fit:cover; object-position:50% 40%;
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 58%,transparent 100%);
+          mask-image:linear-gradient(90deg,#000 0%,#000 58%,transparent 100%);
+}
+.cre-hero-scrim{
+  position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(180deg, rgba(12,12,13,.65) 0%, rgba(12,12,13,0) 22%, rgba(12,12,13,0) 72%, rgba(12,12,13,.9) 100%);
+}
+.cre-hero-in{ width:100%; }
+.cre-hero-in > *{ max-width:36rem; margin-left:auto; }
+.cre-hero .case-h1{ margin-top:0; }
+.cre-hero .case-lede{ margin-top:clamp(14px,2vw,22px); }
+.cre-hero .hero-cta{ margin-top:clamp(18px,2.4vw,26px); display:flex; justify-content:flex-start; }
+.cre-hero-cap{ margin-top:clamp(22px,3vh,34px); font-size:.74rem; letter-spacing:.06em; color:var(--mute); }
+@media (max-width:900px){
+  .cre-hero{ min-height:auto; align-content:end; padding-top:0; }
+  .cre-hero-img{ position:relative; width:100%; height:auto; aspect-ratio:4/5; max-height:72svh;
+    -webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%);
+            mask-image:linear-gradient(180deg,#000 60%,transparent 100%); }
+  .cre-hero-scrim{ background:linear-gradient(180deg, rgba(12,12,13,.6) 0%, rgba(12,12,13,0) 18%); }
+  .cre-hero-in{ margin-top:-14vh; }
+  .cre-hero-in > *{ margin-left:0; }
+}
+.lg-pair.lg-wide{ grid-template-columns:1fr; }
+.lg-pair.lg-wide img{ aspect-ratio:3/2; }
