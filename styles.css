@@ -1287,3 +1287,20 @@ img,svg{ display:block; max-width:100%; }
 }
 .lg-pair.lg-wide{ grid-template-columns:1fr; }
 .lg-pair.lg-wide img{ aspect-ratio:3/2; }
+
+/* ------------------------------------------------ outlier reels -- */
+.ig-intro{ max-width:44rem; color:var(--dim); margin-top:clamp(12px,1.6vw,18px); }
+.ig-row{ display:flex; gap:clamp(14px,2vw,26px); justify-content:center; flex-wrap:wrap; margin-top:clamp(30px,4vw,48px); }
+.ig-reel{ margin:0; display:grid; gap:14px; }
+.ig-reel .clip{ width:clamp(220px,26vw,300px); border-radius:4px; }
+.ig-reel figcaption{ display:grid; grid-template-columns:auto 1fr; column-gap:.5em; align-items:baseline; }
+.ig-n{ font-family:var(--f-display); font-size:clamp(1.8rem,1.4rem + 1.4vw,2.6rem); line-height:1; color:var(--paper); }
+.ig-v{ font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--mute); }
+.ig-t{ grid-column:1 / -1; margin-top:6px; color:var(--dim); font-size:.95rem; }
+.ig-link{ grid-column:1 / -1; margin-top:4px; font-size:.78rem; color:var(--mute); text-underline-offset:3px; }
+.ig-link:hover{ color:var(--paper); }
+@media (max-width:760px){
+  .ig-row{ flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; }
+  .ig-reel{ scroll-snap-align:start; }
+  .ig-reel .clip{ width:68vw; }
+}
