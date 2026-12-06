@@ -1285,6 +1285,8 @@ img,svg{ display:block; max-width:100%; }
   .cre-hero-in{ margin-top:-14vh; }
   .cre-hero-in > *{ margin-left:0; }
 }
+.lg-pair.lg-three{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media (max-width:700px){ .lg-pair.lg-three{ grid-template-columns:repeat(2,minmax(0,1fr)); } .lg-pair.lg-three figure:first-child{ grid-column:1 / -1; aspect-ratio:4/3; } }
 .lg-pair.lg-wide{ grid-template-columns:1fr; }
 .lg-pair.lg-wide img{ aspect-ratio:3/2; }
 
