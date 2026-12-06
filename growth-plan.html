@@ -23,9 +23,8 @@
 <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
 <link rel="preload" as="image" href="assets/img/hero.jpg" fetchpriority="high" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,400;1,6..72,300&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="styles.css" />
 <script src="assets/js/tag-config.js"></script>
 <script src="assets/js/tags.js" defer></script>
@@ -83,9 +82,9 @@
   <div class="wrap">
       <figure class="gp-hand reveal">
         <div class="gp-cards">
-          <a class="gp-card gp-card--f" href="assets/img/example-audit-f-full.jpg" target="_blank" rel="noopener"><img src="assets/img/example-audit-f.jpg" width="800" height="1035" alt="Example audit graded F" loading="lazy" /></a>
-          <a class="gp-card gp-card--a" href="assets/img/example-audit-a-full.jpg" target="_blank" rel="noopener"><img src="assets/img/example-audit-a.jpg" width="800" height="1035" alt="Example audit graded A" loading="lazy" /></a>
-          <a class="gp-card gp-card--c" href="assets/img/example-audit-c-full.jpg" target="_blank" rel="noopener"><img src="assets/img/example-audit-c.jpg" width="800" height="1035" alt="Example audit graded C, with the overall grade, scorecard and key numbers" loading="lazy" /></a>
+          <a class="gp-card gp-card--f" href="assets/img/example-audit-f-full.jpg" target="_blank" rel="noopener"><img src="assets/img/example-audit-f.jpg" srcset="assets/img/example-audit-f-440.jpg 440w, assets/img/example-audit-f.jpg 800w" sizes="(max-width:700px) 56vw, 340px" width="800" height="1035" alt="Example audit graded F" loading="lazy" /></a>
+          <a class="gp-card gp-card--a" href="assets/img/example-audit-a-full.jpg" target="_blank" rel="noopener"><img src="assets/img/example-audit-a.jpg" srcset="assets/img/example-audit-a-440.jpg 440w, assets/img/example-audit-a.jpg 800w" sizes="(max-width:700px) 56vw, 340px" width="800" height="1035" alt="Example audit graded A" loading="lazy" /></a>
+          <a class="gp-card gp-card--c" href="assets/img/example-audit-c-full.jpg" target="_blank" rel="noopener"><img src="assets/img/example-audit-c.jpg" srcset="assets/img/example-audit-c-440.jpg 440w, assets/img/example-audit-c.jpg 800w" sizes="(max-width:700px) 56vw, 340px" width="800" height="1035" alt="Example audit graded C, with the overall grade, scorecard and key numbers" loading="lazy" /></a>
         </div>
         <figcaption>Example audits. Click any report to read it full size.</figcaption>
       </figure>

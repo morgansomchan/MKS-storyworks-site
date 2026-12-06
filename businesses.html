@@ -23,9 +23,8 @@
 <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
 <link rel="preload" as="image" href="assets/img/hero.jpg" fetchpriority="high" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,400;1,6..72,300&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="styles.css" />
 <script type="application/ld+json">
 {
@@ -148,7 +147,7 @@
 <main id="main">
 <!-- ============================ PAGE HERO ====================== -->
 <section class="cre-hero cre-hero--narrow">
-  <img class="cre-hero-img" src="assets/img/ledalat-04.jpg" sizes="(max-width:900px) 100vw, 62vw"
+  <img class="cre-hero-img" src="assets/img/ledalat-04.jpg" srcset="assets/img/ledalat-04-720.jpg 720w, assets/img/ledalat-04.jpg 1280w" sizes="(max-width:900px) 100vw, 62vw"
        width="1280" height="1600" fetchpriority="high"
        alt="The Le Lotus Bleu bar at Le Dalat, lit warm, with two cushioned bar chairs" />
   <div class="cre-hero-scrim" aria-hidden="true"></div>
@@ -232,7 +231,7 @@
         </p>
       </div>
       <figure class="results-photo reveal">
-        <img src="assets/img/ledalat-team.jpg" alt="The Le Dalat team, Bangkok" loading="lazy" />
+        <img src="assets/img/ledalat-team.jpg" srcset="assets/img/ledalat-team-640.jpg 640w, assets/img/ledalat-team.jpg 960w" sizes="(max-width:900px) 100vw, 45vw" alt="The Le Dalat team, Bangkok" loading="lazy" />
       </figure>
     </div>
 
