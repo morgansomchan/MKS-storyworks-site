@@ -1524,3 +1524,22 @@ img,svg{ display:block; max-width:100%; }
 .gp-sample a:hover{ transform:rotate(0) scale(1.01); }
 .gp-sample img{ display:block; width:100%; height:auto; max-height:520px; object-fit:cover; object-position:top; }
 .gp-sample figcaption{ margin-top:12px; font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--mute); }
+
+/* ---- Growth plan: example audits fanned like a hand of cards ---- */
+.gp-hand{ margin:clamp(30px,4vw,48px) 0 0; max-width:480px; }
+.gp-cards{ position:relative; height:clamp(300px,36vw,420px); }
+.gp-card{ position:absolute; left:50%; bottom:0; width:58%; aspect-ratio:800/1035; margin-left:-29%;
+  border-radius:10px; overflow:hidden; background:#fff; border:1px solid rgba(0,0,0,.25);
+  box-shadow:0 18px 50px -18px rgba(0,0,0,.85); transform-origin:50% 115%;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1); }
+.gp-card img{ display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
+.gp-card--f{ transform:rotate(-13deg) translateY(4px); z-index:1; }
+.gp-card--a{ transform:rotate(13deg) translateY(4px); z-index:2; }
+.gp-card--c{ transform:rotate(0deg); z-index:3; }
+.gp-cards:hover .gp-card--f{ transform:rotate(-18deg) translateY(-4px); }
+.gp-cards:hover .gp-card--a{ transform:rotate(18deg) translateY(-4px); }
+.gp-card:hover{ z-index:4; }
+.gp-cards .gp-card:hover{ transform:rotate(0) translateY(-14px) scale(1.03); }
+.gp-hand figcaption{ margin-top:34px; text-align:center; font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--mute); }
+@media (max-width:600px){ .gp-cards{ height:300px; } .gp-card{ width:62%; margin-left:-31%; } }
+.tq-logo{ width:40px; height:40px; flex:none; border-radius:50%; object-fit:contain; background:#fff; padding:2px; }
