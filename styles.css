@@ -1322,7 +1322,9 @@ img,svg{ display:block; max-width:100%; }
 }
 .cre-hero--narrow .cre-hero-in > *{ max-width:34rem; }
 @media (min-width:901px){
-  .cre-hero--narrow .cre-hero-in{ padding-left:50%; }
+  /* Padding % resolves against the hero, not the wrap, so on wide screens 50% squeezed the copy.
+     Start the copy just past the 48vw photo instead, at every width. */
+  .cre-hero--narrow .cre-hero-in{ max-width:none; padding-left:calc(50vw + 1rem); padding-right:var(--gutter); }
   .cre-hero--narrow .cre-hero-in > *{ margin-left:0; }
 }
 @media (max-width:900px){ .cre-hero--narrow .cre-hero-img{ width:100%; } }
