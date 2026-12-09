@@ -1813,3 +1813,4 @@ img,svg{ display:block; max-width:100%; }
 .golf-end .end-h{
   margin-bottom:clamp(26px,3.4vw,38px);
 }
+.golf-about .about-photo img{ object-position:40% 72%; }
