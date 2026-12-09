@@ -1567,6 +1567,13 @@ img,svg{ display:block; max-width:100%; }
 .golf-hero{
   padding-block:clamp(108px,14vh,152px) clamp(56px,8vw,96px);
 }
+.golf-hero-art{
+  margin:clamp(40px,6vw,72px) 0 0;
+}
+.golf-hero-art img{
+  display:block; width:100%; height:auto;
+  aspect-ratio:1600/804;
+}
 .golf-h1{
   margin:0 0 clamp(18px,2.4vw,26px);
   font-family:var(--f-display); font-weight:200;
@@ -1635,7 +1642,7 @@ img,svg{ display:block; max-width:100%; }
   position:relative; width:100%; overflow:hidden;
   background:var(--ink); border-bottom:1px solid var(--card-line);
 }
-.golf-shot--wide{ aspect-ratio:3/2; }
+.golf-shot--wide{ aspect-ratio:1400/963; }
 .golf-shot--overlay{ aspect-ratio:16/9; }
 .golf-shot--doc{ aspect-ratio:4/5; }
 .golf-shot img{

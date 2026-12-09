@@ -22,6 +22,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
 <link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" as="image" href="assets/img/golf/hero-1600.jpg" imagesrcset="assets/img/golf/hero-900.jpg 900w, assets/img/golf/hero-1600.jpg 1600w" imagesizes="(max-width:1240px) 100vw, 1180px" fetchpriority="high" />
 <link rel="stylesheet" href="styles.css" />
 <script src="assets/js/tag-config.js"></script>
 <script src="assets/js/tags.js" defer></script>
@@ -60,6 +61,13 @@
         <span>Book a 20-minute call</span>
       </a>
     </div>
+    <figure class="golf-hero-art">
+      <img src="assets/img/golf/hero-1600.jpg"
+           srcset="assets/img/golf/hero-900.jpg 900w, assets/img/golf/hero-1600.jpg 1600w"
+           sizes="(max-width:1240px) calc(100vw - 2 * var(--gutter)), 1180px"
+           width="1600" height="804" fetchpriority="high" decoding="async"
+           alt="Golf creator work: a JAPAN brutal. series thumbnail, a matching Instagram series cover, a We Hit Fairways player card showing Dimchae taking the lead, and a hole yardage card over a tee shot" />
+    </figure>
   </div>
 </section>
 
@@ -71,13 +79,13 @@
       <figure class="golf-proof-card golf-proof-card--wide reveal">
         <div class="golf-shot golf-shot--wide">
           <img src="assets/img/golf/kwon-kit.jpg"
-               alt="Wide overview of the Japan Series kit showing the thumbnail system, hole intros, Shorts end card and Instagram cover built as one cohesive look"
+               alt="Japan Series kit for Luke Kwon Golf: the JAPAN brutal. series thumbnail, a Mount Fuji hole intro for hole 4 at 705 yards, and a matching Shorts end card"
                loading="lazy" decoding="async"
                onerror="this.closest('.golf-shot').classList.add('is-missing')"
                onload="this.closest('.golf-shot').classList.add('is-loaded')" />
           <div class="golf-shot-ph" aria-hidden="true">
             <span>kwon-kit.jpg</span>
-            <small>Series kit overview (3:2)</small>
+            <small>Series kit</small>
           </div>
         </div>
         <figcaption>Japan Series kit: thumbnail system, hole intros, Shorts end card and Instagram cover, built as one look.</figcaption>
