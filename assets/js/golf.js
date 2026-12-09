@@ -3,7 +3,7 @@
    ========================================================================= */
 
 /* Paste your scheduling link here (opens in a new tab from booking buttons). */
-const BOOKING_URL = 'https://YOUR_BOOKING_URL_HERE';
+const BOOKING_URL = 'https://calendly.com/morgan-mksstoryworks/20min?utm_source=golf-page';
 
 (function () {
   'use strict';
