@@ -1814,3 +1814,21 @@ img,svg{ display:block; max-width:100%; }
   margin-bottom:clamp(26px,3.4vw,38px);
 }
 .golf-about .about-photo img{ object-position:40% 72%; }
+
+/* Sprint: what you get */
+.gk{ list-style:none; margin:0 0 clamp(36px,5vw,64px); padding:0; display:grid; gap:clamp(14px,1.8vw,22px); grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (min-width:860px){ .gk{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.gk img, .gf{ display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:10px;
+  box-shadow:0 24px 48px -24px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.08); }
+.gk li > span{ display:block; margin-top:10px; font-size:.9rem; color:var(--paper); font-weight:600; }
+.gk li > span b{ font-weight:500; color:var(--accent); font-size:.75rem; letter-spacing:.12em; margin-right:6px; }
+.gf{ background:#f4f3f1; color:#1b1c1f; padding:10px 12px; overflow:hidden; font-size:.7rem; line-height:1.2; }
+.gf-top{ display:flex; align-items:center; gap:6px; font-weight:650; font-size:.74rem; padding-bottom:6px; margin-bottom:4px; border-bottom:1px solid rgba(0,0,0,.1); }
+.gf-top svg{ width:15px; height:15px; color:#78b795; }
+.gf ul{ list-style:none; margin:0; padding:0; }
+.gf li{ display:flex; align-items:center; gap:7px; padding:2.5px 0; border-bottom:1px solid rgba(0,0,0,.05); white-space:nowrap; overflow:hidden; }
+.gf li em{ margin-left:auto; font-style:normal; color:#8e8c88; font-size:.64rem; }
+.fi{ flex:none; width:24px; text-align:center; font-style:normal; font-size:.5rem; font-weight:700; letter-spacing:.04em; color:#fff; border-radius:3px; padding:2px 0; }
+.fi-r{ background:#d0644f; } .fi-b{ background:#3d6fb6; } .fi-v{ background:#7a5bb5; } .fi-g{ background:#78b795; } .fi-y{ background:#c9a13f; }
+@media (max-width:520px){ .gf{ font-size:.56rem; padding:7px 8px; } .gf li{ padding:1px 0; gap:5px; } .gf li em{ display:none; } .fi{ width:20px; font-size:.42rem; } .gf-top{ font-size:.6rem; } }
+.gf-top{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
