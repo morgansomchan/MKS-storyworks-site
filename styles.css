@@ -1635,7 +1635,7 @@ img,svg{ display:block; max-width:100%; }
   position:relative; width:100%; overflow:hidden;
   background:var(--ink); border-bottom:1px solid var(--card-line);
 }
-.golf-shot--wide{ aspect-ratio:16/9; }
+.golf-shot--wide{ aspect-ratio:3/2; }
 .golf-shot--overlay{ aspect-ratio:16/9; }
 .golf-shot--doc{ aspect-ratio:4/5; }
 .golf-shot img{
