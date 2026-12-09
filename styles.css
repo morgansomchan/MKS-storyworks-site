@@ -1832,3 +1832,9 @@ img,svg{ display:block; max-width:100%; }
 .fi-r{ background:#d0644f; } .fi-b{ background:#3d6fb6; } .fi-v{ background:#7a5bb5; } .fi-g{ background:#78b795; } .fi-y{ background:#c9a13f; }
 @media (max-width:520px){ .gf{ font-size:.56rem; padding:7px 8px; } .gf li{ padding:1px 0; gap:5px; } .gf li em{ display:none; } .fi{ width:20px; font-size:.42rem; } .gf-top{ font-size:.6rem; } }
 .gf-top{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+.golf-thanks{ padding:clamp(28px,4vw,44px) clamp(20px,3vw,32px); text-align:center; }
+.golf-thanks:focus{ outline:none; }
+.golf-thanks .golf-thanks-t{ margin:0 0 10px; font-family:var(--f-body); font-weight:650; font-size:clamp(1.6rem,1.2rem + 1.4vw,2.2rem); color:var(--accent); }
+.audit-form[hidden], .golf-thanks[hidden]{ display:none !important; }
+.golf-thanks p:not(.golf-thanks-t){ font-family:var(--f-body); font-weight:400; font-size:1.05rem; line-height:1.55; color:var(--dim); max-width:34ch; margin-inline:auto; }
