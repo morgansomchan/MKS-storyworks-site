@@ -74,7 +74,12 @@ const BOOKING_URL = 'https://calendly.com/morgan-mksstoryworks/20min?utm_source=
         .then(function (res) {
           if (!res.ok) throw new Error('Form submission failed');
           form.hidden = true;
-          if (thanksBox) thanksBox.hidden = false;
+          if (thanksBox) {
+            thanksBox.hidden = false;
+            thanksBox.setAttribute('tabindex', '-1');
+            thanksBox.focus({ preventScroll: true });
+            thanksBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
           trackEvent('generate_lead', { form: 'golf_audit' }, 'Lead');
         })
         .catch(function () {
