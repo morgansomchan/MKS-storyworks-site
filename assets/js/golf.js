@@ -31,21 +31,25 @@ const BOOKING_URL = 'https://YOUR_BOOKING_URL_HERE';
     });
   });
 
-  /* --------------------------------------------------- image placeholders -- */
-  document.querySelectorAll('.golf-shot img').forEach(function (img) {
-    var box = img.closest('.golf-shot');
-    if (!box) return;
-    if (img.complete) {
-      if (img.naturalWidth > 0) box.classList.add('is-loaded');
-      else box.classList.add('is-missing');
+  /* ------------------------------------------- looping clips: play on view -- */
+  var loops = document.querySelectorAll('video.golf-loop');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  loops.forEach(function (v) {
+    if (still || !('IntersectionObserver' in window)) {
+      v.controls = true;
+      v.preload = 'metadata';
+      return;
     }
-    img.addEventListener('load', function () {
-      box.classList.add('is-loaded');
-      box.classList.remove('is-missing');
-    });
-    img.addEventListener('error', function () {
-      box.classList.add('is-missing');
-    });
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var p = v.play();
+          if (p && p.catch) p.catch(function () { v.controls = true; });
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.35 }).observe(v);
   });
 
   /* ---------------------------------------------------- audit form submit -- */

@@ -1564,33 +1564,79 @@ img,svg{ display:block; max-width:100%; }
    ========================================================================= */
 .page-golf{ background:var(--ink); }
 
-.golf-hero{
-  padding-block:clamp(108px,14vh,152px) clamp(56px,8vw,96px);
+/* ---- Hero: copy left, fanned deck pages right, Fuji behind ---- */
+.gh{ position:relative; isolation:isolate; overflow:hidden;
+  padding-block:clamp(104px,13vh,140px) clamp(48px,7vw,88px); }
+.gh-bg{ position:absolute; inset:0; z-index:-1; pointer-events:none; }
+.gh-bg img{ position:absolute; left:0; top:0; width:100%; height:68%;
+  object-fit:cover; object-position:31% 30%; opacity:.78; }
+.gh-bg::after{ content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg, rgba(12,12,13,.5) 0%, rgba(12,12,13,.34) 36%, rgba(12,12,13,.5) 62%, rgba(12,12,13,.7) 100%),
+             linear-gradient(180deg, rgba(12,12,13,.3) 0%, rgba(12,12,13,0) 14%, rgba(12,12,13,.5) 48%, var(--ink) 68%); }
+.gh-in{ display:grid; gap:clamp(40px,6vw,72px); align-items:center; }
+@media (min-width:980px){ .gh-in{ grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr); } }
+.gh-kicker{ font-size:.78rem; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin:0 0 18px; }
+.gh h1{ margin:0 0 20px; font-family:var(--f-display); font-weight:200;
+  font-size:clamp(2.3rem,1.4rem + 3.2vw,4.3rem); line-height:1.03; letter-spacing:-.026em; max-width:15ch; }
+.gh h1 em{ font-style:italic; color:var(--dim); }
+.gh-sub{ margin:0 0 28px; color:var(--dim); font-size:clamp(1rem,.95rem + .25vw,1.14rem); line-height:1.55; max-width:44ch; }
+.gh-pills, .gw-tags{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 30px; padding:0; list-style:none; }
+.gh-pills li, .gw-tags li{ font-size:.8rem; letter-spacing:.04em; padding:7px 12px; border-radius:999px; border:1px solid var(--line); color:var(--paper); }
+.gh-pills li::before, .gw-tags li::before{ content:""; display:inline-block; width:6px; height:6px; border-radius:50%;
+  background:var(--accent); margin-right:8px; vertical-align:2px; }
+.gh .golf-actions{ margin-top:0; }
+.gh-for{ margin:22px 0 0; font-size:.86rem; color:var(--mute); }
+.gh-for b{ color:var(--dim); font-weight:500; }
+
+.fan{ position:relative; aspect-ratio:16/15.5; }
+@media (min-width:980px){ .fan{ width:114%; } }
+.fan figure{ position:absolute; margin:0; width:62%; transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+.fan img{ display:block; width:100%; height:auto; border-radius:10px;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08); }
+.fan figcaption{ position:absolute; left:14px; top:-13px; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase;
+  background:var(--paper); color:var(--ink); padding:5px 10px; border-radius:999px; font-weight:600; white-space:nowrap; }
+.fan figcaption.cap-accent{ background:var(--accent); }
+.fan .f1{ left:-2%; bottom:6%; width:54%; transform:rotate(-5deg); z-index:5; }
+.fan .f2{ right:0; top:0; width:58%; transform:rotate(5deg); z-index:2; }
+.fan .f3{ left:22%; top:35%; width:56%; transform:rotate(-2deg); z-index:4; }
+.fan .f4{ right:-2%; bottom:-4%; width:60%; transform:rotate(3deg); z-index:6; }
+.fan .f5{ position:absolute; left:4%; top:9%; width:52%; aspect-ratio:16/9; z-index:3; transform:rotate(-3deg); }
+.series .sc, .series .sc-main{ position:absolute; inset:0; margin:0; width:100%; }
+.series .sc{ height:100%; object-fit:cover; border-radius:10px;
+  box-shadow:0 20px 40px -18px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.1); transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+.series .sc1{ transform:translate(-4%,-8%) rotate(-4deg); }
+.series .sc2{ transform:translate(-8%,-16%) rotate(-8deg); }
+.series .sc3{ transform:translate(-12%,-24%) rotate(-12deg); }
+.series .sc-main figcaption span{ opacity:.6; margin-left:6px; }
+.fan-hint{ display:none; }
+@media (hover:hover) and (min-width:980px){
+  .fan:hover .series .sc1{ transform:translate(-6%,-11%) rotate(-5deg); }
+  .fan:hover .series .sc2{ transform:translate(-12%,-22%) rotate(-10deg); }
+  .fan:hover .series .sc3{ transform:translate(-18%,-33%) rotate(-15deg); }
+  .fan:hover .f1{ transform:rotate(-7deg) translate(-10px,6px); }
+  .fan:hover .f2{ transform:rotate(7deg) translate(10px,-8px); }
+  .fan:hover .f4{ transform:rotate(4deg) translate(8px,8px); }
 }
-.golf-hero-art{
-  margin:clamp(40px,6vw,72px) 0 0;
+@media (max-width:979px){
+  .gh-bg img{ height:58%; opacity:.6; }
+  .gh-bg::after{ background:linear-gradient(180deg, rgba(12,12,13,.55) 0%, rgba(12,12,13,.7) 30%, rgba(12,12,13,.5) 45%, var(--ink) 70%); }
+  .gh-in{ gap:0; }
+  .gh-copy{ display:contents; }
+  .gh-kicker{ order:0; } .gh h1{ order:1; }
+  .fan{ order:2; display:flex; gap:14px; aspect-ratio:auto; width:auto; max-width:none;
+    margin:4px calc(-1 * var(--gutter)) 30px; padding:52px var(--gutter) 14px;
+    overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-inline:var(--gutter);
+    scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .fan::-webkit-scrollbar{ display:none; }
+  .fan figure, .fan .f5{ position:relative; inset:auto; flex:0 0 80%; width:auto; transform:none !important; scroll-snap-align:start; }
+  .fan .f5{ aspect-ratio:16/9; margin-left:9%; flex-basis:74%; order:1; }
+  .fan .f4{ order:2; } .fan .f3{ order:3; } .fan .f1{ order:4; } .fan .f2{ order:5; }
+  .fan img{ box-shadow:0 16px 30px -14px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08); }
+  .fan-hint{ order:3; display:block; margin:-18px 0 26px; font-size:.78rem; letter-spacing:.08em; color:var(--mute); }
+  .gh-sub{ order:4; } .gh-pills{ order:4; } .gh .golf-actions{ order:5; } .gh-for{ order:6; }
 }
-.golf-hero-art img{
-  display:block; width:100%; height:auto;
-  aspect-ratio:1600/804;
-}
-.golf-h1{
-  margin:0 0 clamp(18px,2.4vw,26px);
-  font-family:var(--f-display); font-weight:200;
-  font-size:clamp(2.35rem,1.5rem + 3.5vw,4.6rem);
-  line-height:1.03; letter-spacing:-.026em;
-  max-width:18ch;
-}
-.golf-hero .case-lede{
-  max-width:52ch;
-}
-.golf-actions{
-  display:flex; flex-wrap:wrap; align-items:center;
-  gap:14px 18px;
-  margin-top:clamp(24px,3.2vw,36px);
-}
-.golf-actions--center{
-  justify-content:center;
+@media (prefers-reduced-motion:reduce){
+  .fan figure, .series .sc{ transition:none; }
 }
 
 .btn-ghost{
@@ -1618,122 +1664,54 @@ img,svg{ display:block; max-width:100%; }
   .btn-ghost:hover{ transform:none; }
 }
 
-/* Proof cards with neutral aspect-ratio placeholders */
-.golf-proof-grid{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:clamp(18px,2.4vw,28px);
-}
-@media (min-width:820px){
-  .golf-proof-grid{
-    grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);
-    align-items:start;
-  }
-  .golf-proof-card--wide{
-    grid-column:1 / -1;
-  }
-}
-.golf-proof-card{
-  margin:0;
-  background:var(--card); border:1px solid var(--card-line);
-  border-radius:18px; overflow:hidden;
-}
-.golf-shot{
-  position:relative; width:100%; overflow:hidden;
-  background:var(--ink); border-bottom:1px solid var(--card-line);
-}
-.golf-shot--wide{ aspect-ratio:1400/963; }
-.golf-shot--overlay{ aspect-ratio:16/9; }
-.golf-shot--doc{ aspect-ratio:4/5; }
-.golf-shot img{
-  position:relative; z-index:2;
-  width:100%; height:100%; object-fit:cover; display:block;
-}
-.golf-shot.is-missing img{ display:none; }
-.golf-shot-ph{
-  position:absolute; inset:0; z-index:1;
-  display:grid; place-content:center; justify-items:center; text-align:center;
-  gap:8px; padding:24px;
-  color:var(--mute);
-  background:repeating-linear-gradient(
-    -45deg,
-    rgba(255,255,255,.018) 0 12px,
-    transparent 12px 24px
-  );
-}
-.golf-shot.is-loaded .golf-shot-ph{ display:none; }
-.golf-shot-ph span{
-  font-family:var(--f-display); font-size:.95rem; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--dim);
-}
-.golf-shot-ph small{
-  font-size:.76rem; letter-spacing:.06em; color:var(--mute);
-}
-.golf-proof-card figcaption{
-  padding:clamp(18px,2.2vw,26px);
-  color:var(--paper);
-  font-size:clamp(.95rem,.91rem + .18vw,1.04rem);
-  line-height:1.58;
-}
+/* ---- Deck-style headings, shared by the sections below ---- */
+.kick{ margin:0 0 14px; font-size:.74rem; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); }
+.gt{ margin:0; font-family:var(--f-body); font-weight:650;
+  font-size:clamp(1.75rem,1.2rem + 2.1vw,3rem); line-height:1.08; letter-spacing:-.022em; }
+.gt em{ font-family:var(--f-display); font-weight:300; font-style:italic; letter-spacing:-.01em; color:var(--dim); }
+.gt--sm{ font-size:clamp(1.4rem,1.1rem + 1.1vw,2rem); }
 
-/* Problem section */
-.golf-problem{ border-top:1px solid var(--line-2); }
-.golf-problem-list{
-  list-style:none; margin:0; padding:0;
-  border-top:1px solid var(--line-2);
-  max-width:68ch;
+/* ---- What you get: one slide per deliverable ---- */
+.gw{ border-top:1px solid var(--line-2); }
+.gw-head{ max-width:760px; margin-bottom:clamp(12px,2vw,24px); }
+.gw-list{ list-style:none; margin:0; padding:0; }
+.gw-row{ display:grid; gap:clamp(20px,3vw,44px); align-items:center;
+  padding-block:clamp(32px,5vw,64px); border-bottom:1px solid var(--line-2); }
+.gw-row:last-child{ border-bottom:0; }
+@media (min-width:900px){
+  .gw-row{ grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr); }
+  .gw-row:nth-child(even){ grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr); }
+  .gw-row:nth-child(even) .gw-media{ order:2; }
 }
-.golf-problem-list li{
-  position:relative;
-  padding:clamp(18px,2.2vw,24px) 0 clamp(18px,2.2vw,24px) 24px;
-  border-bottom:1px solid var(--line-2);
-  color:var(--dim);
-  font-size:clamp(.98rem,.94rem + .22vw,1.1rem);
-  line-height:1.6;
-}
-.golf-problem-list li::before{
-  content:""; position:absolute; left:0; top:1.55em;
-  width:7px; height:7px; border-radius:50%;
-  background:var(--accent);
-}
-.golf-problem .results-bridge{
-  margin-top:clamp(26px,3.2vw,38px);
-}
+.gw-media{ margin:0; }
+.gw-media img, .gw-media video{ display:block; width:100%; height:auto; border-radius:12px; background:var(--ink-2);
+  box-shadow:0 30px 60px -28px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.08); }
+.gw-n{ display:block; margin:0 0 12px; font-size:.74rem; letter-spacing:.18em; text-transform:uppercase; color:var(--mute); }
+.gw-d{ margin:14px 0 18px; color:var(--dim); font-size:clamp(.98rem,.94rem + .2vw,1.08rem); line-height:1.55; max-width:36ch; }
+.gw-tags{ margin:0; }
+.gw-tags li{ font-size:.74rem; padding:5px 10px; }
 
-/* Offer section */
-.golf-offer .h2{
-  margin-bottom:clamp(14px,1.8vw,20px);
-}
-.golf-offer-terms{
-  margin:0 0 clamp(26px,3.4vw,38px);
-  font-size:clamp(1.05rem,.98rem + .35vw,1.28rem);
-  line-height:1.5; color:var(--paper);
-  max-width:54ch;
-}
-.golf-offer-terms strong{ font-weight:600; }
-.golf-sublabel{
-  margin:0 0 clamp(16px,2vw,22px);
-  font-size:.78rem; letter-spacing:.18em; text-transform:uppercase;
-  color:var(--accent);
-}
-.golf-deliverables{
-  list-style:none; margin:0; padding:0;
-  display:grid; grid-template-columns:1fr;
-  gap:clamp(14px,2vw,22px);
-}
-@media (min-width:760px){
-  .golf-deliverables{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
-.golf-deliverable{
-  background:var(--card); border:1px solid var(--card-line);
-  border-radius:18px;
-  padding:clamp(22px,2.6vw,30px);
-}
-.golf-deliverable p{
-  margin:0; color:var(--dim);
-  font-size:clamp(.95rem,.91rem + .18vw,1.03rem);
-  line-height:1.6;
-}
+/* ---- Offer: big numbers, short list ---- */
+.go{ background:var(--ink-2); border-block:1px solid var(--line-2); }
+.go-in{ display:grid; gap:clamp(32px,5vw,64px); align-items:center; }
+@media (min-width:980px){ .go-in{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
+.go-stats{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,2.4vw,28px) clamp(16px,2vw,28px);
+  margin:clamp(28px,4vw,52px) 0; padding:clamp(22px,3vw,34px) 0; list-style:none; border-block:1px solid var(--line); }
+@media (min-width:760px){ .go-stats{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
+.go-stats b{ display:block; font-family:var(--f-body); font-weight:650; font-size:clamp(2rem,1.5rem + 2vw,3.2rem);
+  line-height:1; letter-spacing:-.03em; color:var(--paper); }
+.go-stats span{ display:block; margin-top:8px; font-size:.84rem; color:var(--mute); }
+.go-get{ list-style:none; margin:0 0 18px; padding:0; border-top:1px solid var(--line-2); }
+.go-get li{ padding:14px 0; border-bottom:1px solid var(--line-2); color:var(--dim); font-size:.98rem; line-height:1.5; }
+.go-get strong{ color:var(--paper); font-weight:600; }
+.go-note{ margin:0; font-size:.88rem; color:var(--mute); }
+.go-media{ margin:0; }
+.go-media img{ display:block; width:100%; height:auto; border-radius:12px;
+  box-shadow:0 30px 60px -28px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.08); }
+
+/* ---- How it works: three short steps ---- */
+.golf-how .gt{ margin-bottom:clamp(28px,4vw,52px); }
+.golf-how .step-d{ max-width:32ch; }
 
 /* Audit form section */
 .golf-audit{
@@ -1742,10 +1720,12 @@ img,svg{ display:block; max-width:100%; }
 }
 .golf-audit-wrap{
   display:grid; grid-template-columns:1fr;
-  gap:clamp(24px,3.6vw,48px);
-  max-width:760px;
+  gap:clamp(28px,4vw,56px); align-items:start;
 }
-.golf-audit-wrap .h2{ margin-bottom:0; }
+@media (min-width:980px){ .golf-audit-wrap{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
+.golf-audit-side .gw-d{ max-width:40ch; }
+.golf-audit-side img{ display:block; width:100%; height:auto; margin-top:clamp(20px,2.6vw,30px); border-radius:12px;
+  box-shadow:0 30px 60px -28px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.08); }
 .audit-form textarea{
   font:inherit; font-size:1rem; letter-spacing:0; text-transform:none;
   color:var(--paper); background:var(--ink);
