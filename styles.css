@@ -1558,3 +1558,224 @@ img,svg{ display:block; max-width:100%; }
   .gp-card--a{ transform:translateX(-50%) translateX(42%) translateY(18px) rotate(8deg); }
 }
 .tq-logo{ width:40px; height:40px; flex:none; border-radius:50%; object-fit:contain; background:#fff; padding:2px; }
+
+/* =========================================================================
+   Golf creators landing page (/golf)
+   ========================================================================= */
+.page-golf{ background:var(--ink); }
+
+.golf-hero{
+  padding-block:clamp(108px,14vh,152px) clamp(56px,8vw,96px);
+}
+.golf-h1{
+  margin:0 0 clamp(18px,2.4vw,26px);
+  font-family:var(--f-display); font-weight:200;
+  font-size:clamp(2.35rem,1.5rem + 3.5vw,4.6rem);
+  line-height:1.03; letter-spacing:-.026em;
+  max-width:18ch;
+}
+.golf-hero .case-lede{
+  max-width:52ch;
+}
+.golf-actions{
+  display:flex; flex-wrap:wrap; align-items:center;
+  gap:14px 18px;
+  margin-top:clamp(24px,3.2vw,36px);
+}
+.golf-actions--center{
+  justify-content:center;
+}
+
+.btn-ghost{
+  display:inline-flex; align-items:center; justify-content:center; gap:.75em;
+  min-height:50px;
+  padding:.78em 1.7em;
+  border:1px solid var(--line); border-radius:999px;
+  background:transparent; color:var(--paper);
+  font-family:var(--f-body);
+  font-size:clamp(.95rem,.9rem + .2vw,1.02rem); font-weight:500;
+  letter-spacing:.01em; text-decoration:none; cursor:pointer;
+  transition:background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease;
+}
+.btn-ghost:hover{
+  background:var(--paper); border-color:var(--paper); color:var(--ink);
+  transform:translateY(-2px);
+}
+.btn-ghost svg{ width:15px; height:15px; flex:none; }
+@media (max-width:520px){
+  .golf-actions{ flex-direction:column; align-items:stretch; }
+  .btn-ghost{ width:100%; }
+}
+@media (prefers-reduced-motion:reduce){
+  .btn-ghost{ transition:none; }
+  .btn-ghost:hover{ transform:none; }
+}
+
+/* Proof cards with neutral aspect-ratio placeholders */
+.golf-proof-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:clamp(18px,2.4vw,28px);
+}
+@media (min-width:820px){
+  .golf-proof-grid{
+    grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);
+    align-items:start;
+  }
+  .golf-proof-card--wide{
+    grid-column:1 / -1;
+  }
+}
+.golf-proof-card{
+  margin:0;
+  background:var(--card); border:1px solid var(--card-line);
+  border-radius:18px; overflow:hidden;
+}
+.golf-shot{
+  position:relative; width:100%; overflow:hidden;
+  background:var(--ink); border-bottom:1px solid var(--card-line);
+}
+.golf-shot--wide{ aspect-ratio:16/9; }
+.golf-shot--overlay{ aspect-ratio:16/9; }
+.golf-shot--doc{ aspect-ratio:4/5; }
+.golf-shot img{
+  position:relative; z-index:2;
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.golf-shot.is-missing img{ display:none; }
+.golf-shot-ph{
+  position:absolute; inset:0; z-index:1;
+  display:grid; place-content:center; justify-items:center; text-align:center;
+  gap:8px; padding:24px;
+  color:var(--mute);
+  background:repeating-linear-gradient(
+    -45deg,
+    rgba(255,255,255,.018) 0 12px,
+    transparent 12px 24px
+  );
+}
+.golf-shot.is-loaded .golf-shot-ph{ display:none; }
+.golf-shot-ph span{
+  font-family:var(--f-display); font-size:.95rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--dim);
+}
+.golf-shot-ph small{
+  font-size:.76rem; letter-spacing:.06em; color:var(--mute);
+}
+.golf-proof-card figcaption{
+  padding:clamp(18px,2.2vw,26px);
+  color:var(--paper);
+  font-size:clamp(.95rem,.91rem + .18vw,1.04rem);
+  line-height:1.58;
+}
+
+/* Problem section */
+.golf-problem{ border-top:1px solid var(--line-2); }
+.golf-problem-list{
+  list-style:none; margin:0; padding:0;
+  border-top:1px solid var(--line-2);
+  max-width:68ch;
+}
+.golf-problem-list li{
+  position:relative;
+  padding:clamp(18px,2.2vw,24px) 0 clamp(18px,2.2vw,24px) 24px;
+  border-bottom:1px solid var(--line-2);
+  color:var(--dim);
+  font-size:clamp(.98rem,.94rem + .22vw,1.1rem);
+  line-height:1.6;
+}
+.golf-problem-list li::before{
+  content:""; position:absolute; left:0; top:1.55em;
+  width:7px; height:7px; border-radius:50%;
+  background:var(--accent);
+}
+.golf-problem .results-bridge{
+  margin-top:clamp(26px,3.2vw,38px);
+}
+
+/* Offer section */
+.golf-offer .h2{
+  margin-bottom:clamp(14px,1.8vw,20px);
+}
+.golf-offer-terms{
+  margin:0 0 clamp(26px,3.4vw,38px);
+  font-size:clamp(1.05rem,.98rem + .35vw,1.28rem);
+  line-height:1.5; color:var(--paper);
+  max-width:54ch;
+}
+.golf-offer-terms strong{ font-weight:600; }
+.golf-sublabel{
+  margin:0 0 clamp(16px,2vw,22px);
+  font-size:.78rem; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--accent);
+}
+.golf-deliverables{
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:1fr;
+  gap:clamp(14px,2vw,22px);
+}
+@media (min-width:760px){
+  .golf-deliverables{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+.golf-deliverable{
+  background:var(--card); border:1px solid var(--card-line);
+  border-radius:18px;
+  padding:clamp(22px,2.6vw,30px);
+}
+.golf-deliverable p{
+  margin:0; color:var(--dim);
+  font-size:clamp(.95rem,.91rem + .18vw,1.03rem);
+  line-height:1.6;
+}
+
+/* Audit form section */
+.golf-audit{
+  background:var(--ink-2);
+  border-block:1px solid var(--line-2);
+}
+.golf-audit-wrap{
+  display:grid; grid-template-columns:1fr;
+  gap:clamp(24px,3.6vw,48px);
+  max-width:760px;
+}
+.golf-audit-wrap .h2{ margin-bottom:0; }
+.audit-form textarea{
+  font:inherit; font-size:1rem; letter-spacing:0; text-transform:none;
+  color:var(--paper); background:var(--ink);
+  border:1px solid var(--card-line); border-radius:10px;
+  padding:12px 14px; resize:vertical; min-height:96px;
+}
+.audit-form textarea:focus{ outline:none; border-color:var(--accent); }
+.golf-form-card{
+  background:var(--card); border:1px solid var(--card-line);
+  border-radius:18px; padding:clamp(22px,3vw,36px);
+}
+.golf-form-card .audit-form{
+  background:transparent; border:0; border-radius:0; padding:0;
+}
+.golf-thanks{
+  padding:clamp(12px,2vw,20px) 0;
+}
+.golf-thanks p{
+  margin:0;
+  font-family:var(--f-display); font-weight:300;
+  font-size:clamp(1.25rem,1.08rem + .6vw,1.65rem);
+  line-height:1.35; color:var(--paper);
+}
+.golf-form-error{
+  margin:10px 0 0; font-size:.88rem; color:#f29b9b;
+}
+
+/* About on /golf */
+.golf-about .prose p{
+  font-size:clamp(1.02rem,.96rem + .25vw,1.16rem);
+  color:var(--dim);
+}
+@media (min-width:901px){
+  .golf-about .about-side{ min-height:360px; }
+}
+
+/* Final CTA on /golf */
+.golf-end .end-h{
+  margin-bottom:clamp(26px,3.4vw,38px);
+}
