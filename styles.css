@@ -1862,3 +1862,12 @@ img,svg{ display:block; max-width:100%; }
 .golf-thanks .golf-thanks-t{ margin:0 0 10px; font-family:var(--f-body); font-weight:650; font-size:clamp(1.6rem,1.2rem + 1.4vw,2.2rem); color:var(--accent); }
 .audit-form[hidden], .golf-thanks[hidden]{ display:none !important; }
 .golf-thanks p:not(.golf-thanks-t){ font-family:var(--f-body); font-weight:400; font-size:1.05rem; line-height:1.55; color:var(--dim); max-width:34ch; margin-inline:auto; }
+
+/* Header fit: four links plus the button need room. Drop links in steps
+   as the window narrows so the wordmark never touches them and the button
+   stays on one line. Every page is still linked from the homepage and footer. */
+.nav-cta, .nav-link, .nav-in > .mark{ white-space:nowrap; }
+@media (max-width:1060px){ .nav-link[href="blog.html"]{ display:none; } }
+@media (max-width:900px){ .nav-link{ display:none; } }
+@media (max-width:400px){ .nav-in > .mark{ font-size:.8rem; letter-spacing:.12em; } }
+@media (max-width:360px){ .nav-cta{ letter-spacing:.06em; padding:.62em .85em; } .nav-in > .mark{ font-size:.76rem; letter-spacing:.1em; } }
