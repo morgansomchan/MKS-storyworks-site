@@ -453,3 +453,22 @@ body[data-tab=schedule] .mini .chips[data-t=schedule],body[data-tab=earnings] .m
 
 /* brand dashboard (locked): placeholder tiles row */
 .tzrow{display:flex;gap:28px}.tzrow .tzk .n{font-size:38px}
+
+/* ===== mobile: collapsible tab menu; Earnings teaser on the Overview ===== */
+.mtog{display:none}
+.ov-earn{min-height:380px}
+@media(max-width:900px){
+ .nav,.nav.stuck{flex-wrap:wrap;gap:10px;padding:10px 12px 10px 16px}
+ .nav .mark{flex:1;min-width:0;font-size:.66rem;letter-spacing:.14em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .nav .cta{order:2;padding:.7em 1em;font-size:.64rem}
+ .mtog{order:3;display:flex;flex-direction:column;justify-content:center;gap:4px;width:42px;height:38px;padding:0 11px;cursor:pointer;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px}
+ .mtog:before,.mtog:after,.mtog span{content:"";display:block;height:1.5px;width:100%;background:var(--paper);border-radius:1px;transition:transform .2s,opacity .2s}
+ .mtog span{font-size:0;color:transparent;overflow:hidden}
+ .nav.open .mtog:before{transform:translateY(5.5px) rotate(45deg)}.nav.open .mtog:after{transform:translateY(-5.5px) rotate(-45deg)}.nav.open .mtog span{opacity:0}
+ .nav .tabs{display:none;order:4;width:100%;flex-direction:column;gap:2px;padding:6px 0 2px;border-top:1px solid rgba(255,255,255,.08);margin-top:4px}
+ .nav.open .tabs{display:flex}
+ .nav .tabs a{padding:13px 12px;font-size:.8rem}
+ .hero,.mini{margin-top:84px}
+ .ov-earn{min-height:420px}
+}

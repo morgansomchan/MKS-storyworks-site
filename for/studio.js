@@ -13,11 +13,18 @@
     if (!document.getElementById('p-' + t)) t = 'overview';
     document.body.dataset.tab = t;
     $$('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + t); });
+    if ($('#mcur')) $('#mcur').textContent = (tabs.filter(function (a) { return a.dataset.t === t; })[0] || {}).textContent || 'Overview';
     tabs.forEach(function (a) {
       a.classList.toggle('on', a.dataset.t === t);
       if (a.dataset.t === t) a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 16; // keep the active tab visible on phones
     });
   }
+  /* phones: the tab list folds into one menu button that names the current tab */
+  var mtog = $('.mtog');
+  function setMenu(open) { $('#nav').classList.toggle('open', open); if (mtog) mtog.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  if (mtog) mtog.addEventListener('click', function () { setMenu(!$('#nav').classList.contains('open')); });
+  tabs.forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#nav')) setMenu(false); });
   window.addEventListener('hashchange', function () {
     show();
     var y = $('#main').getBoundingClientRect().top + scrollY - $('#nav').offsetHeight - 28;
