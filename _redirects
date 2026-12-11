@@ -8,3 +8,6 @@
 /growth-plan /growth-plan.html 200
 /growth-plan-thanks /growth-plan-thanks.html 200
 /golf	/golf.html	200
+/golf/free-audit	/golf#audit	301
+/golf/audit	/golf#audit	301
+/favicon.png	/assets/img/favicon-48.png	200
