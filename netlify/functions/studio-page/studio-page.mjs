@@ -31,4 +31,4 @@ export default async (req) => {
   });
 };
 
-export const config = { path: ["/for/alexa-melton-jbcs", "/for/alexa-melton-jbcs/"] };
+export const config = { path: ["/for/alexa-melton-jbcs", "/for/alexa-melton-jbcs/", "/for/harry-na-qczb", "/for/harry-na-qczb/"] };

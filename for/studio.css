@@ -450,3 +450,6 @@ body[data-tab=schedule] .mini .chips[data-t=schedule],body[data-tab=earnings] .m
  .tg{grid-template-columns:30px 1fr;gap:6px 12px}.tg span:not(.tn){grid-column:2}.tg.th{display:none}
  .tz-cards{grid-template-columns:1fr 1fr}.tzd{min-height:54px}.tzd i{display:none}
 }
+
+/* brand dashboard (locked): placeholder tiles row */
+.tzrow{display:flex;gap:28px}.tzrow .tzk .n{font-size:38px}

@@ -82,6 +82,22 @@ def gate(view, label, items, teaser, slug_code):
             f'<a class="gbtn" href="{E(url)}" target="_blank" rel="noopener">{E(cta)}</a></div></div>')
 
 
+def tz_store():
+    # placeholder only: no real store data ships behind the lock
+    hs = [22, 30, 26, 44, 38, 57, 49, 66, 60, 74, 69, 88]
+    bars = "".join(f'<div class="tzb"><i style="height:{h * .6:.0f}%;background:var(--acc)"></i><i style="height:{h * .4:.0f}%;background:#c9b27c"></i></div>' for h in hs)
+    tiles = "".join(f'<div class="tzk"><span class="lbl">{t}</span><div class="n">{v}</div></div>' for t, v in (("Drops", "0"), ("Orders", "000"), ("From videos", "00%")))
+    return f'<div class="tz tz-chart"><div class="tzrow">{tiles}</div><div class="tzbars">{bars}</div><div class="tzf"><span></span><span></span><span></span><span></span><span></span></div></div>'
+
+
+def brand_dash(b, url):
+    """A separate dashboard for the creator's own brand. Locked at every level until Morgan opens it by hand."""
+    lis = "".join(f"<li>{E(i)}</li>" for i in b["items"])
+    return (f'<div class="sec gate bdash">{tz_store()}<div class="gin"><div class="glk" aria-hidden="true"></div>'
+            f'<div class="lbl acc">{E(b["label"])}</div><h2>{E(b["title"])}</h2><p class="lead">{E(b["text"])}</p><ul class="gl">{lis}</ul>'
+            f'<a class="gbtn" href="{E(url)}" target="_blank" rel="noopener">{E(b.get("cta", "Ask Morgan about it"))}</a></div></div>')
+
+
 def k(n):
     return f"{n / 1000:.1f}K".replace(".0K", "K") if n < 100000 else f"{round(n / 1000)}K"
 
@@ -161,8 +177,8 @@ def render(d, view=None, base="", preview=False):
 
     # ---------- RESOURCES ----------
     if cold:
-        resources = G("Your plan", [f'Series plan: Road to the LPGA, {len(se["episodes"])}-episode map', "Ep. 1 thumbnail mock and the packaging fix",
-                                    f'{len(ide["items"])} video ideas built on your best videos', "How fans follow and support the journey"],
+        resources = G("Your plan", [f'Series plan: {d.get("series_name", "Road to the LPGA")}, {len(se["episodes"])}-episode map', "Ep. 1 thumbnail mock and the packaging fix",
+                                    f'{len(ide["items"])} video ideas built on your best videos', d.get("support_gate_line", "How fans follow and support the journey")],
                       tz_cards(vimg[2:5]))
     else:
         eps = "".join(f'<div class="ep"><div class="lbl">{E(a)}</div><b>{E(b)}</b><span>{E(c)}</span></div>' for a, b, c in se["episodes"])
@@ -186,7 +202,9 @@ def render(d, view=None, base="", preview=False):
         if sp:
             items = "".join(f'<div class="st"><b>{E(a)}</b><p>{E(b)}</p></div>' for a, b in sp["items"])
             resources += f'<div class="sec"><div class="lbl">Fans and income</div><h2>{E(sp["title"])}</h2><div class="streams" style="margin-top:16px">{items}</div></div>'
-    resources += f'<div class="sec"><div class="lbl">Sent to you</div><h2>Earlier work</h2><div class="cards" style="margin-top:16px">{sent}</div></div>' + files_sec
+    if d["sent"]:
+        resources += f'<div class="sec"><div class="lbl">Sent to you</div><h2>Earlier work</h2><div class="cards" style="margin-top:16px">{sent}</div></div>'
+    resources += files_sec
 
     # ---------- PERFORMANCE ----------
     perf = (f'<div class="sec"><div class="lbl">Performance</div><h2>{d["performance"]["title_html"]}</h2><p class="lead">{E(d["performance"]["lead"])}</p></div>'
@@ -194,7 +212,7 @@ def render(d, view=None, base="", preview=False):
             '<div class="bars" id="bars"></div><div class="axis"><span id="ax0"></span><span id="ax1"></span></div></div>')
     if d.get("insights"):
         ins = "".join(f'<div class="ins"><div class="n acc">{E(x["n"])}</div><b>{E(x["title"])}</b><p>{E(x["text"])}</p></div>' for x in d["insights"])
-        perf += f'<div class="sec"><div class="lbl">What the data shows</div><h2>People came for you, then had to wait.</h2><div class="inss">{ins}</div></div>'
+        perf += f'<div class="sec"><div class="lbl">What the data shows</div><h2>{E(d.get("insights_title", "People came for you, then had to wait."))}</h2><div class="inss">{ins}</div></div>'
     fm, pe = d.get("formats"), d.get("peers")
     if fm or pe:
         perf += '<div class="sec two2">'
@@ -204,7 +222,7 @@ def render(d, view=None, base="", preview=False):
             perf += f'<div><div class="lbl">What drives views</div><h3 class="h3">{E(fm["title"])}</h3>{rws}<p class="src">Median views. Grouped by title.</p></div>'
         if pe:
             mx = max(r[1] for r in pe["rows"])
-            rws = "".join(f'<div class="pr{" me" if a == d["name"] else ""}"><span>{E(a)}</span><i><b style="width:{v / mx * 100:.0f}%"></b></i><em>{v:.2f}</em></div>' for a, v in pe["rows"])
+            rws = "".join(f'<div class="pr{" me" if a in (d["name"], d.get("peer_name")) else ""}"><span>{E(a)}</span><i><b style="width:{v / mx * 100:.0f}%"></b></i><em>{v:.2f}</em></div>' for a, v in pe["rows"])
             perf += f'<div><div class="lbl">How you compare</div><h3 class="h3">{E(pe["title"])}</h3><p class="s" style="margin-bottom:12px">{E(pe["lead"])}</p>{rws}<p class="src">{E(pe["note"])}</p></div>'
         perf += '</div>'
     perf += ('<div class="sec"><div class="row"><div class="lbl">' + ("Your top 3 videos" if cold else 'Every long video · outlier score vs. your typical <span id="typ2"></span> · click to watch') + '</div>'
@@ -227,7 +245,7 @@ def render(d, view=None, base="", preview=False):
 
     # ---------- SCHEDULE ----------
     if cold:
-        schedule = G("Your 90-day plan", ["3 phases, built around your tournaments", "Week-by-week uploads, tests and launches", "Your first moves, in order, with who does what"], tz_calendar())
+        schedule = G("Your 90-day plan", [d.get("plan_gate_line", "3 phases, built around your tournaments"), "Week-by-week uploads, tests and launches", "Your first moves, in order, with who does what"], tz_calendar())
     else:
         phases = [dict(p, open=True) for p in pl["phases"]] if full else pl["phases"]
         btns, panes = "", ""
@@ -279,13 +297,16 @@ def render(d, view=None, base="", preview=False):
                     + funnel + f'<div class="sec"><div class="lbl">Streams</div><div class="streams" style="margin-top:14px">{streams}</div></div>'
                     '<div class="sec"><div class="lbl">How fans pay you back</div><h2>Memberships, in plain English</h2><div class="exp" style="margin-top:16px">'
                     '<div><b>What it is</b><p>A Join button on your channel. Fans pick a monthly tier you set and get perks like badges, members-only posts and early videos.</p></div>'
-                    '<div><b>What you give</b><p>Easy perks you already have: an early cut of each episode, a monthly Q&amp;A, behind-the-scenes from tournament weeks.</p></div>'
+                    f'<div><b>What you give</b><p>{E(d.get("memberships_give", "Easy perks you already have: an early cut of each episode, a monthly Q&A, behind-the-scenes from tournament weeks."))}</p></div>'
                     '<div><b>Where it goes next</b><p>An email list so you own the relationship, then merch and sponsors once the series has a season behind it.</p></div></div></div>')
+
+    if d.get("brand_dash"):
+        earnings += brand_dash(d["brand_dash"], book)
 
     # ---------- slim header chips ----------
     chip = lambda t: f'<span class="chip">{t}</span>'
     goal0 = pl["goals"][0] if pl["goals"] else None
-    n_live = sum(1 for x in d["streams"] if x[0].lower() != "not set up")
+    n_live = sum(1 for x in d["streams"] if x[0].lower() not in ("not set up", "not checked"))
     chips = {
         "resources": ([f'<b>{len(d["sent"])}</b> sent to you', "Your plan opens when you book"] if cold else
                       [f'<b>{len(ide["items"]) + 1}</b> new · {E(ide["date"])}', f'<b>{len(d["sent"])}</b> sent to you',
@@ -297,6 +318,8 @@ def render(d, view=None, base="", preview=False):
         "earnings": ([f'<b>{n_live} of {len(d["streams"])}</b> streams live', "Real numbers only, never estimates"] if full else
                      ["Opens when you book a call" if cold else "Opens in your founding month"]),
     }
+    if not d["sent"]:
+        chips["resources"] = [c for c in chips["resources"] if "sent to you" not in c]
     titles = {"resources": "Resources", "performance": "Performance", "schedule": "Schedule", "earnings": "Earnings"}
     mini = ('<div class="mini"><img class="av" src="img/avatar.jpg" alt=""><div class="mt"><div class="lbl acc">' + E(d["name"]) + ' · Studio</div>'
             + "".join(f'<h1 data-t="{t}">{v}</h1>' for t, v in titles.items()) + '</div>'

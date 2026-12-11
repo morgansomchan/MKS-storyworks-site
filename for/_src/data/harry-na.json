@@ -1,0 +1,800 @@
+{
+ "slug": "harry-na",
+ "code": "qczb",
+ "name": "Harry Na",
+ "first": "Harry",
+ "peer_name": "Dimchae",
+ "series_name": "The Dimchae Majors",
+ "channel_id": "UCfNb2RIOaadJu0UF8pfSUCw",
+ "updated": "Dec 11",
+ "updated_note": "New: your series plan and three video ideas.",
+ "title_html": "The Dimchae <em>Majors</em>",
+ "stats": {
+  "subscribers": 41900,
+  "subscribers_note": "Goal: 50K by summer",
+  "next_date": "This week",
+  "next_label": "Check-in with Morgan"
+ },
+ "welcome": {
+  "youtube_id": "",
+  "duration": "0:30",
+  "title": "Welcome to your studio, Harry.",
+  "text": "Thirty seconds on what's here, what's new, and how this page grows with you."
+ },
+ "featured": {
+  "label": "Series plan · Dec 11",
+  "title": "Your majors, packaged as a season.",
+  "text": "One season name, numbered majors and a points table that carries over, so every video sends viewers to the next one. Episode map and Ep. 1 thumbnail inside."
+ },
+ "series": {
+  "date": "Dec 11",
+  "title_html": "The series: The Dimchae <em>Majors</em>",
+  "lead": "You already call your biggest videos majors. Give them a season: numbered events, a points table and a champion at the end. Every video becomes a reason to watch the next one, and sponsors can see the whole season at a glance.",
+  "img": "series.jpg",
+  "badge": "Dimchae Majors · Ep. 1",
+  "thumb_html": "Who wins <i>the season?</i>",
+  "thumb_label": "Ep. 1 thumbnail mock",
+  "thumb_title": "Put the season on the thumbnail.",
+  "thumb_text": "Your thumbnails already sell the rivalry. A season badge tells a new viewer there's an Ep. 1 to start from and a table to follow.",
+  "episodes": [
+   [
+    "Ep. 1",
+    "The draft",
+    "Who's in, the rules, the trophy and the punishment for last place, all set in one video."
+   ],
+   [
+    "Ep. 2",
+    "Major 1",
+    "Stroke play with the crew. The points table goes on screen at the end."
+   ],
+   [
+    "Ep. 3",
+    "The grudge match",
+    "The bottom two on the table play for their season. Loser takes the punishment."
+   ],
+   [
+    "Ep. 4",
+    "The away major",
+    "Your next trip played as a major, with the table carrying over."
+   ]
+  ],
+  "pillars": [
+   [
+    "01",
+    "A clear goal",
+    "Win the season. Viewers know what winning looks like from minute one."
+   ],
+   [
+    "02",
+    "Progression",
+    "A points table after every major. Each episode moves someone up or down."
+   ],
+   [
+    "03",
+    "Stakes",
+    "Prizes for the top, punishments for the bottom. Your best videos already run on this."
+   ],
+   [
+    "04",
+    "Transformation",
+    "Your Q School road runs through the season, so the crew is rooting for you too."
+   ]
+  ],
+  "how": "The season name and major number in every title and thumbnail, a pinned playlist linked on every end screen, and the points table on screen at the end of each major."
+ },
+ "ideas": {
+  "date": "Dec 11",
+  "title": "Three videos worth making next",
+  "lead": "Each one is built on something that already worked on your channel.",
+  "items": [
+   {
+    "img": "idea-1.jpg",
+    "badge": "Major 1",
+    "thumb_html": "",
+    "title": "Bring back the big field",
+    "text": "Open the season with six players, real prizes and a punishment for last. More players means more rivalries to follow.",
+    "why": "Your 6-man matchup: 144.8K views"
+   },
+   {
+    "img": "idea-2.jpg",
+    "badge": "Away major",
+    "thumb_html": "",
+    "title": "Your next trip as a major",
+    "text": "Play the next country trip as a numbered major, not a one-off, so the trip feeds the season table.",
+    "why": "Vietnam: 142K views. Japan Series: 115K"
+   },
+   {
+    "img": "idea-3.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Q School, told through the crew",
+    "text": "The crew sets your target score before each round, with stakes on it. Your road to the tour, inside the format people already watch.",
+    "why": "Solo Q School videos: about 46K. Group matches: about 92K"
+   }
+  ]
+ },
+ "sent": [],
+ "locked_title": "Unlocks when you start your founding month",
+ "locked": [
+  {
+   "img": "lock-1.jpg",
+   "title": "Brand deck",
+   "text": "Your look, your season and how to package them"
+  },
+  {
+   "img": "lock-2.jpg",
+   "title": "Performance report",
+   "text": "What's working on your channel and why"
+  },
+  {
+   "img": "lock-3.jpg",
+   "title": "Season kit",
+   "text": "Thumbnail template, season badge and IG covers"
+  },
+  {
+   "img": "lock-4.jpg",
+   "title": "On-screen graphics",
+   "text": "Points table, hole intros and a running leaderboard"
+  },
+  {
+   "img": "lock-5.jpg",
+   "title": "Money plan",
+   "text": "Memberships, sponsors and the email list: which to launch first"
+  },
+  {
+   "img": "lock-6.jpg",
+   "title": "90-day calendar",
+   "text": "Uploads, tests and launches mapped around your trips"
+  }
+ ],
+ "coming_up": [
+  [
+   "Check-in with Morgan",
+   "This week",
+   "",
+   true
+  ],
+  [
+   "Your 90-day plan: phase 1 is open",
+   "Preview",
+   "#schedule",
+   false
+  ],
+  [
+   "Next drop: season thumbnail pack",
+   "Coming soon",
+   "",
+   false
+  ],
+  [
+   "Ep. 1: The draft",
+   "January",
+   "",
+   false
+  ]
+ ],
+ "performance": {
+  "title_html": "People are <em>watching.</em>",
+  "lead": "Your typical long video gets about twice as many views as you have subscribers, and your group matches do best of all. The next step is keeping those viewers: a season that gives every viewer a reason to come back for the next major."
+ },
+ "videos": [
+  {
+   "id": "o0nZi7O1UyY",
+   "title": "Who is the BEST golfer in Japan (JAPAN MAJOR)",
+   "published": "2026-12-05",
+   "views": 111505,
+   "likes": 2096
+  },
+  {
+   "id": "v3WES24lueQ",
+   "title": "Can We Make Someone Lose On Purpose?",
+   "published": "2026-11-19",
+   "views": 91069,
+   "likes": 1956
+  },
+  {
+   "id": "AWUAm_I1ZRg",
+   "title": "This Matchup Got HEATED | Japan Series",
+   "published": "2026-11-06",
+   "views": 114967,
+   "likes": 2372
+  },
+  {
+   "id": "WlgTD5avygM",
+   "title": "Am I Good Enough to Beat a Tour Pro?",
+   "published": "2026-10-27",
+   "views": 45727,
+   "likes": 849
+  },
+  {
+   "id": "M244b74-NJ8",
+   "title": "What Will I Shoot Right Before The Tournament? | Q School Prep",
+   "published": "2026-10-19",
+   "views": 46170,
+   "likes": 1508
+  },
+  {
+   "id": "eI1Us_sYMMw",
+   "title": "The UNLUCKY Championship",
+   "published": "2026-10-12",
+   "views": 115686,
+   "likes": 2027
+  },
+  {
+   "id": "6s8bJyNlQEg",
+   "title": "Luke Kwon Was NOT Ready For This… MILESEEY Golf GenePro G1",
+   "published": "2026-09-28",
+   "views": 76125,
+   "likes": 1954
+  },
+  {
+   "id": "ngUJm3gyYRA",
+   "title": "The MOST AWKWARD Punishment Yet…",
+   "published": "2026-09-09",
+   "views": 80812,
+   "likes": 1648
+  },
+  {
+   "id": "CKh34JM2gj4",
+   "title": "We Played the WORLD’S Most Famous Golf Holes… In One Course?!",
+   "published": "2026-08-05",
+   "views": 92710,
+   "likes": 2591
+  },
+  {
+   "id": "dLdz3MW3tFA",
+   "title": "These Impersonations Got OUT OF HAND...",
+   "published": "2026-06-30",
+   "views": 48557,
+   "likes": 1675
+  },
+  {
+   "id": "zPmYfkN96oc",
+   "title": "Weirdest prize in golf (MAJOR)",
+   "published": "2026-06-11",
+   "views": 80266,
+   "likes": 2760
+  },
+  {
+   "id": "qOrbGQ3_zZI",
+   "title": "this 6 MAN matchup got INTENSE...",
+   "published": "2026-05-07",
+   "views": 144802,
+   "likes": 5321
+  }
+ ],
+ "plan": {
+  "label": "Your 90-day plan · January to March 2027",
+  "title_html": "Three phases, <em>one season.</em>",
+  "lead": "Built around your trips and your Q School road. Phase 1 is open now. Phases 2 and 3 unlock when we start.",
+  "lead_full": "Built around your trips and your Q School road. All three phases are open, week by week.",
+  "up_next": "This week · Check-in with Morgan",
+  "done": "Done so far: studio opened (Dec 11)",
+  "goals": [
+   {
+    "label": "Subscribers",
+    "value": "41.9K",
+    "of": "of 50K",
+    "pct": 84,
+    "note": "By summer 2027"
+   },
+   {
+    "label": "Long videos",
+    "value": "2",
+    "of": "a month",
+    "pct": 0,
+    "note": "One major every other week"
+   },
+   {
+    "label": "Email list",
+    "value": "0",
+    "of": "of 1,000",
+    "pct": 0,
+    "note": "Fans you own, by summer"
+   }
+  ],
+  "phases": [
+   {
+    "days": "Days 1 to 30",
+    "title": "Launch the season",
+    "when": "January",
+    "open": true,
+    "weeks": [
+     [
+      "Week 1",
+      "One name everywhere",
+      "Channel name, handle and bio line up. The bio says what the channel is: golf matches with the crew, majors and trips.",
+      [
+       "Brand system",
+       "Bio"
+      ]
+     ],
+     [
+      "Week 2",
+      "Ep. 1: The draft",
+      "Season playlist pinned, end screens point to the next major. Three Shorts cut from it.",
+      [
+       "Long video",
+       "3 Shorts"
+      ]
+     ],
+     [
+      "Week 3",
+      "Major 1",
+      "Film it as stroke play with the points table on screen. Email sign-up goes live in the pinned comment.",
+      [
+       "Filming",
+       "Email list"
+      ]
+     ],
+     [
+      "Week 4",
+      "Major 1 goes up, with a thumbnail test",
+      "Three thumbnails in YouTube's Test and Compare. Season standings posted on the Community tab and Instagram.",
+      [
+       "Long video",
+       "Standings"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 31 to 60",
+    "title": "Build the habit",
+    "when": "February",
+    "open": false,
+    "weeks": [
+     [
+      "Week 5",
+      "The grudge match",
+      "Bottom two on the table.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 6",
+      "Q School round with the crew",
+      "The crew sets the target.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 7",
+      "Sponsor one-pager",
+      "Numbers and the season for brands.",
+      [
+       "Sponsors"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 61 to 90",
+    "title": "Grow and get paid",
+    "when": "March",
+    "open": false,
+    "weeks": [
+     [
+      "Week 9",
+      "The away major",
+      "Your next trip, start to finish.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 10",
+      "Memberships",
+      "Early cuts and the season table.",
+      [
+       "Memberships"
+      ]
+     ],
+     [
+      "Week 12",
+      "90-day review",
+      "What worked, what's next.",
+      [
+       "Report"
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "earnings": {},
+ "streams": [
+  [
+   "Live",
+   "Merch",
+   "wehitfairways.com, linked in your bio."
+  ],
+  [
+   "Live",
+   "Sponsors",
+   "Brand videos like the Mileseey rangefinder video."
+  ],
+  [
+   "Not checked",
+   "Memberships",
+   "A Join button for your biggest fans."
+  ],
+  [
+   "Not set up",
+   "Email list",
+   "Season updates and drops you own."
+  ]
+ ],
+ "locked_note": "Everything lands in one shared handoff folder, as editable files your editor can use from day one.",
+ "memberships_give": "Easy perks you already have: an early cut of each major, the season table before anyone else, a monthly Q&A with the crew.",
+ "funnel": {
+  "label": "Your fan funnel",
+  "title_html": "From viewer to <em>paying fan.</em>",
+  "lead": "How a viewer becomes someone who supports you every month. The first two steps already work. The rest gets built in your Money plan and switched on in phase 1.",
+  "steps": [
+   {
+    "label": "Watch",
+    "title": "Long videos and Shorts",
+    "stat": "live:typ",
+    "note": "typical views per video",
+    "state": "live"
+   },
+   {
+    "label": "Subscribe",
+    "title": "The Dimchae Majors, every other week",
+    "stat": "live:subs",
+    "note": "subscribers",
+    "state": "live"
+   },
+   {
+    "label": "Join the list",
+    "title": "Pinned comment, link in bio, one sign-up page",
+    "stat": "0",
+    "note": "of 1,000 by summer",
+    "state": "next"
+   },
+   {
+    "label": "Welcome emails",
+    "title": "3 emails: the crew, the season, how to support",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   },
+   {
+    "label": "Support",
+    "title": "Memberships, drops and sponsors",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   }
+  ]
+ },
+ "brand_dash": {
+  "label": "We Hit Fairways · Separate dashboard",
+  "title": "Your We Hit Fairways dashboard",
+  "text": "A dashboard just for the brand, kept apart from your channel. Morgan opens it when you plan the brand side together.",
+  "items": [
+   "Drops and launches, mapped to your uploads",
+   "Which videos send people to the store",
+   "On-screen brand graphics for every major"
+  ],
+  "cta": "Ask Morgan about it"
+ },
+ "access": "cold",
+ "preview_code": "hpjw",
+ "hero_note": {
+  "cold": "Your free audit and channel numbers, in one place.",
+  "full": "Your founding month is live. Everything is open."
+ },
+ "audit": {
+  "score": 73,
+  "date": "Dec 11",
+  "line": "You have the format most golf creators are still looking for: a crew, real stakes and viewers who show up for every match. What holds the brand back is everything around the videos.",
+  "areas": [
+   [
+    "Reach and influence",
+    100
+   ],
+   [
+    "Packaging",
+    100
+   ],
+   [
+    "Income and partnerships",
+    75
+   ],
+   [
+    "Story and personality",
+    75
+   ],
+   [
+    "Content engine",
+    67
+   ],
+   [
+    "Brand consistency",
+    50
+   ],
+   [
+    "Owned audience",
+    50
+   ]
+  ],
+  "not_checked": "Memberships, channel trailer and playlists, retention and click-through rate (private YouTube Analytics), Instagram and TikTok performance."
+ },
+ "quick_win": {
+  "title": "Map out your first series",
+  "text": "The Dimchae Majors, Ep. 1 to 4 on one page: one line each for who plays, what's on the line and the punishment. It turns your next four uploads into a season people follow.",
+  "effort": "30 min",
+  "when": "This week"
+ },
+ "handoff_url": "",
+ "full_locked_title": "Your founding month files",
+ "note": {
+  "title": "Why I'm reaching out",
+  "text": "You and the crew already make the kind of golf video people binge: friends, real stakes and a punishment at the end. Your typical video gets about twice as many views as you have subscribers. I'd love to help turn your majors into a season people follow from Ep. 1, and to grow the business around it with you."
+ },
+ "insights_title": "The crew is the show.",
+ "insights": [
+  {
+   "n": "92K",
+   "title": "Your group matches",
+   "text": "Typical views for matches, majors and punishments with the crew, across 10 videos this year."
+  },
+  {
+   "n": "46K",
+   "title": "Your solo videos",
+   "text": "Q School prep and the tour pro match. Half the views, with the same channel and the same you."
+  },
+  {
+   "n": "144.8K",
+   "title": "The 6-man matchup",
+   "text": "Your biggest video of 2026, 1.7x your typical video. More players, more rivalries."
+  }
+ ],
+ "peers": {
+  "title": "You get the best turnout in your group",
+  "lead": "Typical views per subscriber. YouTube is already pushing your videos past your own audience. The catch: those extra viewers watch once and leave.",
+  "rows": [
+   [
+    "Dimchae",
+    2.05
+   ],
+   [
+    "Maddie the Caddie",
+    1.9
+   ],
+   [
+    "Sam Heung Min",
+    1.06
+   ],
+   [
+    "Taco Golf",
+    0.84
+   ]
+  ],
+  "note": "Typical = median views of recent long videos. Dimchae on Dec 11, 2026; Maddie on Dec 6; Taco and Sam from public data on Oct 23, 2026. Not apples to apples."
+ },
+ "formats": {
+  "title": "Group matches set the floor. Big fields set the ceiling.",
+  "rows": [
+   [
+    "Group matches and majors",
+    "10 videos, 2026",
+    91890,
+    "Highest median and the best like rates, up to 3.7% on the 6-man matchup."
+   ],
+   [
+    "Q School and tour pro",
+    "2 videos, 2026",
+    45949,
+    "Half the views. The story is strong, but it lives outside the format people come for."
+   ]
+  ]
+ },
+ "packaging": {
+  "title": "A stranger should know which season they're in",
+  "now": "Strong thumbnails and titles that sell the rivalry. But only one title names a series and none are numbered, so a new viewer can't find Ep. 1.",
+  "try": "\"Dimchae Majors, Ep. 3: Can We Make Someone Lose On Purpose?\"",
+  "now_img": "v/v3WES24lueQ.jpg"
+ },
+ "support": {
+  "title": "Make it easy to follow, and support, the season",
+  "items": [
+   [
+    "One name everywhere",
+    "Dimchae on the channel, @Harryokeh as the handle. One name and one bio line that says what the channel is."
+   ],
+   [
+    "A list you own",
+    "Right now the only link goes to the store. A free season list catches fans between uploads and before each drop."
+   ],
+   [
+    "Media kit",
+    "About 2 views per subscriber and a 2.4% like rate are numbers sponsors buy. Put them on one page."
+   ],
+   [
+    "Something to join",
+    "A membership with early cuts and the season table, so fans can back the crew directly."
+   ]
+  ]
+ },
+ "holding_back": [
+  "Your best format isn't packaged as a season. Majors, trips and punishments work, but only one title names a series and none are numbered.",
+  "Solo videos get half the views. Q School and the tour pro match sit around 46K, while group matches sit around 92K.",
+  "Fans have nowhere to go between uploads but the store. No email list or home page linked from the channel.",
+  "The name changes by platform. Dimchae on the channel, @Harryokeh as the handle, and a bio that's a joke plus a store link."
+ ],
+ "targets": [
+  [
+   "Map out the Dimchae Majors, Ep. 1 to 4",
+   "30 min",
+   "Harry",
+   "This week"
+  ],
+  [
+   "Name the season in titles and thumbnails, plus a pinned playlist",
+   "1 hr",
+   "Harry or MKS",
+   "Next upload"
+  ],
+  [
+   "Line up the channel name, handle and bio",
+   "30 min",
+   "Harry",
+   "This month"
+  ],
+  [
+   "Put the points table on screen at the end of each major",
+   "Per video",
+   "Harry's editor or MKS",
+   "This month"
+  ],
+  [
+   "Add a free sign-up for season updates",
+   "20 min",
+   "Harry",
+   "When you're ready"
+  ],
+  [
+   "Build a one-page media kit and a membership",
+   "1 to 2 weeks",
+   "MKS",
+   "Next quarter"
+  ]
+ ],
+ "checks": [
+  [
+   "Reach and influence",
+   [
+    [
+     "Views per subscriber",
+     "pass",
+     "Typical long video (median of the last 12) is 85.9K views on 41.9K subscribers, about 2 views per subscriber."
+    ],
+    [
+     "Breakout ceiling",
+     "pass",
+     "\"this 6 MAN matchup got INTENSE...\" reached 144.8K views, 1.7x your typical video."
+    ],
+    [
+     "Engagement",
+     "pass",
+     "Median like rate is 2.4% across the last 12 long videos, up to 3.7% on the 6-man matchup."
+    ]
+   ]
+  ],
+  [
+   "Content engine",
+   [
+    [
+     "Upload consistency",
+     "pass",
+     "12 long videos from May to December 2026, about one every 2 to 3 weeks."
+    ],
+    [
+     "Series that binge",
+     "partial",
+     "Majors and country trips are a natural series, but only \"Japan Series\" is named in a title and nothing is numbered."
+    ],
+    [
+     "Format focus",
+     "partial",
+     "Group matches have a median of 91.9K views. Solo Q School and tour pro videos sit around 46K."
+    ]
+   ]
+  ],
+  [
+   "Packaging",
+   [
+    [
+     "Titles make a clear promise",
+     "pass",
+     "Titles sell a rivalry or a question: \"Can We Make Someone Lose On Purpose?\", \"This Matchup Got HEATED\"."
+    ],
+    [
+     "Thumbnails",
+     "pass",
+     "Bold faces, big words and clear matchups (VS, the trophy, the mystery box)."
+    ]
+   ]
+  ],
+  [
+   "Story and personality",
+   [
+    [
+     "Clear story arc",
+     "partial",
+     "Korean Tour Q School is a real goal with stakes, but it lives in separate solo videos, not inside the group format."
+    ],
+    [
+     "Personality on camera",
+     "pass",
+     "Punishments, impersonations and \"I speak broken English\" in the bio. Viewers know the crew."
+    ]
+   ]
+  ],
+  [
+   "Brand consistency",
+   [
+    [
+     "Same name everywhere",
+     "partial",
+     "Channel name Dimchae, handle @Harryokeh."
+    ],
+    [
+     "Channel bio says who you are",
+     "partial",
+     "Bio reads \"Wehitfairways.com / I speak broken English\" and doesn't say what the channel is."
+    ]
+   ]
+  ],
+  [
+   "Owned audience and assets",
+   [
+    [
+     "Email list",
+     "fail",
+     "No email sign-up linked from the channel."
+    ],
+    [
+     "Website or home base",
+     "partial",
+     "wehitfairways.com is linked in the bio, but it's a store, not a home for the channel."
+    ],
+    [
+     "Store or merch",
+     "pass",
+     "wehitfairways.com is linked in the bio."
+    ]
+   ]
+  ],
+  [
+   "Income and partnerships",
+   [
+    [
+     "Fan support or memberships",
+     "unknown",
+     "Not checked."
+    ],
+    [
+     "Sponsor-ready",
+     "partial",
+     "Brand videos like the Mileseey GenePro G1 video, but no media kit or partner page linked."
+    ],
+    [
+     "Collab network",
+     "pass",
+     "Regular matches with Taco Golf, Luke Kwon and Sam Heung Min, plus tour pros."
+    ]
+   ]
+  ]
+ ],
+ "access_labels": {
+  "cold": "Before booking",
+  "warm": "After booking",
+  "full": "Founding month"
+ }
+}
