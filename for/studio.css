@@ -277,3 +277,50 @@ footer{width:var(--W);margin:0 auto 18px;padding:16px 22px;border-radius:16px;ba
 .cards.c3{grid-template-columns:repeat(3,1fr)}
 @media(max-width:900px){.cards.c3{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.cards.c3{grid-template-columns:1fr}}
+
+/* ===== round 2: tab transitions, shiny chart, fan funnel ===== */
+.pane.on{animation:paneIn .38s cubic-bezier(.2,.8,.2,1) both}
+.pane.on>.sec{animation:paneIn .5s cubic-bezier(.2,.8,.2,1) both}
+.pane.on>.sec:nth-child(2){animation-delay:.05s}
+.pane.on>.sec:nth-child(3){animation-delay:.1s}
+.pane.on>.sec:nth-child(4){animation-delay:.15s}
+.pane.on>.sec:nth-child(n+5){animation-delay:.2s}
+@keyframes paneIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tabs a{transition:color .25s,background .25s}
+
+/* bars: glossy gradient, a light sweep, grow in when the tab opens */
+.bv{background:
+  linear-gradient(105deg,transparent 42%,rgba(255,255,255,.35) 50%,transparent 58%) 200% 0/300% 100% no-repeat,
+  linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,0) 40%,rgba(255,255,255,0) 70%,rgba(255,255,255,.06)),
+  linear-gradient(180deg,rgba(190,200,220,.42),rgba(150,160,180,.2) 40%,rgba(255,255,255,.04));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transform-origin:bottom}
+.bv.hi{background:
+  linear-gradient(105deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%) 200% 0/300% 100% no-repeat,
+  linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,0) 40%,rgba(255,255,255,0) 70%,rgba(255,255,255,.1)),
+  linear-gradient(180deg,#e2fbec 0%,#a6e6c2 14%,#78c99a 40%,#4f9a72 75%,rgba(79,154,114,.45) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 28px rgba(120,183,149,.28)}
+.pane.on .bv{animation:grow .9s cubic-bezier(.2,.8,.2,1) both,sweep 1.6s ease-in-out .7s both}
+.pane.on .b:nth-child(2n) .bv{animation-delay:.05s,.75s}
+.pane.on .b:nth-child(3n) .bv{animation-delay:.1s,.8s}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes sweep{from{background-position:200% 0,0 0,0 0}to{background-position:-100% 0,0 0,0 0}}
+a.b:hover .bv{filter:brightness(1.2) saturate(1.1)}
+
+/* fan funnel: a visual flow from viewer to paying fan */
+.funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:22px;position:relative}
+.fs{position:relative;padding:18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:4px}
+.fs:not(:last-child):after{content:"";position:absolute;right:-17px;top:50%;width:12px;height:12px;margin-top:-6px;border-top:1.5px solid rgba(255,255,255,.35);border-right:1.5px solid rgba(255,255,255,.35);transform:rotate(45deg)}
+.fs .n{font-size:clamp(24px,2.2vw,30px)}
+.fs b{font-weight:500;font-size:14px;line-height:1.35}
+.fs.f-live{border-color:rgba(120,183,149,.55);background:rgba(120,183,149,.1)}
+.fs.f-live .lbl{color:var(--acc)}
+.fs.f-next{border-style:dashed;border-color:rgba(255,255,255,.3)}
+.fs.f-locked{opacity:.55}
+.fs.f-locked b{color:var(--dim)}
+.flegend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--mute)}
+.flegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(255,255,255,.3)}
+.flegend i.f-live{background:var(--acc);border-color:var(--acc)}
+.flegend i.f-next{border-style:dashed}
+.flegend i.f-locked{opacity:.5;background:rgba(255,255,255,.15)}
+@media(max-width:900px){.funnel{grid-template-columns:1fr;gap:18px}.fs:not(:last-child):after{right:auto;left:50%;top:auto;bottom:-14px;margin:0 0 0 -6px;transform:rotate(135deg)}}
+@media(prefers-reduced-motion:reduce){.pane.on,.pane.on>.sec,.pane.on .bv{animation:none}}

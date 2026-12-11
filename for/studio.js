@@ -52,7 +52,7 @@
       if (!t0) t0 = ts;
       var p = Math.min((ts - t0) / 1400, 1), e = 1 - Math.pow(1 - p, 3), v = from + (N - from) * e;
       subsEl.textContent = v >= 1000 ? (v / 1000).toFixed(1) + 'K' : Math.round(v);
-      if (p < 1) requestAnimationFrame(step); else shown = N;
+      if (p < 1) requestAnimationFrame(step); else { shown = N; $$('[data-live=subs]').forEach(function (el) { el.textContent = subsEl.textContent; }); }
     }
     requestAnimationFrame(step);
   }
@@ -71,6 +71,7 @@
     var img = function (v) { return 'img/v/' + encodeURIComponent(v.id) + '.jpg'; };
 
     $('#typ').textContent = k(med); $('#typ2').textContent = k(med);
+    $$('[data-live=typ]').forEach(function (el) { el.textContent = k(med); });
     $('#typn').textContent = 'median of your last ' + V.length + ' long videos';
     var tp = $('#top'); tp.href = url(top); $('img', tp).src = img(top);
     $('.n', tp).textContent = k(top.views); $('.s', tp).textContent = (top.views / med).toFixed(1) + 'x your typical · Watch';
@@ -84,7 +85,7 @@
     $('#vgrid').innerHTML = V.map(function (v, i) {
       var x = v.views / med, cls = x >= 1.3 ? 'up' : (x < 0.9 ? 'dn' : '');
       return '<a class="vc" href="' + url(v) + '" target="_blank" rel="noopener" data-i="' + i + '" data-v="' + v.views + '" data-x="' + x.toFixed(3) + '">' +
-        '<div class="vim"><img src="' + img(v) + '" alt="" loading="lazy"><span class="play"></span><span class="ox ' + cls + '">' + x.toFixed(1) + 'x</span></div>' +
+        '<div class="vim"><img src="' + img(v) + '" alt="" loading="lazy" decoding="async"><span class="play"></span><span class="ox ' + cls + '">' + x.toFixed(1) + 'x</span></div>' +
         '<div class="vt"><b>' + esc(v.title) + '</b><span>' + k(v.views) + ' views <em class="pct ' + (x >= 1 ? 'pos' : 'neg') + '">' + pct(x) + '</em> · <time datetime="' + v.published + '">' + ago(v.published) + '</time></span></div></a>';
     }).join('');
     sortGrid();

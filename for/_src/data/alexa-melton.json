@@ -164,8 +164,8 @@
   ]
  ],
  "performance": {
-  "title_html": "Your audience <em>shows up.</em>",
-  "lead": "Your typical long video gets more views than you have subscribers. People come back for you, not just for golf."
+  "title_html": "People are <em>watching.</em>",
+  "lead": "Your typical long video gets more views than you have subscribers. Your personality is what brings people back. The next step is keeping them: a series and an email list that give every viewer a reason to come back for the next one."
  },
  "videos": [
   {
@@ -392,5 +392,47 @@
    "A one-pager brands can say yes to."
   ]
  ],
- "locked_note": "Everything lands in one shared handoff folder, as editable files your editor can use from day one."
+ "locked_note": "Everything lands in one shared handoff folder, as editable files your editor can use from day one.",
+ "funnel": {
+  "label": "Your fan funnel",
+  "title_html": "From viewer to <em>paying fan.</em>",
+  "lead": "How a viewer becomes someone who supports you every month. The first two steps already work. The rest gets built in your Money plan and switched on in phase 1.",
+  "steps": [
+   {
+    "label": "Watch",
+    "title": "Long videos and Shorts",
+    "stat": "live:typ",
+    "note": "typical views per video",
+    "state": "live"
+   },
+   {
+    "label": "Subscribe",
+    "title": "Road to the LPGA, every other week",
+    "stat": "live:subs",
+    "note": "subscribers",
+    "state": "live"
+   },
+   {
+    "label": "Join the list",
+    "title": "Pinned comment, link in bio, one sign-up page",
+    "stat": "0",
+    "note": "of 1,000 by summer",
+    "state": "next"
+   },
+   {
+    "label": "Welcome emails",
+    "title": "3 emails: your story, the series, how to support",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   },
+   {
+    "label": "Support",
+    "title": "Memberships, merch drops, sponsors",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   }
+  ]
+ }
 }

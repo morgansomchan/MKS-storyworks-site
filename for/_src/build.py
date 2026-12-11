@@ -24,7 +24,7 @@ def tm(badge, thumb_html):
 
 
 def card_lock(x):
-    return (f'<div class="c lock"><div class="im"><img src="img/{x["img"]}" alt="" loading="lazy"></div>'
+    return (f'<div class="c lock"><div class="im"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async"></div>'
             f'<div class="t">{E(x["title"])}<span>{E(x["text"])}</span></div></div>')
 
 
@@ -57,11 +57,11 @@ def render(d):
 
     eps = "".join(f'<div class="ep"><div class="lbl">{E(a)}</div><b>{E(b)}</b><span>{E(c)}</span></div>' for a, b, c in se["episodes"])
     ideas = "".join(
-        f'<div class="c"><div class="im" style="position:relative"><img src="img/{x["img"]}" alt="" loading="lazy">{tm(x["badge"], x["thumb_html"])}</div>'
+        f'<div class="c"><div class="im" style="position:relative"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async">{tm(x["badge"], x["thumb_html"])}</div>'
         f'<div class="t">{E(x["title"])}<span>{E(x["text"])}</span><span class="why">{E(x["why"])}</span></div></div>'
         for x in ide["items"])
     sent = "".join(
-        f'<a class="c" href="files/{E(x["file"])}" target="_blank" rel="noopener"><div class="im"><img src="img/{x["img"]}" alt="" loading="lazy"></div>'
+        f'<a class="c" href="files/{E(x["file"])}" target="_blank" rel="noopener"><div class="im"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async"></div>'
         f'<div class="t">{E(x["title"])}<span>{E(x["kind"])} · {E(x["date"])} · Download PDF</span></div></a>'
         for x in d["sent"])
     locked = "".join(card_lock(x) for x in d["locked"])
@@ -87,6 +87,20 @@ def render(d):
         panes += (f'<div class="phd{on}{"" if p["open"] else " lockd"}" data-p="{i}"><div class="mh"><div class="lbl acc">Phase {i+1} · {E(p["days"])}</div>'
                   f'<h3>{E(p["title"])}</h3></div><div class="wks">{wks}</div>{lockmsg}</div>')
 
+    fn = d.get("funnel")
+    funnel = ""
+    if fn:
+        def fstat(st):
+            if st.startswith("live:"):
+                return f'<div class="n" data-live="{E(st[5:])}"></div>'
+            return f'<div class="n">{E(st)}</div>' if st else ""
+        steps = "".join(
+            f'<div class="fs f-{E(x["state"])}"><div class="lbl">{i+1} · {E(x["label"])}</div>{fstat(x["stat"])}'
+            f'<b>{E(x["title"])}</b><span class="s">{E(x["note"])}</span></div>'
+            for i, x in enumerate(fn["steps"]))
+        funnel = (f'<div class="sec"><div class="lbl acc">{E(fn["label"])}</div><h2>{fn["title_html"]}</h2>'
+                  f'<p class="lead">{E(fn["lead"])}</p><div class="funnel">{steps}</div>'
+                  '<div class="flegend"><span><i class="f-live"></i>Working now</span><span><i class="f-next"></i>Next up</span><span><i class="f-locked"></i>Unlocks when we start</span></div></div>')
     streams = "".join(f'<div class="st"><div class="lbl">{E(a)}</div><b>{E(b)}</b><p>{E(c)}</p></div>' for a, b, c in d["streams"])
 
     page_data = {"slug": code_slug, "name": d["name"], "subs": s["subscribers"],
@@ -104,6 +118,7 @@ def render(d):
 <link rel="icon" href="/favicon.ico">
 <link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.jpg" as="image" fetchpriority="high">
 <link rel="stylesheet" href="/for/studio.css">
 </head>
 <body>
@@ -173,7 +188,7 @@ def render(d):
     <h2>{se["title_html"]}</h2>
     <p class="lead">{E(se["lead"])}</p>
     <div class="feat" style="margin-top:20px">
-      <div class="im"><img src="img/{se["img"]}" alt="" loading="lazy">{tm(se["badge"], se["thumb_html"])}</div>
+      <div class="im"><img src="img/{se["img"]}" alt="" loading="lazy" decoding="async">{tm(se["badge"], se["thumb_html"])}</div>
       <div class="tx"><div class="lbl">{E(se["thumb_label"])}</div><h3>{E(se["thumb_title"])}</h3><p>{E(se["thumb_text"])}</p></div>
     </div>
     <div class="eps">{eps}</div>
@@ -243,6 +258,7 @@ def render(d):
     <div class="exl" id="exl"></div>
     <div class="legend"><span><i style="background:var(--acc)"></i>Memberships</span><span><i style="background:#c9b27c"></i>Sponsors</span><span><i style="background:#8aa4c8"></i>Merch</span><span><i style="background:#b6b3ae"></i>Email and other</span></div>
   </div>
+  {funnel}
   <div class="sec">
     <div class="lbl">Streams</div>
     <div class="streams" style="margin-top:14px">{streams}</div>
