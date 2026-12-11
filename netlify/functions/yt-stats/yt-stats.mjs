@@ -3,6 +3,7 @@
 // Needs YOUTUBE_API_KEY (YouTube Data API v3) set in Netlify environment variables.
 // Only serves channels listed in studios.mjs (written by for/_src/build.py), so the key
 // can't be used to look up anything else. Cached for an hour on Netlify's CDN.
+import { getStore } from '@netlify/blobs';
 import studios from './studios.mjs';
 
 const json = (status, body, cache) =>
@@ -54,6 +55,16 @@ export default async (req) => {
         deep[id] = { n, of: items.length };
       } catch (e) { /* comments off or unavailable: score without them */ }
     }));
+    // One snapshot a day, so the admin page can show growth since the studio opened.
+    try {
+      const subs = st && !st.hiddenSubscriberCount ? Number(st.subscriberCount) : null;
+      const store = getStore('studio-channel'), day = new Date().toISOString().slice(0, 10);
+      const hist = (await store.get(slug, { type: 'json' })) || {};
+      if (!hist[day] && subs != null) {
+        hist[day] = { subs, views: Number(st.viewCount) || 0, videos: Number(st.videoCount) || 0 };
+        await store.setJSON(slug, hist);
+      }
+    } catch (e) { /* history is a nice-to-have */ }
     return json(200, {
       // YouTube rounds public subscriber counts (e.g. 18100), so this is as exact as it gets.
       subscribers: st && !st.hiddenSubscriberCount ? Number(st.subscriberCount) : null,

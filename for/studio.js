@@ -214,9 +214,21 @@
     vb.parentNode.replaceChild(box, vb);
   });
 
+  /* ---------- page activity for Morgan's admin page: anonymous counts, skipped with ?preview ---------- */
+  var LIVE = !D.preview && !/[?&]preview\b/.test(location.search);
+  function ping(e, t) {
+    if (!LIVE) return;
+    try { fetch('/api/studio-ping', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ s: D.slug, e: e, t: t }), keepalive: true }).catch(function () {}); } catch (x) {}
+  }
+  var seenTabs = {};
+  function tabPing() { var t = (location.hash || '#overview').slice(1); if (!seenTabs[t]) { seenTabs[t] = 1; ping('tab', t); } }
+  window.addEventListener('hashchange', tabPing);
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="calendly.com"]'); if (a) ping('book'); });
+
   /* ---------- open alert: one ping per browser session, skipped with ?preview ---------- */
   try {
-    if (!D.preview && !/[?&]preview\b/.test(location.search) && !sessionStorage.getItem('studio-open')) {
+    if (LIVE && !sessionStorage.getItem('studio-open')) {
+      ping('open'); tabPing();
       sessionStorage.setItem('studio-open', '1');
       fetch('/', {
         method: 'POST',

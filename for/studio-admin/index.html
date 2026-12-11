@@ -7,107 +7,249 @@
 <title>Studio pages, admin</title>
 <link rel="icon" href="/favicon.ico">
 <style>
-:root{--ink:#0c0c0d;--card:#17181b;--line:#2a2b30;--txt:#e9e9e6;--mut:#8d8e8a;--acc:#78b795;--red:#ef5f5f}
+@font-face{font-family:"Inter Tight";src:url(/assets/fonts/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Newsreader;src:url(/assets/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--ink:#0c0c0d;--card:#17181b;--card2:#1d1e22;--line:#2a2b30;--txt:#e9e9e6;--mut:#8d8e8a;--acc:#78b795;--red:#ef5f5f;--gold:#c9b27c}
 *{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--txt);font:15px/1.5 "Inter Tight",Helvetica,Arial,sans-serif}
-.w{max-width:960px;margin:0 auto;padding:40px 20px 80px}
-h1{font:400 32px/1.1 Newsreader,Georgia,serif;margin:0 0 6px}h2{font:400 22px/1.2 Newsreader,Georgia,serif;margin:0 0 12px}
-.sub{color:var(--mut);margin:0 0 28px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px}
-input[type=password],input[type=email]{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font:inherit;width:100%}
-button{font:inherit;font-weight:600;border:1px solid var(--line);background:#222328;color:var(--txt);border-radius:999px;padding:9px 16px;cursor:pointer}
-button.on{background:var(--acc);border-color:var(--acc);color:var(--ink)}button.p{background:var(--acc);border-color:var(--acc);color:var(--ink)}
-button:disabled{opacity:.5;cursor:default}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.st{display:grid;grid-template-columns:1fr;gap:12px}
-.nm{font-size:18px;font-weight:600}.lk{color:var(--acc);word-break:break-all;font-size:13px}
-.lv{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+a{color:var(--acc)}
+h1{font:400 30px/1.1 Newsreader,Georgia,serif;margin:0}h2{font:400 22px/1.2 Newsreader,Georgia,serif;margin:0 0 12px}
 .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 14px}
+input[type=password],input[type=email]{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font:inherit;width:100%}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:#222328;color:var(--txt);border-radius:999px;padding:8px 15px;cursor:pointer}
+button.on,button.p{background:var(--acc);border-color:var(--acc);color:var(--ink)}button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .msg{font-size:13px;color:var(--mut);min-height:1.2em;margin-top:8px}.msg.bad{color:var(--red)}.msg.good{color:var(--acc)}
-label.ck{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px}.dot.ok{background:var(--acc)}
-.hid{display:none}
+.hid{display:none!important}
+.login{max-width:520px;margin:80px auto;padding:0 20px}
+/* layout */
+.app{max-width:1140px;margin:0 auto;padding:28px clamp(18px,3vw,40px) 80px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:0 0 22px}
+.top .sub{color:var(--mut);margin:4px 0 0}
+.setup{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.cc{position:relative;display:block;text-align:left;padding:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);color:var(--txt);cursor:pointer;transition:transform .15s,border-color .15s}
+.cc:hover{transform:translateY(-2px);border-color:#3a3c42}
+.cc .ban{height:150px;background:#222 center/cover no-repeat;position:relative}
+.cc .ban:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,13,0) 30%,rgba(23,24,27,1))}
+.cc .av{position:absolute;left:18px;top:112px;width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--card);z-index:1}
+.cc .bd{padding:40px 18px 18px}
+.cc .nm{font:400 24px/1.15 Newsreader,Georgia,serif}.cc .hdl{font-size:13px;color:var(--mut)}
+.cc .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.cc .meta b{color:var(--txt);font-weight:600}
+.pipe{display:flex;gap:4px;margin:14px 0 6px}.pipe i{flex:1;height:5px;border-radius:3px;background:#2a2b30}.pipe i.on{background:var(--acc)}
+.pipel{font-size:12px;color:var(--mut)}.pipel b{color:var(--acc);font-weight:600}
+.steps{display:flex;gap:0;margin:4px 0 0}
+.step{flex:1;position:relative;padding:14px 12px 4px 0;font-size:13px;color:var(--mut)}
+.step:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:3px;background:#2a2b30;margin-right:6px}
+.step.done:before,.step.now:before{background:var(--acc)}.step.now{color:var(--txt)}.step b{display:block;font-weight:600;font-size:14px}
+.step button{margin-top:8px;padding:6px 12px;font-size:13px}
+.back{background:none;border:0;padding:0;color:var(--mut);font-weight:500;margin:0 0 16px}.back:hover{color:var(--txt)}
+.lvp{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px;border:1px solid var(--line);color:var(--mut)}
+.lvp.warm{color:var(--gold);border-color:rgba(201,178,124,.4)}.lvp.full{color:var(--acc);border-color:rgba(120,183,149,.45)}
+.hd{display:flex;gap:16px;align-items:center;margin:0 0 20px}.hd .av{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.hd .lk{font-size:13px;word-break:break-all}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi .n{font:400 32px/1.1 Newsreader,Georgia,serif;margin:2px 0}.kpi .s{font-size:12px;color:var(--mut)}
+.up{color:var(--acc)}.dn{color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bar{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bar i{display:block;height:8px;border-radius:4px;background:#26272c;overflow:hidden}.bar i b{display:block;height:100%;background:var(--acc)}
+.bar em{font-style:normal;color:var(--mut);text-align:right}
+.spark{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:10px}.spark i{flex:1;background:var(--acc);opacity:.75;border-radius:2px 2px 0 0;min-height:2px}
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.vid{display:block;text-decoration:none;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vid img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.vid div{padding:10px 12px;font-size:13px}.vid b{display:block;font-weight:600;line-height:1.3;margin-bottom:4px}
+.vid span{color:var(--mut)}
+.pv{display:flex;gap:8px;flex-wrap:wrap}.pv a{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none}
+.empty{color:var(--mut);font-size:14px}
+@media (max-width:820px){.steps{flex-direction:column}.kpis{grid-template-columns:repeat(2,1fr)}.two,.vids{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="w">
-  <h1>Studio pages</h1>
-  <p class="sub">Each creator has one private link. Change what it shows here. The link itself never changes.</p>
-
-  <div class="box" id="login">
+<div class="login" id="login">
+  <h1 style="margin-bottom:8px">Studio pages</h1>
+  <p style="color:var(--mut);margin:0 0 22px">Sign in to switch between creators and see how each page is doing.</p>
+  <div class="box">
     <div class="k">Admin key</div>
     <div class="row"><input type="password" id="key" placeholder="Your STUDIO_ADMIN_KEY from Netlify" autocomplete="current-password" style="flex:1;min-width:220px"><button class="p" id="go">Open</button></div>
     <div class="msg" id="lmsg"></div>
   </div>
-
-  <div id="app" class="hid">
-    <div class="box">
-      <h2>Setup</h2>
-      <div id="setup"></div>
-      <div class="row" style="margin-top:12px"><button id="cal">Connect Calendly</button></div>
-      <div class="msg" id="cmsg"></div>
-    </div>
-    <div class="st" id="list"></div>
-  </div>
 </div>
+
+<div class="app hid" id="app">
+  <div class="top"><div><h1>Studios</h1><p class="sub">Your creators and where each one is in the pipeline.</p></div>
+    <div class="setup"><span id="setup"></span><span id="cmsg"></span><button id="cal" class="hid">Connect Calendly</button></div></div>
+  <div class="grid" id="clients"></div>
+  <main id="main" class="hid"></main>
+</div>
+
 <script>
-const $ = (s) => document.querySelector(s);
+const $ = (s, r = document) => r.querySelector(s);
 const LV = [['cold', 'Before booking'], ['warm', 'After booking'], ['full', 'Founding month']];
-let KEY = sessionStorage.getItem('sk') || '';
+const LVN = Object.fromEntries(LV);
+const STAGE = { cold: 0, warm: 1, full: 2 };
+const NEXT = { cold: 'Waiting for them to book a call', warm: 'Next: start their founding month', full: 'Founding month is live' };
+const TABS = ['overview', 'resources', 'performance', 'schedule', 'earnings'];
+let KEY = sessionStorage.getItem('sk') || '', DATA = null;
 const api = (opts = {}) => fetch('/api/studio-access', { ...opts, headers: { Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' } })
   .then(async (r) => ({ ok: r.ok, status: r.status, body: await r.json().catch(() => ({})) }));
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const k = (n) => n == null ? '-' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1).replace('.0', '') + 'K' : String(Math.round(n));
+const median = (a) => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : 0; };
+function ago(iso) {
+  if (!iso) return 'never';
+  const m = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (m < 60) return m <= 1 ? 'just now' : m + ' min ago';
+  const h = Math.round(m / 60); if (h < 48) return h + ' hr ago';
+  return Math.round(h / 24) + ' days ago';
+}
+const day = (iso) => iso ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+const av = (s) => `/for/${encodeURIComponent(s.slug)}/img/avatar.jpg`;
+const hero = (s) => `/for/${encodeURIComponent(s.slug)}/img/hero.jpg`;
+const cur = () => decodeURIComponent(location.hash.slice(1));
 
 async function load() {
   const r = await api();
   if (!r.ok) { $('#lmsg').textContent = r.status === 401 ? 'That key did not work.' : 'Could not reach the admin API.'; $('#lmsg').className = 'msg bad'; return; }
   sessionStorage.setItem('sk', KEY);
   $('#login').classList.add('hid'); $('#app').classList.remove('hid');
-  const d = r.body;
+  DATA = r.body;
   $('#setup').innerHTML =
-    `<div><span class="dot ${d.email_ready ? 'ok' : ''}"></span>Unlock emails ${d.email_ready ? 'ready' : 'off (add RESEND_API_KEY in Netlify)'}</div>` +
-    `<div><span class="dot ${d.calendly_token ? 'ok' : ''}"></span>Calendly token ${d.calendly_token ? 'added' : 'missing (add CALENDLY_TOKEN in Netlify)'}</div>`;
-  $('#list').innerHTML = d.studios.map((s) => `
-    <div class="box" data-slug="${esc(s.slug)}">
-      <div class="nm">${esc(s.name)}</div>
-      <a class="lk" href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.link)}</a>
-      <div class="lv">${LV.map(([v, t]) => `<button data-lv="${v}" class="${s.level === v ? 'on' : ''}">${t}</button>`).join('')}</div>
-      <div class="k">Their email</div>
-      <input type="email" class="em" value="${esc(s.contact && s.contact.email)}" placeholder="Filled in automatically when they book">
-      <div class="row" style="margin-top:10px">
-        <label class="ck"><input type="checkbox" class="nt" checked> Email them when I open more</label>
-        <button class="cp">Copy link</button>
-      </div>
-      <div class="msg"></div>
-    </div>`).join('');
-  calStatus();
+    `<span><span class="dot ${DATA.email_ready ? 'ok' : ''}"></span>Unlock emails ${DATA.email_ready ? 'ready' : 'off'}</span>` +
+    (DATA.calendly_token ? '' : ` <span><span class="dot"></span>Calendly token missing</span>`);
+  // most recently active first
+  DATA.studios.sort((a, b) => String((b.stats || {}).last || '').localeCompare(String((a.stats || {}).last || '')) || a.name.localeCompare(b.name));
+  calStatus(); route();
+}
+function route() {
+  const s = cur();
+  if (s && DATA.studios.find((x) => x.slug === s)) { $('#clients').classList.add('hid'); $('.top').classList.add('hid'); $('#main').classList.remove('hid'); select(s); }
+  else { $('#main').classList.add('hid'); $('#clients').classList.remove('hid'); $('.top').classList.remove('hid'); renderList(); }
+  window.scrollTo(0, 0);
 }
 
-$('#list').addEventListener('click', async (e) => {
-  const card = e.target.closest('[data-slug]'); if (!card) return;
-  const msg = card.querySelector('.msg');
-  if (e.target.classList.contains('cp')) {
-    await navigator.clipboard.writeText(card.querySelector('.lk').href);
-    msg.textContent = 'Link copied. This is the only link to send.'; msg.className = 'msg good'; return;
+function renderList() {
+  $('#clients').innerHTML = DATA.studios.map((s) => { const st = s.stats || {}, n = STAGE[s.level] ?? 0; return `
+    <a class="cc" href="#${encodeURIComponent(s.slug)}" style="text-decoration:none">
+      <div class="ban" style="background-image:url('${hero(s)}')"></div><img class="av" src="${av(s)}" alt="">
+      <div class="bd"><div class="nm">${esc(s.name)}</div><div class="hdl">${esc(s.handle || '')}</div>
+        <div class="pipe">${LV.map((_, i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>
+        <div class="pipel">Stage ${n + 1} of 3 · <b>${esc(LVN[s.level] || s.level)}</b></div>
+        <div class="meta"><span>${st.last ? 'Opened <b>' + esc(ago(st.last)) + '</b>' : 'Not opened yet'}</span><span><b>${st.opens || 0}</b> opens</span></div>
+      </div></a>`; }).join('') || '<p class="empty">No studios yet.</p>';
+}
+window.addEventListener('hashchange', () => { if (DATA) route(); });
+
+function select(slug) {
+  const s = DATA.studios.find((x) => x.slug === slug), st = s.stats || {}, c = s.contact || {};
+  const days = st.days || {}, last7 = Object.entries(days).filter(([d]) => (Date.now() - new Date(d)) < 7 * 864e5).reduce((a, [, n]) => a + n, 0);
+  const tabs = st.tabs || {}, tmax = Math.max(1, ...TABS.map((t) => tabs[t] || 0));
+  const hist = Object.entries(s.channel || {}).sort(([a], [b]) => a.localeCompare(b));
+  const n = STAGE[s.level] ?? 0;
+  $('#main').innerHTML = `
+    <button class="back" onclick="location.hash=''">&larr; All creators</button>
+    <div class="hd"><img class="av" src="${av(s)}" alt=""><div style="flex:1">
+      <h1>${esc(s.name)}</h1>
+      <div class="row" style="gap:12px;margin-top:4px"><a class="lk" href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.link.replace('https://', ''))}</a>
+      ${s.handle ? `<a class="lk" href="https://www.youtube.com/${esc(s.handle)}" target="_blank" rel="noopener">${esc(s.handle)}</a>` : ''}</div></div>
+      <button class="cp">Copy link</button></div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="k">Page opens</div><div class="n">${st.opens || 0}</div><div class="s">${last7} in the last 7 days</div></div>
+      <div class="kpi"><div class="k">Last opened</div><div class="n" style="font-size:24px">${st.last ? esc(ago(st.last)) : 'Not yet'}</div><div class="s">${st.first ? 'First opened ' + esc(day(st.first)) : 'Tracking started Dec 11'}</div></div>
+      <div class="kpi"><div class="k">Book a call clicks</div><div class="n">${st.book || 0}</div><div class="s">${c.booked ? 'Booked ' + esc(day(c.booked)) : (st.last_book ? 'Last click ' + esc(ago(st.last_book)) : 'No booking yet')}</div></div>
+      <div class="kpi"><div class="k">Subscribers</div><div class="n" id="subs">-</div><div class="s" id="subsd">Live from YouTube</div></div>
+    </div>
+
+    <div class="box">
+      <div class="row" style="justify-content:space-between"><div class="k" style="margin:0">Pipeline stage</div><div class="pipel">${esc(NEXT[s.level] || '')}</div></div>
+      <div class="steps">${LV.map(([v, t], i) => `<div class="step ${i < n ? 'done' : i === n ? 'now' : ''}"><b>${i + 1}. ${t}</b>${i === n ? 'Current stage' : i < n ? 'Done' : 'Not yet'}
+        <div class="row" style="gap:6px">${i === n ? '' : `<button data-lv="${v}">${i < n ? 'Move back here' : 'Move to this stage'}</button>`}${s.previews ? `<a class="lk" href="${esc(s.previews[v])}?preview" target="_blank" rel="noopener" style="margin-top:8px">Preview</a>` : ''}</div></div>`).join('')}</div>
+      <div class="two" style="margin-top:16px">
+        <div><div class="k">Their email</div><input type="email" class="em" value="${esc(c.email)}" placeholder="Filled in automatically when they book">${c.name ? `<div class="msg">Booked as ${esc(c.name)}</div>` : ''}</div>
+        <div><div class="k">Unlock email</div><label class="row" style="color:var(--mut);font-size:14px;gap:8px"><input type="checkbox" class="nt" checked> Email them when I open more</label></div>
+      </div>
+      <div class="msg" id="lvmsg"></div>
+    </div>
+
+    <div class="two">
+      <div class="box"><h2>What they look at</h2>
+        ${st.opens ? TABS.map((t) => `<div class="bar"><span>${t[0].toUpperCase() + t.slice(1)}</span><i><b style="width:${Math.round((tabs[t] || 0) / tmax * 100)}%"></b></i><em>${tabs[t] || 0}</em></div>`).join('')
+          + '<div class="msg">Visits that opened each tab. Your own visits with ?preview are not counted.</div>'
+          : '<p class="empty">Nothing yet. Tabs show up here once they open the page.</p>'}
+      </div>
+      <div class="box"><h2>Channel since the studio opened</h2>
+        <div id="growth">${hist.length ? '' : '<p class="empty">Tracking starts the first time the page or this admin loads live numbers. One reading a day.</p>'}</div>
+        ${hist.length > 1 ? `<div class="spark" title="Subscribers, one reading a day">${(() => { const v = hist.map(([, h]) => h.subs), lo = Math.min(...v), hi = Math.max(...v); return hist.map(([d, h]) => `<i title="${esc(d)}: ${k(h.subs)}" style="height:${hi === lo ? 60 : Math.round(15 + (h.subs - lo) / (hi - lo) * 85)}%"></i>`).join(''); })()}</div>` : ''}
+      </div>
+    </div>
+
+    <div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Top outliers right now</h2><span class="msg" style="margin:0">Views, likes and comments vs their typical video</span></div>
+      <div class="vids" id="vids" style="margin-top:14px"><p class="empty">Loading live numbers...</p></div>
+    </div>`;
+
+  if (hist.length) {
+    const [d0, h0] = hist[0], [, h1] = hist[hist.length - 1], dv = h1.subs - h0.subs;
+    $('#growth').innerHTML = `<div class="row" style="gap:28px"><div><div class="k">Subscribers</div><div style="font:400 26px Newsreader,serif" class="${dv > 0 ? 'up' : dv < 0 ? 'dn' : ''}">${dv >= 0 ? '+' : '-'}${k(Math.abs(dv))}</div><div class="msg" style="margin:0">since ${esc(day(d0))}</div></div>
+      <div><div class="k">Channel views</div><div style="font:400 26px Newsreader,serif">+${k(Math.max(0, h1.views - h0.views))}</div><div class="msg" style="margin:0">since ${esc(day(d0))}</div></div>
+      <div><div class="k">New uploads</div><div style="font:400 26px Newsreader,serif">${Math.max(0, h1.videos - h0.videos)}</div><div class="msg" style="margin:0">public videos</div></div></div>
+      <div class="msg">YouTube rounds public subscriber counts, so small changes may not show.</div>`;
   }
+  live(s);
+}
+
+async function live(s) {
+  const r = await fetch('/.netlify/functions/yt-stats?s=' + encodeURIComponent(s.slug)).then((x) => x.ok ? x.json() : null).catch(() => null);
+  if (!document.getElementById('vids') || cur() !== s.slug) return;
+  if (!r) { $('#vids').innerHTML = '<p class="empty">Live numbers are unavailable right now.</p>'; return; }
+  if (r.subscribers) { $('#subs').textContent = k(r.subscribers); }
+  const ids = Object.keys(r.views || {});
+  const V = ids.map((id) => ({ id, views: r.views[id], likes: (r.likes || {})[id], comments: (r.comments || {})[id], deep: (r.deep || {})[id] }));
+  const sig = [
+    [.3, (v) => v.views], [.2, (v) => v.likes ? v.likes / v.views : null], [.2, (v) => v.comments != null ? v.comments / v.views : null],
+    [.2, (v) => v.deep && v.deep.of >= 10 ? v.deep.n / v.deep.of : null]];
+  const meds = sig.map(([, f]) => { const a = V.map(f).filter((x) => x != null && x > 0); return a.length >= 3 ? median(a) : 0; });
+  V.forEach((v) => { let tw = 0, t = 0; sig.forEach(([w, f], i) => { const x = f(v); if (!meds[i] || x == null) return; tw += w; t += w * Math.min(x / meds[i], 3); }); v.x = tw ? t / tw : 1; });
+  V.sort((a, b) => b.x - a.x);
+  $('#subsd').textContent = 'Live · typical video ' + k(meds[0]) + ' views';
+  $('#vids').innerHTML = V.slice(0, 3).map((v) => `<a class="vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">
+    <img src="/for/${encodeURIComponent(s.slug)}/img/v/${encodeURIComponent(v.id)}.jpg" alt="" loading="lazy"><div><b class="${v.x >= 1.3 ? 'up' : ''}">${v.x.toFixed(1)}x outlier</b>
+    <span>${k(v.views)} views${v.likes ? ' · ' + (v.likes / v.views * 100).toFixed(1) + '% likes' : ''}${v.comments != null ? ' · ' + k(v.comments) + ' comments' : ''}${v.deep ? ' · ' + Math.round(v.deep.n / v.deep.of * 100) + '% meaningful' : ''}</span></div></a>`).join('') || '<p class="empty">No videos tracked.</p>';
+}
+
+$('#main').addEventListener('click', async (e) => {
+  const slug = cur(), s = DATA.studios.find((x) => x.slug === slug); if (!s) return;
+  const msg = $('#lvmsg');
+  if (e.target.classList.contains('cp')) { await navigator.clipboard.writeText(s.link); e.target.textContent = 'Copied'; setTimeout(() => (e.target.textContent = 'Copy link'), 1600); return; }
   const lv = e.target.dataset.lv; if (!lv) return;
-  const notify = card.querySelector('.nt').checked && lv !== 'cold';
-  const label = LV.find((x) => x[0] === lv)[1];
-  if (!confirm(`Set this page to "${label}"?` + (notify ? ' An email will go to ' + (card.querySelector('.em').value || 'nobody (no email yet)') + '.' : ''))) return;
-  card.querySelectorAll('[data-lv]').forEach((b) => (b.disabled = true));
-  const r = await api({ method: 'POST', body: JSON.stringify({ slug: card.dataset.slug, level: lv, email: card.querySelector('.em').value, notify }) });
-  card.querySelectorAll('[data-lv]').forEach((b) => { b.disabled = false; b.classList.toggle('on', r.ok && b.dataset.lv === lv); });
+  const notify = $('.nt').checked && lv !== 'cold', email = $('.em').value;
+  if (!confirm(`Set ${s.name}'s page to "${LVN[lv]}"?` + (notify ? ' An email will go to ' + (email || 'nobody (no email yet)') + '.' : ''))) return;
+  document.querySelectorAll('[data-lv]').forEach((b) => (b.disabled = true));
+  const r = await api({ method: 'POST', body: JSON.stringify({ slug, level: lv, email, notify }) });
+  document.querySelectorAll('[data-lv]').forEach((b) => { b.disabled = false; });
   if (!r.ok) { msg.textContent = r.body.error || 'Something went wrong.'; msg.className = 'msg bad'; return; }
-  const m = r.body.mail || {};
-  msg.textContent = `Now showing "${label}".` + (notify ? (m.sent ? ' Email sent.' : ' No email sent: ' + m.reason + '.') : '');
-  msg.className = 'msg ' + (!notify || m.sent ? 'good' : 'bad');
+  s.level = lv; s.contact = { ...(s.contact || {}), email }; select(slug);
+  const m = r.body.mail || {}, msg2 = $('#lvmsg');
+  msg2.textContent = `Now showing "${LVN[lv]}".` + (notify ? (m.sent ? ' Email sent.' : ' No email sent: ' + m.reason + '.') : '');
+  msg2.className = 'msg ' + (!notify || m.sent ? 'good' : 'bad');
+});
+$('#main').addEventListener('change', async (e) => {
+  if (!e.target.classList.contains('em')) return;
+  const slug = cur(), s = DATA.studios.find((x) => x.slug === slug);
+  const r = await api({ method: 'POST', body: JSON.stringify({ slug, level: s.level, email: e.target.value, notify: false }) });
+  $('#lvmsg').textContent = r.ok ? 'Email saved.' : (r.body.error || 'Could not save.'); $('#lvmsg').className = 'msg ' + (r.ok ? 'good' : 'bad');
+  if (r.ok) s.contact = { ...(s.contact || {}), email: e.target.value };
 });
 
 async function calStatus() {
   const r = await api({ method: 'POST', body: JSON.stringify({ action: 'calendly-status' }) });
   const m = $('#cmsg');
-  if (r.ok && r.body.connected) { m.textContent = 'Calendly is connected. Bookings from studio pages unlock automatically.'; m.className = 'msg good'; $('#cal').classList.add('hid'); }
-  else if (r.ok) { m.textContent = 'Calendly is not connected yet.'; m.className = 'msg'; }
-  else { m.textContent = r.body.error || ''; m.className = 'msg bad'; }
+  if (r.ok && r.body.connected) { m.innerHTML = '<span class="dot ok"></span>Calendly connected'; $('#cal').classList.add('hid'); }
+  else if (r.ok) { m.textContent = 'Calendly not connected'; $('#cal').classList.remove('hid'); }
+  else { m.textContent = r.body.error || ''; }
 }
 $('#cal').onclick = async () => {
   $('#cal').disabled = true;
