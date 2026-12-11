@@ -170,10 +170,13 @@ def render(d, view=None, base="", preview=False):
     coming = "".join(cu(r) for r in rows)
     earn_small = ("Not set up yet", "Memberships, an email list and sponsors show up here once they're live.") if full else \
                  ("Locked", "Opens when you book a call." if cold else "Opens in your founding month.")
+    if not full:  # a key number: shown high on the Overview, locked with a placeholder teaser
+        overview += G("Earnings", ["Memberships, sponsors and merch, tracked month by month", "Your fan funnel, from viewer to paying fan",
+                                   "Which income stream to launch first"], tz_chart()).replace('class="sec gate"', 'class="sec gate ov-earn"', 1)
     overview += (f'<div class="sec"><div class="row"><div class="lbl">Resources</div><a href="#resources">See all</a></div><div class="cards">{ov_cards}</div></div>'
-                 f'<div class="sec two"><div><div class="row"><div class="lbl">Coming up</div>{"" if cold else "<a href=#schedule>Full schedule</a>"}</div><div class="list">{coming}</div></div>'
-                 f'<div><div class="row"><div class="lbl">Earnings</div><a href="#earnings">Details</a></div><div class="n" style="color:var(--mute)" id="esum">{earn_small[0]}</div>'
-                 f'<p class="s" style="margin-top:6px">{earn_small[1]}</p></div></div>')
+                 f'<div class="sec{" two" if full else ""}"><div><div class="row"><div class="lbl">Coming up</div>{"" if cold else "<a href=#schedule>Full schedule</a>"}</div><div class="list">{coming}</div></div>'
+                 + (f'<div><div class="row"><div class="lbl">Earnings</div><a href="#earnings">Details</a></div><div class="n" style="color:var(--mute)" id="esum">{earn_small[0]}</div>'
+                    f'<p class="s" style="margin-top:6px">{earn_small[1]}</p></div>' if full else "") + '</div>')
 
     # ---------- RESOURCES ----------
     if cold:
@@ -287,7 +290,7 @@ def render(d, view=None, base="", preview=False):
     if cold:
         earnings = G("Earnings", ["Your fan funnel, from viewer to paying fan", "Which income stream to launch first", "An earnings tracker for memberships, sponsors and merch"], tz_chart())
     elif warm:
-        earnings = funnel + G("Earnings", ["Your Money plan: merch, memberships, sponsor one-pager", "Earnings tracker, monthly and annual", "The welcome emails and support steps of your funnel"], tz_chart())
+        earnings = G("Earnings", ["Your Money plan: merch, memberships, sponsor one-pager", "Earnings tracker, monthly and annual", "The welcome emails and support steps of your funnel"], tz_chart()) + funnel
     else:
         streams = "".join(f'<div class="st"><div class="lbl">{E(a)}</div><b>{E(b)}</b><p>{E(c)}</p></div>' for a, b, c in d["streams"])
         earnings = ('<div class="sec"><div class="lbl">Earnings</div><h2>Income beyond YouTube ads</h2></div>'
@@ -351,7 +354,8 @@ def render(d, view=None, base="", preview=False):
 <div class="amb" style="background-image:url('img/hero.jpg')"></div>
 <header class="nav" id="nav">
   <a class="mark" href="#overview">MKS Storyworks</a>
-  <nav class="tabs" aria-label="Studio">
+  <button class="mtog" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Menu"><span id="mcur">Overview</span></button>
+  <nav class="tabs" id="tabs" aria-label="Studio">
     <a href="#overview" data-t="overview">Overview</a>
     <a href="#resources" data-t="resources">Resources</a>
     <a href="#performance" data-t="performance">Performance</a>
