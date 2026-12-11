@@ -60,6 +60,7 @@
   /* ---------- performance ---------- */
   var sortKey = 'i';
   function median(a) { var s = a.slice().sort(function (x, y) { return x - y; }), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+  function pct(x) { var p = Math.round((x - 1) * 100); return (p >= 0 ? '+' : '-') + Math.abs(p) + '%'; }
   function drawVideos() {
     var V = D.videos.slice().sort(function (a, b) { return a.published < b.published ? 1 : -1; });
     if (!V.length) return;
@@ -84,7 +85,7 @@
       var x = v.views / med, cls = x >= 1.3 ? 'up' : (x < 0.9 ? 'dn' : '');
       return '<a class="vc" href="' + url(v) + '" target="_blank" rel="noopener" data-i="' + i + '" data-v="' + v.views + '" data-x="' + x.toFixed(3) + '">' +
         '<div class="vim"><img src="' + img(v) + '" alt="" loading="lazy"><span class="play"></span><span class="ox ' + cls + '">' + x.toFixed(1) + 'x</span></div>' +
-        '<div class="vt"><b>' + esc(v.title) + '</b><span>' + k(v.views) + ' views · <time datetime="' + v.published + '">' + ago(v.published) + '</time></span></div></a>';
+        '<div class="vt"><b>' + esc(v.title) + '</b><span>' + k(v.views) + ' views <em class="pct ' + (x >= 1 ? 'pos' : 'neg') + '">' + pct(x) + '</em> · <time datetime="' + v.published + '">' + ago(v.published) + '</time></span></div></a>';
     }).join('');
     sortGrid();
   }

@@ -270,3 +270,10 @@ footer{width:var(--W);margin:0 auto 18px;padding:16px 22px;border-radius:16px;ba
 .hero{border:0;box-shadow:0 24px 60px rgba(0,0,0,.45);background-origin:border-box;isolation:isolate}
 .hero:after{inset:-1px}
 .hero:before{bottom:-1px}
+/* outlier % next to views: green above typical, red below */
+.vt .pct{display:inline;font-style:normal;font-weight:600;font-size:12px;margin:0 0 0 4px}
+.vt .pct.pos{color:#5fd08f}
+.vt .pct.neg{color:#ef5f5f}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.cards.c3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.cards.c3{grid-template-columns:1fr}}

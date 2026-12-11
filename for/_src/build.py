@@ -65,6 +65,8 @@ def render(d):
         f'<div class="t">{E(x["title"])}<span>{E(x["kind"])} · {E(x["date"])} · Download PDF</span></div></a>'
         for x in d["sent"])
     locked = "".join(card_lock(x) for x in d["locked"])
+    locked_note = f'<p class="lead">{E(d["locked_note"])}</p>' if d.get("locked_note") else ""
+    locked_cls = " c3" if len(d["locked"]) % 3 == 0 else ""
 
     goals = "".join(
         f'<div class="goal"><div class="lbl">{E(g["label"])}</div><div class="n">{E(g["value"])} <span class="s">{E(g["of"])}</span></div>'
@@ -190,7 +192,8 @@ def render(d):
   <div class="sec">
     <div class="lbl">When we start</div>
     <h2>{E(d["locked_title"])}</h2>
-    <div class="cards" style="margin-top:16px">{locked}</div>
+    {locked_note}
+    <div class="cards{locked_cls}" style="margin-top:16px">{locked}</div>
   </div>
 </section>
 

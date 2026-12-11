@@ -108,23 +108,33 @@
  "locked": [
   {
    "img": "lock-1.jpg",
-   "title": "Brand system",
-   "text": "One name, logo, colors and type everywhere"
+   "title": "Brand deck",
+   "text": "Your look, your series and how to package them"
   },
   {
    "img": "lock-2.jpg",
+   "title": "Performance report",
+   "text": "What's working on your channel and why"
+  },
+  {
+   "img": "lock-4.jpg",
    "title": "Series kit",
-   "text": "Title format, thumbnail templates, scorecard"
+   "text": "Thumbnail template, end cards and IG covers"
+  },
+  {
+   "img": "lock-5.jpg",
+   "title": "On-screen graphics",
+   "text": "Transitions, yardage cards and a live scoreboard"
+  },
+  {
+   "img": "lock-6.jpg",
+   "title": "Money plan",
+   "text": "Merch, memberships, sponsor one-pager: which to launch first"
   },
   {
    "img": "lock-3.jpg",
    "title": "90-day calendar",
-   "text": "Uploads mapped around your tournaments"
-  },
-  {
-   "img": "lock-4.jpg",
-   "title": "Sponsor one-pager",
-   "text": "Your numbers and story for brands"
+   "text": "Uploads, tests and launches mapped around your tournaments"
   }
  ],
  "coming_up": [
@@ -381,5 +391,6 @@
    "Sponsors",
    "A one-pager brands can say yes to."
   ]
- ]
+ ],
+ "locked_note": "Everything lands in one shared handoff folder, as editable files your editor can use from day one."
 }
