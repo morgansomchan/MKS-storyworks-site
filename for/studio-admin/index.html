@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Studio pages, admin</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--ink:#0c0c0d;--card:#17181b;--line:#2a2b30;--txt:#e9e9e6;--mut:#8d8e8a;--acc:#78b795;--red:#ef5f5f}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--txt);font:15px/1.5 "Inter Tight",Helvetica,Arial,sans-serif}
+.w{max-width:960px;margin:0 auto;padding:40px 20px 80px}
+h1{font:400 32px/1.1 Newsreader,Georgia,serif;margin:0 0 6px}h2{font:400 22px/1.2 Newsreader,Georgia,serif;margin:0 0 12px}
+.sub{color:var(--mut);margin:0 0 28px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px}
+input[type=password],input[type=email]{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font:inherit;width:100%}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:#222328;color:var(--txt);border-radius:999px;padding:9px 16px;cursor:pointer}
+button.on{background:var(--acc);border-color:var(--acc);color:var(--ink)}button.p{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.st{display:grid;grid-template-columns:1fr;gap:12px}
+.nm{font-size:18px;font-weight:600}.lk{color:var(--acc);word-break:break-all;font-size:13px}
+.lv{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.msg{font-size:13px;color:var(--mut);min-height:1.2em;margin-top:8px}.msg.bad{color:var(--red)}.msg.good{color:var(--acc)}
+label.ck{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px}.dot.ok{background:var(--acc)}
+.hid{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Studio pages</h1>
+  <p class="sub">Each creator has one private link. Change what it shows here. The link itself never changes.</p>
+
+  <div class="box" id="login">
+    <div class="k">Admin key</div>
+    <div class="row"><input type="password" id="key" placeholder="Your STUDIO_ADMIN_KEY from Netlify" autocomplete="current-password" style="flex:1;min-width:220px"><button class="p" id="go">Open</button></div>
+    <div class="msg" id="lmsg"></div>
+  </div>
+
+  <div id="app" class="hid">
+    <div class="box">
+      <h2>Setup</h2>
+      <div id="setup"></div>
+      <div class="row" style="margin-top:12px"><button id="cal">Connect Calendly</button></div>
+      <div class="msg" id="cmsg"></div>
+    </div>
+    <div class="st" id="list"></div>
+  </div>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const LV = [['cold', 'Before booking'], ['warm', 'After booking'], ['full', 'Founding month']];
+let KEY = sessionStorage.getItem('sk') || '';
+const api = (opts = {}) => fetch('/api/studio-access', { ...opts, headers: { Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' } })
+  .then(async (r) => ({ ok: r.ok, status: r.status, body: await r.json().catch(() => ({})) }));
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+async function load() {
+  const r = await api();
+  if (!r.ok) { $('#lmsg').textContent = r.status === 401 ? 'That key did not work.' : 'Could not reach the admin API.'; $('#lmsg').className = 'msg bad'; return; }
+  sessionStorage.setItem('sk', KEY);
+  $('#login').classList.add('hid'); $('#app').classList.remove('hid');
+  const d = r.body;
+  $('#setup').innerHTML =
+    `<div><span class="dot ${d.email_ready ? 'ok' : ''}"></span>Unlock emails ${d.email_ready ? 'ready' : 'off (add RESEND_API_KEY in Netlify)'}</div>` +
+    `<div><span class="dot ${d.calendly_token ? 'ok' : ''}"></span>Calendly token ${d.calendly_token ? 'added' : 'missing (add CALENDLY_TOKEN in Netlify)'}</div>`;
+  $('#list').innerHTML = d.studios.map((s) => `
+    <div class="box" data-slug="${esc(s.slug)}">
+      <div class="nm">${esc(s.name)}</div>
+      <a class="lk" href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.link)}</a>
+      <div class="lv">${LV.map(([v, t]) => `<button data-lv="${v}" class="${s.level === v ? 'on' : ''}">${t}</button>`).join('')}</div>
+      <div class="k">Their email</div>
+      <input type="email" class="em" value="${esc(s.contact && s.contact.email)}" placeholder="Filled in automatically when they book">
+      <div class="row" style="margin-top:10px">
+        <label class="ck"><input type="checkbox" class="nt" checked> Email them when I open more</label>
+        <button class="cp">Copy link</button>
+      </div>
+      <div class="msg"></div>
+    </div>`).join('');
+  calStatus();
+}
+
+$('#list').addEventListener('click', async (e) => {
+  const card = e.target.closest('[data-slug]'); if (!card) return;
+  const msg = card.querySelector('.msg');
+  if (e.target.classList.contains('cp')) {
+    await navigator.clipboard.writeText(card.querySelector('.lk').href);
+    msg.textContent = 'Link copied. This is the only link to send.'; msg.className = 'msg good'; return;
+  }
+  const lv = e.target.dataset.lv; if (!lv) return;
+  const notify = card.querySelector('.nt').checked && lv !== 'cold';
+  const label = LV.find((x) => x[0] === lv)[1];
+  if (!confirm(`Set this page to "${label}"?` + (notify ? ' An email will go to ' + (card.querySelector('.em').value || 'nobody (no email yet)') + '.' : ''))) return;
+  card.querySelectorAll('[data-lv]').forEach((b) => (b.disabled = true));
+  const r = await api({ method: 'POST', body: JSON.stringify({ slug: card.dataset.slug, level: lv, email: card.querySelector('.em').value, notify }) });
+  card.querySelectorAll('[data-lv]').forEach((b) => { b.disabled = false; b.classList.toggle('on', r.ok && b.dataset.lv === lv); });
+  if (!r.ok) { msg.textContent = r.body.error || 'Something went wrong.'; msg.className = 'msg bad'; return; }
+  const m = r.body.mail || {};
+  msg.textContent = `Now showing "${label}".` + (notify ? (m.sent ? ' Email sent.' : ' No email sent: ' + m.reason + '.') : '');
+  msg.className = 'msg ' + (!notify || m.sent ? 'good' : 'bad');
+});
+
+async function calStatus() {
+  const r = await api({ method: 'POST', body: JSON.stringify({ action: 'calendly-status' }) });
+  const m = $('#cmsg');
+  if (r.ok && r.body.connected) { m.textContent = 'Calendly is connected. Bookings from studio pages unlock automatically.'; m.className = 'msg good'; $('#cal').classList.add('hid'); }
+  else if (r.ok) { m.textContent = 'Calendly is not connected yet.'; m.className = 'msg'; }
+  else { m.textContent = r.body.error || ''; m.className = 'msg bad'; }
+}
+$('#cal').onclick = async () => {
+  $('#cal').disabled = true;
+  const r = await api({ method: 'POST', body: JSON.stringify({ action: 'calendly-connect' }) });
+  $('#cal').disabled = false;
+  if (!r.ok) { $('#cmsg').textContent = r.body.error || 'Could not connect.'; $('#cmsg').className = 'msg bad'; return; }
+  calStatus();
+};
+$('#go').onclick = () => { KEY = $('#key').value.trim(); load(); };
+$('#key').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#go').click(); });
+if (KEY) load();
+</script>
+</body>
+</html>

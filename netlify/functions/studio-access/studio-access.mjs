@@ -1,0 +1,93 @@
+// Morgan's admin API for studio pages, used by the admin page at /for/studio-admin/.
+// Every call needs the header  Authorization: Bearer <STUDIO_ADMIN_KEY>
+//
+//   GET  /api/studio-access                      every studio: level, contact email, link
+//   POST /api/studio-access {slug, level, email?, notify?}
+//        sets cold / warm / full; with notify true it sends the unlock email for warm or full
+//   POST /api/studio-access {action: "calendly-status"}   lists Calendly webhook subscriptions
+//   POST /api/studio-access {action: "calendly-connect"}  creates the booking webhook (needs CALENDLY_TOKEN)
+import { getStore } from '@netlify/blobs';
+import studios from './studios.mjs';
+import { sendUnlockEmail } from './mail.mjs';
+
+const LEVELS = ['cold', 'warm', 'full'];
+const HOOK = 'https://mksstoryworks.com/api/calendly-webhook';
+const json = (status, body) =>
+  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+
+async function calendly(path, opts = {}) {
+  const r = await fetch(`https://api.calendly.com${path}`, {
+    ...opts,
+    headers: { Authorization: `Bearer ${process.env.CALENDLY_TOKEN}`, 'Content-Type': 'application/json' },
+  });
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`Calendly said ${r.status}: ${body.message || body.title || ''} ${JSON.stringify(body.details || '')}`.trim());
+  return body;
+}
+
+async function calendlyAction(action) {
+  if (!process.env.CALENDLY_TOKEN) return json(400, { error: 'Add CALENDLY_TOKEN in Netlify first, then redeploy.' });
+  try {
+    const me = (await calendly('/users/me')).resource;
+    const q = `organization=${encodeURIComponent(me.current_organization)}&user=${encodeURIComponent(me.uri)}&scope=user`;
+    const subs = (await calendly(`/webhook_subscriptions?${q}`)).collection || [];
+    const ours = subs.filter((s) => s.callback_url === HOOK);
+    if (action === 'calendly-status' || ours.length) {
+      return json(200, { connected: ours.length > 0, subscriptions: ours.map((s) => ({ state: s.state, events: s.events })) });
+    }
+    if (!process.env.CALENDLY_WEBHOOK_SIGNING_KEY) return json(400, { error: 'Add CALENDLY_WEBHOOK_SIGNING_KEY in Netlify first.' });
+    await calendly('/webhook_subscriptions', {
+      method: 'POST',
+      body: JSON.stringify({
+        url: HOOK,
+        events: ['invitee.created'],
+        organization: me.current_organization,
+        user: me.uri,
+        scope: 'user',
+        signing_key: process.env.CALENDLY_WEBHOOK_SIGNING_KEY,
+      }),
+    });
+    return json(200, { connected: true, created: true });
+  } catch (e) {
+    return json(502, { error: String(e.message || e) });
+  }
+}
+
+export default async (req) => {
+  const key = process.env.STUDIO_ADMIN_KEY;
+  if (!key || req.headers.get('authorization') !== `Bearer ${key}`) return json(401, { error: 'unauthorized' });
+  const levels = getStore('studio-access');
+  const contacts = getStore('studio-contacts');
+
+  if (req.method === 'GET') {
+    const out = [];
+    for (const [slug, s] of Object.entries(studios)) {
+      out.push({
+        slug,
+        name: s.name,
+        level: (await levels.get(slug)) || s.default,
+        contact: (await contacts.get(slug, { type: 'json' })) || null,
+        link: `https://mksstoryworks.com/for/${slug}/`,
+      });
+    }
+    return json(200, { studios: out, email_ready: Boolean(process.env.RESEND_API_KEY), calendly_token: Boolean(process.env.CALENDLY_TOKEN) });
+  }
+  if (req.method !== 'POST') return json(405, { error: 'method not allowed' });
+
+  const b = await req.json().catch(() => ({}));
+  if (b.action) return calendlyAction(b.action);
+  const { slug, level } = b;
+  if (!studios[slug]) return json(404, { error: 'unknown studio' });
+  if (!LEVELS.includes(level)) return json(400, { error: 'level must be cold, warm or full' });
+
+  let contact = (await contacts.get(slug, { type: 'json' })) || {};
+  if (typeof b.email === 'string' && b.email.trim() !== (contact.email || '')) {
+    contact = { ...contact, email: b.email.trim() };
+    await contacts.setJSON(slug, contact);
+  }
+  await levels.set(slug, level);
+  const mail = b.notify ? await sendUnlockEmail(contact.email, slug, studios[slug], level) : { sent: false, reason: 'not asked' };
+  return json(200, { slug, level, mail });
+};
+
+export const config = { path: '/api/studio-access' };

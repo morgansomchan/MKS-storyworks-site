@@ -1,0 +1,800 @@
+{
+ "slug": "alexa-melton",
+ "code": "jbcs",
+ "name": "Alexa Melton",
+ "first": "Alexa",
+ "channel_id": "UC9D3UKeWf9NS3EyzoHSGOlw",
+ "updated": "Dec 11",
+ "updated_note": "New: your series plan and three video ideas.",
+ "title_html": "Road to the <em>LPGA</em>",
+ "stats": {
+  "subscribers": 18100,
+  "subscribers_note": "Goal: 25K by summer",
+  "next_date": "Dec 17",
+  "next_label": "Check-in with Morgan"
+ },
+ "welcome": {
+  "youtube_id": "",
+  "duration": "0:30",
+  "title": "Welcome to your studio, Alexa.",
+  "text": "Thirty seconds on what's here, what's new, and how this page grows with you."
+ },
+ "featured": {
+  "label": "Series plan · Dec 11",
+  "title": "Your story, packaged as a season.",
+  "text": "One series name, numbered episodes and one look, so every video sends viewers to the next one. Episode map and Ep. 1 thumbnail inside."
+ },
+ "series": {
+  "date": "Dec 11",
+  "title_html": "The series: Road to the <em>LPGA</em>",
+  "lead": "One name, numbered episodes, one look. Every video becomes a reason to watch the next one, and sponsors can see the whole season at a glance.",
+  "img": "series.jpg",
+  "badge": "Road to the LPGA · Ep. 1",
+  "thumb_html": "3 torn ligaments.<br><i>1 shot</i> at Q School.",
+  "thumb_label": "Ep. 1 thumbnail mock",
+  "thumb_title": "Name the stakes on the thumbnail.",
+  "thumb_text": "Your best title so far names the stakes, and it's your best video. The series badge tells a new viewer there's an episode 1 to start from.",
+  "episodes": [
+   [
+    "Ep. 1",
+    "Q School on three torn ligaments",
+    "Where it started, what went wrong, why you kept going."
+   ],
+   [
+    "Ep. 2",
+    "West Palm with the pros",
+    "Your January collab, filmed as a chapter, not a one-off."
+   ],
+   [
+    "Ep. 3",
+    "The off-season reset",
+    "Training, swing changes and what has to change for 2027."
+   ],
+   [
+    "Ep. 4",
+    "Season opener",
+    "The first event, start to finish, from your side of the ropes."
+   ]
+  ],
+  "pillars": [
+   [
+    "01",
+    "A clear goal",
+    "Earn an LPGA card. Viewers know what winning looks like from minute one."
+   ],
+   [
+    "02",
+    "Progression",
+    "Stage 1, Stage 2, Epson events. Each episode is a visible step forward."
+   ],
+   [
+    "03",
+    "Stakes",
+    "Every round can make or break the season, so every shot matters."
+   ],
+   [
+    "04",
+    "Transformation",
+    "Win or lose, you're different by the end, and viewers feel it with you."
+   ]
+  ],
+  "how": "The series name and episode number in every title and thumbnail, a pinned playlist linked on every end screen, and a running scorecard on screen so the stakes carry over."
+ },
+ "ideas": {
+  "date": "Dec 11",
+  "title": "Three videos worth making next",
+  "lead": "Each one is built on something that already worked on your channel.",
+  "items": [
+   {
+    "img": "idea-1.jpg",
+    "badge": "Ep. 2",
+    "thumb_html": "2 LPGA pros <i>vs. me</i>",
+    "title": "West Palm: two pros vs. me",
+    "text": "Your January collab as a match with real stakes. Loser posts the scorecard.",
+    "why": "Your 2v1 grudge match: 42K views"
+   },
+   {
+    "img": "idea-2.jpg",
+    "badge": "",
+    "thumb_html": "How low can <i>I go?</i>",
+    "title": "Bring back the play-along",
+    "text": "\"How Low Can I Go\" as a recurring format, one course per episode, live scorecard on screen.",
+    "why": "Your first play-along: 63K views"
+   },
+   {
+    "img": "idea-3.jpg",
+    "badge": "",
+    "thumb_html": "A week on <i>tour</i>, day by day",
+    "title": "A week on the road",
+    "text": "Travel, practice rounds, the cut line, the bills. The part of pro golf nobody films.",
+    "why": "\"Week 1 on the Road\": 30K views"
+   }
+  ]
+ },
+ "sent": [
+  {
+   "title": "What Alexa Melton Golf Needs",
+   "kind": "Deck",
+   "date": "Dec 6",
+   "file": "What-Alexa-Melton-Golf-Needs.pdf",
+   "img": "deck.jpg"
+  },
+  {
+   "title": "Creator brand audit",
+   "kind": "Report",
+   "date": "Dec 6",
+   "file": "Alexa-Melton-Creator-Brand-Audit.pdf",
+   "img": "audit.jpg"
+  }
+ ],
+ "locked_title": "Unlocks when you start your founding month",
+ "locked": [
+  {
+   "img": "lock-1.jpg",
+   "title": "Brand deck",
+   "text": "Your look, your series and how to package them"
+  },
+  {
+   "img": "lock-2.jpg",
+   "title": "Performance report",
+   "text": "What's working on your channel and why"
+  },
+  {
+   "img": "lock-4.jpg",
+   "title": "Series kit",
+   "text": "Thumbnail template, end cards and IG covers"
+  },
+  {
+   "img": "lock-5.jpg",
+   "title": "On-screen graphics",
+   "text": "Transitions, yardage cards and a live scoreboard"
+  },
+  {
+   "img": "lock-6.jpg",
+   "title": "Money plan",
+   "text": "Merch, memberships, sponsor one-pager: which to launch first"
+  },
+  {
+   "img": "lock-3.jpg",
+   "title": "90-day calendar",
+   "text": "Uploads, tests and launches mapped around your tournaments"
+  }
+ ],
+ "coming_up": [
+  [
+   "Check-in with Morgan",
+   "Dec 17",
+   "",
+   true
+  ],
+  [
+   "Your 90-day plan: phase 1 is open",
+   "Preview",
+   "#schedule",
+   false
+  ],
+  [
+   "Next drop: West Palm thumbnail pack",
+   "Coming soon",
+   "",
+   false
+  ],
+  [
+   "West Palm collab video",
+   "January",
+   "",
+   false
+  ]
+ ],
+ "performance": {
+  "title_html": "People are <em>watching.</em>",
+  "lead": "Your typical long video gets more views than you have subscribers. Your personality is what brings people back. The next step is keeping them: a series and an email list that give every viewer a reason to come back for the next one."
+ },
+ "videos": [
+  {
+   "id": "xqymFl87n2w",
+   "title": "48 HOURS IN GOD'S COUNTRY W CHAZ & MARTIN",
+   "published": "2026-12-02",
+   "views": 11000,
+   "likes": 334,
+   "comments": 71
+  },
+  {
+   "id": "B1XKCUS54RU",
+   "title": "LPGA Q School *epiphany*",
+   "published": "2026-11-24",
+   "views": 34000,
+   "likes": 913,
+   "comments": 167
+  },
+  {
+   "id": "tI3pdT7AteQ",
+   "title": "THIS happened at LPGA Q school?!",
+   "published": "2026-10-13",
+   "views": 81000,
+   "likes": 1300,
+   "comments": 172
+  },
+  {
+   "id": "p33q1mnk9i0",
+   "title": "bruh",
+   "published": "2026-09-11",
+   "views": 28000,
+   "likes": 748,
+   "comments": 95
+  },
+  {
+   "id": "cpuzg3r9fz4",
+   "title": "Can I Bounce Back?",
+   "published": "2026-06-29",
+   "views": 24000,
+   "likes": 868,
+   "comments": 117
+  },
+  {
+   "id": "1W2eoUxKvoI",
+   "title": "Week 1 on the Road (emotional)",
+   "published": "2026-06-21",
+   "views": 30000,
+   "likes": 981,
+   "comments": 181
+  },
+  {
+   "id": "C5M2HQrvm8I",
+   "title": "PPL Tahoe Vlog (chaotic)",
+   "published": "2026-06-07",
+   "views": 29000,
+   "likes": 903,
+   "comments": 102
+  },
+  {
+   "id": "lIrbU9ud7Ss",
+   "title": "2v1 grudge match",
+   "published": "2025-02-21",
+   "views": 42000,
+   "likes": 1200,
+   "comments": 164
+  },
+  {
+   "id": "xcB_g-UL_pc",
+   "title": "9 Holes! How Low Can I Go??",
+   "published": "2025-01-23",
+   "views": 21000,
+   "likes": 1000,
+   "comments": 204
+  },
+  {
+   "id": "ew6IgH1pxAk",
+   "title": "Play 8 Holes with me for my First Youtube Video 😃",
+   "published": "2025-01-11",
+   "views": 63000,
+   "likes": 2500,
+   "comments": 301
+  }
+ ],
+ "plan": {
+  "label": "Your 90-day plan · January to March 2027",
+  "title_html": "Three phases, <em>one season.</em>",
+  "lead": "Built around your tournaments. Phase 1 is open now. Phases 2 and 3 unlock when we start.",
+  "up_next": "Dec 17 · Check-in with Morgan",
+  "done": "Done so far: audit and deck (Dec 6), first call (Dec 10), studio opened (Dec 11)",
+  "goals": [
+   {
+    "label": "Subscribers",
+    "value": "18.1K",
+    "of": "of 25K",
+    "pct": 72,
+    "note": "By summer 2027"
+   },
+   {
+    "label": "Long videos",
+    "value": "2",
+    "of": "a month",
+    "pct": 0,
+    "note": "Road to the LPGA, every other week"
+   },
+   {
+    "label": "Email list",
+    "value": "0",
+    "of": "of 1,000",
+    "pct": 0,
+    "note": "Fans you own, by summer"
+   }
+  ],
+  "phases": [
+   {
+    "days": "Days 1 to 30",
+    "title": "Launch the series",
+    "when": "January",
+    "open": true,
+    "weeks": [
+     [
+      "Week 1",
+      "One name everywhere",
+      "Alexa Melton on YouTube, Instagram and TikTok. New bio that says Road to the LPGA.",
+      [
+       "Brand system",
+       "Bio"
+      ]
+     ],
+     [
+      "Week 2",
+      "Ep. 1: Q School on three torn ligaments",
+      "Series playlist pinned, end screens point to the next episode. Three Shorts cut from it.",
+      [
+       "Long video",
+       "3 Shorts"
+      ]
+     ],
+     [
+      "Week 3",
+      "West Palm with the pros",
+      "Film Ep. 2 as a match with stakes. Email sign-up goes live in the pinned comment.",
+      [
+       "Filming",
+       "Email list"
+      ]
+     ],
+     [
+      "Week 4",
+      "Ep. 2 goes up, with a thumbnail test",
+      "Three thumbnails in YouTube's Test and Compare. Memberships turned on with two simple perks.",
+      [
+       "Long video",
+       "Memberships"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 31 to 60",
+    "title": "Build the habit",
+    "when": "February",
+    "open": false,
+    "weeks": [
+     [
+      "Week 5",
+      "The off-season reset",
+      "Training and swing changes as Ep. 3.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 6",
+      "How Low Can I Go returns",
+      "Play-along series, episode one.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 7",
+      "Sponsor one-pager",
+      "Numbers and story for brands.",
+      [
+       "Sponsors"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 61 to 90",
+    "title": "Grow and get paid",
+    "when": "March",
+    "open": false,
+    "weeks": [
+     [
+      "Week 9",
+      "Season opener",
+      "First event, start to finish.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 10",
+      "First merch test",
+      "A small drop to the email list.",
+      [
+       "Merch"
+      ]
+     ],
+     [
+      "Week 12",
+      "90-day review",
+      "What worked, what's next.",
+      [
+       "Report"
+      ]
+     ]
+    ]
+   }
+  ],
+  "lead_full": "Built around your tournaments. All three phases are open, week by week."
+ },
+ "earnings": {},
+ "streams": [
+  [
+   "Not set up",
+   "Memberships",
+   "A Join button for your biggest fans."
+  ],
+  [
+   "Not set up",
+   "Email list",
+   "Road to the LPGA updates you own."
+  ],
+  [
+   "Not set up",
+   "Merch",
+   "Once the series has a look."
+  ],
+  [
+   "Not set up",
+   "Sponsors",
+   "A one-pager brands can say yes to."
+  ]
+ ],
+ "locked_note": "Everything lands in one shared handoff folder, as editable files your editor can use from day one.",
+ "funnel": {
+  "label": "Your fan funnel",
+  "title_html": "From viewer to <em>paying fan.</em>",
+  "lead": "How a viewer becomes someone who supports you every month. The first two steps already work. The rest gets built in your Money plan and switched on in phase 1.",
+  "steps": [
+   {
+    "label": "Watch",
+    "title": "Long videos and Shorts",
+    "stat": "live:typ",
+    "note": "typical views per video",
+    "state": "live"
+   },
+   {
+    "label": "Subscribe",
+    "title": "Road to the LPGA, every other week",
+    "stat": "live:subs",
+    "note": "subscribers",
+    "state": "live"
+   },
+   {
+    "label": "Join the list",
+    "title": "Pinned comment, link in bio, one sign-up page",
+    "stat": "0",
+    "note": "of 1,000 by summer",
+    "state": "next"
+   },
+   {
+    "label": "Welcome emails",
+    "title": "3 emails: your story, the series, how to support",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   },
+   {
+    "label": "Support",
+    "title": "Memberships, merch drops, sponsors",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   }
+  ]
+ },
+ "access": "warm",
+ "preview_code": "q8mt",
+ "hero_note": {
+  "cold": "Your free audit and channel numbers, in one place.",
+  "full": "Your founding month is live. Everything is open."
+ },
+ "audit": {
+  "score": 48,
+  "date": "Dec 6",
+  "line": "You have what most golf creators are still chasing: a real story and an audience that shows up for it. What holds the brand back is everything around the videos.",
+  "areas": [
+   [
+    "Reach and influence",
+    100
+   ],
+   [
+    "Story and personality",
+    100
+   ],
+   [
+    "Packaging",
+    50
+   ],
+   [
+    "Income and partnerships",
+    50
+   ],
+   [
+    "Brand consistency",
+    25
+   ],
+   [
+    "Content engine",
+    17
+   ],
+   [
+    "Owned audience",
+    0
+   ]
+  ],
+  "not_checked": "Thumbnails, channel trailer and playlists, retention and click-through rate (private YouTube Analytics), Instagram and TikTok performance."
+ },
+ "quick_win": {
+  "title": "Map out your first series",
+  "text": "Road to the LPGA, Ep. 1 to 4 on one page: one line each for the goal, the stakes and what changes by the end. It turns your next four uploads into a season people follow.",
+  "effort": "30 min",
+  "when": "This week"
+ },
+ "handoff_url": "",
+ "full_locked_title": "Your founding month files",
+ "note": {
+  "title": "Why I'm reaching out",
+  "text": "I found you through Sam Heung Min's video, and I love your personality, and especially your golf swing. Chasing an LPGA card through Q School, on the road with the Epson Tour, playing Stage 2 with three torn ligaments: that's a story with a goal, real stakes and a hero people root for. I think you could be reaching a lot more people and turning YouTube into something serious, if that's something you'd like."
+ },
+ "insights": [
+  {
+   "n": "63K",
+   "title": "Your first video",
+   "text": "4.0% like rate and 301 comments. Your first three videos averaged 42K views."
+  },
+  {
+   "n": "15 months",
+   "title": "With no long videos",
+   "text": "Feb 2025 to Jun 2026. The audience you'd started building had nothing new to watch."
+  },
+  {
+   "n": "79.5K",
+   "title": "The Q School video",
+   "text": "Once you came back with real stakes. That's 2.7x your typical video."
+  }
+ ],
+ "peers": {
+  "title": "You already beat most of the boys on turnout",
+  "lead": "Typical views per subscriber. YouTube is already pushing your videos past your own audience. The catch: those extra viewers watch once and leave.",
+  "rows": [
+   [
+    "Maddie the Caddie",
+    1.9
+   ],
+   [
+    "Dimchae",
+    1.84
+   ],
+   [
+    "Alexa Melton",
+    1.65
+   ],
+   [
+    "Sam Heung Min",
+    1.06
+   ],
+   [
+    "Taco Golf",
+    0.84
+   ]
+  ],
+  "note": "Typical = median views of recent long videos. Alexa and Maddie on Dec 6, 2026; Taco, Sam and Dimchae from public data on Oct 23, 2026. Not apples to apples."
+ },
+ "formats": {
+  "title": "Play-alongs set the floor. Q School set the ceiling.",
+  "rows": [
+   [
+    "Play-alongs and matches",
+    "3 videos, 2025",
+    41882,
+    "Highest median and the best like rates, up to 4.6%. None since Feb 2025."
+   ],
+   [
+    "Tour journey vlogs",
+    "5 videos, 2026",
+    29771,
+    "A lower median, but the Q School video reached 79.5K. Real stakes travel furthest."
+   ]
+  ]
+ },
+ "packaging": {
+  "title": "A stranger should know what they'll watch",
+  "now": "Great shots of you, but no words on them, and titles like \"bruh\" and \"Ruh roh\". A new viewer can't picture the video.",
+  "try": "\"Road to the LPGA, Ep. 4: I Played Q School With 3 Torn Ligaments\"",
+  "now_img": "v/p33q1mnk9i0.jpg"
+ },
+ "support": {
+  "title": "Make it easy to follow, and support, the journey",
+  "items": [
+   [
+    "One name everywhere",
+    "@alexameltongolf, @alexamelton and @golfergirl365 are three brands. One handle and one bio that says LPGA journey."
+   ],
+   [
+    "A list you own",
+    "Right now the only links go to Instagram and TikTok. A free \"Road to the LPGA insiders\" list catches fans between uploads."
+   ],
+   [
+    "Media kit",
+    "1.65 views per subscriber and a 3.1% like rate are numbers sponsors buy. Put them on one page."
+   ],
+   [
+    "Something to join",
+    "A membership or a small merch drop, so fans can back the journey directly."
+   ]
+  ]
+ },
+ "holding_back": [
+  "Long gaps reset your momentum. No long videos for 15 months, right after your first three averaged 42K views.",
+  "The best story isn't packaged as a story. Each video looks like a standalone upload, and titles like \"bruh\" don't tell new viewers what they'll get.",
+  "Fans have nowhere to go. No email list, website, store or membership, so people who fall for your story can only follow you to Instagram and TikTok.",
+  "Three names for one brand. @alexameltongolf, @alexamelton and @golfergirl365 make you harder to find and harder for sponsors to size up."
+ ],
+ "targets": [
+  [
+   "Map out Road to the LPGA, Ep. 1 to 4",
+   "30 min",
+   "Alexa",
+   "This week"
+  ],
+  [
+   "Name the series in titles and thumbnails, plus a pinned playlist",
+   "1 hr",
+   "Alexa or MKS",
+   "Next upload"
+  ],
+  [
+   "Match handles and the bio across YouTube, Instagram and TikTok",
+   "30 min",
+   "Alexa",
+   "This month"
+  ],
+  [
+   "Bring back How Low Can I Go as a recurring series",
+   "Per video",
+   "Alexa",
+   "This month"
+  ],
+  [
+   "Add a free sign-up for Road to the LPGA updates",
+   "20 min",
+   "Alexa",
+   "When you're ready"
+  ],
+  [
+   "Build a one-page media kit and a simple store or membership",
+   "1 to 2 weeks",
+   "MKS",
+   "Next quarter"
+  ]
+ ],
+ "checks": [
+  [
+   "Reach and influence",
+   [
+    [
+     "Views per subscriber",
+     "pass",
+     "Typical long video (median of the last 9) is 29.8K views on 18K subscribers, 1.65 views per subscriber."
+    ],
+    [
+     "Breakout ceiling",
+     "pass",
+     "\"THIS happened at LPGA Q school?!\" reached 79.5K views, 2.7x your typical video."
+    ],
+    [
+     "Engagement",
+     "pass",
+     "Median like rate is 3.1%, and your first video earned 4.0% with 301 comments."
+    ]
+   ]
+  ],
+  [
+   "Content engine",
+   [
+    [
+     "Upload consistency",
+     "fail",
+     "No long-form videos for 15 months, from Feb 21, 2025 to Jun 7, 2026. 10 long-form videos in total."
+    ],
+    [
+     "Series that binge",
+     "fail",
+     "The Q School and tour videos are a natural series, but no title names one, so a new viewer can't find episode 1."
+    ],
+    [
+     "Format focus",
+     "partial",
+     "Your 2025 play-along videos have the highest median (41.9K views, 4.0% like rate on the first), but the last one was Feb 2025."
+    ]
+   ]
+  ],
+  [
+   "Packaging",
+   [
+    [
+     "Titles make a clear promise",
+     "partial",
+     "Your best title names the stakes (\"THIS happened at LPGA Q school?!\", 79.5K). Others give a stranger nothing to picture: \"bruh\", \"Hi\", \"Ruh roh\"."
+    ],
+    [
+     "Thumbnails",
+     "unknown",
+     "Not checked."
+    ]
+   ]
+  ],
+  [
+   "Story and personality",
+   [
+    [
+     "Clear story arc",
+     "pass",
+     "Chasing an LPGA card through Q School and the Epson Tour, with a clear goal and real stakes."
+    ],
+    [
+     "Personal story on camera",
+     "pass",
+     "Vulnerable videos like \"Week 1 on the Road (emotional)\" and playing Stage 2 with three torn ligaments."
+    ]
+   ]
+  ],
+  [
+   "Brand consistency",
+   [
+    [
+     "Same name everywhere",
+     "fail",
+     "YouTube @alexameltongolf, Instagram @alexamelton, TikTok @golfergirl365."
+    ],
+    [
+     "Channel bio says who you are",
+     "partial",
+     "Bio reads \"Live Laugh Love Golf\" and doesn't mention the LPGA journey that viewers come for."
+    ]
+   ]
+  ],
+  [
+   "Owned audience and assets",
+   [
+    [
+     "Email list",
+     "fail",
+     "No email sign-up linked from the channel."
+    ],
+    [
+     "Website or home base",
+     "fail",
+     "No website linked."
+    ],
+    [
+     "Store or merch",
+     "fail",
+     "No store or merch linked."
+    ]
+   ]
+  ],
+  [
+   "Income and partnerships",
+   [
+    [
+     "Fan support or memberships",
+     "fail",
+     "No channel membership or fan support page."
+    ],
+    [
+     "Sponsor-ready",
+     "partial",
+     "A business email is public, and one short features the Cobra Golf tour truck, but there is no media kit or partner page."
+    ],
+    [
+     "Collab network",
+     "pass",
+     "Collabs with Maddie the Caddie, Chaz and Martin, and other Epson Tour players."
+    ]
+   ]
+  ]
+ ],
+ "access_labels": {
+  "cold": "Before booking",
+  "warm": "After booking",
+  "full": "Founding month"
+ }
+}
