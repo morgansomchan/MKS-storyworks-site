@@ -1,9 +1,12 @@
 // Calendly "invitee.created" webhook: when someone books through a studio page's Book a call link
 // (utm_content = the studio's slug), that studio moves from cold to warm (after booking).
-// It never lowers a level. Needs CALENDLY_WEBHOOK_SIGNING_KEY in Netlify environment variables.
+// It never lowers a level. It saves the booker's name and email (store "studio-contacts") and sends
+// them the "your studio page just opened up" email (mail.mjs, needs RESEND_API_KEY).
+// Needs CALENDLY_WEBHOOK_SIGNING_KEY in Netlify environment variables.
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 import studios from './studios.mjs';
+import { sendUnlockEmail } from './mail.mjs';
 
 const RANK = { cold: 0, warm: 1, full: 2 };
 
@@ -31,8 +34,14 @@ export default async (req) => {
   const store = getStore('studio-access');
   const now = (await store.get(slug)) || studios[slug].default;
   const level = RANK[now] < RANK.warm ? 'warm' : now;
-  if (level !== now) await store.set(slug, level);
-  return new Response(JSON.stringify({ slug, level }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  const p = body.payload || {};
+  await getStore('studio-contacts').setJSON(slug, { email: p.email || '', name: p.name || '', booked: new Date().toISOString() });
+  let mail = { sent: false, reason: 'level unchanged' };
+  if (level !== now) {
+    await store.set(slug, level);
+    mail = await sendUnlockEmail(p.email, slug, studios[slug], level);
+  }
+  return new Response(JSON.stringify({ slug, level, mail }), { status: 200, headers: { 'Content-Type': 'application/json' } });
 };
 
 export const config = { path: '/api/calendly-webhook' };

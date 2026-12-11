@@ -44,17 +44,21 @@ Each page has three levels. Locked areas are left out of the HTML entirely; the 
 
 With `preview_code` set, the build also writes static previews of all three levels to `views/<level>-<preview_code>/`.
 
-## One-time setup in Netlify and Calendly
+## Admin page
 
-1. Netlify environment variables: `YOUTUBE_API_KEY`, `STUDIO_ADMIN_KEY` (any long random string), `CALENDLY_WEBHOOK_SIGNING_KEY` (any long random string).
-2. Calendly webhooks need a personal access token (Calendly, Integrations, API and webhooks). Create the subscription once:
+`/for/studio-admin/` (noindex). Sign in with `STUDIO_ADMIN_KEY`. It lists every studio with its one real link, its current level and the creator's email (saved automatically when they book). Buttons switch the level; with "Email them" ticked, moving to After booking or Founding month sends the unlock email. "Connect Calendly" creates the booking webhook once.
 
-```
-curl -X POST https://api.calendly.com/webhook_subscriptions \
-  -H "Authorization: Bearer <CALENDLY_TOKEN>" -H "Content-Type: application/json" \
-  -d '{"url":"https://mksstoryworks.com/api/calendly-webhook","events":["invitee.created"],
-       "organization":"<your organization URI>","user":"<your user URI>","scope":"user",
-       "signing_key":"<same value as CALENDLY_WEBHOOK_SIGNING_KEY>"}'
-```
+Unlock emails are in `for/_src/mail.mjs` (copied into the functions by the build). They go out through Resend.
 
-Your organization and user URIs come from `GET https://api.calendly.com/users/me` with the same token.
+## One-time setup
+
+Netlify, Site configuration, Environment variables (mark each as secret):
+
+- `STUDIO_ADMIN_KEY`: any long random string. It's your admin page password.
+- `CALENDLY_WEBHOOK_SIGNING_KEY`: any long random string.
+- `CALENDLY_TOKEN`: Calendly, Integrations, API and webhooks, personal access token.
+- `RESEND_API_KEY`: from resend.com once mksstoryworks.com is verified there (Resend gives DNS records to add).
+- Optional: `MAIL_FROM`, `MAIL_REPLY_TO`, `MAIL_BCC`.
+- Already used: `YOUTUBE_API_KEY`.
+
+Redeploy, open `/for/studio-admin/`, press Connect Calendly.

@@ -14,6 +14,8 @@ export default {
    "xcB_g-UL_pc",
    "ew6IgH1pxAk"
   ],
-  "default": "warm"
+  "default": "warm",
+  "name": "Alexa Melton",
+  "first": "Alexa"
  }
 };

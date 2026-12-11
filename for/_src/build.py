@@ -390,7 +390,8 @@ def main(args):
     for f in all_files:
         d = json.loads(f.read_text())
         sc = f'{d["slug"]}-{d["code"]}'
-        allow[sc] = {"channel": d["channel_id"], "videos": [v["id"] for v in d["videos"]], "default": d.get("access", "warm")}
+        allow[sc] = {"channel": d["channel_id"], "videos": [v["id"] for v in d["videos"]], "default": d.get("access", "warm"),
+                   "name": d["name"], "first": d.get("first") or d["name"].split()[0]}
         pages[sc] = {v: render(json.loads(f.read_text()), v) for v in VIEWS}
     for f in files:
         d = json.loads(f.read_text())
@@ -409,6 +410,9 @@ def main(args):
     for fn in ("yt-stats", "calendly-webhook", "studio-access", "studio-page"):
         (FUNCS / fn).mkdir(parents=True, exist_ok=True)
         (FUNCS / fn / "studios.mjs").write_text(head + "export default " + json.dumps(allow, indent=1) + ";\n")
+    mail = (ROOT / "for" / "_src" / "mail.mjs").read_text()
+    for fn in ("calendly-webhook", "studio-access"):
+        (FUNCS / fn / "mail.mjs").write_text("// Copied from for/_src/mail.mjs by for/_src/build.py. Edit it there.\n" + mail)
     (FUNCS / "studio-page" / "pages.mjs").write_text(head + "export default " + json.dumps(pages, ensure_ascii=False) + ";\n")
     # the studio-page function answers at each real studio URL; its config must be a literal
     paths = sorted(p for sc in allow for p in (f"/for/{sc}/", f"/for/{sc}"))
