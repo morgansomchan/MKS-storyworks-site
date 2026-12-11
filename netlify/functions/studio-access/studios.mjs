@@ -34,7 +34,7 @@ export default {
    "zPmYfkN96oc",
    "qOrbGQ3_zZI"
   ],
-  "default": "cold",
+  "default": "warm",
   "name": "Harry Na",
   "first": "Harry"
  }

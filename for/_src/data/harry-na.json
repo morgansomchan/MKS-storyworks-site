@@ -269,7 +269,7 @@
   "lead": "Built around your trips and your Q School road. Phase 1 is open now. Phases 2 and 3 unlock when we start.",
   "lead_full": "Built around your trips and your Q School road. All three phases are open, week by week.",
   "up_next": "This week · Check-in with Morgan",
-  "done": "Done so far: studio opened (Dec 11)",
+  "done": "Done so far: first call with Morgan, studio opened (Dec 11)",
   "goals": [
    {
     "label": "Subscribers",
@@ -482,7 +482,7 @@
   ],
   "cta": "Ask Morgan about it"
  },
- "access": "cold",
+ "access": "warm",
  "preview_code": "hpjw",
  "hero_note": {
   "cold": "Your free audit and channel numbers, in one place.",
@@ -532,10 +532,6 @@
  },
  "handoff_url": "",
  "full_locked_title": "Your founding month files",
- "note": {
-  "title": "Why I'm reaching out",
-  "text": "You and the crew already make the kind of golf video people binge: friends, real stakes and a punishment at the end. Your typical video gets about twice as many views as you have subscribers. I'd love to help turn your majors into a season people follow from Ep. 1, and to grow the business around it with you."
- },
  "insights_title": "The crew is the show.",
  "insights": [
   {
