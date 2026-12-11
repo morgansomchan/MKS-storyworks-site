@@ -28,3 +28,13 @@ A new drop = edit the JSON (and `updated`, `updated_note`), add images, rebuild.
 ## Open alert
 
 Each page posts once per browser session to the Netlify form `studio-open` (no cookies, no personal data). Turn on an email notification for that form in Netlify (Forms, Form notifications). Add `?preview` to the URL to look at a page without triggering it.
+
+## Access levels
+
+Set `access` in the creator JSON and rebuild:
+
+- `cold`: before a call. Public numbers, the free audit score, a quick win, the top 3 videos. Plan, ideas, schedule and earnings are left out of the page and show "Unlocks after a 20-minute call".
+- `warm`: after the call. Overview, Performance, resources and Days 1 to 30 open. Days 31 to 90, earnings and the handoff files show "Unlocks when you start your founding month".
+- `full`: founding month. Everything open; the locked cards become the handoff files (`handoff_url`).
+
+With `preview_code` set, the build also writes `views/<level>-<preview_code>/` under the page so Morgan can see all three.
