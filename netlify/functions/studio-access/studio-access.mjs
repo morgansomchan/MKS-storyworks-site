@@ -67,7 +67,11 @@ export default async (req) => {
         name: s.name,
         level: (await levels.get(slug)) || s.default,
         contact: (await contacts.get(slug, { type: 'json' })) || null,
+        stats: (await getStore('studio-stats').get(slug, { type: 'json' })) || null,
+        channel: (await getStore('studio-channel').get(slug, { type: 'json' })) || null,
         link: `https://mksstoryworks.com/for/${slug}/`,
+        previews: s.preview ? Object.fromEntries(LEVELS.map((l) => [l, `https://mksstoryworks.com/for/${slug}/views/${l}-${s.preview}/`])) : null,
+        handle: s.handle || '',
       });
     }
     return json(200, { studios: out, email_ready: Boolean(process.env.RESEND_API_KEY), calendly_token: Boolean(process.env.CALENDLY_TOKEN) });

@@ -16,7 +16,9 @@ export default {
   ],
   "default": "warm",
   "name": "Alexa Melton",
-  "first": "Alexa"
+  "first": "Alexa",
+  "preview": "q8mt",
+  "handle": "@alexameltongolf"
  },
  "harry-na-qczb": {
   "channel": "UCfNb2RIOaadJu0UF8pfSUCw",
@@ -36,6 +38,8 @@ export default {
   ],
   "default": "warm",
   "name": "Harry Na",
-  "first": "Harry"
+  "first": "Harry",
+  "preview": "hpjw",
+  "handle": "@Harryokeh"
  }
 };

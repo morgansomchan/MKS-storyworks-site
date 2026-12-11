@@ -414,7 +414,8 @@ def main(args):
         d = json.loads(f.read_text())
         sc = f'{d["slug"]}-{d["code"]}'
         allow[sc] = {"channel": d["channel_id"], "videos": [v["id"] for v in d["videos"]], "default": d.get("access", "warm"),
-                   "name": d["name"], "first": d.get("first") or d["name"].split()[0]}
+                   "name": d["name"], "first": d.get("first") or d["name"].split()[0],
+                   "preview": d.get("preview_code", ""), "handle": d.get("handle", "")}
         pages[sc] = {v: render(json.loads(f.read_text()), v) for v in VIEWS}
     for f in files:
         d = json.loads(f.read_text())
@@ -430,7 +431,7 @@ def main(args):
                 pv.write_text(render(json.loads(f.read_text()), v, "../../", True))
                 print("wrote", pv.relative_to(ROOT), f"({v} preview)")
     head = "// Written by for/_src/build.py. Do not edit by hand.\n"
-    for fn in ("yt-stats", "calendly-webhook", "studio-access", "studio-page"):
+    for fn in ("yt-stats", "calendly-webhook", "studio-access", "studio-page", "studio-ping"):
         (FUNCS / fn).mkdir(parents=True, exist_ok=True)
         (FUNCS / fn / "studios.mjs").write_text(head + "export default " + json.dumps(allow, indent=1) + ";\n")
     mail = (ROOT / "for" / "_src" / "mail.mjs").read_text()

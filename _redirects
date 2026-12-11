@@ -11,6 +11,9 @@
 /golf/free-audit	/golf#audit	301
 /golf/audit	/golf#audit	301
 /favicon.png	/assets/img/favicon-48.png	200
+/studio-admin	/for/studio-admin/	301
+/studio-admin/	/for/studio-admin/	301
+/admin	/for/studio-admin/	301
 /for/_src/*	/404	404!
 /for	/	301
 /for/	/	301
