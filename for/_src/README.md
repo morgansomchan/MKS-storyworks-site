@@ -47,7 +47,7 @@ With `preview_code` set, the build also writes static previews of all three leve
 ## One-time setup in Netlify and Calendly
 
 1. Netlify environment variables: `YOUTUBE_API_KEY`, `STUDIO_ADMIN_KEY` (any long random string), `CALENDLY_WEBHOOK_SIGNING_KEY` (any long random string).
-2. Calendly webhooks need a paid Calendly plan and a personal access token (Calendly, Integrations, API and webhooks). Create the subscription once:
+2. Calendly webhooks need a personal access token (Calendly, Integrations, API and webhooks). Create the subscription once:
 
 ```
 curl -X POST https://api.calendly.com/webhook_subscriptions \
