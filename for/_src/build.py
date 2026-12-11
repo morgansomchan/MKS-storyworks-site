@@ -103,6 +103,19 @@ def render(d):
                   '<div class="flegend"><span><i class="f-live"></i>Working now</span><span><i class="f-next"></i>Next up</span><span><i class="f-locked"></i>Unlocks when we start</span></div></div>')
     streams = "".join(f'<div class="st"><div class="lbl">{E(a)}</div><b>{E(b)}</b><p>{E(c)}</p></div>' for a, b, c in d["streams"])
 
+    chip = lambda t: f'<span class="chip">{t}</span>'
+    n_streams_live = sum(1 for x in d["streams"] if x[0].lower() != "not set up")
+    goal0 = pl["goals"][0] if pl["goals"] else None
+    chips = {
+        "resources": [f'<b>{len(ide["items"]) + 1}</b> new · {E(ide["date"])}', f'<b>{len(d["sent"])}</b> sent to you', f'<b>{len(d["locked"])}</b> unlock when we start'],
+        "performance": [f'<b>{len(d["videos"])}</b> long videos tracked', 'Public YouTube data, refreshed hourly'],
+        "schedule": [f'Next · <b>{E(s["next_date"])}</b> {E(s["next_label"])}', f'Phase 1 · <b>open</b>'] + ([f'{E(goal0["label"])} · <b>{E(goal0["value"])}</b> {E(goal0["of"])}'] if goal0 else []),
+        "earnings": [f'<b>{n_streams_live} of {len(d["streams"])}</b> streams live', 'Real numbers only, never estimates'],
+    }
+    titles = {"resources": "Resources", "performance": "Performance", "schedule": "Schedule", "earnings": "Earnings"}
+    mini = ('<div class="mini"><img class="av" src="img/avatar.jpg" alt=""><div class="mt"><div class="lbl acc">' + E(d["name"]) + ' · Studio</div>'
+            + "".join(f'<h1 data-t="{k}">{v}</h1>' for k, v in titles.items()) + '</div>'
+            + "".join(f'<div class="chips" data-t="{k}">' + "".join(chip(c) for c in v) + '</div>' for k, v in chips.items()) + '</div>')
     page_data = {"slug": code_slug, "name": d["name"], "subs": s["subscribers"],
                  "videos": d["videos"], "earnings": d.get("earnings", {})}
     data_js = json.dumps(page_data, ensure_ascii=False).replace("</", "<\\/")
@@ -145,6 +158,8 @@ def render(d):
     </div>
   </div>
 </div>
+
+{mini}
 
 <div class="strip">
   <div><div class="lbl"><span class="live"></span>Subscribers · live</div><div class="n" id="subs">0</div><div class="s">{E(s["subscribers_note"])}</div></div>

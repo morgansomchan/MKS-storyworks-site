@@ -11,6 +11,7 @@
   function show() {
     var t = (location.hash || '#overview').slice(1);
     if (!document.getElementById('p-' + t)) t = 'overview';
+    document.body.dataset.tab = t;
     $$('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + t); });
     tabs.forEach(function (a) {
       a.classList.toggle('on', a.dataset.t === t);
