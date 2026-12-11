@@ -32,12 +32,35 @@ export default async (req) => {
         : { items: [] },
     ]);
     const st = ch.items && ch.items[0] && ch.items[0].statistics;
-    const views = {};
-    for (const v of vs.items || []) views[v.id] = Number(v.statistics.viewCount);
+    const views = {}, likes = {}, comments = {};
+    for (const v of vs.items || []) {
+      views[v.id] = Number(v.statistics.viewCount);
+      if (v.statistics.likeCount != null) likes[v.id] = Number(v.statistics.likeCount);
+      if (v.statistics.commentCount != null) comments[v.id] = Number(v.statistics.commentCount);
+    }
+    // Meaningful comments: of each video's top 100 comments, how many say something
+    // (8+ words, or started a conversation). Counts only; no comment text leaves this function.
+    const deep = {};
+    await Promise.all(studio.videos.slice(0, 50).map(async (id) => {
+      try {
+        const r = await fetch(`${api}commentThreads?part=snippet&videoId=${encodeURIComponent(id)}&maxResults=100&order=relevance&textFormat=plainText&key=${key}`).then((x) => x.json());
+        const items = r.items || [];
+        if (!items.length) return;
+        const n = items.filter((t) => {
+          const sn = t.snippet || {}, c = (sn.topLevelComment && sn.topLevelComment.snippet) || {};
+          const words = String(c.textOriginal || '').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+          return words >= 8 || (sn.totalReplyCount || 0) >= 2;
+        }).length;
+        deep[id] = { n, of: items.length };
+      } catch (e) { /* comments off or unavailable: score without them */ }
+    }));
     return json(200, {
       // YouTube rounds public subscriber counts (e.g. 18100), so this is as exact as it gets.
       subscribers: st && !st.hiddenSubscriberCount ? Number(st.subscriberCount) : null,
       views,
+      likes,
+      comments,
+      deep,
       at: new Date().toISOString(),
     }, true);
   } catch (e) {

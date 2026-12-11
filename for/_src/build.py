@@ -227,7 +227,7 @@ def render(d, view=None, base="", preview=False):
         perf += '</div>'
     perf += ('<div class="sec"><div class="row"><div class="lbl">' + ("Your top 3 videos" if cold else 'Every long video · outlier score vs. your typical <span id="typ2"></span> · click to watch') + '</div>'
              '<div class="seg" id="sort"><button class="on" data-s="i">Newest</button><button data-s="v">Most viewed</button><button data-s="x">Outliers</button></div></div><div class="vgrid" id="vgrid"></div>'
-             + ("" if cold else '<p class="src">Outlier score = a video\'s views divided by your typical views. Like rate = likes divided by views. Public YouTube data, refreshed hourly. Once we work together, this tab adds click-through rate, retention and returning viewers from your YouTube Studio.</p>')
+             + ("" if cold else '<p class="src">Outlier score blends views (30%), like rate, comment rate and the share of meaningful comments (8+ words or a real conversation), each compared with your own typical video. Click-through rate joins it once we connect your YouTube Studio. The +/- % next to views is views alone. Like rate = likes divided by views. Public YouTube data, refreshed hourly. Once we work together, this tab adds click-through rate, retention and returning viewers from your YouTube Studio.</p>')
              + '</div>')
     if cold:
         perf += G("Every video", [f'All {len(d["videos"])} long videos with outlier scores', "Why your best videos worked", "Your full brand audit, check by check"], tz_cards(vimg[3:9]))

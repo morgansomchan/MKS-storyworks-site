@@ -83,15 +83,45 @@
     }).join('');
     $('#ax0').textContent = monthYear(V[V.length - 1].published); $('#ax1').textContent = monthYear(V[0].published);
 
+    score(V, med);
     var G = V.map(function (v, i) { v._i = i; return v; });
-    if (D.limit) G = G.slice().sort(function (a, b) { return b.views - a.views; }).slice(0, D.limit);
+    if (D.limit) G = G.slice().sort(function (a, b) { return b._x - a._x; }).slice(0, D.limit);
     $('#vgrid').innerHTML = G.map(function (v) { var i = v._i;
-      var x = v.views / med, cls = x >= 1.3 ? 'up' : (x < 0.9 ? 'dn' : '');
-      return '<a class="vc" href="' + url(v) + '" target="_blank" rel="noopener" data-i="' + i + '" data-v="' + v.views + '" data-x="' + x.toFixed(3) + '">' +
+      var vx = v.views / med, x = v._x, cls = x >= 1.3 ? 'up' : (x < 0.9 ? 'dn' : '');
+      var eng = (v.likes ? ' · ' + (v.likes / v.views * 100).toFixed(1) + '% likes' : '') +
+        (v.comments != null ? ' · ' + k(v.comments) + ' comments' : '') +
+        (v.deep ? ' · ' + Math.round(v.deep.n / v.deep.of * 100) + '% meaningful' : '') +
+        (v.ctr ? ' · ' + v.ctr.toFixed(1) + '% CTR' : '');
+      return '<a class="vc" href="' + url(v) + '" target="_blank" rel="noopener" data-i="' + i + '" data-v="' + v.views + '" data-x="' + x.toFixed(3) + '" title="Outlier score ' + x.toFixed(1) + 'x: ' + esc(v._why) + '">' +
         '<div class="vim"><img src="' + img(v) + '" alt="" loading="lazy" decoding="async"><span class="play"></span><span class="ox ' + cls + '">' + x.toFixed(1) + 'x</span></div>' +
-        '<div class="vt"><b>' + esc(v.title) + '</b><span>' + k(v.views) + ' views <em class="pct ' + (x >= 1 ? 'pos' : 'neg') + '">' + pct(x) + '</em>' + (v.likes ? ' · ' + (v.likes / v.views * 100).toFixed(1) + '% likes' : '') + ' · <time datetime="' + v.published + '">' + ago(v.published) + '</time></span></div></a>';
+        '<div class="vt"><b>' + esc(v.title) + '</b><span>' + k(v.views) + ' views <em class="pct ' + (vx >= 1 ? 'pos' : 'neg') + '">' + pct(vx) + '</em>' + eng + ' · <time datetime="' + v.published + '">' + ago(v.published) + '</time></span></div></a>';
     }).join('');
     sortGrid();
+  }
+  /* Outlier score: not just views. Each signal is compared with this channel's own median,
+     capped at 3x so one number can't carry a video, then weighted:
+     views 30%, like rate 20%, comment rate 20%, meaningful comments 20%, plus click-through
+     rate 20% when it comes from YouTube Studio (ctr in the creator JSON). Missing signals drop out. */
+  function score(V) {
+    var S = [
+      { w: .3, f: function (v) { return v.views; }, n: 'views' },
+      { w: .2, f: function (v) { return v.likes ? v.likes / v.views : null; }, n: 'likes' },
+      { w: .2, f: function (v) { return v.comments != null ? v.comments / v.views : null; }, n: 'comments' },
+      { w: .2, f: function (v) { return v.deep && v.deep.of >= 10 ? v.deep.n / v.deep.of : null; }, n: 'meaningful comments' },
+      { w: .2, f: function (v) { return v.ctr || null; }, n: 'CTR' }
+    ];
+    S.forEach(function (s) {
+      var vals = V.map(s.f).filter(function (x) { return x != null && x > 0; });
+      s.m = vals.length >= 3 ? median(vals) : 0;
+    });
+    V.forEach(function (v) {
+      var tw = 0, t = 0, parts = [];
+      S.forEach(function (s) {
+        var x = s.f(v); if (!s.m || x == null) return;
+        var r = Math.min(x / s.m, 3); tw += s.w; t += s.w * r; parts.push(s.n + ' ' + r.toFixed(1) + 'x');
+      });
+      v._x = tw ? t / tw : 1; v._why = parts.join(', ') + ' vs your typical';
+    });
   }
   function sortGrid() {
     var g = $('#vgrid'), items = [].slice.call(g.children);
@@ -115,7 +145,12 @@
       if (!j) return;
       if (j.subscribers) countTo(j.subscribers);
       if (j.views) {
-        D.videos.forEach(function (v) { if (j.views[v.id] != null) v.views = j.views[v.id]; });
+        D.videos.forEach(function (v) {
+          if (j.views[v.id] != null) v.views = j.views[v.id];
+          if (j.likes && j.likes[v.id] != null) v.likes = j.likes[v.id];
+          if (j.comments && j.comments[v.id] != null) v.comments = j.comments[v.id];
+          if (j.deep && j.deep[v.id]) v.deep = j.deep[v.id];
+        });
         drawVideos();
       }
     })
