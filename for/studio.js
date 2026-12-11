@@ -1,0 +1,186 @@
+/* Creator studio pages. Tabs by URL hash, live YouTube numbers, video sort,
+   earnings chart, 90-day plan phases, cookie-free open alert. */
+(function () {
+  var D = JSON.parse(document.getElementById('studio-data').textContent);
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+
+  /* ---------- tabs ---------- */
+  var tabs = $$('.tabs a');
+  function show() {
+    var t = (location.hash || '#overview').slice(1);
+    if (!document.getElementById('p-' + t)) t = 'overview';
+    $$('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + t); });
+    tabs.forEach(function (a) {
+      a.classList.toggle('on', a.dataset.t === t);
+      if (a.dataset.t === t) a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 16; // keep the active tab visible on phones
+    });
+  }
+  window.addEventListener('hashchange', function () {
+    show();
+    var y = $('#main').getBoundingClientRect().top + scrollY - $('#nav').offsetHeight - 28;
+    if (scrollY > y) window.scrollTo({ top: y, behavior: 'smooth' });
+  });
+  show();
+  var nav = $('#nav');
+  window.addEventListener('scroll', function () { nav.classList.toggle('stuck', scrollY > 40); }, { passive: true });
+
+  /* ---------- numbers ---------- */
+  function k(n) {
+    if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+    if (n >= 1e5) return Math.round(n / 1000) + 'K';
+    if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+    return String(Math.round(n));
+  }
+  function ago(iso) {
+    var d = (Date.now() - new Date(iso + 'T12:00:00Z')) / 864e5;
+    if (d < 1) return 'today';
+    if (d < 14) return Math.floor(d) + 'd ago';
+    if (d < 60) return Math.floor(d / 7) + 'w ago';
+    if (d < 365) return Math.floor(d / 30.4) + 'mo ago';
+    return Math.floor(d / 365) + 'y ago';
+  }
+  function monthYear(iso) {
+    return new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  }
+
+  var subsEl = $('#subs'), shown = 0;
+  function countTo(N) {
+    var from = shown, t0 = null;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / 1400, 1), e = 1 - Math.pow(1 - p, 3), v = from + (N - from) * e;
+      subsEl.textContent = v >= 1000 ? (v / 1000).toFixed(1) + 'K' : Math.round(v);
+      if (p < 1) requestAnimationFrame(step); else shown = N;
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- performance ---------- */
+  var sortKey = 'i';
+  function median(a) { var s = a.slice().sort(function (x, y) { return x - y; }), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+  function drawVideos() {
+    var V = D.videos.slice().sort(function (a, b) { return a.published < b.published ? 1 : -1; });
+    if (!V.length) return;
+    var med = median(V.map(function (v) { return v.views; })) || 1;
+    var top = V.reduce(function (a, b) { return b.views > a.views ? b : a; });
+    var mx = top.views || 1;
+    var url = function (v) { return 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id); };
+    var img = function (v) { return 'img/v/' + encodeURIComponent(v.id) + '.jpg'; };
+
+    $('#typ').textContent = k(med); $('#typ2').textContent = k(med);
+    $('#typn').textContent = 'median of your last ' + V.length + ' long videos';
+    var tp = $('#top'); tp.href = url(top); $('img', tp).src = img(top);
+    $('.n', tp).textContent = k(top.views); $('.s', tp).textContent = (top.views / med).toFixed(1) + 'x your typical · Watch';
+
+    $('#bars').innerHTML = V.slice().reverse().map(function (v) {
+      return '<a class="b" href="' + url(v) + '" target="_blank" rel="noopener" title="' + esc(v.title) + '"><div class="bv' + (v.views > med * 1.3 ? ' hi' : '') +
+        '" style="height:' + Math.round(v.views / mx * 100) + '%"><span>' + k(v.views) + '</span></div></a>';
+    }).join('');
+    $('#ax0').textContent = monthYear(V[V.length - 1].published); $('#ax1').textContent = monthYear(V[0].published);
+
+    $('#vgrid').innerHTML = V.map(function (v, i) {
+      var x = v.views / med, cls = x >= 1.3 ? 'up' : (x < 0.9 ? 'dn' : '');
+      return '<a class="vc" href="' + url(v) + '" target="_blank" rel="noopener" data-i="' + i + '" data-v="' + v.views + '" data-x="' + x.toFixed(3) + '">' +
+        '<div class="vim"><img src="' + img(v) + '" alt="" loading="lazy"><span class="play"></span><span class="ox ' + cls + '">' + x.toFixed(1) + 'x</span></div>' +
+        '<div class="vt"><b>' + esc(v.title) + '</b><span>' + k(v.views) + ' views · <time datetime="' + v.published + '">' + ago(v.published) + '</time></span></div></a>';
+    }).join('');
+    sortGrid();
+  }
+  function sortGrid() {
+    var g = $('#vgrid'), items = [].slice.call(g.children);
+    items.sort(function (a, c) { return sortKey === 'i' ? (+a.dataset.i) - (+c.dataset.i) : (+c.dataset[sortKey]) - (+a.dataset[sortKey]); });
+    items.forEach(function (x) { g.appendChild(x); });
+  }
+  $$('#sort button').forEach(function (b) {
+    b.onclick = function () {
+      $$('#sort button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      sortKey = b.dataset.s; sortGrid();
+    };
+  });
+  drawVideos();
+  countTo(D.subs);
+
+  /* live numbers: public counts from the YouTube Data API, cached an hour on Netlify */
+  fetch('/.netlify/functions/yt-stats?s=' + encodeURIComponent(D.slug))
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j) return;
+      if (j.subscribers) countTo(j.subscribers);
+      if (j.views) {
+        D.videos.forEach(function (v) { if (j.views[v.id] != null) v.views = j.views[v.id]; });
+        drawVideos();
+      }
+    })
+    .catch(function () {});
+
+  /* ---------- earnings ---------- */
+  var COLORS = { memberships: 'var(--acc)', sponsors: '#c9b27c', merch: '#8aa4c8', other: '#b6b3ae' };
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var EARN = D.earnings || {};
+  var keys = Object.keys(EARN).sort();
+  var thisYear = new Date().getFullYear();
+  var year = keys.length ? +keys[keys.length - 1].slice(0, 4) : thisYear;
+  function sum(o) { var t = 0; for (var s in o) t += +o[s] || 0; return t; }
+  var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+  function drawE(mode) {
+    var cols = [];
+    if (mode === 'm') {
+      for (var m = 1; m <= 12; m++) { var key = year + '-' + (m < 10 ? '0' : '') + m; cols.push({ l: MONTHS[m - 1], v: EARN[key] || {} }); }
+    } else {
+      var years = {};
+      keys.forEach(function (kk) { var y = kk.slice(0, 4); years[y] = years[y] || {}; for (var s in EARN[kk]) years[y][s] = (years[y][s] || 0) + (+EARN[kk][s] || 0); });
+      var y0 = keys.length ? +keys[0].slice(0, 4) : thisYear - 1;
+      for (var y = Math.min(y0, thisYear - 1); y <= Math.max(year, thisYear); y++) cols.push({ l: String(y), v: years[y] || {} });
+    }
+    var total = cols.reduce(function (a, c) { return a + sum(c.v); }, 0);
+    var mx = Math.max.apply(null, cols.map(function (c) { return sum(c.v); })) || 1;
+    $('#etitle').textContent = mode === 'm' ? 'Monthly · ' + year : 'Annual';
+    $('#etotal').textContent = money(total);
+    $('#etotal').style.color = total ? 'var(--paper)' : 'var(--mute)';
+    $('#ebars').innerHTML = cols.map(function (c) {
+      var t = sum(c.v);
+      if (!t) return '<div class="eb"><i></i></div>';
+      var segs = Object.keys(COLORS).map(function (s) { var n = +c.v[s] || 0; return n ? '<i style="height:' + (n / t * 100) + '%;background:' + COLORS[s] + '"></i>' : ''; }).join('');
+      return '<div class="eb" title="' + money(t) + '"><div class="stk" style="height:' + (t / mx * 100) + '%">' + segs + '</div></div>';
+    }).join('') + (total ? '' : '<div class="empty">Nothing to show yet. Your first membership, sponsor or merch sale lands here.</div>');
+    $('#exl').innerHTML = cols.map(function (c) { return '<span>' + c.l + '</span>'; }).join('');
+  }
+  $$('#eseg button').forEach(function (b) {
+    b.onclick = function () { $$('#eseg button').forEach(function (x) { x.classList.toggle('on', x === b); }); drawE(b.dataset.m); };
+  });
+  drawE('m');
+  if (keys.length) { var last = EARN[keys[keys.length - 1]]; $('#esum').textContent = money(sum(last)) + ' last month'; $('#esum').style.color = ''; }
+
+  /* ---------- 90-day plan phases ---------- */
+  $$('.ph').forEach(function (b) {
+    b.onclick = function () {
+      $$('.ph').forEach(function (x) { x.classList.toggle('on', x === b); });
+      $$('.phd').forEach(function (x) { x.classList.toggle('on', x.dataset.p === b.dataset.p); });
+    };
+  });
+
+  /* ---------- welcome video: poster until clicked, then the YouTube player ---------- */
+  var vb = $('.vbox[data-yt]');
+  if (vb) vb.addEventListener('click', function (e) {
+    e.preventDefault();
+    var box = document.createElement('div');
+    box.className = 'vbox';
+    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vb.dataset.yt) +
+      '?autoplay=1&rel=0" title="A note from Morgan" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    vb.parentNode.replaceChild(box, vb);
+  });
+
+  /* ---------- open alert: one ping per browser session, skipped with ?preview ---------- */
+  try {
+    if (!/[?&]preview\b/.test(location.search) && !sessionStorage.getItem('studio-open')) {
+      sessionStorage.setItem('studio-open', '1');
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'form-name=studio-open&studio=' + encodeURIComponent(D.name + ' (' + D.slug + ')')
+      }).catch(function () {});
+    }
+  } catch (e) {}
+})();
