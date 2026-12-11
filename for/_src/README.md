@@ -62,3 +62,7 @@ Netlify, Site configuration, Environment variables (mark each as secret):
 - Already used: `YOUTUBE_API_KEY`.
 
 Redeploy, open `/for/studio-admin/`, press Connect Calendly.
+
+## Page activity
+
+`netlify/functions/studio-ping` keeps, per studio, anonymous counts and a log of the last 60 visits (start time, phone or desktop, time on page while visible, tabs opened, clicks on videos, files and Book a call). A visit id is random and lives only in the visitor's sessionStorage. No cookies, names, IPs or locations. Visits with `?preview` and the preview copies are never counted. The admin page shows it under each creator.
