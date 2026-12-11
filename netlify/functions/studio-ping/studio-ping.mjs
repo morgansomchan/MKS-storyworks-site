@@ -1,29 +1,51 @@
 // Page activity for studio pages, shown on the admin page. Cookie-free and anonymous:
-// it stores counts per studio (opens, tabs viewed, Book a call clicks), never who or where.
-//   POST /api/studio-ping {s: "<slug>-<code>", e: "open" | "tab" | "book", t?: "<tab>"}
+// per studio it keeps counts and a short visit log (start time, phone or desktop, time on page,
+// tabs opened, clicks by kind). A visit id is random and lives only in the visitor's sessionStorage.
+// Never names, IP addresses or locations.
+//   POST /api/studio-ping {s, v, e: "open" | "tab" | "click" | "time", t?, k?, sec?, m?}
 import { getStore } from '@netlify/blobs';
 import studios from './studios.mjs';
 
 const TABS = ['overview', 'resources', 'performance', 'schedule', 'earnings'];
+const CLICKS = ['book', 'video', 'file'];
+const KEEP = 60; // visits kept per studio
 const ok = () => new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
 
 export default async (req) => {
   if (req.method !== 'POST') return new Response('method not allowed', { status: 405 });
-  const b = await req.json().catch(() => ({}));
-  if (!studios[b.s] || !['open', 'tab', 'book'].includes(b.e)) return ok();
+  let b = {};
+  try { b = JSON.parse(await req.text()); } catch (e) { return ok(); }
+  if (!studios[b.s] || !/^[a-z0-9]{8,16}$/.test(String(b.v || ''))) return ok();
   if (b.e === 'tab' && !TABS.includes(b.t)) return ok();
+  if (b.e === 'click' && !CLICKS.includes(b.k)) return ok();
+  if (!['open', 'tab', 'click', 'time'].includes(b.e)) return ok();
+
   const store = getStore('studio-stats');
   const now = new Date().toISOString(), day = now.slice(0, 10);
-  const st = (await store.get(b.s, { type: 'json' })) || { opens: 0, book: 0, tabs: {}, days: {} };
+  const st = (await store.get(b.s, { type: 'json' })) || {};
+  st.opens = st.opens || 0; st.book = st.book || 0; st.tabs = st.tabs || {}; st.days = st.days || {}; st.visits = st.visits || [];
+  let v = st.visits.find((x) => x.v === b.v);
+  if (!v && b.e !== 'open') { // a ping from a visit that started before the log existed
+    v = { v: b.v, start: now, tabs: [], sec: 0, clicks: {} }; st.visits.push(v);
+  }
+
   if (b.e === 'open') {
+    if (v) return ok(); // already counted
     st.opens += 1; st.first = st.first || now; st.last = now;
     st.days[day] = (st.days[day] || 0) + 1;
-    const keep = Object.keys(st.days).sort().slice(-120); st.days = Object.fromEntries(keep.map((k) => [k, st.days[k]]));
+    st.days = Object.fromEntries(Object.keys(st.days).sort().slice(-120).map((d) => [d, st.days[d]]));
+    st.visits.push({ v: b.v, start: now, dev: b.m === 'phone' ? 'phone' : 'desktop', tabs: [], sec: 0, clicks: {} });
   } else if (b.e === 'tab') {
-    st.tabs[b.t] = (st.tabs[b.t] || 0) + 1;
-  } else {
-    st.book += 1; st.last_book = now;
+    if (!v.tabs.includes(b.t)) { v.tabs.push(b.t); st.tabs[b.t] = (st.tabs[b.t] || 0) + 1; }
+    st.last = now;
+  } else if (b.e === 'click') {
+    v.clicks[b.k] = (v.clicks[b.k] || 0) + 1;
+    if (b.k === 'book') { st.book += 1; st.last_book = now; }
+  } else if (b.e === 'time') {
+    const sec = Math.max(0, Math.min(4 * 3600, Math.round(Number(b.sec) || 0)));
+    v.sec = Math.max(v.sec || 0, sec);
   }
+  st.visits = st.visits.slice(-KEEP);
   await store.setJSON(b.s, st);
   return ok();
 };

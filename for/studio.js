@@ -214,27 +214,55 @@
     vb.parentNode.replaceChild(box, vb);
   });
 
-  /* ---------- page activity for Morgan's admin page: anonymous counts, skipped with ?preview ---------- */
+  /* ---------- page activity for Morgan's admin page ----------
+     Anonymous and cookie-free: a random visit id lives in sessionStorage only, and the server keeps
+     counts, the tabs opened, clicks by kind and time on page. No names, IPs or locations.
+     Skipped with ?preview. */
   var LIVE = !D.preview && !/[?&]preview\b/.test(location.search);
-  function ping(e, t) {
-    if (!LIVE) return;
-    try { fetch('/api/studio-ping', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ s: D.slug, e: e, t: t }), keepalive: true }).catch(function () {}); } catch (x) {}
+  var VID = '';
+  try {
+    VID = sessionStorage.getItem('studio-visit') || '';
+    if (LIVE && !VID) { VID = Math.random().toString(36).slice(2, 12).padEnd(10, '0'); sessionStorage.setItem('studio-visit', VID); var FRESH = true; }
+  } catch (x) {}
+  function ping(e, extra, beacon) {
+    if (!LIVE || !VID) return;
+    var body = JSON.stringify(Object.assign({ s: D.slug, v: VID, e: e }, extra || {}));
+    try {
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon('/api/studio-ping', new Blob([body], { type: 'text/plain' })); return; }
+      fetch('/api/studio-ping', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () {});
+    } catch (x) {}
   }
   var seenTabs = {};
-  function tabPing() { var t = (location.hash || '#overview').slice(1); if (!seenTabs[t]) { seenTabs[t] = 1; ping('tab', t); } }
+  function tabPing() { var t = (location.hash || '#overview').slice(1); if (!seenTabs[t]) { seenTabs[t] = 1; ping('tab', { t: t }); } }
   window.addEventListener('hashchange', tabPing);
-  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="calendly.com"]'); if (a) ping('book'); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    var k = /calendly\.com/.test(h) ? 'book' : /youtube\.com\/watch|youtu\.be/.test(h) ? 'video' : /\.pdf($|\?)|\/files\//.test(h) || a.hasAttribute('download') ? 'file' : '';
+    if (k) ping('click', { k: k }, true);
+  });
+  /* time on page: only while the tab is visible */
+  var active = 0, since = document.visibilityState === 'visible' ? Date.now() : 0;
+  try { active = +sessionStorage.getItem('studio-ms') || 0; } catch (x) {}
+  function flush() {
+    if (since) { active += Date.now() - since; since = 0; }
+    try { sessionStorage.setItem('studio-ms', String(active)); } catch (x) {}
+    if (active > 1500) ping('time', { sec: Math.round(active / 1000) }, true);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') flush(); else since = Date.now();
+  });
+  window.addEventListener('pagehide', flush);
 
   /* ---------- open alert: one ping per browser session, skipped with ?preview ---------- */
   try {
-    if (LIVE && !sessionStorage.getItem('studio-open')) {
-      ping('open'); tabPing();
-      sessionStorage.setItem('studio-open', '1');
+    if (LIVE && FRESH) {
+      ping('open', { m: matchMedia('(max-width: 760px)').matches ? 'phone' : 'desktop' }); tabPing();
       fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: 'form-name=studio-open&studio=' + encodeURIComponent(D.name + ' (' + D.slug + ')')
       }).catch(function () {});
-    }
+    } else if (LIVE) { tabPing(); }
   } catch (e) {}
 })();

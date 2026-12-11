@@ -50,7 +50,7 @@ button.on,button.p{background:var(--acc);border-color:var(--acc);color:var(--ink
 .lvp.warm{color:var(--gold);border-color:rgba(201,178,124,.4)}.lvp.full{color:var(--acc);border-color:rgba(120,183,149,.45)}
 .hd{display:flex;gap:16px;align-items:center;margin:0 0 20px}.hd .av{width:56px;height:56px;border-radius:50%;object-fit:cover}
 .hd .lk{font-size:13px;word-break:break-all}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0 0 14px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .kpi .n{font:400 32px/1.1 Newsreader,Georgia,serif;margin:2px 0}.kpi .s{font-size:12px;color:var(--mut)}
 .up{color:var(--acc)}.dn{color:var(--red)}
@@ -65,7 +65,15 @@ button.on,button.p{background:var(--acc);border-color:var(--acc);color:var(--ink
 .vid span{color:var(--mut)}
 .pv{display:flex;gap:8px;flex-wrap:wrap}.pv a{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none}
 .empty{color:var(--mut);font-size:14px}
-@media (max-width:820px){.steps{flex-direction:column}.kpis{grid-template-columns:repeat(2,1fr)}.two,.vids{grid-template-columns:1fr}}
+.viewer{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;margin-top:14px}
+.viewer iframe{display:block;width:100%;height:80vh;border:0;background:var(--ink)}
+.vseg{display:flex;gap:6px;flex-wrap:wrap}.vseg button{padding:7px 14px;font-size:13px}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.vis{width:100%;border-collapse:collapse;font-size:14px}.vis td,.vis th{padding:10px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.vis th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:500;border-top:0}
+.vis .t{white-space:nowrap}.vis .m{color:var(--mut)}.chip{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:0 4px 4px 0}
+.chip.b{border-color:rgba(120,183,149,.5);color:var(--acc)}
+@media (max-width:820px){.vis th:nth-child(3),.vis td:nth-child(3){display:none}.steps{flex-direction:column}.kpis{grid-template-columns:repeat(2,1fr)}.two,.vids{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -106,6 +114,8 @@ function ago(iso) {
   const h = Math.round(m / 60); if (h < 48) return h + ' hr ago';
   return Math.round(h / 24) + ' days ago';
 }
+const dur = (sec) => !sec ? 'under 2 s' : sec < 60 ? sec + ' s' : sec < 3600 ? Math.floor(sec / 60) + ' min ' + (sec % 60 ? sec % 60 + ' s' : '') : Math.floor(sec / 3600) + ' hr ' + Math.round(sec % 3600 / 60) + ' min';
+const when = (iso) => new Date(iso).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 const day = (iso) => iso ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
 const av = (s) => `/for/${encodeURIComponent(s.slug)}/img/avatar.jpg`;
 const hero = (s) => `/for/${encodeURIComponent(s.slug)}/img/hero.jpg`;
@@ -149,6 +159,11 @@ function select(slug) {
   const tabs = st.tabs || {}, tmax = Math.max(1, ...TABS.map((t) => tabs[t] || 0));
   const hist = Object.entries(s.channel || {}).sort(([a], [b]) => a.localeCompare(b));
   const n = STAGE[s.level] ?? 0;
+  const vis = (st.visits || []).slice().reverse(), tsec = vis.reduce((a, x) => a + (x.sec || 0), 0);
+  const TN = { overview: 'Overview', resources: 'Resources', performance: 'Performance', schedule: 'Schedule', earnings: 'Earnings' };
+  const clk = (c) => [c.video ? `<span class="chip">${c.video} video${c.video > 1 ? 's' : ''}</span>` : '', c.file ? `<span class="chip">${c.file} file${c.file > 1 ? 's' : ''}</span>` : '', c.book ? '<span class="chip b">Book a call</span>' : ''].join('');
+  const visRows = vis.map((x, i) => `<tr class="${i >= 12 ? 'more hid' : ''}"><td class="t">${esc(when(x.start))}</td><td class="t">${esc(dur(x.sec))}</td><td class="m">${esc(x.dev ? (x.dev === 'phone' ? 'Phone' : 'Desktop') : '')}</td>
+    <td>${(x.tabs || []).map((t) => `<span class="chip">${esc(TN[t] || t)}</span>`).join('') || '<span class="m">Overview only</span>'}</td><td>${clk(x.clicks || {}) || '<span class="m">None</span>'}</td></tr>`).join('');
   $('#main').innerHTML = `
     <button class="back" onclick="location.hash=''">&larr; All creators</button>
     <div class="hd"><img class="av" src="${av(s)}" alt=""><div style="flex:1">
@@ -160,6 +175,7 @@ function select(slug) {
     <div class="kpis">
       <div class="kpi"><div class="k">Page opens</div><div class="n">${st.opens || 0}</div><div class="s">${last7} in the last 7 days</div></div>
       <div class="kpi"><div class="k">Last opened</div><div class="n" style="font-size:24px">${st.last ? esc(ago(st.last)) : 'Not yet'}</div><div class="s">${st.first ? 'First opened ' + esc(day(st.first)) : 'Tracking started Dec 11'}</div></div>
+      <div class="kpi"><div class="k">Time on page</div><div class="n">${vis.length ? esc(dur(Math.round(tsec / vis.length)).replace(/ \d+ s$/, '')) : '-'}</div><div class="s">${vis.length ? 'average visit · ' + esc(dur(tsec).replace(/ \d+ s$/, '')) + ' total' : 'Shows after the first visit'}</div></div>
       <div class="kpi"><div class="k">Book a call clicks</div><div class="n">${st.book || 0}</div><div class="s">${c.booked ? 'Booked ' + esc(day(c.booked)) : (st.last_book ? 'Last click ' + esc(ago(st.last_book)) : 'No booking yet')}</div></div>
       <div class="kpi"><div class="k">Subscribers</div><div class="n" id="subs">-</div><div class="s" id="subsd">Live from YouTube</div></div>
     </div>
@@ -185,6 +201,17 @@ function select(slug) {
         <div id="growth">${hist.length ? '' : '<p class="empty">Tracking starts the first time the page or this admin loads live numbers. One reading a day.</p>'}</div>
         ${hist.length > 1 ? `<div class="spark" title="Subscribers, one reading a day">${(() => { const v = hist.map(([, h]) => h.subs), lo = Math.min(...v), hi = Math.max(...v); return hist.map(([d, h]) => `<i title="${esc(d)}: ${k(h.subs)}" style="height:${hi === lo ? 60 : Math.round(15 + (h.subs - lo) / (hi - lo) * 85)}%"></i>`).join(''); })()}</div>` : ''}
       </div>
+    </div>
+
+    ${s.previews ? `<div class="box"><div class="vbar"><h2 style="margin:0">See their page</h2>
+      <div class="vseg">${LV.map(([v, t]) => `<button data-view="${v}" class="${v === s.level ? 'on' : ''}">${t}${v === s.level ? ' (now)' : ''}</button>`).join('')}
+      <button data-view="phone">Phone size</button></div></div>
+      <div class="viewer" id="viewer"><iframe id="vframe" src="${esc(s.previews[s.level])}?preview" title="${esc(s.name)}'s studio page" loading="lazy"></iframe></div>
+      <div class="msg">Exactly what they see at each stage. Your visits here are never counted. <a href="${esc(s.previews[s.level])}?preview" id="vopen" target="_blank" rel="noopener">Open full screen</a></div></div>` : ''}
+
+    <div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Every visit</h2><span class="msg" style="margin:0">Newest first. Time counts only while the page is on screen.</span></div>
+      ${vis.length ? `<table class="vis" style="margin-top:10px"><tr><th>When</th><th>Time</th><th>Device</th><th>Tabs opened</th><th>Clicked</th></tr>${visRows}</table>
+        ${vis.length > 12 ? '<button class="allv" style="margin-top:10px">Show all ' + vis.length + ' visits</button>' : ''}` : '<p class="empty">No visits yet. Each visit shows up here with its time, tabs and clicks.</p>'}
     </div>
 
     <div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Top outliers right now</h2><span class="msg" style="margin:0">Views, likes and comments vs their typical video</span></div>
@@ -223,6 +250,14 @@ async function live(s) {
 $('#main').addEventListener('click', async (e) => {
   const slug = cur(), s = DATA.studios.find((x) => x.slug === slug); if (!s) return;
   const msg = $('#lvmsg');
+  const vb = e.target.closest('[data-view]');
+  if (vb) {
+    const f = $('#vframe'), w = vb.dataset.view;
+    if (w === 'phone') { const on = !vb.classList.contains('on'); vb.classList.toggle('on', on); f.style.width = on ? '390px' : '100%'; f.style.margin = on ? '0 auto' : ''; return; }
+    document.querySelectorAll('[data-view]:not([data-view=phone])').forEach((b) => b.classList.toggle('on', b === vb));
+    f.src = s.previews[w] + '?preview'; $('#vopen').href = f.src; return;
+  }
+  if (e.target.classList.contains('allv')) { document.querySelectorAll('.vis .more').forEach((r) => r.classList.remove('hid')); e.target.remove(); return; }
   if (e.target.classList.contains('cp')) { await navigator.clipboard.writeText(s.link); e.target.textContent = 'Copied'; setTimeout(() => (e.target.textContent = 'Copy link'), 1600); return; }
   const lv = e.target.dataset.lv; if (!lv) return;
   const notify = $('.nt').checked && lv !== 'cold', email = $('.em').value;
