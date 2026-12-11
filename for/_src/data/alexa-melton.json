@@ -367,7 +367,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "lead_full": "Built around your tournaments. All three phases are open, week by week."
  },
  "earnings": {},
  "streams": [
@@ -434,5 +435,54 @@
     "state": "locked"
    }
   ]
- }
+ },
+ "access": "warm",
+ "preview_code": "q8mt",
+ "hero_note": {
+  "cold": "Your free audit and channel numbers, in one place.",
+  "full": "Your founding month is live. Everything is open."
+ },
+ "audit": {
+  "score": 48,
+  "date": "Dec 6",
+  "line": "You have what most golf creators are still chasing: a real story and an audience that shows up for it. What holds the brand back is everything around the videos.",
+  "areas": [
+   [
+    "Reach and influence",
+    100
+   ],
+   [
+    "Story and personality",
+    100
+   ],
+   [
+    "Packaging",
+    50
+   ],
+   [
+    "Income and partnerships",
+    50
+   ],
+   [
+    "Brand consistency",
+    25
+   ],
+   [
+    "Content engine",
+    17
+   ],
+   [
+    "Owned audience",
+    0
+   ]
+  ]
+ },
+ "quick_win": {
+  "title": "Add a free email sign-up",
+  "text": "Road to the LPGA updates, linked in your channel links and pinned comment. The people who fall for your story get a way to hear from you.",
+  "effort": "20 min",
+  "when": "This week"
+ },
+ "handoff_url": "",
+ "full_locked_title": "Your founding month files"
 }

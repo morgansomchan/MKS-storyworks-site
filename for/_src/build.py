@@ -23,12 +23,37 @@ def tm(badge, thumb_html):
     return f'<div class="tm">{u}<b>{thumb_html}</b></div>'
 
 
-def card_lock(x):
-    return (f'<div class="c lock"><div class="im"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async"></div>'
+def card_lock(x, msg="Unlocks when we start"):
+    return (f'<div class="c lock"><div class="im" data-lock="{E(msg)}"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async"></div>'
             f'<div class="t">{E(x["title"])}<span>{E(x["text"])}</span></div></div>')
 
 
-def render(d):
+def card_open(x, url, note):
+    tag = f'a href="{E(url)}" target="_blank" rel="noopener"' if url else "div"
+    end = "a" if url else "div"
+    return (f'<{tag} class="c"><div class="im"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async"></div>'
+            f'<div class="t">{E(x["title"])}<span>{E(x["text"])}</span><span class="new">{E(note)}</span></div></{end}>')
+
+
+VIEWS = ("cold", "warm", "full")
+# What a locked area says, by access level. cold = before a call, warm = after the call.
+GATES = {
+    "cold": ("Unlocks after a 20-minute call", "Book a call and I'll walk you through it live. This opens right after.", "Book a call", "/book"),
+    "warm": ("Unlocks when you start your founding month", "You're invited as one of 5 founding creators. Your first 30 days are free.", "Start your founding month", "/book"),
+}
+
+
+def gate(view, label, items):
+    title, text, cta, url = GATES[view]
+    lis = "".join(f"<li>{E(i)}</li>" for i in items)
+    return (f'<div class="sec gate"><div class="glk" aria-hidden="true"></div><div class="lbl acc">{E(label)}</div><h2>{E(title)}</h2>'
+            f'<p class="lead">{E(text)}</p><ul class="gl">{lis}</ul><a class="gbtn" href="{url}" target="_blank" rel="noopener">{E(cta)}</a></div>')
+
+
+def render(d, view=None, base="", preview=False):
+    view = view or d.get("access", "warm")
+    assert view in VIEWS, view
+    cold, warm, full = view == "cold", view == "warm", view == "full"
     s, se, ide, pl = d["stats"], d["series"], d["ideas"], d["plan"]
     w = d["welcome"]
     code_slug = f'{d["slug"]}-{d["code"]}'
@@ -44,16 +69,32 @@ def render(d):
     sent_small = "".join(
         f'<a class="c" href="#resources"><div class="im"><img src="img/{x["img"]}" alt=""></div><div class="t">{E(x["title"])}<span>{E(x["kind"])} · Sent {E(x["date"])}</span></div></a>'
         for x in d["sent"])
-    ov_cards = (f'<a class="c" href="#resources"><div class="im"><img src="img/{ide["items"][0]["img"]}" alt=""></div>'
-                f'<div class="t">{len(ide["items"])} video ideas<span class="new">New · {E(ide["date"])}</span></div></a>'
-                + sent_small + (card_lock(d["locked"][0]) if d["locked"] else ""))
+    idea_card = (f'<a class="c" href="#resources"><div class="im"><img src="img/{ide["items"][0]["img"]}" alt=""></div>'
+                 f'<div class="t">{len(ide["items"])} video ideas<span class="new">New · {E(ide["date"])}</span></div></a>')
+    if cold:
+        ov_cards = sent_small + card_lock({"img": se["img"], "title": "Your series plan", "text": "Episode map and Ep. 1 thumbnail"}, "Unlocks after your call") \
+            + card_lock({"img": ide["items"][0]["img"], "title": f'{len(ide["items"])} video ideas', "text": "Built on your best videos"}, "Unlocks after your call")
+    elif warm:
+        ov_cards = idea_card + sent_small + (card_lock(d["locked"][0], "Founding month") if d["locked"] else "")
+    else:
+        ov_cards = idea_card + sent_small + (card_open(d["locked"][0], d.get("handoff_url", ""), "Ready") if d["locked"] else "")
 
     def cu(r):
         text, when, link, hi = r
         t = f'<a href="{E(link)}" style="text-decoration:none">{E(text)}</a>' if link else f"<span>{E(text)}</span>"
         cls = ' class="acc"' if hi else ""
         return f'<div>{t}<span{cls}>{E(when)}</span></div>'
-    coming = "".join(cu(r) for r in d["coming_up"])
+    rows = [["Book a 20-minute call with Morgan", "This week", "/book", True]] if cold else d["coming_up"]
+    coming = "".join(cu(r) for r in rows)
+
+    au, qw = d.get("audit"), d.get("quick_win")
+    audit_sec = ""
+    if au:
+        bars = "".join(f'<div class="ar"><span>{E(a)}</span><i><b style="width:{int(v)}%"></b></i><em>{int(v)}</em></div>' for a, v in au["areas"])
+        qwh = (f'<div class="qw"><div class="lbl acc">Quick win · {E(qw["effort"])} · {E(qw["when"])}</div><b>{E(qw["title"])}</b><p>{E(qw["text"])}</p></div>') if qw else ""
+        audit_sec = (f'<div class="sec aud"><div class="audl"><div class="lbl">Your free audit · {E(au["date"])}</div>'
+                     f'<div class="score"><span class="sn">{int(au["score"])}</span><span class="so">/ 100</span></div>'
+                     f'<p class="lead">{E(au["line"])}</p>{qwh}</div><div class="audr">{bars}</div></div>')
 
     eps = "".join(f'<div class="ep"><div class="lbl">{E(a)}</div><b>{E(b)}</b><span>{E(c)}</span></div>' for a, b, c in se["episodes"])
     ideas = "".join(
@@ -103,24 +144,59 @@ def render(d):
                   '<div class="flegend"><span><i class="f-live"></i>Working now</span><span><i class="f-next"></i>Next up</span><span><i class="f-locked"></i>Unlocks when we start</span></div></div>')
     streams = "".join(f'<div class="st"><div class="lbl">{E(a)}</div><b>{E(b)}</b><p>{E(c)}</p></div>' for a, b, c in d["streams"])
 
+    if cold:
+        res_gate = gate("cold", "Your plan", ["Series plan: " + re_title(se["title_html"]) + ", " + str(len(se["episodes"])) + "-episode map", "Ep. 1 thumbnail mock", f'{len(ide["items"])} video ideas built on your best videos'])
+        sch_gate = gate("cold", "Your 90-day plan", ["3 phases, built around your tournaments", "Week-by-week uploads, tests and launches", "Goals for subscribers, uploads and your email list"])
+        earn_gate = gate("cold", "Earnings", ["Your fan funnel, from viewer to paying fan", "Which income stream to launch first", "An earnings tracker for memberships, sponsors and merch"])
+    else:
+        res_gate = sch_gate = ""
+        earn_gate = gate("warm", "Earnings", ["Your Money plan: merch, memberships, sponsor one-pager", "Earnings tracker, monthly and annual", "Welcome emails and the support step of your funnel"]) if warm else ""
+    if full:
+        for p in pl["phases"]:
+            p["open"] = True
+        locked = "".join(card_open(x, d.get("handoff_url", ""), "Ready in your handoff folder") for x in d["locked"])
+        locked_title = d.get("full_locked_title", "Your founding month files")
+    else:
+        locked = "".join(card_lock(x, "Founding month") for x in d["locked"])
+        locked_title = d["locked_title"]
+    if full:
+        btns, panes = "", ""
+        for i, p in enumerate(pl["phases"]):
+            on = " on" if i == 0 else ""
+            btns += (f'<button class="ph{on}" data-p="{i}"><span class="lbl">Phase {i+1}</span><span class="pd">{E(p["days"])}</span>'
+                     f'<b>{E(p["title"])}</b><span class="s">{E(p["when"])} · Open</span></button>')
+            wks = "".join(
+                f'<div class="wk"><div class="lbl">{E(a)}</div><div><b>{E(b)}</b><span class="s">{E(c)}</span></div><div>'
+                + "".join(f'<span class="tagl">{E(t)}</span>' for t in tags) + "</div></div>"
+                for a, b, c, tags in p["weeks"])
+            panes += (f'<div class="phd{on}" data-p="{i}"><div class="mh"><div class="lbl acc">Phase {i+1} · {E(p["days"])}</div>'
+                      f'<h3>{E(p["title"])}</h3></div><div class="wks">{wks}</div></div>')
+
     chip = lambda t: f'<span class="chip">{t}</span>'
     n_streams_live = sum(1 for x in d["streams"] if x[0].lower() != "not set up")
     goal0 = pl["goals"][0] if pl["goals"] else None
     chips = {
-        "resources": [f'<b>{len(ide["items"]) + 1}</b> new · {E(ide["date"])}', f'<b>{len(d["sent"])}</b> sent to you', f'<b>{len(d["locked"])}</b> unlock when we start'],
+        "resources": ([f'<b>{len(d["sent"])}</b> sent to you', 'Your plan opens after a call'] if cold else
+                      [f'<b>{len(ide["items"]) + 1}</b> new · {E(ide["date"])}', f'<b>{len(d["sent"])}</b> sent to you',
+                       (f'<b>{len(d["locked"])}</b> files ready' if full else f'<b>{len(d["locked"])}</b> unlock in your founding month')]),
         "performance": [f'<b>{len(d["videos"])}</b> long videos tracked', 'Public YouTube data, refreshed hourly'],
-        "schedule": [f'Next · <b>{E(s["next_date"])}</b> {E(s["next_label"])}', f'Phase 1 · <b>open</b>'] + ([f'{E(goal0["label"])} · <b>{E(goal0["value"])}</b> {E(goal0["of"])}'] if goal0 else []),
-        "earnings": [f'<b>{n_streams_live} of {len(d["streams"])}</b> streams live', 'Real numbers only, never estimates'],
+        "schedule": (['Opens after a 20-minute call'] if cold else
+                     [f'Next · <b>{E(s["next_date"])}</b> {E(s["next_label"])}', 'All 3 phases · <b>open</b>' if full else 'Phase 1 · <b>open</b>'] + ([f'{E(goal0["label"])} · <b>{E(goal0["value"])}</b> {E(goal0["of"])}'] if goal0 else [])),
+        "earnings": ([f'<b>{n_streams_live} of {len(d["streams"])}</b> streams live', 'Real numbers only, never estimates'] if full else
+                     ['Opens after a 20-minute call' if cold else 'Opens in your founding month']),
     }
     titles = {"resources": "Resources", "performance": "Performance", "schedule": "Schedule", "earnings": "Earnings"}
     mini = ('<div class="mini"><img class="av" src="img/avatar.jpg" alt=""><div class="mt"><div class="lbl acc">' + E(d["name"]) + ' · Studio</div>'
             + "".join(f'<h1 data-t="{k}">{v}</h1>' for k, v in titles.items()) + '</div>'
             + "".join(f'<div class="chips" data-t="{k}">' + "".join(chip(c) for c in v) + '</div>' for k, v in chips.items()) + '</div>')
-    page_data = {"slug": code_slug, "name": d["name"], "subs": s["subscribers"],
-                 "videos": d["videos"], "earnings": d.get("earnings", {})}
+    page_data = {"slug": code_slug, "name": d["name"], "subs": s["subscribers"], "view": view,
+                 "videos": d["videos"], "earnings": d.get("earnings", {}) if full else {},
+                 "limit": 3 if cold else 0, "base": base, "preview": preview}
+    hero_note = d.get("hero_note", {}).get(view, d["updated_note"])
+    next_date, next_label = (("20 min", "Book a call with Morgan") if cold else (s["next_date"], s["next_label"]))
     data_js = json.dumps(page_data, ensure_ascii=False).replace("</", "<\\/")
 
-    return f"""<!DOCTYPE html>
+    page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -154,7 +230,7 @@ def render(d):
     <div>
       <div class="lbl acc">{E(d["name"])} · Studio</div>
       <h1>{d["title_html"]}</h1>
-      <p>Updated {E(d["updated"])}. {E(d["updated_note"])}</p>
+      <p>Updated {E(d["updated"])}. {E(hero_note)}</p>
     </div>
   </div>
 </div>
@@ -165,14 +241,15 @@ def render(d):
   <div><div class="lbl"><span class="live"></span>Subscribers · live</div><div class="n" id="subs">0</div><div class="s">{E(s["subscribers_note"])}</div></div>
   <div><div class="lbl">Typical views</div><div class="n" id="typ"></div><div class="s" id="typn"></div></div>
   <a class="mp" id="top" href="#" target="_blank" rel="noopener"><img alt=""><div><div class="lbl">Most popular</div><div class="n acc"></div><div class="s"></div></div></a>
-  <div><div class="lbl">Next</div><div class="n">{E(s["next_date"])}</div><div class="s">{E(s["next_label"])}</div></div>
+  <div><div class="lbl">Next</div><div class="n">{E(next_date)}</div><div class="s">{E(next_label)}</div></div>
 </div>
 
 <main id="main">
 <!-- OVERVIEW -->
 <section class="pane" id="p-overview">
   {welcome}
-  <div class="sec">
+  {audit_sec if cold else ""}
+  <div class="sec"{' hidden' if cold else ''}>
     <div class="row"><div><div class="lbl acc">New this week</div></div></div>
     <a class="feat" href="#resources">
       <div class="im"><img src="img/{se["img"]}" alt="">{tm(se["badge"], se["thumb_html"])}</div>
@@ -185,20 +262,21 @@ def render(d):
   </div>
   <div class="sec two">
     <div>
-      <div class="row"><div class="lbl">Coming up</div><a href="#schedule">Full schedule</a></div>
+      <div class="row"><div class="lbl">Coming up</div>{"" if cold else '<a href="#schedule">Full schedule</a>'}</div>
       <div class="list">{coming}</div>
     </div>
     <div>
       <div class="row"><div class="lbl">Earnings</div><a href="#earnings">Details</a></div>
-      <div class="n" style="color:var(--mute)" id="esum">Not set up yet</div>
-      <p class="s" style="margin-top:6px">Memberships, an email list and sponsors show up here once they're live.</p>
+      <div class="n" style="color:var(--mute)" id="esum">{"Not set up yet" if full else "Locked"}</div>
+      <p class="s" style="margin-top:6px">{"Memberships, an email list and sponsors show up here once they're live." if full else E(GATES[view][0]) + "."}</p>
     </div>
   </div>
 </section>
 
 <!-- RESOURCES -->
 <section class="pane" id="p-resources">
-  <div class="sec">
+  {res_gate}
+  <div class="sec"{' hidden' if cold else ''}>
     <div class="lbl acc">New · {E(se["date"])}</div>
     <h2>{se["title_html"]}</h2>
     <p class="lead">{E(se["lead"])}</p>
@@ -208,7 +286,7 @@ def render(d):
     </div>
     <div class="eps">{eps}</div>
   </div>
-  <div class="sec">
+  <div class="sec"{' hidden' if cold else ''}>
     <div class="lbl acc">New · {E(ide["date"])}</div>
     <h2>{E(ide["title"])}</h2>
     <p class="lead">{E(ide["lead"])}</p>
@@ -220,8 +298,8 @@ def render(d):
     <div class="cards" style="margin-top:16px">{sent}</div>
   </div>
   <div class="sec">
-    <div class="lbl">When we start</div>
-    <h2>{E(d["locked_title"])}</h2>
+    <div class="lbl">{"Your files" if full else "When we start"}</div>
+    <h2>{E(locked_title)}</h2>
     {locked_note}
     <div class="cards{locked_cls}" style="margin-top:16px">{locked}</div>
   </div>
@@ -242,20 +320,22 @@ def render(d):
   <div class="sec">
     <div class="row"><div class="lbl">Every long video · outlier score vs. your typical <span id="typ2"></span> · click to watch</div><div class="seg" id="sort"><button class="on" data-s="i">Newest</button><button data-s="v">Most viewed</button><button data-s="x">Outliers</button></div></div>
     <div class="vgrid" id="vgrid"></div>
+    {gate("cold", "Every video", [f'All {len(d["videos"])} long videos with outlier scores', "Why your best videos worked", "Click-through rate and retention from your YouTube Studio"]) if cold else ""}
     <p class="src">Outlier score = a video's views divided by your typical views. 2x or more means it broke out. Public YouTube data, refreshed hourly. Once we work together, this tab adds click-through rate, retention and returning viewers from your YouTube Studio.</p>
   </div>
 </section>
 
 <!-- SCHEDULE -->
 <section class="pane" id="p-schedule">
-  <div class="sec">
+  {sch_gate}
+  <div class="sec"{' hidden' if cold else ''}>
     <div class="lbl acc">{E(pl["label"])}</div>
     <h2>{pl["title_html"]}</h2>
-    <p class="lead">{E(pl["lead"])}</p>
+    <p class="lead">{E(pl.get("lead_full", pl["lead"]) if full else pl["lead"])}</p>
     <div class="upn"><span class="lbl">Up next</span><b>{E(pl["up_next"])}</b><span class="s">{E(pl["done"])}</span></div>
   </div>
-  <div class="sec goals">{goals}</div>
-  <div class="sec">
+  <div class="sec goals"{' hidden' if cold else ''}>{goals}</div>
+  <div class="sec"{' hidden' if cold else ''}>
     <div class="phs">{btns}</div>
     <div class="phwrap">{panes}</div>
   </div>
@@ -263,22 +343,23 @@ def render(d):
 
 <!-- EARNINGS -->
 <section class="pane" id="p-earnings">
-  <div class="sec">
+  {earn_gate}
+  <div class="sec"{'' if full else ' hidden'}>
     <div class="lbl">Earnings</div>
     <h2>Income beyond YouTube ads</h2>
   </div>
-  <div class="sec ech">
+  <div class="sec ech"{'' if full else ' hidden'}>
     <div class="row" style="margin:0"><div><div class="lbl" id="etitle"></div><div class="n" style="color:var(--mute)" id="etotal">$0</div></div><div class="seg" id="eseg"><button class="on" data-m="m">Monthly</button><button data-m="y">Annual</button></div></div>
     <div class="ebars" id="ebars"></div>
     <div class="exl" id="exl"></div>
     <div class="legend"><span><i style="background:var(--acc)"></i>Memberships</span><span><i style="background:#c9b27c"></i>Sponsors</span><span><i style="background:#8aa4c8"></i>Merch</span><span><i style="background:#b6b3ae"></i>Email and other</span></div>
   </div>
-  {funnel}
-  <div class="sec">
+  {"" if cold else funnel}
+  <div class="sec"{'' if full else ' hidden'}>
     <div class="lbl">Streams</div>
     <div class="streams" style="margin-top:14px">{streams}</div>
   </div>
-  <div class="sec">
+  <div class="sec"{'' if full else ' hidden'}>
     <div class="lbl">How fans pay you back</div>
     <h2>Memberships, in plain English</h2>
     <div class="exp" style="margin-top:16px">
@@ -301,6 +382,33 @@ def render(d):
 </body>
 </html>
 """
+    page = strip_hidden(page)  # locked sections are left out of the page entirely, not just hidden
+    if base:  # preview copies live two folders down and share the page's images and files
+        page = page.replace("'img/", f"'{base}img/").replace('"img/', f'"{base}img/').replace('"files/', f'"{base}files/')
+    return page
+
+
+def strip_hidden(page):
+    import re
+    out, pos = [], 0
+    for m in re.finditer(r'<div class="sec[^"]*" hidden>', page):
+        if m.start() < pos:
+            continue
+        depth, i = 0, m.start()
+        for t in re.finditer(r"<div\b|</div>", page[m.start():]):
+            depth += 1 if t.group().startswith("<div") else -1
+            if depth == 0:
+                i = m.start() + t.end()
+                break
+        out.append(page[pos:m.start()])
+        pos = i
+    out.append(page[pos:])
+    return "".join(out)
+
+
+def re_title(h):
+    import re
+    return re.sub(r"<[^>]+>", "", h).replace("The series: ", "")
 
 
 def main(args):
@@ -316,7 +424,14 @@ def main(args):
         assert "\u2014" not in page, "no em dashes in site code"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page)
-        print("wrote", out.relative_to(ROOT), f"{len(page)//1024} KB")
+        print("wrote", out.relative_to(ROOT), f"{len(page)//1024} KB ({d.get('access', 'warm')} view)")
+        # Morgan's previews of every access level, at an unguessable path under the page
+        if d.get("preview_code"):
+            for v in VIEWS:
+                pv = out.parent / "views" / f'{v}-{d["preview_code"]}' / "index.html"
+                pv.parent.mkdir(parents=True, exist_ok=True)
+                pv.write_text(render(json.loads(f.read_text()), v, "../../", True))
+                print("wrote", pv.relative_to(ROOT), f"({v} preview)")
     fn = ROOT / "netlify" / "functions" / "studios.mjs"
     fn.write_text("// Written by for/_src/build.py. Do not edit by hand.\nexport default " + json.dumps(allow, indent=1) + ";\n")
     print("wrote", fn.relative_to(ROOT))

@@ -342,3 +342,29 @@ body[data-tab=schedule] .mini .chips[data-t=schedule],body[data-tab=earnings] .m
 .chip{font-size:12px;color:var(--dim);padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);white-space:nowrap}
 .chip b{color:var(--paper);font-weight:600}
 @media(max-width:900px){.mini{margin-top:124px}.mini .chips{justify-content:flex-start;width:100%}.chip{white-space:normal}}
+
+/* ===== round 4: access levels (cold lead, after the call, founding month) ===== */
+.sec[hidden]{display:none!important}
+.c.lock .im:after{content:attr(data-lock)}
+.gate{position:relative;overflow:hidden;background:radial-gradient(600px 300px at 90% 0%,rgba(120,183,149,.14),transparent 70%),var(--glass)!important}
+.gate .glk{position:absolute;right:clamp(20px,3vw,34px);top:clamp(20px,3vw,34px);width:44px;height:44px;border-radius:14px;background:rgba(120,183,149,.14);border:1px solid rgba(120,183,149,.4)}
+.gate .glk:before{content:"";position:absolute;left:14px;top:20px;width:16px;height:12px;border-radius:3px;background:var(--acc)}
+.gate .glk:after{content:"";position:absolute;left:16.5px;top:11px;width:11px;height:11px;border:2px solid var(--acc);border-bottom:0;border-radius:7px 7px 0 0}
+.gl{list-style:none;margin:16px 0 22px;display:grid;gap:8px}
+.gl li{position:relative;padding-left:26px;color:var(--dim)}
+.gl li:before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.gbtn{display:inline-block;text-decoration:none;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;padding:.95em 1.4em;border-radius:12px;background:var(--acc);color:#0c0c0d;font-weight:600;transition:filter .2s,transform .2s}
+.gbtn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#p-performance .gate{margin-top:18px;border-radius:18px;padding:clamp(20px,3vw,30px);border:1px solid var(--gb)}
+/* free audit card for cold leads */
+.aud{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,48px);align-items:center}
+.score{display:flex;align-items:baseline;gap:8px;margin:6px 0 8px}
+.sn{font-family:var(--fd);font-size:clamp(64px,8vw,96px);line-height:1}
+.so{color:var(--mute);font-size:18px}
+.qw{margin-top:18px;padding:16px 18px;border-radius:14px;background:rgba(120,183,149,.08);border:1px solid rgba(120,183,149,.3)}
+.qw b{display:block;font-weight:500;margin:4px 0 2px}.qw p{color:var(--dim);font-size:14px}
+.ar{display:grid;grid-template-columns:150px 1fr 34px;gap:12px;align-items:center;font-size:13px;color:var(--dim);padding:7px 0}
+.ar i{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.ar i b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4f9a72,#a6e6c2)}
+.ar em{font-style:normal;text-align:right;color:var(--paper)}
+@media(max-width:900px){.aud{grid-template-columns:1fr}.ar{grid-template-columns:120px 1fr 30px}}
