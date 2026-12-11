@@ -1,0 +1,9 @@
+{
+  "name": "mks-storyworks-site",
+  "private": true,
+  "description": "Static site. Dependencies here are only for the Netlify functions in netlify/functions.",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

@@ -71,7 +71,7 @@
     var url = function (v) { return 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id); };
     var img = function (v) { return (D.base || '') + 'img/v/' + encodeURIComponent(v.id) + '.jpg'; };
 
-    $('#typ').textContent = k(med); $('#typ2').textContent = k(med);
+    $('#typ').textContent = k(med); if ($('#typ2')) $('#typ2').textContent = k(med);
     $$('[data-live=typ]').forEach(function (el) { el.textContent = k(med); });
     $('#typn').textContent = 'median of your last ' + V.length + ' long videos';
     var tp = $('#top'); tp.href = url(top); $('img', tp).src = img(top);
@@ -89,7 +89,7 @@
       var x = v.views / med, cls = x >= 1.3 ? 'up' : (x < 0.9 ? 'dn' : '');
       return '<a class="vc" href="' + url(v) + '" target="_blank" rel="noopener" data-i="' + i + '" data-v="' + v.views + '" data-x="' + x.toFixed(3) + '">' +
         '<div class="vim"><img src="' + img(v) + '" alt="" loading="lazy" decoding="async"><span class="play"></span><span class="ox ' + cls + '">' + x.toFixed(1) + 'x</span></div>' +
-        '<div class="vt"><b>' + esc(v.title) + '</b><span>' + k(v.views) + ' views <em class="pct ' + (x >= 1 ? 'pos' : 'neg') + '">' + pct(x) + '</em> · <time datetime="' + v.published + '">' + ago(v.published) + '</time></span></div></a>';
+        '<div class="vt"><b>' + esc(v.title) + '</b><span>' + k(v.views) + ' views <em class="pct ' + (x >= 1 ? 'pos' : 'neg') + '">' + pct(x) + '</em>' + (v.likes ? ' · ' + (v.likes / v.views * 100).toFixed(1) + '% likes' : '') + ' · <time datetime="' + v.published + '">' + ago(v.published) + '</time></span></div></a>';
     }).join('');
     sortGrid();
   }

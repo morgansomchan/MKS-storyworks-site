@@ -31,10 +31,30 @@ Each page posts once per browser session to the Netlify form `studio-open` (no c
 
 ## Access levels
 
-Set `access` in the creator JSON and rebuild:
+Each page has three levels. Locked areas are left out of the HTML entirely; the blurred teasers behind the locks are placeholders.
 
-- `cold`: before a call. Public numbers, the free audit score, a quick win, the top 3 videos. Plan, ideas, schedule and earnings are left out of the page and show "Unlocks after a 20-minute call".
-- `warm`: after the call. Overview, Performance, resources and Days 1 to 30 open. Days 31 to 90, earnings and the handoff files show "Unlocks when you start your founding month".
-- `full`: founding month. Everything open; the locked cards become the handoff files (`handoff_url`).
+- `cold`, before booking: live numbers, the free audit score, a quick win, the data insights, the top 3 videos. Plan, ideas, schedule and earnings show "Unlocks when you book a call".
+- `warm`, after booking: series plan, packaging, ideas, every video, the full audit, first moves and Days 1 to 30. Days 31 to 90, earnings and the handoff files show "Unlocks when you start your founding month".
+- `full`, founding month: everything open, the locked cards become the handoff files (`handoff_url`).
 
-With `preview_code` set, the build also writes `views/<level>-<preview_code>/` under the page so Morgan can see all three.
+`access` in the JSON is the starting level. The real URL is served by the `studio-page` function, which reads the current level from Netlify Blobs, so a level change needs no rebuild.
+
+- **Automatic:** every Book a call link on a studio page goes to Calendly with `utm_content=<slug>-<code>`. The `calendly-webhook` function hears the booking and moves that studio from cold to warm. It never lowers a level.
+- **By hand:** `POST /api/studio-access` with `{"slug": "alexa-melton-jbcs", "level": "full"}` and the header `Authorization: Bearer <STUDIO_ADMIN_KEY>`.
+
+With `preview_code` set, the build also writes static previews of all three levels to `views/<level>-<preview_code>/`.
+
+## One-time setup in Netlify and Calendly
+
+1. Netlify environment variables: `YOUTUBE_API_KEY`, `STUDIO_ADMIN_KEY` (any long random string), `CALENDLY_WEBHOOK_SIGNING_KEY` (any long random string).
+2. Calendly webhooks need a paid Calendly plan and a personal access token (Calendly, Integrations, API and webhooks). Create the subscription once:
+
+```
+curl -X POST https://api.calendly.com/webhook_subscriptions \
+  -H "Authorization: Bearer <CALENDLY_TOKEN>" -H "Content-Type: application/json" \
+  -d '{"url":"https://mksstoryworks.com/api/calendly-webhook","events":["invitee.created"],
+       "organization":"<your organization URI>","user":"<your user URI>","scope":"user",
+       "signing_key":"<same value as CALENDLY_WEBHOOK_SIGNING_KEY>"}'
+```
+
+Your organization and user URIs come from `GET https://api.calendly.com/users/me` with the same token.

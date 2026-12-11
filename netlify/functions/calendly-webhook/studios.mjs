@@ -13,6 +13,7 @@ export default {
    "lIrbU9ud7Ss",
    "xcB_g-UL_pc",
    "ew6IgH1pxAk"
-  ]
+  ],
+  "default": "warm"
  }
 };
