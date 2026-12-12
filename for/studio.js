@@ -398,14 +398,18 @@
       for (var i = 1; i <= +a.dataset.pages; i++) body += '<img src="' + a.dataset.base + 'p-' + i + '.jpg" alt="Page ' + i + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '">';
     } else if (kind === 'pdf') {
       body = '<iframe src="' + href + '#view=FitH" title="' + title.replace(/"/g, '') + '"></iframe>';
+    } else if (kind === 'cal') {
+      var u = href + (href.indexOf('?') < 0 ? '?' : '&') + 'embed_domain=' + encodeURIComponent(location.hostname) +
+        '&embed_type=Inline&hide_gdpr_banner=1&background_color=17181b&text_color=e9e9e6&primary_color=78b795';
+      body = '<iframe src="' + u + '" title="Book a call with Morgan"></iframe>';
     } else if (kind === 'video') {
-      body = '<video src="' + href + '" controls playsinline autoplay></video>';
+      body = '<video src="' + href + '" controls playsinline autoplay allowfullscreen></video>';
     } else {
       body = '<img src="' + href + '" alt="">';
     }
     box = document.createElement('div');
     box.className = 'fv'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
-    box.innerHTML = '<div class="fv-bar"><div class="fv-t"></div><a class="fv-dl" href="' + href + '" download="' + name + '">Download</a><button class="fv-x" aria-label="Close">Close</button></div>'
+    box.innerHTML = '<div class="fv-bar"><div class="fv-t"></div>' + (kind === 'cal' ? '' : '<a class="fv-dl" href="' + href + '" download="' + name + '">Download</a>') + '<button class="fv-x" aria-label="Close">Close</button></div>'
       + '<div class="fv-body fv-' + kind + '">' + body + '</div>';
     box.querySelector('.fv-t').textContent = title;
     box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('.fv-x')) close(); });
@@ -414,6 +418,10 @@
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-view]');
+    var c = !a && e.target.closest && e.target.closest('a[href*="calendly.com"]');
+    if (c && !e.metaKey && !e.ctrlKey) {  // booking opens inside the page too
+      e.preventDefault(); c.dataset.view = 'cal'; c.dataset.title = c.dataset.title || 'Book your 20-minute call'; open(c); return;
+    }
     if (!a || e.metaKey || e.ctrlKey) return;
     e.preventDefault(); open(a);
   });

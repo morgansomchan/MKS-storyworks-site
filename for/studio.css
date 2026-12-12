@@ -591,3 +591,5 @@ h2{font-size:clamp(26px,2.8vw,34px)}
 .mvt{flex:1;min-width:0}.mvt b{display:block;font-weight:600;font-size:14px;line-height:1.3}.mvt span{font-size:12px;color:var(--mute)}
 .due{flex:none;font-size:12px;font-weight:600;color:#ff6b6b;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.3);border-radius:999px;padding:4px 10px}
 @media(max-width:760px){.mvs{grid-template-columns:1fr}}
+.fv-video video{max-height:calc(100vh - 110px)}
+.fv-cal iframe{width:100%;max-width:1060px;flex:1;min-height:calc(100vh - 110px);border:0;border-radius:12px;background:#17181b}.fv-cal{padding-top:10px}

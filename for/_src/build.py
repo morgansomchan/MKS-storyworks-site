@@ -197,7 +197,7 @@ def render(d, view=None, base="", preview=False):
         files = "".join(card_open(x, "", "Open here" if x.get("file") else "Being made · lands here") for x in d["locked"])
         files_title, files_lbl = d.get("full_locked_title", "Your founding month files"), "Your files"
     else:
-        files = "".join(card_lock(x, "Founding month") for x in d["locked"])
+        files = "".join(card_open(x, "", "Already sent · open here") if x.get("open_now") and x.get("file") else card_lock(x, "Founding month") for x in d["locked"])
         files_title, files_lbl = d["locked_title"], "When we start"
     files_sec = (f'<div class="sec"><div class="lbl">{files_lbl}</div><h2>{E(files_title)}</h2>'
                  + (f'<p class="lead">{E(d["locked_note"])}</p>' if d.get("locked_note") else "")
@@ -205,8 +205,7 @@ def render(d, view=None, base="", preview=False):
 
     # ---------- OVERVIEW ----------
     if cold:
-        ov_cards = sent_small + card_lock({"img": se["img"], "title": "Your series plan", "text": "Episode map and Ep. 1 thumbnail"}, "Unlocks when you book") \
-            + card_lock({"img": se["img"], "title": "Your first series", "text": "Built on your best videos"}, "Unlocks when you book")
+        ov_cards = sent_small + card_lock({"img": se["img"], "title": "Your first series", "text": "Episode map, Ep. 1 thumbnail and video ideas"}, "Unlocks when you book")
         rows = [["Book a 20-minute call with Morgan", "This week", book, True]]
         overview = welcome + note + audit_card
     else:
