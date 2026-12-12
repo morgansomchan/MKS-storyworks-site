@@ -1,0 +1,828 @@
+{
+ "slug": "tooms-golf",
+ "code": "vbqe",
+ "name": "Tooms Golf",
+ "first": "Tooms",
+ "peer_name": "Tooms Golf",
+ "series_name": "Survive Sunday",
+ "handle": "@TOOMSGOLF",
+ "channel_id": "UCzTit_OditLhXPVOOametuA",
+ "updated": "Dec 12",
+ "updated_note": "New: your 2027 Playbook, your channel numbers and a quick win.",
+ "title_html": "Survive <em>Sunday.</em>",
+ "stats": {
+  "subscribers": 125000,
+  "subscribers_note": "Goal: 200K",
+  "next_date": "When you're ready",
+  "next_label": "20-minute call with Morgan",
+  "next_date_booked": "Booked"
+ },
+ "note": {
+  "title": "Why I'm reaching out",
+  "text": "Your videos reach more people per subscriber than anyone in the crew, and Survive Sunday is the best idea on the channel. I'd love to help bring it back as one season fans can follow all year."
+ },
+ "featured": {
+  "label": "Series plan · Dec 12",
+  "title": "Survive Sunday, one season.",
+  "text": "Every major, one leaderboard, your Sunday score against the winner's. Episode map and thumbnail look inside."
+ },
+ "series": {
+  "date": "Dec 12",
+  "title_html": "The series: Survive <em>Sunday.</em>",
+  "lead": "Your Sawgrass premiere had the best like rate on the channel. Bring it back as one season: every major, your Sunday score against the winner's, and a leaderboard that builds to a finale.",
+  "img": "series.jpg",
+  "badge": "Survive Sunday · 2027",
+  "thumb_html": "",
+  "thumb_label": "Series look",
+  "thumb_title": "One name, one number, one look.",
+  "thumb_text": "Your tour-venue thumbnails already work. A season badge and episode number tell new viewers there's an Ep. 1 to start from.",
+  "episodes": [
+   [
+    "Ep. 1",
+    "The Players, Sawgrass",
+    "Where it started. Same venue, a new season and a leaderboard on screen from the first hole."
+   ],
+   [
+    "Ep. 2",
+    "The Masters week",
+    "Your Sunday score against the green jacket's."
+   ],
+   [
+    "Ep. 3",
+    "PGA and US Open",
+    "Mid-season: where you sit on the leaderboard and what you need."
+   ],
+   [
+    "Ep. 4",
+    "The Open, the finale",
+    "One round decides the season, against the Claret Jug winner."
+   ]
+  ],
+  "pillars": [
+   [
+    "01",
+    "A clear goal",
+    "Beat the winner's Sunday score. Anyone gets it in one line."
+   ],
+   [
+    "02",
+    "Progression",
+    "One major at a time, with a running season total."
+   ],
+   [
+    "03",
+    "Stakes",
+    "Every round moves the leaderboard, so every shot matters."
+   ],
+   [
+    "04",
+    "Payoff",
+    "A finale at The Open that settles the season."
+   ]
+  ],
+  "how": "The series name and episode number in every title and thumbnail, one playlist pinned on your home page, and partner uploads that point back to your full episode."
+ },
+ "ideas": {
+  "date": "Dec 12",
+  "title": "Three videos worth making next",
+  "lead": "New videos, each one built on something that already works on your channel.",
+  "items": [
+   {
+    "img": "idea-1.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Survive Sunday @ Augusta",
+    "text": "Masters week, the hardest Sunday in golf, your score against the green jacket. The episode the series has been missing.",
+    "why": "Can We Survive Sunday Against 2009 Tiger Woods?: 243K"
+   },
+   {
+    "img": "idea-2.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Lads vs NZ Boys 2: the rematch",
+    "text": "The biggest video of your year, run back with the score from round one on screen and a trophy on the line.",
+    "why": "This Match Decides The Best Group On YouTube: 559K"
+   },
+   {
+    "img": "idea-3.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "The Road Back to Pro, Ep. 1",
+    "text": "The event you're aiming for, the score you need and the plan to get there. A finish line fans can follow.",
+    "why": "Lose to Lydia Ko = Return to Pro Golf: 217K"
+   }
+  ]
+ },
+ "sent": [
+  {
+   "title": "Tooms Golf 2027 Playbook",
+   "kind": "Deck",
+   "date": "Nov 29",
+   "file": "Tooms-Golf-2027-Playbook.pdf",
+   "img": "deck.jpg"
+  }
+ ],
+ "locked": [
+  {
+   "img": "lock-1.jpg",
+   "title": "Brand deck",
+   "text": "One mark, one color and one thumbnail frame per series"
+  },
+  {
+   "img": "lock-2.jpg",
+   "title": "Performance report",
+   "text": "What's working on your channel and why"
+  },
+  {
+   "img": "lock-3.jpg",
+   "title": "Series kit",
+   "text": "Season badge, leaderboard graphic and thumbnail frame"
+  },
+  {
+   "img": "lock-4.jpg",
+   "title": "Shorts kit",
+   "text": "Attempt clips and an end card that points to the full round"
+  },
+  {
+   "img": "lock-5.jpg",
+   "title": "Money plan",
+   "text": "Sponsors, memberships and merch: one home, which first"
+  },
+  {
+   "img": "lock-6.jpg",
+   "title": "90-day calendar",
+   "text": "Majors, matches and launches mapped out"
+  }
+ ],
+ "coming_up": [
+  [
+   "20-minute call with Morgan",
+   "When you're ready",
+   "",
+   true
+  ],
+  [
+   "Your 90-day plan: phase 1 opens after the call",
+   "Preview",
+   "#schedule",
+   false
+  ],
+  [
+   "Next drop: Survive Sunday season thumbnail",
+   "Coming soon",
+   "",
+   false
+  ],
+  [
+   "Survive Sunday 2027, Ep. 1",
+   "March",
+   "",
+   false
+  ]
+ ],
+ "performance": {
+  "title_html": "People are <em>watching.</em>",
+  "lead": "Your matches pull more per subscriber than almost any golf channel. The next step is turning those viewers into fans who come back for a season."
+ },
+ "videos": [
+  {
+   "id": "2wJ7jOe-BrU",
+   "title": "The best YGT match yet.",
+   "published": "2026-12-10",
+   "views": 325526,
+   "likes": 5834
+  },
+  {
+   "id": "Jg3xH4EdkiA",
+   "title": "Bad golfers don’t know this…",
+   "published": "2026-11-26",
+   "views": 158293,
+   "likes": 4296
+  },
+  {
+   "id": "QnduZv787c0",
+   "title": "We EXPOSED Youtube's MOST HATED Golfer! (DOD King)",
+   "published": "2026-11-17",
+   "views": 274683,
+   "likes": 3189
+  },
+  {
+   "id": "ZEh4hSpnM58",
+   "title": "This is the Best Money Match on the Internet.",
+   "published": "2026-10-29",
+   "views": 225190,
+   "likes": 4472
+  },
+  {
+   "id": "j8QNSbG9YaA",
+   "title": "Can I Beat YGT’s #1 Draft Pick?",
+   "published": "2026-10-01",
+   "views": 198076,
+   "likes": 4597
+  },
+  {
+   "id": "R8QIkQtzTaA",
+   "title": "This Match Decides The Best Group On YouTube (The Lads VS NZ Boys)",
+   "published": "2026-09-15",
+   "views": 558795,
+   "likes": 8722
+  },
+  {
+   "id": "DBIcnpJi1-k",
+   "title": "Can We Survive Sunday @ East Lake? (TOUR CHAMPIONSHIP)",
+   "published": "2026-08-26",
+   "views": 85229,
+   "likes": 3256
+  },
+  {
+   "id": "u4-C2PcjfJg",
+   "title": "Can We Survive Sunday @ Bellerive? (BMW CHAMPIONSHIP)",
+   "published": "2026-08-19",
+   "views": 85597,
+   "likes": 2962
+  },
+  {
+   "id": "akswZZ01DmE",
+   "title": "Can We Survive Sunday @ TPC Southwind? (FEDEX ST. JUDE CHAMPIONSHIP)",
+   "published": "2026-08-12",
+   "views": 95455,
+   "likes": 4064
+  },
+  {
+   "id": "rxl9omL_7yk",
+   "title": "Our most RIDICULOUS golf challenge yet",
+   "published": "2026-07-30",
+   "views": 161709,
+   "likes": 4695
+  },
+  {
+   "id": "AJW1fTO9as8",
+   "title": "It’s time to settle my beef with Kwon…",
+   "published": "2026-07-08",
+   "views": 139559,
+   "likes": 4142
+  },
+  {
+   "id": "v8eHYSkY7l4",
+   "title": "Can We Survive Sunday Against 2009 Tiger Woods? (BMW CHAMPIONSHIP)",
+   "published": "2026-06-30",
+   "views": 242815,
+   "likes": 4967
+  }
+ ],
+ "plan": {
+  "label": "Your 90-day plan · January to March 2027",
+  "title_html": "Three phases, <em>one season.</em>",
+  "lead": "Built around Survive Sunday, your matches and the road back to pro. Phase 1 is open now. Phases 2 and 3 unlock when we start.",
+  "lead_full": "Built around Survive Sunday, your matches and the road back to pro. All three phases are open, week by week.",
+  "up_next": "When you're ready · 20-minute call with Morgan",
+  "done": "Done so far: 2027 Playbook (Nov 29), studio opened (Dec 12)",
+  "goals": [
+   {
+    "label": "Subscribers",
+    "value": "125K",
+    "of": "of 200K",
+    "pct": 62,
+    "note": "By the end of the season"
+   },
+   {
+    "label": "Survive Sunday",
+    "value": "0",
+    "of": "of 4",
+    "pct": 0,
+    "note": "2027 episodes"
+   },
+   {
+    "label": "Email list",
+    "value": "0",
+    "of": "of 5,000",
+    "pct": 0,
+    "note": "Fans you own, by summer"
+   }
+  ],
+  "phases": [
+   {
+    "days": "Days 1 to 30",
+    "title": "Fix the front door",
+    "when": "January",
+    "open": true,
+    "weeks": [
+     [
+      "Week 1",
+      "Links and description",
+      "A channel description that says who you are and when you post, plus links to Instagram, TikTok and a sign-up.",
+      [
+       "Channel page",
+       "Links"
+      ]
+     ],
+     [
+      "Week 2",
+      "One playlist per series",
+      "Survive Sunday, the Roadtrip and your matches, each named and numbered.",
+      [
+       "Playlist",
+       "Packaging"
+      ]
+     ],
+     [
+      "Week 3",
+      "Season look",
+      "Badge, leaderboard graphic and thumbnail frame for Survive Sunday 2027.",
+      [
+       "Brand system"
+      ]
+     ],
+     [
+      "Week 4",
+      "Thumbnail test",
+      "Three thumbnails in YouTube's Test and Compare.",
+      [
+       "Testing"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 31 to 60",
+    "title": "Launch the season",
+    "when": "February",
+    "open": false,
+    "weeks": [
+     [
+      "Week 5",
+      "Season trailer",
+      "Your 2027 Survive Sunday promise in 60 seconds.",
+      [
+       "Shorts"
+      ]
+     ],
+     [
+      "Week 6",
+      "Lads vs NZ Boys 2",
+      "A big collab right before the premiere.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 7",
+      "Media kit",
+      "Your reach per subscriber, for brands.",
+      [
+       "Sponsors"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 61 to 90",
+    "title": "Grow and get paid",
+    "when": "March",
+    "open": false,
+    "weeks": [
+     [
+      "Week 9",
+      "Survive Sunday, Ep. 1",
+      "The Players, Sawgrass.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 10",
+      "Email list live",
+      "Leaderboard updates straight to fans.",
+      [
+       "Email"
+      ]
+     ],
+     [
+      "Week 12",
+      "90-day review",
+      "What worked, what's next.",
+      [
+       "Report"
+      ]
+     ]
+    ]
+   }
+  ],
+  "up_next_booked": "Booked · 20-minute call with Morgan"
+ },
+ "streams": [
+  [
+   "Live",
+   "Sponsors",
+   "Partners on your matches and kit."
+  ],
+  [
+   "Not set up",
+   "Memberships",
+   "Uncut rounds and a vote on the next venue."
+  ],
+  [
+   "Not set up",
+   "Merch",
+   "Noisy knees and no neck has a shirt in it."
+  ],
+  [
+   "Not set up",
+   "Email list",
+   "Leaderboard updates you own."
+  ]
+ ],
+ "locked_note": "Everything opens right here on this page, to view or download, in files your editor can use from day one.",
+ "memberships_give": "Easy perks you already have: full uncut Survive Sunday rounds, your yardage notes and a vote on the next venue.",
+ "funnel": {
+  "label": "Your fan funnel",
+  "title_html": "From viewer to <em>paying fan.</em>",
+  "lead": "How a viewer becomes someone who supports you every month. The first two steps already work. The rest gets built in your Money plan and switched on in phase 1.",
+  "steps": [
+   {
+    "label": "Watch",
+    "title": "Long videos and Shorts",
+    "stat": "live:typ",
+    "note": "typical views per video",
+    "state": "live"
+   },
+   {
+    "label": "Subscribe",
+    "title": "Matches and Survive Sunday, every week",
+    "stat": "live:subs",
+    "note": "subscribers",
+    "state": "live"
+   },
+   {
+    "label": "Join the list",
+    "title": "Pinned comment, link in bio, one sign-up page",
+    "stat": "0",
+    "note": "of 5,000 by summer",
+    "state": "next"
+   },
+   {
+    "label": "Welcome emails",
+    "title": "3 emails: who you are, the season, the leaderboard",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   },
+   {
+    "label": "Support",
+    "title": "Memberships, drops and sponsors",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   }
+  ]
+ },
+ "access": "cold",
+ "preview_code": "rnhm",
+ "hero_note": {
+  "cold": "Your 2027 Playbook and channel numbers, in one place.",
+  "full": "Your founding month is live. Everything is open."
+ },
+ "audit": {
+  "score": 56,
+  "date": "Dec 12",
+  "line": "Your videos travel further per subscriber than anyone in the crew. What holds the channel back is that the best ideas never become seasons, and there's nowhere for new fans to go: no links, no list, no store.",
+  "areas": [
+   [
+    "Views per subscriber",
+    100
+   ],
+   [
+    "Breakout videos",
+    100
+   ],
+   [
+    "Collabs and the crew",
+    100
+   ],
+   [
+    "Survive Sunday as a series",
+    50
+   ],
+   [
+    "Packaging and playlists",
+    50
+   ],
+   [
+    "Your goals on screen",
+    50
+   ],
+   [
+    "Shorts and TikTok",
+    50
+   ],
+   [
+    "Channel page and links",
+    0
+   ],
+   [
+    "Fans you own",
+    0
+   ]
+  ],
+  "not_checked": "Retention and click-through rate (private YouTube Analytics), memberships and sponsor deals."
+ },
+ "quick_win": {
+  "title": "One playlist for Survive Sunday",
+  "text": "\"Surviving Sunday\" and \"FedExCup Playoffs\" sit in two playlists, so a new viewer can't find Ep. 1. Merge them, number every episode and pin it on your home page.",
+  "effort": "10 min",
+  "when": "This week"
+ },
+ "insights_title": "Your matches travel. Your seasons don't.",
+ "insights": [
+  {
+   "n": "1.5",
+   "title": "Views per subscriber",
+   "text": "Best in the NZ crew. Your typical video reaches well past your 125K subscribers."
+  },
+  {
+   "n": "6",
+   "title": "Survive Sunday episodes",
+   "text": "Started at 174K to 239K, then the FedExCup run fell to about 85K. Fans loved the idea, the season just lost its thread."
+  },
+  {
+   "n": "559K",
+   "title": "Lads vs NZ Boys",
+   "text": "Your biggest video of the year. Big stakes and a rivalry people pick sides on."
+  }
+ ],
+ "formats": {
+  "title": "Matches carry the channel.",
+  "rows": [
+   [
+    "Matches and rivalries",
+    "9 videos",
+    225000,
+    "Lads vs NZ Boys 559K, Bryan Bros 386K, the best YGT match 326K."
+   ],
+   [
+    "Survive Sunday",
+    "6 videos",
+    142000,
+    "174K to 243K for the first three, about 85K for the FedExCup run."
+   ],
+   [
+    "Road back to pro",
+    "3 videos",
+    174000,
+    "Lose to Lydia Ko 217K, I'm Returning 174K, then no follow-up."
+   ]
+  ]
+ },
+ "packaging": {
+  "title": "Your series are hiding in plain sight.",
+  "now": "\"Can We Survive Sunday @ East Lake?\" Great thumbnail, but it sits in a different playlist from Ep. 1, so new viewers can't binge the season.",
+  "try": "One series name, one season badge and an episode number on every Survive Sunday video.",
+  "now_img": "v/DBIcnpJi1-k.jpg",
+  "try_img": "try.jpg"
+ },
+ "support": {
+  "title": "Turn match viewers into season fans",
+  "items": [
+   [
+    "A new front door",
+    "A description, links and a sign-up, so new fans can follow you anywhere."
+   ],
+   [
+    "One season",
+    "Survive Sunday named, numbered and pinned, with a leaderboard."
+   ],
+   [
+    "Shorts",
+    "Attempt clips that end on the full round, where YouTube shows them to new people."
+   ],
+   [
+    "One home",
+    "A sign-up and a place to buy, so the fans you win stay yours."
+   ]
+  ]
+ },
+ "holding_back": [
+  "Survive Sunday is split across two playlists, so new viewers can't find Ep. 1.",
+  "No links on the channel: no Instagram, TikTok, store or sign-up.",
+  "The road back to pro lost its thread after Lose to Lydia Ko.",
+  "Your biggest videos bring in new viewers with no next episode to land on."
+ ],
+ "targets": [
+  [
+   "Merge Survive Sunday into one numbered playlist",
+   "10 min",
+   "Tooms",
+   "This week"
+  ],
+  [
+   "Add links and a channel description",
+   "15 min",
+   "Tooms",
+   "This week"
+  ],
+  [
+   "Season look: badge, leaderboard and thumbnail frame",
+   "1 week",
+   "MKS",
+   "This month"
+  ],
+  [
+   "Map out Survive Sunday 2027 with Morgan",
+   "20-minute call",
+   "Tooms and Morgan",
+   "This month"
+  ],
+  [
+   "Email list and a first merch drop",
+   "2 to 3 weeks",
+   "MKS",
+   "Next quarter"
+  ]
+ ],
+ "checks": [
+  [
+   "YouTube",
+   [
+    [
+     "Views per subscriber",
+     "pass",
+     "About 1.3 to 1.5 views per subscriber, the best in the NZ crew."
+    ],
+    [
+     "Breakout videos",
+     "pass",
+     "Bryan Bros 750K, Lads vs NZ Boys 559K."
+    ],
+    [
+     "Survive Sunday as a series",
+     "partial",
+     "Six episodes across two playlists, the last three at about half your typical views."
+    ],
+    [
+     "Packaging and playlists",
+     "partial",
+     "Strong thumbnails, but most series episodes aren't named or numbered."
+    ]
+   ]
+  ],
+  [
+   "Story",
+   [
+    [
+     "Your goals on screen",
+     "partial",
+     "Break 63 and the return to pro are great goals with no series carrying them."
+    ],
+    [
+     "Collabs and the crew",
+     "pass",
+     "Kwon, Taco, Sam, Ruffels, the Bryan Bros and Lydia Ko."
+    ]
+   ]
+  ],
+  [
+   "Social",
+   [
+    [
+     "Shorts and TikTok",
+     "partial",
+     "The Break 63 Short beat your typical video, but TikTok sits at 9.2K followers."
+    ]
+   ]
+  ],
+  [
+   "Owned",
+   [
+    [
+     "Channel page and links",
+     "fail",
+     "The bio says \"Noisy knees and no neck\" and there are no links."
+    ],
+    [
+     "Fans you own",
+     "fail",
+     "No email list, store or membership."
+    ]
+   ]
+  ]
+ ],
+ "support_gate_line": "How match viewers become season fans",
+ "plan_gate_line": "3 phases, built around Survive Sunday 2027",
+ "welcome": {
+  "youtube_id": "",
+  "duration": "0:30",
+  "title": "Welcome to your studio, Tooms.",
+  "text": "Thirty seconds on what's here, what's new, and how this page grows with you."
+ },
+ "earnings": {},
+ "locked_title": "Unlocks when you start your founding month",
+ "full_locked_title": "Your founding month files",
+ "handoff_url": "",
+ "access_labels": {
+  "cold": "Before booking",
+  "warm": "After booking",
+  "full": "Founding month"
+ },
+ "hero_pos": "70% 40%",
+ "peer_groups": {
+  "title": "How you compare",
+  "h2": "Your crew, the top, and channels your size",
+  "lead": "A normal video of yours gets about 160K views, more per subscriber than most of golf YouTube. The gap is size, and a season fans come back for is how you close it.",
+  "me": {
+   "name": "You",
+   "channel": "UCzTit_OditLhXPVOOametuA",
+   "subs": 125000.0,
+   "typical": 179000.0,
+   "per_sub": 1.43,
+   "uploads_30d": 4
+  },
+  "date": "Dec 12",
+  "groups": [
+   {
+    "key": "crew",
+    "label": "Your crew",
+    "lead": "Golfers you've played on camera",
+    "rows": [
+     {
+      "name": "Luke Kwon",
+      "channel": "UCJcc1x6emfrQquiV8Oe_pug",
+      "subs": 450000.0,
+      "typical": 272500.0,
+      "per_sub": 0.61,
+      "uploads_30d": 8
+     },
+     {
+      "name": "Sam Heung Min",
+      "channel": "UCHnRoCUsVI3l9OcDBh8PkIg",
+      "subs": 188000.0,
+      "typical": 241500.0,
+      "per_sub": 1.28,
+      "uploads_30d": 5
+     },
+     {
+      "name": "Taco Golf",
+      "channel": "UCpMl4nfWUiYKdq8Il8ZICPQ",
+      "subs": 304000.0,
+      "typical": 274500.0,
+      "per_sub": 0.9,
+      "uploads_30d": 3
+     }
+    ]
+   },
+   {
+    "key": "top",
+    "label": "Top of golf YouTube",
+    "lead": "Where the biggest channels sit",
+    "rows": [
+     {
+      "name": "Grant Horvat",
+      "channel": "UCgUueMmSpcl-aCTt5CuCKQw",
+      "subs": 1860000.0,
+      "typical": 2750000.0,
+      "per_sub": 1.48,
+      "uploads_30d": 5
+     },
+     {
+      "name": "Bryan Bros",
+      "channel": "UCdCxaD8rWfAj12rloIYS6jQ",
+      "subs": 992000.0,
+      "typical": 1050000.0,
+      "per_sub": 1.06,
+      "uploads_30d": 6
+     },
+     {
+      "name": "Good Good",
+      "channel": "UCfi-mPMOmche6WI-jkvnGXw",
+      "subs": 2180000.0,
+      "typical": 550500.0,
+      "per_sub": 0.25,
+      "uploads_30d": 30
+     }
+    ]
+   },
+   {
+    "key": "similar",
+    "label": "Similar size",
+    "lead": "Channels with a similar following",
+    "rows": [
+     {
+      "name": "BustaGolfs",
+      "channel": "UCd-ANZflxAmcquRvRg5ERPA",
+      "subs": 132000.0,
+      "typical": 194000.0,
+      "per_sub": 1.47,
+      "uploads_30d": 4
+     },
+     {
+      "name": "JnA Golf",
+      "channel": "UCXvDkP2X3aE9yrPavNMJv0A",
+      "subs": 189000.0,
+      "typical": 191500.0,
+      "per_sub": 1.01,
+      "uploads_30d": 2
+     }
+    ]
+   }
+  ]
+ }
+}

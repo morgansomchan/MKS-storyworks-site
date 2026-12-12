@@ -218,5 +218,37 @@ export default {
   "preview": "fzxs",
   "handle": "@tacogolf",
   "peers": []
+ },
+ "tooms-golf-vbqe": {
+  "channel": "UCzTit_OditLhXPVOOametuA",
+  "videos": [
+   "2wJ7jOe-BrU",
+   "Jg3xH4EdkiA",
+   "QnduZv787c0",
+   "ZEh4hSpnM58",
+   "j8QNSbG9YaA",
+   "R8QIkQtzTaA",
+   "DBIcnpJi1-k",
+   "u4-C2PcjfJg",
+   "akswZZ01DmE",
+   "rxl9omL_7yk",
+   "AJW1fTO9as8",
+   "v8eHYSkY7l4"
+  ],
+  "default": "cold",
+  "name": "Tooms Golf",
+  "first": "Tooms",
+  "preview": "rnhm",
+  "handle": "@TOOMSGOLF",
+  "peers": [
+   "UCJcc1x6emfrQquiV8Oe_pug",
+   "UCHnRoCUsVI3l9OcDBh8PkIg",
+   "UCpMl4nfWUiYKdq8Il8ZICPQ",
+   "UCgUueMmSpcl-aCTt5CuCKQw",
+   "UCdCxaD8rWfAj12rloIYS6jQ",
+   "UCfi-mPMOmche6WI-jkvnGXw",
+   "UCd-ANZflxAmcquRvRg5ERPA",
+   "UCXvDkP2X3aE9yrPavNMJv0A"
+  ]
  }
 };

@@ -31,4 +31,4 @@ export default async (req) => {
   });
 };
 
-export const config = { path: ["/for/alexa-melton-jbcs", "/for/alexa-melton-jbcs/", "/for/evan-thompson-rkvt", "/for/evan-thompson-rkvt/", "/for/harry-na-qczb", "/for/harry-na-qczb/", "/for/luke-kwon-fyxe", "/for/luke-kwon-fyxe/", "/for/madison-pool-hvpx", "/for/madison-pool-hvpx/", "/for/ryan-ruffels-wqzd", "/for/ryan-ruffels-wqzd/", "/for/sam-heung-min-xuwx", "/for/sam-heung-min-xuwx/", "/for/taco-golf-jkkd", "/for/taco-golf-jkkd/"] };
+export const config = { path: ["/for/alexa-melton-jbcs", "/for/alexa-melton-jbcs/", "/for/evan-thompson-rkvt", "/for/evan-thompson-rkvt/", "/for/harry-na-qczb", "/for/harry-na-qczb/", "/for/luke-kwon-fyxe", "/for/luke-kwon-fyxe/", "/for/madison-pool-hvpx", "/for/madison-pool-hvpx/", "/for/ryan-ruffels-wqzd", "/for/ryan-ruffels-wqzd/", "/for/sam-heung-min-xuwx", "/for/sam-heung-min-xuwx/", "/for/taco-golf-jkkd", "/for/taco-golf-jkkd/", "/for/tooms-golf-vbqe", "/for/tooms-golf-vbqe/"] };
