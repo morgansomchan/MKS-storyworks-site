@@ -10,6 +10,7 @@
 //   POST /api/studio-access {action: "baseline", slug}   re-freezes Day 0 at the trial's start date
 //   POST /api/studio-access {action: "calendly-status"}   lists Calendly webhook subscriptions
 //   POST /api/studio-access {action: "calendly-connect"}  creates the booking webhook (needs CALENDLY_TOKEN)
+//   POST /api/studio-access {action: "reset-stats", slug}  clears that studio's opens, tabs and visit log
 import { getStore } from '@netlify/blobs';
 import studios from './studios.mjs';
 import { sendUnlockEmail } from './mail.mjs';
@@ -140,6 +141,11 @@ export default async (req) => {
     if (!trial) return json(400, { error: 'start a free trial first' });
     await freezeBaseline(b.slug, trial, true);
     return json(200, { slug: b.slug, baseline: await getStore('studio-baseline').get(b.slug, { type: 'json' }) });
+  }
+  if (b.action === 'reset-stats') {
+    if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
+    await getStore('studio-stats').delete(b.slug);
+    return json(200, { slug: b.slug, reset: true });
   }
   if (b.action) return calendlyAction(b.action);
   const { slug, level } = b;

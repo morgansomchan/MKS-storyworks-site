@@ -17,6 +17,7 @@ h1{font:400 30px/1.1 Newsreader,Georgia,serif;margin:0}h2{font:400 22px/1.2 News
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 14px}
 input[type=password],input[type=email]{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font:inherit;width:100%}
 button{font:inherit;font-weight:600;border:1px solid var(--line);background:#222328;color:var(--txt);border-radius:999px;padding:8px 15px;cursor:pointer}
+a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:#222328;color:var(--txt);border-radius:999px;padding:8px 15px;font-size:14px}a.btn:hover{border-color:var(--acc)}a.btn.sm{padding:6px 12px;font-size:13px}
 button.on,button.p{background:var(--acc);border-color:var(--acc);color:var(--ink)}button:disabled{opacity:.5;cursor:default}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .msg{font-size:13px;color:var(--mut);min-height:1.2em;margin-top:8px}.msg.bad{color:var(--red)}.msg.good{color:var(--acc)}
@@ -280,9 +281,9 @@ function select(slug) {
     <button class="back" onclick="location.hash=''">&larr; All creators</button>
     <div class="hd"><img class="av" src="${av(s)}" alt=""><div style="flex:1">
       <h1>${esc(s.name)}</h1>
-      <div class="row" style="gap:12px;margin-top:4px"><a class="lk" href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.link.replace('https://', ''))}</a>
-      ${s.handle ? `<a class="lk" href="https://www.youtube.com/${esc(s.handle)}" target="_blank" rel="noopener">${esc(s.handle)}</a>` : ''}</div></div>
-      <button class="cp">Copy link</button></div>
+      <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><a class="btn" href="${esc(s.link)}?preview" target="_blank" rel="noopener">Open their page</a>
+      ${s.handle ? `<a class="btn" href="https://www.youtube.com/${esc(s.handle)}" target="_blank" rel="noopener">YouTube ${esc(s.handle)}</a>` : ''}</div></div>
+      <button class="cp">Copy link</button> <button class="cp rs">Reset visits</button></div>
 
     <div class="kpis">
       <div class="kpi"><div class="k">Page opens</div><div class="n">${st.opens || 0}</div><div class="s">${last7} in the last 7 days</div></div>
@@ -295,7 +296,7 @@ function select(slug) {
     <div class="box">
       <div class="row" style="justify-content:space-between"><div class="k" style="margin:0">Pipeline stage</div><div class="pipel">${esc(NEXT[s.level] || '')}</div></div>
       <div class="steps">${LV.map(([v, t], i) => `<div class="step ${i < n ? 'done' : i === n ? 'now' : ''}"><b>${i + 1}. ${t}</b>${i === n ? 'Current stage' : i < n ? 'Done' : 'Not yet'}
-        <div class="row" style="gap:6px">${i === n ? '' : `<button data-lv="${v}">${i < n ? 'Move back here' : 'Move to this stage'}</button>`}${s.previews ? `<a class="lk" href="${esc(s.previews[v])}?preview" target="_blank" rel="noopener" style="margin-top:8px">Preview</a>` : ''}</div></div>`).join('')}</div>
+        <div class="row" style="gap:6px">${i === n ? '' : `<button data-lv="${v}">${i < n ? 'Move back here' : 'Move to this stage'}</button>`}${s.previews ? `<a class="btn sm" href="${esc(s.previews[v])}?preview" target="_blank" rel="noopener" style="margin-top:8px">Preview</a>` : ''}</div></div>`).join('')}</div>
       <div class="two" style="margin-top:16px">
         <div><div class="k">Their email</div><input type="email" class="em" value="${esc(c.email)}" placeholder="Filled in automatically when they book">${c.name ? `<div class="msg">Booked as ${esc(c.name)}</div>` : ''}</div>
         <div><div class="k">Unlock email</div><label class="row" style="color:var(--mut);font-size:14px;gap:8px"><input type="checkbox" class="nt" checked> Email them when I open more</label></div>
@@ -335,7 +336,7 @@ function select(slug) {
       <div class="vseg">${LV.map(([v, t]) => `<button data-view="${v}" class="${v === s.level ? 'on' : ''}">${t}${v === s.level ? ' (now)' : ''}</button>`).join('')}
       <button data-view="phone">Phone size</button></div></div>
       <div class="viewer" id="viewer"><iframe id="vframe" src="${esc(s.previews[s.level])}?preview" title="${esc(s.name)}'s studio page" loading="lazy"></iframe></div>
-      <div class="msg">Exactly what they see at each stage. Your visits here are never counted. <a href="${esc(s.previews[s.level])}?preview" id="vopen" target="_blank" rel="noopener">Open full screen</a></div></div>` : ''}
+      <div class="msg">Exactly what they see at each stage. Your visits here are never counted.</div><a class="btn sm" href="${esc(s.previews[s.level])}?preview" id="vopen" target="_blank" rel="noopener" style="margin-top:8px">Open full screen</a></div>` : ''}
 
     <div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Every visit</h2><span class="msg" style="margin:0">Newest first. Time counts only while the page is on screen.</span></div>
       ${vis.length ? `<table class="vis" style="margin-top:10px"><tr><th>When</th><th>Time</th><th>Device</th><th>Tabs opened</th><th>Clicked</th></tr>${visRows}</table>
@@ -407,6 +408,12 @@ $('#main').addEventListener('click', async (e) => {
     s.trial = r.body.trial; select(slug); return;
   }
   if (e.target.classList.contains('allv')) { document.querySelectorAll('.vis .more').forEach((r) => r.classList.remove('hid')); e.target.remove(); return; }
+  if (e.target.classList.contains('rs')) {
+    if (!confirm(`Clear every open, tab and visit recorded for ${s.name}? This can't be undone.`)) return;
+    const r = await api({ method: 'POST', body: JSON.stringify({ action: 'reset-stats', slug }) });
+    if (r.ok) { s.stats = null; select(slug); } else { e.target.textContent = 'Reset failed'; }
+    return;
+  }
   if (e.target.classList.contains('cp')) { await navigator.clipboard.writeText(s.link); e.target.textContent = 'Copied'; setTimeout(() => (e.target.textContent = 'Copy link'), 1600); return; }
   const lv = e.target.dataset.lv; if (!lv) return;
   const notify = $('.nt').checked && lv !== 'cold', email = $('.em').value;
