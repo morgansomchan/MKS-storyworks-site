@@ -273,3 +273,37 @@
     } else if (LIVE) { tabPing(); }
   } catch (e) {}
 })();
+
+/* ---------- files open inside the page: PDFs as pages, videos in a player, always with Download ---------- */
+(function () {
+  var box = null;
+  function close() { if (!box) return; box.remove(); box = null; document.documentElement.style.overflow = ''; }
+  function open(a) {
+    var kind = a.dataset.view, href = a.getAttribute('href'), title = a.dataset.title || '';
+    var name = href.split('/').pop();
+    var body = '';
+    if (kind === 'pdf' && +a.dataset.pages) {
+      for (var i = 1; i <= +a.dataset.pages; i++) body += '<img src="' + a.dataset.base + 'p-' + i + '.jpg" alt="Page ' + i + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '">';
+    } else if (kind === 'pdf') {
+      body = '<iframe src="' + href + '#view=FitH" title="' + title.replace(/"/g, '') + '"></iframe>';
+    } else if (kind === 'video') {
+      body = '<video src="' + href + '" controls playsinline autoplay></video>';
+    } else {
+      body = '<img src="' + href + '" alt="">';
+    }
+    box = document.createElement('div');
+    box.className = 'fv'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    box.innerHTML = '<div class="fv-bar"><div class="fv-t"></div><a class="fv-dl" href="' + href + '" download="' + name + '">Download</a><button class="fv-x" aria-label="Close">Close</button></div>'
+      + '<div class="fv-body fv-' + kind + '">' + body + '</div>';
+    box.querySelector('.fv-t').textContent = title;
+    box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('.fv-x')) close(); });
+    document.body.appendChild(box); document.documentElement.style.overflow = 'hidden';
+    box.querySelector('.fv-x').focus();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-view]');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); open(a);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();

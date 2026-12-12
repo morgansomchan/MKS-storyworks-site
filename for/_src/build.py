@@ -16,7 +16,7 @@ Access levels: cold (before booking), warm (after booking), full (founding month
 Locked areas are left out of the HTML entirely. Teasers behind locks are placeholders.
 Standard library only.
 """
-import html, json, pathlib, re, sys
+import html, json, os, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DATA = ROOT / "for" / "_src" / "data"
@@ -41,8 +41,36 @@ def card_lock(x, msg):
             f'<div class="t">{E(x["title"])}<span>{E(x["text"])}</span></div></div>')
 
 
+def pdf_pages(slug_dir, name):
+    """Render a PDF in files/ to page images once, so it reads inside the page on any device."""
+    import glob, subprocess
+    src = os.path.join(slug_dir, "files", name)
+    out = os.path.join(slug_dir, "files", "pages", os.path.splitext(name)[0])
+    if not os.path.exists(src): return 0
+    if not glob.glob(out + "/p-*.jpg"):
+        os.makedirs(out, exist_ok=True)
+        subprocess.run(["pdftoppm", "-r", "110", "-jpeg", "-jpegopt", "quality=78", src, out + "/p"], check=True)
+        for f in glob.glob(out + "/p-*.jpg"):   # p-01.jpg / p-1.jpg -> p-1.jpg
+            n = int(os.path.basename(f)[2:-4]); os.rename(f, f"{out}/p-{n}.jpg")
+    return len(glob.glob(out + "/p-*.jpg"))
+
+
+VIEW_DIR = None   # set per creator in build(): for/<slug>-<code>
+
+
+def view_attrs(name, title):
+    """Attributes that open a file in the in-page viewer instead of a new tab."""
+    kind = "video" if name.endswith(".mp4") else "pdf" if name.endswith(".pdf") else "image"
+    pages = pdf_pages(VIEW_DIR, name) if kind == "pdf" and VIEW_DIR else 0
+    return (f'href="files/{E(name)}" data-view="{kind}" data-title="{E(title)}"'
+            + (f' data-pages="{pages}" data-base="files/pages/{E(os.path.splitext(name)[0])}/"' if pages else ""))
+
+
 def card_open(x, url, note):
-    tag, end = (f'a href="{E(url)}" target="_blank" rel="noopener"', "a") if url else ("div", "div")
+    if x.get("file"):
+        tag, end = (f'a {view_attrs(x["file"], x["title"])}', "a")
+    else:
+        tag, end, note = "div", "div", note if not url else note
     return (f'<{tag} class="c"><div class="im"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async"></div>'
             f'<div class="t">{E(x["title"])}<span>{E(x["text"])}</span><span class="new">{E(note)}</span></div></{end}>')
 
@@ -109,6 +137,8 @@ def k(n):
 
 
 def render(d, view=None, base="", preview=False):
+    global VIEW_DIR
+    VIEW_DIR = str(ROOT / "for" / f"{d['slug']}-{d['code']}")
     view = view or d.get("access", "warm")
     assert view in VIEWS, view
     cold, warm, full = view == "cold", view == "warm", view == "full"
@@ -142,13 +172,13 @@ def render(d, view=None, base="", preview=False):
         f'<a class="c" href="#resources"><div class="im"><img src="img/{x["img"]}" alt=""></div><div class="t">{E(x["title"])}<span>{E(x["kind"])} · Sent {E(x["date"])}</span></div></a>'
         for x in d["sent"])
     sent = "".join(
-        f'<a class="c" href="files/{E(x["file"])}" target="_blank" rel="noopener"><div class="im"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async"></div>'
-        f'<div class="t">{E(x["title"])}<span>{E(x["kind"])} · {E(x["date"])} · {"Watch" if x["file"].endswith(".mp4") else "Download PDF"}</span></div></a>'
+        f'<a class="c" {view_attrs(x["file"], x["title"])}><div class="im"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async"></div>'
+        f'<div class="t">{E(x["title"])}<span>{E(x["kind"])} · {E(x["date"])} · {"Watch" if x["file"].endswith(".mp4") else "View or download"}</span></div></a>'
         for x in d["sent"])
     idea_card = (f'<a class="c" href="#resources"><div class="im"><img src="img/{ide["items"][0]["img"]}" alt=""></div>'
                  f'<div class="t">{len(ide["items"])} video ideas<span class="new">New · {E(ide["date"])}</span></div></a>')
     if full:
-        files = "".join(card_open(x, d.get("handoff_url", ""), "Ready in your handoff folder") for x in d["locked"])
+        files = "".join(card_open(x, "", "Open here" if x.get("file") else "Being made · lands here") for x in d["locked"])
         files_title, files_lbl = d.get("full_locked_title", "Your founding month files"), "Your files"
     else:
         files = "".join(card_lock(x, "Founding month") for x in d["locked"])
@@ -164,7 +194,7 @@ def render(d, view=None, base="", preview=False):
         rows = [["Book a 20-minute call with Morgan", "This week", book, True]]
         overview = welcome + note + audit_card
     else:
-        ov_cards = idea_card + sent_small + (card_lock(d["locked"][0], "Founding month") if warm else card_open(d["locked"][0], d.get("handoff_url", ""), "Ready"))
+        ov_cards = idea_card + sent_small + (card_lock(d["locked"][0], "Founding month") if warm else card_open(d["locked"][0], "", "Open here" if d["locked"][0].get("file") else "Being made"))
         rows = d["coming_up"]
         overview = welcome + (f'<div class="sec"><div class="row"><div class="lbl acc">New this week</div></div><a class="feat" href="#resources">'
                               f'<div class="im"><img src="img/{se["img"]}" alt="">{tm(se["badge"], se["thumb_html"])}</div>'
