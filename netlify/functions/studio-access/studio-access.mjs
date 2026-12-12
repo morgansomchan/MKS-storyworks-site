@@ -4,6 +4,8 @@
 //   GET  /api/studio-access                      every studio: level, contact email, link
 //   POST /api/studio-access {slug, level, email?, notify?}
 //        sets cold / warm / full; with notify true it sends the unlock email for warm or full
+//   POST /api/studio-access {action: "trial", slug, start?, days?, clear?}  sets or clears the free trial dates
+//        (a trial also starts by itself the first time a page moves to full, the founding month)
 //   POST /api/studio-access {action: "calendly-status"}   lists Calendly webhook subscriptions
 //   POST /api/studio-access {action: "calendly-connect"}  creates the booking webhook (needs CALENDLY_TOKEN)
 import { getStore } from '@netlify/blobs';
@@ -11,6 +13,7 @@ import studios from './studios.mjs';
 import { sendUnlockEmail } from './mail.mjs';
 
 const LEVELS = ['cold', 'warm', 'full'];
+const TRIAL_DAYS = 30;
 const HOOK = 'https://mksstoryworks.com/api/calendly-webhook';
 const json = (status, body) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -67,6 +70,7 @@ export default async (req) => {
         name: s.name,
         level: (await levels.get(slug)) || s.default,
         contact: (await contacts.get(slug, { type: 'json' })) || null,
+        trial: (await getStore('studio-trial').get(slug, { type: 'json' })) || null,
         stats: (await getStore('studio-stats').get(slug, { type: 'json' })) || null,
         channel: (await getStore('studio-channel').get(slug, { type: 'json' })) || null,
         link: `https://mksstoryworks.com/for/${slug}/`,
@@ -79,6 +83,18 @@ export default async (req) => {
   if (req.method !== 'POST') return json(405, { error: 'method not allowed' });
 
   const b = await req.json().catch(() => ({}));
+  if (b.action === 'trial') {
+    if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
+    const trials = getStore('studio-trial');
+    if (b.clear) { await trials.delete(b.slug); return json(200, { slug: b.slug, trial: null }); }
+    const old = (await trials.get(b.slug, { type: 'json' })) || {};
+    const start = b.start ? new Date(b.start) : old.start ? new Date(old.start) : new Date();
+    const days = Number(b.days || old.days || TRIAL_DAYS);
+    if (isNaN(start) || !(days >= 1 && days <= 365)) return json(400, { error: 'check the start date and the number of days' });
+    const trial = { start: start.toISOString(), days };
+    await trials.setJSON(b.slug, trial);
+    return json(200, { slug: b.slug, trial });
+  }
   if (b.action) return calendlyAction(b.action);
   const { slug, level } = b;
   if (!studios[slug]) return json(404, { error: 'unknown studio' });
@@ -90,8 +106,13 @@ export default async (req) => {
     await contacts.setJSON(slug, contact);
   }
   await levels.set(slug, level);
+  let trial = (await getStore('studio-trial').get(slug, { type: 'json' })) || null;
+  if (level === 'full' && !trial) {
+    trial = { start: new Date().toISOString(), days: TRIAL_DAYS };
+    await getStore('studio-trial').setJSON(slug, trial);
+  }
   const mail = b.notify ? await sendUnlockEmail(contact.email, slug, studios[slug], level) : { sent: false, reason: 'not asked' };
-  return json(200, { slug, level, mail });
+  return json(200, { slug, level, mail, trial });
 };
 
 export const config = { path: '/api/studio-access' };

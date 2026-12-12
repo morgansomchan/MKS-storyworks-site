@@ -73,6 +73,12 @@ button.on,button.p{background:var(--acc);border-color:var(--acc);color:var(--ink
 .vis th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:500;border-top:0}
 .vis .t{white-space:nowrap}.vis .m{color:var(--mut)}.chip{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:0 4px 4px 0}
 .chip.b{border-color:rgba(120,183,149,.5);color:var(--acc)}
+.trial{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;border:1px solid rgba(120,183,149,.5);color:var(--acc)}
+.trial.soon{border-color:rgba(201,178,124,.55);color:var(--gold)}.trial.over{border-color:rgba(239,95,95,.55);color:var(--red)}
+.tbig{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap}.tbig .n{font:400 44px/1 Newsreader,Georgia,serif}
+.tbar{height:8px;border-radius:4px;background:#26272c;overflow:hidden;margin:14px 0 6px}.tbar b{display:block;height:100%;background:var(--acc)}
+.tbar.soon b{background:var(--gold)}.tbar.over b{background:var(--red)}
+input[type=date],input[type=number]{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;color-scheme:dark}
 @media (max-width:820px){.vis th:nth-child(3),.vis td:nth-child(3){display:none}.steps{flex-direction:column}.kpis{grid-template-columns:repeat(2,1fr)}.two,.vids{grid-template-columns:1fr}}
 </style>
 </head>
@@ -120,6 +126,16 @@ const day = (iso) => iso ? new Date(iso).toLocaleDateString('en-US', { month: 's
 const av = (s) => `/for/${encodeURIComponent(s.slug)}/img/avatar.jpg`;
 const hero = (s) => `/for/${encodeURIComponent(s.slug)}/img/hero.jpg`;
 const cur = () => decodeURIComponent(location.hash.slice(1));
+// free trial: starts when the founding month opens (or by hand), counts down to the deadline
+function trialInfo(t) {
+  if (!t || !t.start) return null;
+  const start = new Date(t.start), end = new Date(start.getTime() + t.days * 864e5);
+  const left = Math.ceil((end - Date.now()) / 864e5), used = Math.min(t.days, Math.max(0, t.days - left));
+  const cls = left <= 0 ? 'over' : left <= 7 ? 'soon' : '';
+  const label = left <= 0 ? `Trial ended ${day(end.toISOString())}` : `${left} day${left === 1 ? '' : 's'} left`;
+  return { start, end, left, used, cls, label, pct: Math.round(used / t.days * 100) };
+}
+const ymd = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 
 async function load() {
   const r = await api();
@@ -148,6 +164,7 @@ function renderList() {
       <div class="bd"><div class="nm">${esc(s.name)}</div><div class="hdl">${esc(s.handle || '')}</div>
         <div class="pipe">${LV.map((_, i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>
         <div class="pipel">Stage ${n + 1} of 3 · <b>${esc(LVN[s.level] || s.level)}</b></div>
+        ${(() => { const t = trialInfo(s.trial); return t ? `<div style="margin-top:10px"><span class="trial ${t.cls}">Free trial · ${esc(t.label)}</span>${t.left > 0 ? ` <span class="pipel">ends ${esc(day(t.end.toISOString()))}</span>` : ''}</div>` : ''; })()}
         <div class="meta"><span>${st.last ? 'Opened <b>' + esc(ago(st.last)) + '</b>' : 'Not opened yet'}</span><span><b>${st.opens || 0}</b> opens</span></div>
       </div></a>`; }).join('') || '<p class="empty">No studios yet.</p>';
 }
@@ -190,6 +207,20 @@ function select(slug) {
       </div>
       <div class="msg" id="lvmsg"></div>
     </div>
+
+    ${(() => { const t = trialInfo(s.trial); return `<div class="box" id="trialbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Free trial</h2>${t ? `<span class="trial ${t.cls}">${esc(t.label)}</span>` : ''}</div>
+      ${t ? `<div class="tbig" style="margin-top:14px">
+          <div><div class="k">Days left</div><div class="n ${t.cls === 'over' ? 'dn' : ''}">${Math.max(0, t.left)}</div></div>
+          <div><div class="k">Deadline</div><div style="font:400 24px Newsreader,serif">${esc(t.end.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }))}</div></div>
+          <div><div class="k">Started</div><div style="font:400 24px Newsreader,serif">${esc(day(t.start.toISOString()))}</div></div></div>
+        <div class="tbar ${t.cls}"><b style="width:${t.pct}%"></b></div>
+        <div class="msg" style="margin:0">Day ${Math.min(s.trial.days, t.used + 1)} of ${s.trial.days}. ${t.left <= 0 ? 'Time for the review call and the paid plan decision.' : t.left <= 7 ? 'Book the day-30 review call this week.' : ''}</div>
+        <div class="row" style="margin-top:14px;gap:8px"><span class="k" style="margin:0">Start</span><input type="date" class="tstart" value="${ymd(t.start)}">
+          <span class="k" style="margin:0 0 0 6px">Length</span><input type="number" class="tdays" min="1" max="365" value="${s.trial.days}" style="width:80px"><span class="pipel">days</span>
+          <button class="tsave">Save dates</button><button class="tclear">Remove trial</button></div>`
+      : `<p class="empty" style="margin:10px 0 0">Starts by itself when you move them to Founding month: 30 days, with a countdown here and on their card.</p>
+        <div class="row" style="margin-top:12px"><button class="p tstartnow">Start 30-day trial now</button></div>`}
+      <div class="msg" id="tmsg"></div></div>`; })()}
 
     <div class="two">
       <div class="box"><h2>What they look at</h2>
@@ -257,6 +288,15 @@ $('#main').addEventListener('click', async (e) => {
     document.querySelectorAll('[data-view]:not([data-view=phone])').forEach((b) => b.classList.toggle('on', b === vb));
     f.src = s.previews[w] + '?preview'; $('#vopen').href = f.src; return;
   }
+  if (e.target.closest('.tstartnow, .tsave, .tclear')) {
+    const b = e.target, body = { action: 'trial', slug };
+    if (b.classList.contains('tclear')) { if (!confirm(`Remove ${s.name}'s free trial dates?`)) return; body.clear = true; }
+    if (b.classList.contains('tstartnow')) body.start = new Date().toISOString();
+    if (b.classList.contains('tsave')) { body.start = new Date($('.tstart').value + 'T12:00:00').toISOString(); body.days = Number($('.tdays').value); }
+    const r = await api({ method: 'POST', body: JSON.stringify(body) });
+    if (!r.ok) { $('#tmsg').textContent = r.body.error || 'Something went wrong.'; $('#tmsg').className = 'msg bad'; return; }
+    s.trial = r.body.trial; select(slug); return;
+  }
   if (e.target.classList.contains('allv')) { document.querySelectorAll('.vis .more').forEach((r) => r.classList.remove('hid')); e.target.remove(); return; }
   if (e.target.classList.contains('cp')) { await navigator.clipboard.writeText(s.link); e.target.textContent = 'Copied'; setTimeout(() => (e.target.textContent = 'Copy link'), 1600); return; }
   const lv = e.target.dataset.lv; if (!lv) return;
@@ -266,7 +306,7 @@ $('#main').addEventListener('click', async (e) => {
   const r = await api({ method: 'POST', body: JSON.stringify({ slug, level: lv, email, notify }) });
   document.querySelectorAll('[data-lv]').forEach((b) => { b.disabled = false; });
   if (!r.ok) { msg.textContent = r.body.error || 'Something went wrong.'; msg.className = 'msg bad'; return; }
-  s.level = lv; s.contact = { ...(s.contact || {}), email }; select(slug);
+  s.level = lv; s.contact = { ...(s.contact || {}), email }; if (r.body.trial) s.trial = r.body.trial; select(slug);
   const m = r.body.mail || {}, msg2 = $('#lvmsg');
   msg2.textContent = `Now showing "${LVN[lv]}".` + (notify ? (m.sent ? ' Email sent.' : ' No email sent: ' + m.reason + '.') : '');
   msg2.className = 'msg ' + (!notify || m.sent ? 'good' : 'bad');
