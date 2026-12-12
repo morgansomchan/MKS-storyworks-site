@@ -26,6 +26,21 @@ VIEWS = ("cold", "warm", "full")
 CALENDLY = "https://calendly.com/morgan-mksstoryworks/20min"
 
 
+def share_image(d, folder):
+    """img/share.jpg (1200x630) for link previews, cut from the hero at the same focus point."""
+    try:
+        from PIL import Image
+        src = os.path.join(folder, "img", "hero.jpg")
+        if not os.path.exists(src): return
+        im = Image.open(src).convert("RGB"); W, H = 1200, 630
+        r = max(W / im.width, H / im.height); im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+        px, py = [float(x.strip("%")) / 100 for x in (d.get("hero_pos") or "50% 50%").split()[:2]]
+        x, y = round((im.width - W) * px), round((im.height - H) * py)
+        im.crop((x, y, x + W, y + H)).save(os.path.join(folder, "img", "share.jpg"), quality=84)
+    except Exception as e:
+        print("share image skipped:", e)
+
+
 def book_url(slug_code):
     # utm_content tells the Calendly webhook which studio to unlock
     return f"{CALENDLY}?utm_source=studio&utm_content={slug_code}"
@@ -452,6 +467,15 @@ def render(d, view=None, base="", preview=False):
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>{E(d["name"])} · Studio · MKS Storyworks</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MKS Storyworks">
+<meta property="og:title" content="{E(d["name"])} · Studio">
+<meta property="og:description" content="Your free audit, your channel numbers and your first series, in one place.">
+<meta property="og:image" content="https://mksstoryworks.com/for/{sc}/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mksstoryworks.com/for/{sc}/img/share.jpg">
 <link rel="icon" href="/favicon.ico">
 <link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
@@ -536,6 +560,7 @@ def main(args):
         sc = f'{d["slug"]}-{d["code"]}'
         out = ROOT / "for" / sc / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
+        share_image(d, out.parent)
         out.write_text(pages[sc][d.get("access", "warm")])
         print("wrote", out.relative_to(ROOT), f'({d.get("access", "warm")})')
         if d.get("preview_code"):
