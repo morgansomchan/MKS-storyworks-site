@@ -170,10 +170,10 @@ def render(d, view=None, base="", preview=False):
 
     audit_card = ""
     if au:
-        bars = "".join(f'<div class="ar"><span>{E(a)}</span><i><b style="width:{int(v)}%"></b></i><em>{int(v)} · {grade(int(v))}</em></div>' for a, v in au["areas"])
+        bars = "".join(f'<div class="ar"><span>{E(a)}</span><i><b style="width:{int(v)}%"></b></i><em>{int(v)} · <span class="g{grade(int(v))}">{grade(int(v))}</span></em></div>' for a, v in au["areas"])
         qwh = (f'<div class="qw"><div class="lbl acc">Quick win · {E(qw["effort"])} · {E(qw["when"])}</div><b>{E(qw["title"])}</b><p>{E(qw["text"])}</p></div>') if qw else ""
         audit_card = (f'<div class="sec aud"><div class="audl"><div class="lbl">Your free audit · {E(au["date"])}</div>'
-                      f'<div class="score"><span class="sn">{int(au["score"])}</span><span class="so">/ 100</span><span class="sg" title="Grade">{grade(int(au["score"]))}</span></div>'
+                      f'<div class="score"><span class="sn">{int(au["score"])}</span><span class="so">/ 100</span><span class="sg g{grade(int(au["score"]))}" title="Grade">{grade(int(au["score"]))}</span></div>'
                       f'<p class="lead">{E(au["line"])}</p>{qwh}</div><div class="audr">{bars}</div></div>')
 
     sent_small = "".join(
@@ -280,11 +280,11 @@ def render(d, view=None, base="", preview=False):
         perf += G("Every video", [f'All {len(d["videos"])} long videos with outlier scores', "Why your best videos worked", "Your full brand audit, check by check"], tz_cards(vimg[3:9]))
     if au and not cold:
         hb = "".join(f"<li>{E(x)}</li>" for x in d.get("holding_back", []))
-        bars = "".join(f'<div class="ar"><span>{E(a)}</span><i><b style="width:{int(v)}%"></b></i><em>{int(v)} · {grade(int(v))}</em></div>' for a, v in au["areas"])
+        bars = "".join(f'<div class="ar"><span>{E(a)}</span><i><b style="width:{int(v)}%"></b></i><em>{int(v)} · <span class="g{grade(int(v))}">{grade(int(v))}</span></em></div>' for a, v in au["areas"])
         mark = {"pass": "Pass", "fail": "Fix", "partial": "Partial", "unknown": "Not checked"}
         chk = "".join(f'<div class="ckg"><div class="lbl">{E(a)}</div>' + "".join(
             f'<div class="ck"><span class="mk {E(m)}">{mark.get(m, m)}</span><b>{E(i)}</b><p>{E(ev)}</p></div>' for i, m, ev in cs) + "</div>" for a, cs in d.get("checks", []))
-        perf += (f'<div class="sec"><div class="lbl">Your brand audit · {E(au["date"])}</div><div class="aud2"><div><div class="score"><span class="sn">{int(au["score"])}</span><span class="so">/ 100</span><span class="sg" title="Grade">{grade(int(au["score"]))}</span></div>{bars}</div>'
+        perf += (f'<div class="sec"><div class="lbl">Your brand audit · {E(au["date"])}</div><div class="aud2"><div><div class="score"><span class="sn">{int(au["score"])}</span><span class="so">/ 100</span><span class="sg g{grade(int(au["score"]))}" title="Grade">{grade(int(au["score"]))}</span></div>{bars}</div>'
                  f'<div><div class="lbl">What\'s holding it back</div><ol class="hb">{hb}</ol></div></div>'
                  + (f'<details class="cks"><summary>See every check ({sum(len(c) for _, c in d.get("checks", []))})</summary>{chk}'
                     + (f'<p class="src">Not checked yet: {E(au.get("not_checked", ""))}</p>' if au.get("not_checked") else "") + '</details>' if d.get("checks") else "")

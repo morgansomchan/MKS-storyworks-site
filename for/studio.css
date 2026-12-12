@@ -528,3 +528,9 @@ body[data-tab=schedule] .mini .chips[data-t=schedule],body[data-tab=earnings] .m
 .ytbtn.off:before{content:"";display:inline-block;width:9px;height:7px;margin-right:8px;border-radius:2px;background:currentColor;vertical-align:0;box-shadow:0 -5px 0 -2px transparent}
 .sg{align-self:center;margin-left:6px;display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 10px;border-radius:12px;border:1px solid rgba(120,183,149,.5);background:rgba(120,183,149,.12);color:var(--acc);font-family:var(--fd);font-size:28px;line-height:1}
 @media(max-width:600px){.nav .mark{font-size:.68rem;letter-spacing:.1em;min-width:0;flex:1 1 auto}.nav .cta{letter-spacing:.08em;padding:.7em .8em}}
+/* Grade colors, same as the audit PDF's Pass / Partial / Fix colors (lifted for the dark page): A-B green, C-D orange, F red */
+.gA,.gB{color:#5fc27a}.gC,.gD{color:#e0a030}.gF{color:#ef6a5f}
+.sg.gA,.sg.gB{border-color:rgba(95,194,122,.55);background:rgba(95,194,122,.12)}
+.sg.gC,.sg.gD{border-color:rgba(224,160,48,.55);background:rgba(224,160,48,.12)}
+.sg.gF{border-color:rgba(239,106,95,.55);background:rgba(239,106,95,.12)}
+.ar em .gA,.ar em .gB,.ar em .gC,.ar em .gD,.ar em .gF{font-weight:600}
