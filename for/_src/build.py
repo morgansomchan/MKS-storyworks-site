@@ -58,6 +58,13 @@ def pdf_pages(slug_dir, name):
 VIEW_DIR = None   # set per creator in build(): for/<slug>-<code>
 
 
+def k_(n):
+    if not n:
+        return "-"
+    n = float(n)
+    return f"{n / 1e6:.2f}M" if n >= 1e6 else f"{round(n / 1e3)}K" if n >= 1e4 else f"{int(n):,}"
+
+
 def grade(score):
     """Letter grade, same scale as the audit PDFs: A 90+, B 80+, C 70+, D 60+, else F."""
     for g, cut in (("A", 90), ("B", 80), ("C", 70), ("D", 60)):
@@ -204,8 +211,14 @@ def render(d, view=None, base="", preview=False):
     else:
         ov_cards = idea_card + sent_small + (card_lock(d["locked"][0], "Founding month") if warm else card_open(d["locked"][0], "", "Open here" if d["locked"][0].get("file") else "Being made"))
         rows = d["coming_up"]
-        since = ('<div class="sec since" id="since" hidden><div class="lbl acc">Since we started</div><h3 id="since-h">Your channel since Day 0</h3><div class="sncs" id="sncs"></div></div>' if full else "")
-        overview = since + welcome + (f'<div class="sec"><div class="row"><div class="lbl acc">New this week</div></div><a class="feat" href="#resources">'
+        since = ('<div class="sec since" id="since"><div class="lbl acc">Since we started</div><h3 id="since-h">Where we started, and where you are now</h3>'
+                 '<div class="sncs" id="sncs">'
+                 + "".join(f'<div class="snc" data-k="{k}"><div class="lbl">{lab}</div><div class="n">{val}</div><div class="sn-d"><span>{sub}</span></div></div>'
+                           for k, lab, val, sub in (("typical", "Typical views", k_(sorted(v["views"] for v in d["videos"])[len(d["videos"]) // 2] if d["videos"] else 0), "Day 0 · per long video"),
+                                                    ("subs", "Subscribers", k_(s.get("subscribers")), "Day 0"),
+                                                    ("mrr", "Monthly revenue", "-", "Shows once you connect YouTube")))
+                 + '</div><p class="src" id="since-src">Day 0 is the day your free trial started. Updated daily.</p></div>') if full else ""
+        overview = since + welcome + ("" if full else f'<div class="sec"><div class="row"><div class="lbl acc">New this week</div></div><a class="feat" href="#resources">'
                               f'<div class="im"><img src="img/{se["img"]}" alt="">{tm(se["badge"], se["thumb_html"])}</div>'
                               f'<div class="tx"><div class="lbl">{E(d["featured"]["label"])}</div><h3>{E(d["featured"]["title"])}</h3><p>{E(d["featured"]["text"])}</p><div class="go">Open in Resources</div></div></a></div>')
     def cu(r):
@@ -218,8 +231,8 @@ def render(d, view=None, base="", preview=False):
     if not full:  # a key number: shown high on the Overview, locked with a placeholder teaser
         overview += G("Earnings", ["Memberships, sponsors and merch, tracked month by month", "Your fan funnel, from viewer to paying fan",
                                    "Which income stream to launch first"], tz_chart()).replace('class="sec gate"', 'class="sec gate ov-earn"', 1)
-    overview += (f'<div class="sec"><div class="row"><div class="lbl">Resources</div><a href="#resources">See all</a></div><div class="cards">{ov_cards}</div></div>'
-                 f'<div class="sec{" two" if full else ""}"><div><div class="row"><div class="lbl">Coming up</div>{"" if cold else "<a href=#schedule>Full schedule</a>"}</div><div class="list">{coming}</div></div>'
+    overview += (("" if full else f'<div class="sec"><div class="row"><div class="lbl">Resources</div><a href="#resources">See all</a></div><div class="cards">{ov_cards}</div></div>')
+                 + f'<div class="sec{" two" if full else ""}"><div><div class="row"><div class="lbl">Coming up</div>{"" if cold else "<a href=#schedule>Full schedule</a>"}</div><div class="list">{coming}</div></div>'
                  + (f'<div><div class="row"><div class="lbl">Earnings</div><a href="#earnings">Details</a></div><div class="n" style="color:var(--mute)" id="esum">{earn_small[0]}</div>'
                     f'<p class="s" style="margin-top:6px">{earn_small[1]}</p></div>' if full else "") + '</div>')
 
@@ -255,18 +268,20 @@ def render(d, view=None, base="", preview=False):
     resources += files_sec
 
     # ---------- PERFORMANCE ----------
-    perf = (f'<div class="sec"><div class="lbl">Performance</div><h2>{d["performance"]["title_html"]}</h2><p class="lead">{E(d["performance"]["lead"])}</p></div>'
-            '<div class="sec chart"><div class="row" style="margin:0"><div class="lbl">Views per long video, oldest to newest</div><div class="lbl"><span class="acc">■</span> 30%+ above typical</div></div>'
-            '<div class="bars" id="bars"></div><div class="axis"><span id="ax0"></span><span id="ax1"></span></div></div>')
-    if d.get("insights"):
-        ins = "".join(f'<div class="ins"><div class="n acc">{E(x["n"])}</div><b>{E(x["title"])}</b><p>{E(x["text"])}</p></div>' for x in d["insights"])
-        perf += f'<div class="sec"><div class="lbl">What the data shows</div><h2>{E(d.get("insights_title", "People came for you, then had to wait."))}</h2><div class="inss">{ins}</div></div>'
+    perf = f'<div class="sec"><div class="lbl">Performance</div><h2>{d["performance"]["title_html"]}</h2><p class="lead">{E(d["performance"]["lead"])}</p></div>'
+    if not cold:
+        perf += '<div class="sec"><div class="row"><div class="lbl">Your top 3 videos · by outlier score</div><a href="#vgrid">All videos</a></div><div class="vgrid top3" id="top3"></div></div>'
     pg = d.get("peer_groups")
     if pg:
         perf += (f'<div class="sec peers"><div class="row" style="margin:0;align-items:flex-end"><div><div class="lbl">{E(pg["title"])}</div><h2>{E(pg["h2"])}</h2></div>'
                  '<div class="seg" id="pgm"><button class="on" data-m="typical">Normal views</button><button data-m="per_sub">Per subscriber</button><button data-m="uploads_30d">Videos, 30 days</button></div></div>'
                  f'<p class="lead">{E(pg["lead"])}</p><div id="pgs" class="pgs"></div>'
                  f'<p class="src" id="pgsrc">Normal views = the middle of your last 12 long videos (3 minutes or longer). Public YouTube numbers from {E(pg["date"])}, refreshed daily. The line in each bar is you.</p></div>')
+    perf += ('<div class="sec chart"><div class="row" style="margin:0"><div class="lbl">Views per long video, oldest to newest</div><div class="lbl"><span class="acc">■</span> 30%+ above typical</div></div>'
+            '<div class="bars" id="bars"></div><div class="axis"><span id="ax0"></span><span id="ax1"></span></div></div>')
+    if d.get("insights"):
+        ins = "".join(f'<div class="ins"><div class="n acc">{E(x["n"])}</div><b>{E(x["title"])}</b><p>{E(x["text"])}</p></div>' for x in d["insights"])
+        perf += f'<div class="sec"><div class="lbl">What the data shows</div><h2>{E(d.get("insights_title", "People came for you, then had to wait."))}</h2><div class="inss">{ins}</div></div>'
     fm, pe = d.get("formats"), d.get("peers")
     if fm or pe:
         perf += '<div class="sec two2">'
@@ -440,7 +455,7 @@ def render(d, view=None, base="", preview=False):
 
 {mini}
 
-<div class="strip">
+<div class="strip"{" hidden" if full else ""}>
   <div><div class="lbl"><span class="live"></span>Subscribers · live</div><div class="n" id="subs">0</div><div class="s">{E(s["subscribers_note"])}</div></div>
   <div><div class="lbl">Typical views</div><div class="n" id="typ"></div><div class="s" id="typn"></div></div>
   <a class="mp" id="top" href="#" target="_blank" rel="noopener"><img alt=""><div><div class="lbl">Most popular</div><div class="n acc"></div><div class="s"></div></div></a>

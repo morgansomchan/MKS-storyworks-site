@@ -23,8 +23,8 @@ export default async (req) => {
   let level = s.default;
   try { level = (await getStore('studio-access').get(slug)) || s.default; } catch (e) {}
   if (level !== 'full') return json({ locked: true });
-  const share = (await getStore('studio-share').get(slug, { type: 'json' })) || [];
-  if (!share.length) return json({ metrics: {} });
+  // Typical views, subscribers and monthly revenue always show; Morgan's Share ticks add more.
+  const share = [...new Set(['typical', 'subs', 'yt_revenue', ...((await getStore('studio-share').get(slug, { type: 'json' })) || [])])];
   const base = await getStore('studio-baseline').get(slug, { type: 'json' });
   const hist = (await getStore('studio-history').get(slug, { type: 'json' })) || {};
   const days = Object.keys(hist).sort();
@@ -35,7 +35,7 @@ export default async (req) => {
     if (k.startsWith('yt_')) {
       const f = k.slice(3);
       if (yt?.baseline?.[f] != null && yt?.last28?.[f] != null) metrics[k] = { start: yt.baseline[f], now: yt.last28[f] };
-    } else if (base?.metrics?.[k] != null && now?.[k] != null) metrics[k] = { start: base.metrics[k], now: now[k] };
+    } else if (base?.metrics?.[k] != null) metrics[k] = { start: base.metrics[k], now: now?.[k] ?? null };
   }
   return json({ day0: base?.day0 || null, metrics });
 };

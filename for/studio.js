@@ -266,10 +266,12 @@
     }
   }
 
-  /* ---------- Since we started: Day 0 vs today, only what Morgan shares (founding month) ---------- */
-  var SN = { subs: ['Subscribers', 'n'], typical: ['Normal views per video', 'n'], per_sub: ['Views per subscriber', 'x'], uploads_30d: ['Long videos, last 30 days', 'i'],
-    like_rate: ['Like rate', 'p'], comment_rate: ['Comment rate', 'p'], yt_revenue: ['YouTube revenue, 28 days', '$'], yt_rpm: ['Pay per 1,000 views', '$2'],
+  /* ---------- Since we started: Day 0 vs now (founding month). Typical views, subscribers and monthly
+     revenue always show; any extra metric Morgan ticks Share on in admin is added after them. ---------- */
+  var SN = { subs: ['Subscribers', 'n'], typical: ['Typical views', 'n'], per_sub: ['Views per subscriber', 'x'], uploads_30d: ['Long videos, last 30 days', 'i'],
+    like_rate: ['Like rate', 'p'], comment_rate: ['Comment rate', 'p'], yt_revenue: ['Monthly revenue', '$'], yt_rpm: ['Pay per 1,000 views', '$2'],
     yt_views: ['Views, 28 days', 'n'], yt_hours: ['Watch hours, 28 days', 'n'], yt_ctr: ['Thumbnail click-through', 'p'] };
+  var TILE = { subs: 'subs', typical: 'typical', yt_revenue: 'mrr' };
   var snf = function (f, v) {
     if (f === 'n') return v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'K' : Math.round(v).toLocaleString('en-US');
     if (f === 'x') return (+v).toFixed(2) + 'x';
@@ -279,19 +281,33 @@
     return String(v);
   };
   var drawSince = function (j) {
-    var keys = Object.keys((j && j.metrics) || {}).filter(function (k) { return SN[k]; });
-    if (!keys.length || !$('#since')) return;
-    if (j.day0) $('#since-h').textContent = 'Your channel since ' + new Date(j.day0 + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    $('#sncs').innerHTML = keys.map(function (k) {
-      var m = j.metrics[k], f = SN[k][1], ch = m.start ? (m.now - m.start) / Math.abs(m.start) * 100 : 0;
-      return '<div class="snc"><div class="lbl">' + SN[k][0] + '</div><div class="n">' + snf(f, m.now) + '</div><div class="sn-d ' + (ch >= 0 ? 'up' : 'dn') + '">' +
-        (ch >= 0 ? '▲ ' : '▼ ') + Math.abs(ch).toFixed(0) + '%<span> from ' + snf(f, m.start) + '</span></div></div>';
-    }).join('');
-    $('#since').hidden = false;
+    var M = (j && j.metrics) || {};
+    if (j && j.day0) $('#since-src').textContent = 'Day 0 = ' + new Date(j.day0 + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ', the day your free trial started. Updated daily.';
+    Object.keys(M).forEach(function (k) {
+      if (!SN[k]) return;
+      var m = M[k], f = SN[k][1], el = TILE[k] && $('.snc[data-k="' + TILE[k] + '"]');
+      if (!el) { el = document.createElement('div'); el.className = 'snc'; $('#sncs').appendChild(el); }
+      var html = '<div class="lbl">' + SN[k][0] + '</div>';
+      if (m.now == null) html += '<div class="n">' + snf(f, m.start) + '</div><div class="sn-d"><span>Day 0</span></div>';
+      else {
+        var ch = m.start ? (m.now - m.start) / Math.abs(m.start) * 100 : 0;
+        html += '<div class="n">' + snf(f, m.now) + '</div><div class="sn-d ' + (ch >= 0 ? 'up' : 'dn') + '">' + (ch >= 0 ? '▲ ' : '▼ ') + Math.abs(ch).toFixed(0) + '%<span> from ' + snf(f, m.start) + ' on Day 0</span></div>';
+      }
+      el.innerHTML = html;
+    });
   };
-  if ($('#since')) {
-    if (!D.preview && !/[?&]preview\b/.test(location.search))
-      fetch('/api/studio-progress?s=' + encodeURIComponent(D.slug)).then(function (r) { return r.json(); }).then(drawSince).catch(function () {});
+  if ($('#since') && !D.preview && !/[?&]preview\b/.test(location.search))
+    fetch('/api/studio-progress?s=' + encodeURIComponent(D.slug)).then(function (r) { return r.json(); }).then(drawSince).catch(function () {});
+
+  /* ---------- top 3 videos by outlier score (Performance, after booking) ---------- */
+  if ($('#top3') && D.videos && D.videos.length) {
+    var t3 = function () {
+      var cards = [].slice.call(document.querySelectorAll('#vgrid .vc')).sort(function (a, b) { return (+b.dataset.x) - (+a.dataset.x); }).slice(0, 3);
+      $('#top3').innerHTML = cards.map(function (c) { return c.outerHTML; }).join('');
+    };
+    t3();
+    var mo = new MutationObserver(function () { if (!$('#top3').dataset.busy) { $('#top3').dataset.busy = 1; t3(); delete $('#top3').dataset.busy; } });
+    mo.observe($('#vgrid'), { childList: true });
   }
 
   /* ---------- 90-day plan phases ---------- */
