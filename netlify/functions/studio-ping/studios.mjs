@@ -77,6 +77,38 @@ export default {
   "handle": "@Harryokeh",
   "peers": []
  },
+ "madison-pool-hvpx": {
+  "channel": "UCE6U7COvgQUf2wiJ635BVWw",
+  "videos": [
+   "wuhy9vhzuBs",
+   "YXOtPXoO-CM",
+   "0sf7NVJjD98",
+   "ZsBrJP_bckA",
+   "sEthXoW6tv0",
+   "m9QhnwW6boU",
+   "6KrDSAxTGcY",
+   "DLvfc3vSwAk",
+   "mc-rQRpEdeg",
+   "iy8fonPOj-c",
+   "RzZdxd44DYk",
+   "0jFnshOKFmk"
+  ],
+  "default": "cold",
+  "name": "Madison Pool",
+  "first": "Maddie",
+  "preview": "ngsk",
+  "handle": "@MaddieTheCaddie",
+  "peers": [
+   "UC1FoFncR_SvhBl-CLPdtvyg",
+   "UCSsRUjUbJFslRn3YIstA8ng",
+   "UCXvDkP2X3aE9yrPavNMJv0A",
+   "UCgUueMmSpcl-aCTt5CuCKQw",
+   "UCfi-mPMOmche6WI-jkvnGXw",
+   "UCQxac_V6gra1q9iB0c9ahRQ",
+   "UC9D3UKeWf9NS3EyzoHSGOlw",
+   "UCfNb2RIOaadJu0UF8pfSUCw"
+  ]
+ },
  "ryan-ruffels-wqzd": {
   "channel": "UCmGSpvkyiQdFgW9BmymcXbw",
   "videos": [

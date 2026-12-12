@@ -161,7 +161,7 @@ function route() {
 }
 
 function renderList() {
-  $('#clients').innerHTML = DATA.studios.map((s) => { const st = s.stats || {}, n = STAGE[s.level] ?? 0; return `
+  $('#clients').innerHTML = DATA.studios.map((s) => { const st = fixOpens(s.stats), n = STAGE[s.level] ?? 0; return `
     <a class="cc" href="#${encodeURIComponent(s.slug)}" style="text-decoration:none">
       <div class="ban" style="background-image:url('${hero(s)}')"></div><img class="av" src="${av(s)}" alt="">
       <div class="bd"><div class="nm">${esc(s.name)}</div><div class="hdl">${esc(s.handle || '')}</div>
@@ -199,6 +199,8 @@ function spark(vals) {
   const pts = v.map((x, i) => `${(i / (v.length - 1) * w).toFixed(1)},${(h - 3 - (x - mn) / r * (h - 6)).toFixed(1)}`).join(' ');
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="2"/></svg>`;
 }
+// Older visits could be logged without their open counted (two pings raced). Count each logged visit at least once.
+function fixOpens(st) { st = st || {}; return { ...st, opens: Math.max(st.opens || 0, (st.visits || []).length) }; }
 function benchBox(s) {
   const b = s.bench || {}, hist = b.history || {}, days = Object.keys(hist).sort(), now = days.length ? hist[days[days.length - 1]] : null;
   const base = b.baseline, yt = b.yt || {}, share = new Set(b.share || []);
@@ -267,7 +269,7 @@ ${peers ? `<h2>How the comparison channels sit today</h2><table><thead><tr><th>C
 }
 
 function select(slug) {
-  const s = DATA.studios.find((x) => x.slug === slug), st = s.stats || {}, c = s.contact || {};
+  const s = DATA.studios.find((x) => x.slug === slug), st = fixOpens(s.stats), c = s.contact || {};
   const days = st.days || {}, last7 = Object.entries(days).filter(([d]) => (Date.now() - new Date(d)) < 7 * 864e5).reduce((a, [, n]) => a + n, 0);
   const tabs = st.tabs || {}, tmax = Math.max(1, ...TABS.map((t) => tabs[t] || 0));
   const t0 = s.trial && s.trial.start ? String(s.trial.start).slice(0, 10) : null;  // growth counts only from the official start

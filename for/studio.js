@@ -344,12 +344,12 @@
     if (LIVE && !VID) { VID = Math.random().toString(36).slice(2, 12).padEnd(10, '0'); sessionStorage.setItem('studio-visit', VID); var FRESH = true; }
   } catch (x) {}
   function ping(e, extra, beacon) {
-    if (!LIVE || !VID) return;
+    if (!LIVE || !VID) return Promise.resolve();
     var body = JSON.stringify(Object.assign({ s: D.slug, v: VID, e: e }, extra || {}));
     try {
-      if (beacon && navigator.sendBeacon) { navigator.sendBeacon('/api/studio-ping', new Blob([body], { type: 'text/plain' })); return; }
-      fetch('/api/studio-ping', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () {});
-    } catch (x) {}
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon('/api/studio-ping', new Blob([body], { type: 'text/plain' })); return Promise.resolve(); }
+      return fetch('/api/studio-ping', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () {});
+    } catch (x) { return Promise.resolve(); }
   }
   var seenTabs = {};
   function tabPing() { var t = (location.hash || '#overview').slice(1); if (!seenTabs[t]) { seenTabs[t] = 1; ping('tab', { t: t }); } }
@@ -376,7 +376,8 @@
   /* ---------- open alert: one ping per browser session, skipped with ?preview ---------- */
   try {
     if (LIVE && FRESH) {
-      ping('open', { m: matchMedia('(max-width: 760px)').matches ? 'phone' : 'desktop' }); tabPing();
+      /* the tab ping waits for the open ping, so the two never race and overwrite each other */
+      ping('open', { m: matchMedia('(max-width: 760px)').matches ? 'phone' : 'desktop' }).then(tabPing, tabPing);
       fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
