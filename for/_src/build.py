@@ -146,7 +146,7 @@ def render(d, view=None, base="", preview=False):
         f'<div class="t">{E(x["title"])}<span>{E(x["kind"])} · {E(x["date"])} · {"Watch" if x["file"].endswith(".mp4") else "Download PDF"}</span></div></a>'
         for x in d["sent"])
     idea_card = (f'<a class="c" href="#resources"><div class="im"><img src="img/{ide["items"][0]["img"]}" alt=""></div>'
-                 f'<div class="t">{len(ide["items"])} video ideas<span class="new">New · {E(ide["date"])}</span></div></a>')
+                 f'<div class="t">{E(ide.get("card_title") or f"{len(ide["items"])} video ideas")}<span class="new">New · {E(ide["date"])}</span></div></a>')
     if full:
         files = "".join(card_open(x, d.get("handoff_url", ""), "Ready in your handoff folder") for x in d["locked"])
         files_title, files_lbl = d.get("full_locked_title", "Your founding month files"), "Your files"
@@ -166,9 +166,11 @@ def render(d, view=None, base="", preview=False):
     else:
         ov_cards = idea_card + sent_small + (card_lock(d["locked"][0], "Founding month") if warm else card_open(d["locked"][0], d.get("handoff_url", ""), "Ready"))
         rows = d["coming_up"]
-        overview = welcome + (f'<div class="sec"><div class="row"><div class="lbl acc">New this week</div></div><a class="feat" href="#resources">'
-                              f'<div class="im"><img src="img/{se["img"]}" alt="">{tm(se["badge"], se["thumb_html"])}</div>'
-                              f'<div class="tx"><div class="lbl">{E(d["featured"]["label"])}</div><h3>{E(d["featured"]["title"])}</h3><p>{E(d["featured"]["text"])}</p><div class="go">Open in Resources</div></div></a></div>')
+        ft = d["featured"]
+        ft_im = f'<img src="img/{ft["img"]}" alt="">' if ft.get("img") else f'<img src="img/{se["img"]}" alt="">{tm(se["badge"], se["thumb_html"])}'
+        overview = welcome + (f'<div class="sec"><div class="row"><div class="lbl acc">{E(ft.get("header", "New this week"))}</div></div><a class="feat" href="{E(ft.get("link", "#resources"))}">'
+                              f'<div class="im">{ft_im}</div>'
+                              f'<div class="tx"><div class="lbl">{E(ft["label"])}</div><h3>{E(ft["title"])}</h3><p>{E(ft["text"])}</p><div class="go">{E(ft.get("cta", "Open in Resources"))}</div></div></a></div>')
     def cu(r):
         text, when, link, hi = r
         t = (f'<a href="{E(link)}"' + (' target="_blank" rel="noopener"' if link.startswith("http") else "") + f' style="text-decoration:none">{E(text)}</a>') if link else f"<span>{E(text)}</span>"
@@ -223,6 +225,25 @@ def render(d, view=None, base="", preview=False):
         ins = "".join(f'<div class="ins"><div class="n acc">{E(x["n"])}</div><b>{E(x["title"])}</b><p>{E(x["text"])}</p></div>' for x in d["insights"])
         perf += f'<div class="sec"><div class="lbl">What the data shows</div><h2>{E(d.get("insights_title", "People came for you, then had to wait."))}</h2><div class="inss">{ins}</div></div>'
     fm, pe = d.get("formats"), d.get("peers")
+    rv = d.get("rivals")
+    if rv and not cold:
+        km = lambda n: f"{n / 1e6:.2f}M".replace("0M", "M") if n >= 1e6 else k(n)
+        fmt = [km, km, lambda v: f"{v:.2f}", lambda v: f"{v:.1f}", km]
+        rows = rv["rows"]
+        best = [max(r[2 + j] for r in rows) for j in range(5)]
+        def rank(j, v):
+            n = 1 + sum(1 for r in rows if r[2 + j] > v)
+            return {1: "1st", 2: "2nd", 3: "3rd"}.get(n, f"{n}th")
+        def rrow(r):
+            me = r[0] == d["name"]
+            cells = "".join(f'<td class="{"top" if r[2 + j] == best[j] else ""}">{fmt[j](r[2 + j])}' + (f'<small>{rank(j, r[2 + j])} of {len(rows)}</small>' if me else "") + "</td>" for j in range(5))
+            tag = f'<span class="rvt">{E(r[7])}</span>' if r[7] else ""
+            return f'<tr class="{"me" if me else ""}"><th><b>{E(r[0])}</b>{tag}<span>{E(r[1])}</span></th>{cells}</tr>'
+        hd = "".join(f"<th>{E(c)}</th>" for c in rv["cols"])
+        perf += (f'<div class="sec"><div class="lbl">Competitors</div><h2>{E(rv["title"])}</h2><p class="lead">{E(rv["lead"])}</p>'
+                 f'<div class="rvw"><table class="rv"><thead><tr><th></th>{hd}</tr></thead><tbody>{"".join(rrow(r) for r in rows)}</tbody></table></div>'
+                 f'<p class="src">{E(rv["note"])}</p></div>')
+        pe = None
     if fm or pe:
         perf += '<div class="sec two2">'
         if fm:
@@ -253,7 +274,13 @@ def render(d, view=None, base="", preview=False):
                  + '</div>')
 
     # ---------- SCHEDULE ----------
-    if cold:
+    def moves():
+        tg = "".join(f'<div class="mv"><span class="mvn">{i + 1}</span><div class="mvt"><b>{E(a)}</b><span>{E(c)} · {E(b)}</span></div><span class="due">{"Due " if dd[:3] in ("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec") else ""}{E(dd)}</span></div>'
+                     for i, (a, b, c, dd) in enumerate(d.get("targets", [])))
+        return f'<div class="sec"><div class="lbl acc">Your first moves</div><h2>One step at a time.</h2><div class="mvs">{tg}</div></div>' if tg else ""
+    if warm and d.get("targets") and isinstance(d["targets"][0][3], str):
+        schedule = moves() + G("Your content calendar", ["Every upload, Short and launch, day by day"], tz_calendar())
+    elif cold:
         schedule = G("Your 90-day plan", [d.get("plan_gate_line", "3 phases, built around your tournaments"), "Week-by-week uploads, tests and launches", "Your first moves, in order, with who does what"], tz_calendar())
     else:
         phases = [dict(p, open=True) for p in pl["phases"]] if full else pl["phases"]
@@ -322,7 +349,8 @@ def render(d, view=None, base="", preview=False):
                        f'<b>{len(d["locked"])}</b> files ready' if full else f'<b>{len(d["locked"])}</b> unlock in your founding month']),
         "performance": [f'<b>{len(d["videos"])}</b> long videos tracked', "Public YouTube data, refreshed hourly"],
         "schedule": (["Opens when you book a call"] if cold else
-                     [f'Next · <b>{E(s["next_date"])}</b> {E(s["next_label"])}', "All 3 phases · <b>open</b>" if full else "Phase 1 · <b>open</b>"]
+                     ([f'<b>{len(d.get("targets", []))}</b> first moves', f'Next due · <b>{E(d["targets"][0][3])}</b>', "Calendar opens in your founding month"] if warm and d.get("targets") else
+                      [f'Next · <b>{E(s["next_date"])}</b> {E(s["next_label"])}', "All 3 phases · <b>open</b>" if full else "Phase 1 · <b>open</b>"])
                      + ([f'{E(goal0["label"])} · <b>{E(goal0["value"])}</b> {E(goal0["of"])}'] if goal0 else [])),
         "earnings": ([f'<b>{n_live} of {len(d["streams"])}</b> streams live', "Real numbers only, never estimates"] if full else
                      ["Opens when you book a call" if cold else "Opens in your founding month"]),

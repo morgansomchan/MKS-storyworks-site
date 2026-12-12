@@ -6,6 +6,7 @@
 //        sets cold / warm / full; with notify true it sends the unlock email for warm or full
 //   POST /api/studio-access {action: "calendly-status"}   lists Calendly webhook subscriptions
 //   POST /api/studio-access {action: "calendly-connect"}  creates the booking webhook (needs CALENDLY_TOKEN)
+//   POST /api/studio-access {action: "reset-stats", slug}  clears that studio's opens, tabs and visit log
 import { getStore } from '@netlify/blobs';
 import studios from './studios.mjs';
 import { sendUnlockEmail } from './mail.mjs';
@@ -79,6 +80,11 @@ export default async (req) => {
   if (req.method !== 'POST') return json(405, { error: 'method not allowed' });
 
   const b = await req.json().catch(() => ({}));
+  if (b.action === 'reset-stats') {
+    if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
+    await getStore('studio-stats').delete(b.slug);
+    return json(200, { slug: b.slug, reset: true });
+  }
   if (b.action) return calendlyAction(b.action);
   const { slug, level } = b;
   if (!studios[slug]) return json(404, { error: 'unknown studio' });

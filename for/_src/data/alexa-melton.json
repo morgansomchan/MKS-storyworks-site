@@ -4,8 +4,8 @@
  "name": "Alexa Melton",
  "first": "Alexa",
  "channel_id": "UC9D3UKeWf9NS3EyzoHSGOlw",
- "updated": "Dec 11",
- "updated_note": "New: your series plan and three video ideas.",
+ "updated": "Dec 12",
+ "updated_note": "New: your first moves with deadlines, and how you stack up.",
  "title_html": "Road to the <em>LPGA</em>",
  "stats": {
   "subscribers": 18100,
@@ -20,9 +20,13 @@
   "text": "Thirty seconds on what's here, what's new, and how this page grows with you."
  },
  "featured": {
-  "label": "Series plan · Dec 11",
-  "title": "Your story, packaged as a season.",
-  "text": "One series name, numbered episodes and one look, so every video sends viewers to the next one. Episode map and Ep. 1 thumbnail inside."
+  "header": "To do this week",
+  "label": "Your brand · Dec 12",
+  "title": "Build out your brand.",
+  "text": "One name everywhere: Alexa Melton on YouTube, Instagram and TikTok, with a bio that says Road to the LPGA and a matching profile photo. It's step 1 of your first moves.",
+  "img": "brand.jpg",
+  "link": "#schedule",
+  "cta": "See your first moves"
  },
  "series": {
   "date": "Dec 11",
@@ -30,20 +34,20 @@
   "lead": "One name, numbered episodes, one look. Every video becomes a reason to watch the next one, and sponsors can see the whole season at a glance.",
   "img": "series.jpg",
   "badge": "Road to the LPGA · Ep. 1",
-  "thumb_html": "3 torn ligaments.<br><i>1 shot</i> at Q School.",
+  "thumb_html": "Training for<br><i>the Epson Tour</i>",
   "thumb_label": "Ep. 1 thumbnail mock",
-  "thumb_title": "Name the stakes on the thumbnail.",
-  "thumb_text": "Your best title so far names the stakes, and it's your best video. The series badge tells a new viewer there's an episode 1 to start from.",
+  "thumb_title": "Name the goal on the thumbnail.",
+  "thumb_text": "Name the goal on the thumbnail. The series badge tells a new viewer there's an episode 1 to start from.",
   "episodes": [
    [
     "Ep. 1",
-    "Q School on three torn ligaments",
-    "Where it started, what went wrong, why you kept going."
+    "Training for the Epson Tour",
+    "What a pro's practice week really looks like, and what you're chasing this season."
    ],
    [
     "Ep. 2",
-    "West Palm with the pros",
-    "Your January collab, filmed as a chapter, not a one-off."
+    "Reflection: what I want to do better",
+    "Look back honestly at last season and set clear goals, out loud, so viewers can hold you to them."
    ],
    [
     "Ep. 3",
@@ -81,35 +85,36 @@
   "how": "The series name and episode number in every title and thumbnail, a pinned playlist linked on every end screen, and a running scorecard on screen so the stakes carry over."
  },
  "ideas": {
-  "date": "Dec 11",
-  "title": "Three videos worth making next",
-  "lead": "Each one is built on something that already worked on your channel.",
+  "date": "Dec 12",
+  "title": "Building your first series",
+  "lead": "Three videos to make next, each built on something that already worked on your channel.",
   "items": [
    {
     "img": "idea-1.jpg",
-    "badge": "Ep. 2",
-    "thumb_html": "2 LPGA pros <i>vs. me</i>",
-    "title": "West Palm: two pros vs. me",
-    "text": "Your January collab as a match with real stakes. Loser posts the scorecard.",
+    "badge": "",
+    "thumb_html": "",
+    "title": "How good are LPGA pros?",
+    "text": "Play a round with LPGA pros and show the gap shot by shot: off the tee, into the green and on the putting surface.",
     "why": "Your 2v1 grudge match: 42K views"
    },
    {
     "img": "idea-2.jpg",
     "badge": "",
-    "thumb_html": "How low can <i>I go?</i>",
-    "title": "Bring back the play-along",
-    "text": "\"How Low Can I Go\" as a recurring format, one course per episode, live scorecard on screen.",
+    "thumb_html": "",
+    "title": "What can I shoot from the back tees?",
+    "text": "A play-along from the tips, one course per episode, with a live scorecard on screen and viewers guessing your score in the comments.",
     "why": "Your first play-along: 63K views"
    },
    {
     "img": "idea-3.jpg",
     "badge": "",
-    "thumb_html": "A week on <i>tour</i>, day by day",
-    "title": "A week on the road",
-    "text": "Travel, practice rounds, the cut line, the bills. The part of pro golf nobody films.",
+    "thumb_html": "",
+    "title": "What filming golf videos is really like",
+    "text": "The setup, the retakes, the shots you miss on camera and the ones you can't get back. The part of making golf videos nobody shows.",
     "why": "\"Week 1 on the Road\": 30K views"
    }
-  ]
+  ],
+  "card_title": "Building your first series"
  },
  "sent": [
   {
@@ -168,19 +173,19 @@
    true
   ],
   [
-   "Your 90-day plan: phase 1 is open",
-   "Preview",
+   "Build out your brand",
+   "Due Dec 18",
+   "#schedule",
+   true
+  ],
+  [
+   "Map out Road to the LPGA, Ep. 1 to 4",
+   "Due Dec 22",
    "#schedule",
    false
   ],
   [
-   "Next drop: West Palm thumbnail pack",
-   "Coming soon",
-   "",
-   false
-  ],
-  [
-   "West Palm collab video",
+   "Ep. 1: Training for the Epson Tour",
    "January",
    "",
    false
@@ -597,7 +602,7 @@
  "packaging": {
   "title": "A stranger should know what they'll watch",
   "now": "Great shots of you, but no words on them, and titles like \"bruh\" and \"Ruh roh\". A new viewer can't picture the video.",
-  "try": "\"Road to the LPGA, Ep. 4: I Played Q School With 3 Torn Ligaments\"",
+  "try": "\"Road to the LPGA, Ep. 1: Training for the Epson Tour\"",
   "now_img": "v/p33q1mnk9i0.jpg"
  },
  "support": {
@@ -629,40 +634,40 @@
  ],
  "targets": [
   [
+   "Build out your brand: one name, bio and photo everywhere",
+   "30 min",
+   "Alexa",
+   "Dec 18"
+  ],
+  [
    "Map out Road to the LPGA, Ep. 1 to 4",
    "30 min",
    "Alexa",
-   "This week"
+   "Dec 22"
   ],
   [
    "Name the series in titles and thumbnails, plus a pinned playlist",
    "1 hr",
    "Alexa or MKS",
-   "Next upload"
+   "Jan 2"
   ],
   [
-   "Match handles and the bio across YouTube, Instagram and TikTok",
-   "30 min",
-   "Alexa",
-   "This month"
-  ],
-  [
-   "Bring back How Low Can I Go as a recurring series",
+   "Film Ep. 1: Training for the Epson Tour",
    "Per video",
    "Alexa",
-   "This month"
+   "Jan 9"
   ],
   [
    "Add a free sign-up for Road to the LPGA updates",
    "20 min",
    "Alexa",
-   "When you're ready"
+   "Jan 16"
   ],
   [
-   "Build a one-page media kit and a simple store or membership",
-   "1 to 2 weeks",
-   "MKS",
-   "Next quarter"
+   "Start the back tees play-along as a recurring series",
+   "Per video",
+   "Alexa",
+   "Jan 30"
   ]
  ],
  "checks": [
@@ -797,5 +802,79 @@
   "warm": "After booking",
   "full": "Founding month"
  },
- "handle": "@alexameltongolf"
+ "handle": "@alexameltongolf",
+ "rivals": {
+  "title": "How you stack up",
+  "lead": "Public numbers for creators around you, one big outlier, and two pros with bigger audiences who get fewer views per subscriber. You lead on turnout. The gap is how often you post.",
+  "cols": [
+   "Subscribers",
+   "Typical views",
+   "Views per sub",
+   "Videos a month",
+   "Biggest hit"
+  ],
+  "rows": [
+   [
+    "Grant Horvat",
+    "@GrantHorvatGolfs",
+    1860000,
+    2300000,
+    1.24,
+    2.7,
+    6300000,
+    "Outlier"
+   ],
+   [
+    "Ryan Ruffels",
+    "@RyanRuffelsGolf",
+    145000,
+    201000,
+    1.39,
+    2.3,
+    1300000,
+    ""
+   ],
+   [
+    "The DOD King",
+    "@Thedodking",
+    133000,
+    146000,
+    1.1,
+    1.7,
+    659000,
+    ""
+   ],
+   [
+    "Michele Low",
+    "@michelelowgolf7501",
+    147000,
+    58000,
+    0.39,
+    0.0,
+    628000,
+    ""
+   ],
+   [
+    "Marissa Wenzler",
+    "@marissawenzler",
+    45100,
+    23000,
+    0.51,
+    0.0,
+    131000,
+    ""
+   ],
+   [
+    "Alexa Melton",
+    "@alexameltongolf",
+    18100,
+    29500,
+    1.63,
+    1.0,
+    81000,
+    ""
+   ]
+  ],
+  "note": "Public YouTube channel pages, Dec 12, 2026. Typical = median views of recent long videos over 3 weeks old (YouTube rounds them). Videos a month = long uploads in the last 90 days. Biggest hit = most viewed of those recent long videos."
+ }
 }
