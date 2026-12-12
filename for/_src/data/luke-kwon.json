@@ -73,12 +73,25 @@
  },
  "sent": [
   {
+   "title": "What Luke Kwon Golf Needs",
+   "kind": "Deck",
+   "date": "Oct 24",
+   "file": "What-Luke-Kwon-Golf-NEEDS.pdf",
+   "img": "deck0.jpg"
+  },
+  {
    "title": "Luke Kwon Golf Brand Report",
    "kind": "Report",
    "date": "Dec 7",
-   "date_label": "Made for you",
    "file": "Luke-Kwon-Golf-Brand-Report.pdf",
    "img": "deck.jpg"
+  },
+  {
+   "title": "Japan Series kit",
+   "kind": "Kit",
+   "date": "Dec 7",
+   "file": "Luke-Kwon-Japan-Series-Kit.pdf",
+   "img": "kit.jpg"
   }
  ],
  "locked": [
@@ -94,8 +107,8 @@
   },
   {
    "img": "lock-3.jpg",
-   "title": "Series kit",
-   "text": "Series badge, thumbnail frame and IG covers"
+   "title": "Your new series kit",
+   "text": "Badge, thumbnail frame and IG covers for your first series"
   },
   {
    "img": "lock-4.jpg",
@@ -778,8 +791,5 @@
     ]
    }
   ]
- },
- "sent_label": "Made for you",
- "sent_title": "Your brand report",
- "sent_chip": "made for you"
+ }
 }
