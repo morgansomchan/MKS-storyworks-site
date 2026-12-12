@@ -77,6 +77,38 @@ export default {
   "handle": "@Harryokeh",
   "peers": []
  },
+ "ryan-ruffels-wqzd": {
+  "channel": "UCmGSpvkyiQdFgW9BmymcXbw",
+  "videos": [
+   "gkpcF2M1-kQ",
+   "J2Uke7xf948",
+   "PgORuAwFAiY",
+   "W1gUf7XW7G0",
+   "yWedKLasQF0",
+   "Q5DRoYFyHYc",
+   "C_soRX3VfyM",
+   "rwwoJOQQ11E",
+   "i_JKcSwfxRM",
+   "dA6BWOudgjU",
+   "udH-_j1qPTA",
+   "5i4dk8Lya64"
+  ],
+  "default": "cold",
+  "name": "Ryan Ruffels",
+  "first": "Ryan",
+  "preview": "tbnc",
+  "handle": "@RyanRuffelsGolf",
+  "peers": [
+   "UCJcc1x6emfrQquiV8Oe_pug",
+   "UC2NJVeg8QCgarNjVotbix_w",
+   "UCzTit_OditLhXPVOOametuA",
+   "UCgUueMmSpcl-aCTt5CuCKQw",
+   "UCdCxaD8rWfAj12rloIYS6jQ",
+   "UCfi-mPMOmche6WI-jkvnGXw",
+   "UCHnRoCUsVI3l9OcDBh8PkIg",
+   "UCGKfVunhAgXOoYru_7LzMjg"
+  ]
+ },
  "sam-heung-min-xuwx": {
   "channel": "UCHnRoCUsVI3l9OcDBh8PkIg",
   "videos": [
