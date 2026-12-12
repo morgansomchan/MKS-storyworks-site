@@ -5,7 +5,7 @@
  "first": "Alexa",
  "channel_id": "UC9D3UKeWf9NS3EyzoHSGOlw",
  "updated": "Dec 11",
- "updated_note": "Updated Dec 12. Your series plan, and your next video concept is on the way.",
+ "updated_note": "New: your series plan and three video ideas.",
  "title_html": "Road to the <em>LPGA</em>",
  "stats": {
   "subscribers": 18100,
@@ -20,11 +20,9 @@
   "text": "Thirty seconds on what's here, what's new, and how this page grows with you."
  },
  "featured": {
-  "label": "Your next video · Concept in progress",
-  "title": "Your next video, from a pro tournament week",
-  "text": "Morgan is mapping out this concept now. The plan, title and thumbnail land here first.",
-  "img": "next-video.jpg",
-  "tag": "Concept coming soon"
+  "label": "Series plan · Dec 11",
+  "title": "Your story, packaged as a season.",
+  "text": "One series name, numbered episodes and one look, so every video sends viewers to the next one. Episode map and Ep. 1 thumbnail inside."
  },
  "series": {
   "date": "Dec 11",
@@ -552,6 +550,33 @@
    "text": "Once you came back with real stakes. That's 2.7x your typical video."
   }
  ],
+ "peers": {
+  "title": "You already beat most of the boys on turnout",
+  "lead": "Typical views per subscriber. YouTube is already pushing your videos past your own audience. The catch: those extra viewers watch once and leave.",
+  "rows": [
+   [
+    "Maddie the Caddie",
+    1.9
+   ],
+   [
+    "Dimchae",
+    1.84
+   ],
+   [
+    "Alexa Melton",
+    1.65
+   ],
+   [
+    "Sam Heung Min",
+    1.06
+   ],
+   [
+    "Taco Golf",
+    0.84
+   ]
+  ],
+  "note": "Typical = median views of recent long videos. Alexa and Maddie on Dec 6, 2026; Taco, Sam and Dimchae from public data on Oct 23, 2026. Not apples to apples."
+ },
  "formats": {
   "title": "Play-alongs set the floor. Q School set the ceiling.",
   "rows": [
@@ -772,100 +797,5 @@
   "warm": "After booking",
   "full": "Founding month"
  },
- "handle": "@alexameltongolf",
- "series_name": "Road to the LPGA",
- "peer_groups": {
-  "title": "How you compare",
-  "h2": "Your crew, the top, and channels your size",
-  "lead": "A normal video of yours gets about 30K views, 1.6 views for every subscriber. That beats channels many times your size. The next step is posting often enough for it to add up.",
-  "me": {
-   "name": "You",
-   "channel": "UC9D3UKeWf9NS3EyzoHSGOlw",
-   "subs": 18100.0,
-   "typical": 29500.0,
-   "per_sub": 1.63,
-   "uploads_30d": 3
-  },
-  "date": "Dec 12",
-  "groups": [
-   {
-    "key": "crew",
-    "label": "Your crew",
-    "lead": "Golfers you've played on camera",
-    "rows": [
-     {
-      "name": "Chazzy Golf",
-      "channel": "UC1FoFncR_SvhBl-CLPdtvyg",
-      "subs": 35000.0,
-      "typical": 45500.0,
-      "per_sub": 1.3,
-      "uploads_30d": 0
-     },
-     {
-      "name": "Martin Borgmeier",
-      "channel": "UC75ANLdL7nPJ82LHJjYxAiw",
-      "subs": 214000.0,
-      "typical": 124500.0,
-      "per_sub": 0.58,
-      "uploads_30d": 5
-     }
-    ]
-   },
-   {
-    "key": "top",
-    "label": "Top of golf YouTube",
-    "lead": "Where the biggest channels sit",
-    "rows": [
-     {
-      "name": "Grant Horvat",
-      "channel": "UCgUueMmSpcl-aCTt5CuCKQw",
-      "subs": 1860000.0,
-      "typical": 2750000.0,
-      "per_sub": 1.48,
-      "uploads_30d": 5
-     },
-     {
-      "name": "Good Good",
-      "channel": "UCfi-mPMOmche6WI-jkvnGXw",
-      "subs": 2180000.0,
-      "typical": 550000.0,
-      "per_sub": 0.25,
-      "uploads_30d": 30
-     },
-     {
-      "name": "Claire Hogle",
-      "channel": "UCQxac_V6gra1q9iB0c9ahRQ",
-      "subs": 159000.0,
-      "typical": 40000.0,
-      "per_sub": 0.25,
-      "uploads_30d": 1
-     }
-    ]
-   },
-   {
-    "key": "similar",
-    "label": "Similar size",
-    "lead": "Channels near your size you haven't played with",
-    "rows": [
-     {
-      "name": "Maddie the Caddie",
-      "channel": "UCE6U7COvgQUf2wiJ635BVWw",
-      "subs": 27100.0,
-      "typical": 61000.0,
-      "per_sub": 2.25,
-      "uploads_30d": 6
-     },
-     {
-      "name": "Bri Teresi",
-      "channel": "UC1uU91HktOqJL5zyURiHV9A",
-      "subs": 22100.0,
-      "typical": 2900.0,
-      "per_sub": 0.13,
-      "uploads_30d": 10
-     }
-    ]
-   }
-  ]
- },
- "hero_pos": "50% 62%"
+ "handle": "@alexameltongolf"
 }

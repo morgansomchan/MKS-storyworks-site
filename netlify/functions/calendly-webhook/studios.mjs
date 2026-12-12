@@ -19,15 +19,7 @@ export default {
   "first": "Alexa",
   "preview": "q8mt",
   "handle": "@alexameltongolf",
-  "peers": [
-   "UC1FoFncR_SvhBl-CLPdtvyg",
-   "UC75ANLdL7nPJ82LHJjYxAiw",
-   "UCgUueMmSpcl-aCTt5CuCKQw",
-   "UCfi-mPMOmche6WI-jkvnGXw",
-   "UCQxac_V6gra1q9iB0c9ahRQ",
-   "UCE6U7COvgQUf2wiJ635BVWw",
-   "UC1uU91HktOqJL5zyURiHV9A"
-  ]
+  "peers": []
  },
  "evan-thompson-rkvt": {
   "channel": "UCGKfVunhAgXOoYru_7LzMjg",
