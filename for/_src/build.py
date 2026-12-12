@@ -100,12 +100,12 @@ def tz_cards(imgs):
 def gate(view, label, items, teaser, slug_code):
     if view == "cold":
         title, text, cta, url = ("Unlocks when you book a call",
-                                 "Book a 20-minute call and this opens as soon as your booking comes through.",
-                                 "Book a call", book_url(slug_code))
+                                 "Free trial: book a 20-minute call to get started. This opens as soon as your booking comes through.",
+                                 "Start free trial", book_url(slug_code))
     else:
         title, text, cta, url = ("Unlocks when you start your founding month",
                                  "You're invited as one of 5 founding creators. Your first 30 days are free.",
-                                 "Start your founding month", book_url(slug_code))
+                                 "Start your free trial", book_url(slug_code))
     lis = "".join(f"<li>{E(i)}</li>" for i in items)
     if "tz-cal" in teaser:
         return (f'<div class="sec gate cal">{teaser}<div class="gin gban"><div class="glk" aria-hidden="true"></div>'
@@ -301,13 +301,13 @@ def render(d, view=None, base="", preview=False):
             else:  # placeholder rows only: the real weeks don't ship until the founding month
                 fake = "".join(f'<div class="wk"><div class="lbl">Week {j}</div><div><b>Planned week</b><span class="s">Uploads, tests and launches for this week.</span></div><div><span class="tagl">Long video</span></div></div>' for j in range(i * 4 + 1, i * 4 + 5))
                 panes += (f'<div class="phd lockd" data-p="{i}"><div class="mh"><div class="lbl acc">Phase {i+1} · {E(p["days"])}</div><h3>{E(p["title"])}</h3></div>'
-                          f'<div class="wks">{fake}</div><div class="lockmsg"><span>Unlocks in your founding month</span><a class="gbtn sm" href="{E(book)}" target="_blank" rel="noopener">Start your founding month</a></div></div>')
+                          f'<div class="wks">{fake}</div><div class="lockmsg"><span>Unlocks in your free trial</span><a class="gbtn sm" href="{E(book)}" target="_blank" rel="noopener">Start your free trial</a></div></div>')
         goals = "".join(f'<div class="goal"><div class="lbl">{E(g["label"])}</div><div class="n">{E(g["value"])} <span class="s">{E(g["of"])}</span></div>'
                         f'<div class="track"><i style="width:{int(g["pct"])}%"></i></div><div class="s">{E(g["note"])}</div></div>' for g in pl["goals"])
         tg = "".join(f'<div class="tg"><span class="tn">{i + 1}</span><b>{E(a)}</b><span>{E(b)}</span><span>{E(c)}</span><span class="acc">{E(dd)}</span></div>' for i, (a, b, c, dd) in enumerate(d.get("targets", [])))
         schedule = (f'<div class="sec"><div class="lbl acc">{E(pl["label"])}</div><h2>{pl["title_html"]}</h2>'
                     f'<p class="lead">{E(pl.get("lead_full", pl["lead"]) if full else pl["lead"])}</p>'
-                    f'<div class="upn"><span class="lbl">Up next</span><b>{E(pl["up_next"])}</b><span class="s">{E(pl["done"])}</span></div></div>'
+                    f'<div class="upn"><span class="lbl">Up next</span><b>{E(pl.get("up_next_booked", pl["up_next"]) if warm else pl["up_next"])}</b><span class="s">{E(pl["done"])}</span></div></div>'
                     + (f'<div class="sec"><div class="lbl">Your first moves, in order</div><div class="tgs"><div class="tg th"><span></span><span>Move</span><span>Effort</span><span>Who</span><span>When</span></div>{tg}</div></div>' if tg else "")
                     + f'<div class="sec goals">{goals}</div><div class="sec"><div class="phs">{btns}</div><div class="phwrap">{panes}</div></div>')
 
@@ -352,7 +352,7 @@ def render(d, view=None, base="", preview=False):
                        f'<b>{len(d["locked"])}</b> files ready' if full else f'<b>{len(d["locked"])}</b> unlock in your founding month']),
         "performance": [f'<b>{len(d["videos"])}</b> long videos tracked', "Public YouTube data, refreshed hourly"],
         "schedule": (["Opens when you book a call"] if cold else
-                     [f'Next · <b>{E(s["next_date"])}</b> {E(s["next_label"])}', "All 3 phases · <b>open</b>" if full else "Phase 1 · <b>open</b>"]
+                     [f'Next · <b>{E(s.get("next_date_booked", s["next_date"]) if warm else s["next_date"])}</b> {E(s["next_label"])}', "All 3 phases · <b>open</b>" if full else "Phase 1 · <b>open</b>"]
                      + ([f'{E(goal0["label"])} · <b>{E(goal0["value"])}</b> {E(goal0["of"])}'] if goal0 else [])),
         "earnings": ([f'<b>{n_live} of {len(d["streams"])}</b> streams live', "Real numbers only, never estimates"] if full else
                      ["Opens when you book a call" if cold else "Opens in your founding month"]),
@@ -368,7 +368,8 @@ def render(d, view=None, base="", preview=False):
                  "earnings": d.get("earnings", {}) if full else {}, "limit": 3 if cold else 0, "base": base, "preview": preview}
     data_js = json.dumps(page_data, ensure_ascii=False).replace("</", "<\\/")
     hero_note = d.get("hero_note", {}).get(view, d["updated_note"])
-    next_date, next_label = ("20 min", "Book a call with Morgan") if cold else (s["next_date"], s["next_label"])
+    next_date, next_label = (("Free trial", "Book a call to get started") if cold else
+                             (s.get("next_date_booked", s["next_date"]), s["next_label"]) if warm else (s["next_date"], s["next_label"]))
     level = d.get("access_labels", {}).get(view, view)
 
     page = f"""<!DOCTYPE html>
@@ -398,10 +399,10 @@ def render(d, view=None, base="", preview=False):
     <a href="#schedule" data-t="schedule">Schedule</a>
     <a href="#earnings" data-t="earnings">Earnings</a>
   </nav>
-  <a class="cta" href="{E(book)}" target="_blank" rel="noopener">Book a call</a>
+  <a class="cta" href="{E(book)}" target="_blank" rel="noopener">{"Book a call" if view == "full" else "Start free trial"}</a>
 </header>
 
-<div class="hero" style="background-image:url('img/hero.jpg')">
+<div class="hero" style="background-image:url('img/hero.jpg'){';background-position:' + E(d['hero_pos']) if d.get('hero_pos') else ''}">
   <div class="ht">
     <img class="av" src="img/avatar.jpg" alt="">
     <div>

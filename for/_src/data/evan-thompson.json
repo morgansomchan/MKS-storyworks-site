@@ -14,7 +14,8 @@
   "subscribers": 126000,
   "subscribers_note": "Goal: 175K by summer",
   "next_date": "When you're ready",
-  "next_label": "20-minute call with Morgan"
+  "next_label": "20-minute call with Morgan",
+  "next_date_booked": "Booked"
  },
  "note": {
   "title": "Why I'm reaching out",
@@ -415,7 +416,8 @@
      ]
     ]
    }
-  ]
+  ],
+  "up_next_booked": "Booked · 20-minute call with Morgan"
  },
  "streams": [
   [
@@ -810,5 +812,6 @@
   "cold": "Before booking",
   "warm": "After booking",
   "full": "Founding month"
- }
+ },
+ "hero_pos": "50% 45%"
 }
