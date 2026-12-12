@@ -1,0 +1,804 @@
+{
+ "slug": "sam-heung-min",
+ "code": "xuwx",
+ "name": "Sam Heung Min",
+ "first": "Sam",
+ "peer_name": "Sam Heung Min",
+ "series_name": "Golf Dates",
+ "handle": "@SamHeungMin",
+ "channel_id": "UCHnRoCUsVI3l9OcDBh8PkIg",
+ "updated": "Dec 12",
+ "updated_note": "New: your free audit, your channel numbers and a quick win.",
+ "title_html": "Golf <em>Dates.</em>",
+ "stats": {
+  "subscribers": 188000,
+  "subscribers_note": "Goal: 250K by summer",
+  "next_date": "When you're ready",
+  "next_label": "20-minute call with Morgan"
+ },
+ "note": {
+  "title": "Why I'm reaching out",
+  "text": "I first found you from Taco's videos. Your content is great because you come up with strong concepts and bring on great guests. Your Golf Date with Alexa landed level with your biggest collabs, and I think it's the start of a series, with room to go deeper with your guests and your own game too."
+ },
+ "featured": {
+  "label": "Series plan · Dec 12",
+  "title": "Golf Dates, run as a series.",
+  "text": "Same setup every date, a number on every episode and a leaderboard that builds to a Second Date finale. Episode map and Ep. 2 thumbnail inside."
+ },
+ "series": {
+  "date": "Dec 12",
+  "title_html": "The series: Golf <em>Dates.</em>",
+  "lead": "Your Golf Date with Alexa passed 491K views, 2x your typical video. Give it a number, the same setup every time and a leaderboard, so every date sends viewers to the next one, and every guest brings her own audience.",
+  "img": "series.jpg",
+  "badge": "Golf Dates #2",
+  "thumb_html": "",
+  "thumb_label": "Series look",
+  "thumb_title": "Put the number on the thumbnail.",
+  "thumb_text": "Your date thumbnail already works. A Golf Dates badge and a number tell a new viewer there's an Ep. 1 to go back to.",
+  "episodes": [
+   [
+    "#1",
+    "Alexa Melton",
+    "Already out. Retitled with the series tag and pinned as the start of the playlist."
+   ],
+   [
+    "#2",
+    "A creator from outside golf",
+    "Same setup: nine holes, a small bet, a rating at the end."
+   ],
+   [
+    "#3",
+    "A golf creator with her own audience",
+    "Her fans find the series, yours find her."
+   ],
+   [
+    "#4",
+    "The Second Date",
+    "The top-rated date comes back for a rematch finale."
+   ]
+  ],
+  "pillars": [
+   [
+    "01",
+    "Same setup",
+    "Nine holes, a small bet and a rating at the end, every time."
+   ],
+   [
+    "02",
+    "Guests bring audiences",
+    "Each guest's own fans find the channel."
+   ],
+   [
+    "03",
+    "A leaderboard",
+    "Every date gets a rating, so the season has a race."
+   ],
+   [
+    "04",
+    "A finale",
+    "The Second Date: the top of the leaderboard comes back."
+   ]
+  ],
+  "how": "\"Golf Dates #N\" in every title and thumbnail, the guest named in the title, a pinned Golf Dates playlist and an end screen to the next date."
+ },
+ "ideas": {
+  "date": "Dec 12",
+  "title": "Three videos worth making next",
+  "lead": "New formats, each one built on something that already works on your channel.",
+  "items": [
+   {
+    "img": "idea-1.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "The Qook'd Tour",
+    "text": "Run your championships as stops on one tour, with a points table that carries from event to event and a finale for the top of the table.",
+    "why": "Korea Define and 2v2 Chicago both drew 235K+, but each one stands alone."
+   },
+   {
+    "img": "idea-2.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Sam plays it straight",
+    "text": "One serious round a month: your real score, your stats on screen and what you're working on. Fans finally see how good you actually are.",
+    "why": "Your one serious match this fall reached 276K"
+   },
+   {
+    "img": "idea-3.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "The caddie date",
+    "text": "Your guest caddies for you and picks every club. Slower, more talk, and you hear how they got into golf.",
+    "why": "Golf Date #1: 491K, 2x your typical video"
+   }
+  ]
+ },
+ "sent": [
+  {
+   "title": "Sam: Golf Dates and Big Names",
+   "kind": "Deck",
+   "date": "Nov 29",
+   "file": "Sam-Golf-Dates-and-Big-Names.pdf",
+   "img": "deck.jpg"
+  },
+  {
+   "title": "Golf Dates, Ep. 1 sketch",
+   "kind": "Sketch",
+   "date": "Dec 9",
+   "file": "Sam-Golf-Dates-Sketch.pdf",
+   "img": "sketch.jpg"
+  }
+ ],
+ "locked": [
+  {
+   "img": "lock-1.jpg",
+   "title": "Brand deck",
+   "text": "Your look, your series and how to package them"
+  },
+  {
+   "img": "lock-2.jpg",
+   "title": "Performance report",
+   "text": "What's working on your channel and why"
+  },
+  {
+   "img": "lock-3.jpg",
+   "title": "Series kit",
+   "text": "Golf Dates badge, thumbnail frame and IG covers"
+  },
+  {
+   "img": "lock-4.jpg",
+   "title": "On-screen graphics",
+   "text": "Date ratings, the leaderboard and match cards"
+  },
+  {
+   "img": "lock-5.jpg",
+   "title": "Money plan",
+   "text": "Memberships, sponsors and the email list: which to launch first"
+  },
+  {
+   "img": "lock-6.jpg",
+   "title": "90-day calendar",
+   "text": "Dates, matches and launches mapped out"
+  }
+ ],
+ "coming_up": [
+  [
+   "20-minute call with Morgan",
+   "When you're ready",
+   "",
+   true
+  ],
+  [
+   "Your 90-day plan: phase 1 opens after the call",
+   "Preview",
+   "#schedule",
+   false
+  ],
+  [
+   "Next drop: Golf Dates thumbnail frame",
+   "Coming soon",
+   "",
+   false
+  ],
+  [
+   "Golf Dates #2",
+   "January",
+   "",
+   false
+  ]
+ ],
+ "performance": {
+  "title_html": "People are <em>watching.</em>",
+  "lead": "Your typical long video reaches more people than you have subscribers, and big names and dates push it past double. The next step is a series that brings those new viewers back."
+ },
+ "videos": [
+  {
+   "id": "jd0ZbuIRS8A",
+   "title": "WE FINALLY SETTLED THE BEEF (Big John)",
+   "published": "2026-12-09",
+   "views": 540372,
+   "likes": 7555
+  },
+  {
+   "id": "AFsoHkO7cXg",
+   "title": "WHAT IF WE WERE A YGT TEAM!",
+   "published": "2026-11-27",
+   "views": 223268,
+   "likes": 2627
+  },
+  {
+   "id": "vBUyG9OtWtQ",
+   "title": "My First Ever Golf Date Ft. Alexa Melton",
+   "published": "2026-11-16",
+   "views": 491288,
+   "likes": 6713
+  },
+  {
+   "id": "6lzKfgAdrbk",
+   "title": "I can't believe he actually agreed to this..",
+   "published": "2026-11-10",
+   "views": 141000
+  },
+  {
+   "id": "KAi5f68lA60",
+   "title": "This will Define The Best Korean Golf Youtuber in Korea (Actual serious)",
+   "published": "2026-11-05",
+   "views": 276000
+  },
+  {
+   "id": "jJbXnPem4Ew",
+   "title": "I Sneaked Up on Every Shot. This is What Happened...",
+   "published": "2026-10-12",
+   "views": 222000
+  },
+  {
+   "id": "BBceLyvB1GU",
+   "title": "This Rematch meant EVERYTHING!",
+   "published": "2026-10-05",
+   "views": 286000
+  },
+  {
+   "id": "oG54OHGNjtY",
+   "title": "Austin Reaves better Win! Or else...",
+   "published": "2026-09-12",
+   "views": 181000
+  },
+  {
+   "id": "zi5HPQ090Qk",
+   "title": "The 2v2 Chicago Championship",
+   "published": "2026-09-05",
+   "views": 235000
+  },
+  {
+   "id": "bEz-rrWZ6Zg",
+   "title": "We got Drunk with Si Woo Kim!",
+   "published": "2026-08-28",
+   "views": 435000
+  },
+  {
+   "id": "SAlAACkgmMs",
+   "title": "THIS WAS MY MOST REQUESTED MATCH!",
+   "published": "2026-08-10",
+   "views": 248000
+  },
+  {
+   "id": "fymv4Yx3Crs",
+   "title": "I played the most MAGICAL golf course in the world!",
+   "published": "2026-08-01",
+   "views": 128000
+  }
+ ],
+ "plan": {
+  "label": "Your 90-day plan · January to March 2027",
+  "title_html": "Three phases, <em>one series.</em>",
+  "lead": "Built around Golf Dates and your big-name matches. Phase 1 is open now. Phases 2 and 3 unlock when we start.",
+  "lead_full": "Built around Golf Dates and your big-name matches. All three phases are open, week by week.",
+  "up_next": "When you're ready · 20-minute call with Morgan",
+  "done": "Done so far: deck and Golf Dates sketch (Nov 29 and Dec 9), studio opened (Dec 12)",
+  "goals": [
+   {
+    "label": "Subscribers",
+    "value": "188K",
+    "of": "of 250K",
+    "pct": 75,
+    "note": "By summer 2027"
+   },
+   {
+    "label": "Golf Dates",
+    "value": "1",
+    "of": "of 6",
+    "pct": 17,
+    "note": "One a month"
+   },
+   {
+    "label": "Email list",
+    "value": "0",
+    "of": "of 2,000",
+    "pct": 0,
+    "note": "Fans you own, by summer"
+   }
+  ],
+  "phases": [
+   {
+    "days": "Days 1 to 30",
+    "title": "Launch the series",
+    "when": "January",
+    "open": true,
+    "weeks": [
+     [
+      "Week 1",
+      "Make Golf Date #1 the start",
+      "Retitle it with the series tag, build and pin the Golf Dates playlist.",
+      [
+       "Packaging",
+       "Playlist"
+      ]
+     ],
+     [
+      "Week 2",
+      "Line up the next three dates",
+      "Guests with their own audience, inside and outside golf.",
+      [
+       "Guests"
+      ]
+     ],
+     [
+      "Week 3",
+      "Golf Dates #2 goes up",
+      "Same setup, rating at the end, end screen to #1. Three Shorts cut from it.",
+      [
+       "Long video",
+       "3 Shorts"
+      ]
+     ],
+     [
+      "Week 4",
+      "Thumbnail test and a sign-up",
+      "Three thumbnails in Test and Compare. A free sign-up goes in the pinned comment.",
+      [
+       "Testing",
+       "Email list"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 31 to 60",
+    "title": "Build the habit",
+    "when": "February",
+    "open": false,
+    "weeks": [
+     [
+      "Week 5",
+      "Pros vs Sam",
+      "The record starts.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 6",
+      "Golf Dates #3",
+      "A new guest.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 7",
+      "Sponsor one-pager",
+      "The series, for brands.",
+      [
+       "Sponsors"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 61 to 90",
+    "title": "Grow and get paid",
+    "when": "March",
+    "open": false,
+    "weeks": [
+     [
+      "Week 9",
+      "The Second Date",
+      "The leaderboard finale.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 10",
+      "Memberships",
+      "Early cuts and date ratings.",
+      [
+       "Memberships"
+      ]
+     ],
+     [
+      "Week 12",
+      "90-day review",
+      "What worked, what's next.",
+      [
+       "Report"
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "streams": [
+  [
+   "Live",
+   "Sponsors",
+   "Sponsored Shorts like Norton VPN."
+  ],
+  [
+   "Not set up",
+   "Merch",
+   "No store linked from the channel."
+  ],
+  [
+   "Not checked",
+   "Memberships",
+   "A Join button for your biggest fans."
+  ],
+  [
+   "Not set up",
+   "Email list",
+   "Series updates you own."
+  ]
+ ],
+ "locked_note": "Everything lands in one shared handoff folder, as editable files your editor can use from day one.",
+ "memberships_give": "Easy perks you already have: an early cut of each date, a vote on the next guest, and the full Big John beef, unedited.",
+ "funnel": {
+  "label": "Your fan funnel",
+  "title_html": "From viewer to <em>paying fan.</em>",
+  "lead": "How a viewer becomes someone who supports you every month. The first two steps already work. The rest gets built in your Money plan and switched on in phase 1.",
+  "steps": [
+   {
+    "label": "Watch",
+    "title": "Long videos and Shorts",
+    "stat": "live:typ",
+    "note": "typical views per video",
+    "state": "live"
+   },
+   {
+    "label": "Subscribe",
+    "title": "Golf Dates and big names, every week",
+    "stat": "live:subs",
+    "note": "subscribers",
+    "state": "live"
+   },
+   {
+    "label": "Join the list",
+    "title": "Pinned comment, link in bio, one sign-up page",
+    "stat": "0",
+    "note": "of 2,000 by summer",
+    "state": "next"
+   },
+   {
+    "label": "Welcome emails",
+    "title": "3 emails: who you are, the series, how to support",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   },
+   {
+    "label": "Support",
+    "title": "Memberships, drops and sponsors",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   }
+  ]
+ },
+ "access": "cold",
+ "preview_code": "acen",
+ "hero_note": {
+  "cold": "Your free audit and channel numbers, in one place.",
+  "full": "Your founding month is live. Everything is open."
+ },
+ "audit": {
+  "score": 70,
+  "date": "Dec 12",
+  "line": "You have the guests and the concepts most golf creators wish they had, and viewers show up for them. What holds the brand back is that every hit is a one-off, and fans have nowhere to go off YouTube.",
+  "areas": [
+   [
+    "Packaging",
+    100
+   ],
+   [
+    "Reach and influence",
+    83
+   ],
+   [
+    "Content engine",
+    83
+   ],
+   [
+    "Story and personality",
+    75
+   ],
+   [
+    "Brand consistency",
+    75
+   ],
+   [
+    "Income and partnerships",
+    75
+   ],
+   [
+    "Owned audience",
+    0
+   ]
+  ],
+  "not_checked": "Memberships, retention and click-through rate (private YouTube Analytics), Instagram and TikTok performance."
+ },
+ "quick_win": {
+  "title": "Map out your first series",
+  "text": "Golf Dates #2 to #4 on one page: one line each for the guest, the bet and how the rating works. It turns one hit into a series people follow.",
+  "effort": "30 min",
+  "when": "This week"
+ },
+ "insights_title": "Big names and dates are the show.",
+ "insights": [
+  {
+   "n": "491K",
+   "title": "Your first Golf Date",
+   "text": "My First Ever Golf Date ft. Alexa Melton, 2x your typical 242K and level with your biggest collabs."
+  },
+  {
+   "n": "468K",
+   "title": "Big-name videos",
+   "text": "Median for Big John, the date, the Bryan Bros, Bryson and Si Woo Kim. About double your typical video."
+  },
+  {
+   "n": "0",
+   "title": "Series with a number",
+   "text": "Championships, rematches and dates are all one-offs, so a fan of one has no reason to expect the next."
+  }
+ ],
+ "peers": {
+  "title": "Where you sit in the crew",
+  "lead": "Typical views per subscriber. Your videos already reach past your own subscribers. A series is how you keep those new viewers.",
+  "rows": [
+   [
+    "Dimchae",
+    2.05
+   ],
+   [
+    "Maddie the Caddie",
+    1.9
+   ],
+   [
+    "Sam Heung Min",
+    1.28
+   ],
+   [
+    "Taco Golf",
+    0.9
+   ]
+  ],
+  "note": "Typical = median views of the last 12 long videos. Taco and Sam on Dec 12, 2026; Dimchae on Dec 11; Maddie on Dec 6. Not apples to apples."
+ },
+ "formats": {
+  "title": "The guest matters more than the course.",
+  "rows": [
+   [
+    "Big names and dates",
+    "5 videos",
+    468000,
+    "About 2x your typical video."
+   ],
+   [
+    "Championships",
+    "5 events",
+    212000,
+    "Close to typical, and each one stands alone."
+   ],
+   [
+    "Course showcases",
+    "4 videos",
+    149500,
+    "Below typical. Put a person or a challenge in front of the course."
+   ]
+  ]
+ },
+ "packaging": {
+  "title": "A stranger should know there's a series",
+  "now": "Strong faces and matchups. But nothing is numbered and the playlists are small or stale, so a new viewer has nowhere obvious to go next.",
+  "try": "\"Golf Dates #2: She Bet Dinner I Couldn't Break 40 (ft. Guest)\"",
+  "now_img": "v/vBUyG9OtWtQ.jpg",
+  "try_img": "try.jpg"
+ },
+ "support": {
+  "title": "Make it easy to follow, and support, the series",
+  "items": [
+   [
+    "A bio that says what it is",
+    "Keep the qook'd line and add one that says what the channel is: golf with big names, dates and the NZ crew."
+   ],
+   [
+    "Links on the channel",
+    "Right now there are none. One link to a sign-up page catches fans between uploads."
+   ],
+   [
+    "Media kit",
+    "About 1.3 views per subscriber and a guest list of tour pros are numbers sponsors buy."
+   ],
+   [
+    "Something to join",
+    "A membership with early cuts and a vote on the next date."
+   ]
+  ]
+ },
+ "holding_back": [
+  "Every hit is a one-off. The date, the rematches and the championships aren't numbered or linked.",
+  "Course showcases run below typical when there's no guest or challenge to sell.",
+  "Fans have nowhere to go off YouTube. No links, list, store or home page on the channel.",
+  "The bio is a joke line, so a new viewer can't tell what the channel is."
+ ],
+ "targets": [
+  [
+   "Map out Golf Dates #2 to #4",
+   "30 min",
+   "Sam",
+   "This week"
+  ],
+  [
+   "Retitle Golf Date #1 and pin a Golf Dates playlist",
+   "20 min",
+   "Sam",
+   "This week"
+  ],
+  [
+   "Series tag and number in titles and thumbnails",
+   "Per video",
+   "Sam or MKS",
+   "Next upload"
+  ],
+  [
+   "Add a bio line and one link",
+   "20 min",
+   "Sam",
+   "This month"
+  ],
+  [
+   "Add a free sign-up for series updates",
+   "20 min",
+   "Sam",
+   "When you're ready"
+  ],
+  [
+   "Build a one-page media kit and a membership",
+   "1 to 2 weeks",
+   "MKS",
+   "Next quarter"
+  ]
+ ],
+ "checks": [
+  [
+   "Reach and influence",
+   [
+    [
+     "Views per subscriber",
+     "pass",
+     "Typical long video (median of the last 12) is about 242K views on 188K subscribers, about 1.3 views per subscriber."
+    ],
+    [
+     "Breakout ceiling",
+     "pass",
+     "The Big John rematch passed 540K views in 3 days, 2.2x your typical video."
+    ],
+    [
+     "Engagement",
+     "partial",
+     "Like rate is about 1.2% to 1.4% on your three newest long videos."
+    ]
+   ]
+  ],
+  [
+   "Content engine",
+   [
+    [
+     "Upload consistency",
+     "pass",
+     "12 long videos from August to December 2026, about one a week."
+    ],
+    [
+     "Series that binge",
+     "partial",
+     "Championships, rematches and the Golf Date are one-offs. None are numbered or linked."
+    ],
+    [
+     "Format focus",
+     "pass",
+     "Big-name videos are the clear winner, with a median of about 468K."
+    ]
+   ]
+  ],
+  [
+   "Packaging",
+   [
+    [
+     "Titles make a clear promise",
+     "pass",
+     "Titles sell a matchup or a stake: \"This Rematch meant EVERYTHING!\", \"Austin Reaves better Win! Or else...\"."
+    ],
+    [
+     "Thumbnails",
+     "pass",
+     "Big faces, a VS or one bold word, and the guest clearly shown."
+    ]
+   ]
+  ],
+  [
+   "Story and personality",
+   [
+    [
+     "Clear story arc",
+     "partial",
+     "Rivalries like Big John are a story, but each video starts from zero."
+    ],
+    [
+     "Personality on camera",
+     "pass",
+     "Qook'd energy and banter that guests play off."
+    ]
+   ]
+  ],
+  [
+   "Brand consistency",
+   [
+    [
+     "Same name everywhere",
+     "pass",
+     "Sam Heung Min Golf on the channel, @SamHeungMin as the handle."
+    ],
+    [
+     "Channel bio says who you are",
+     "partial",
+     "Bio reads \"Im qook'd and very good at intros\". Fun, but it doesn't say what the channel is."
+    ]
+   ]
+  ],
+  [
+   "Owned audience and assets",
+   [
+    [
+     "Email list",
+     "fail",
+     "No email sign-up linked from the channel."
+    ],
+    [
+     "Website or home base",
+     "fail",
+     "No links on the channel page."
+    ],
+    [
+     "Store or merch",
+     "fail",
+     "No store linked from the channel."
+    ]
+   ]
+  ],
+  [
+   "Income and partnerships",
+   [
+    [
+     "Fan support or memberships",
+     "unknown",
+     "Not checked."
+    ],
+    [
+     "Sponsor-ready",
+     "partial",
+     "Sponsored Shorts like Norton VPN, but no media kit or partner page linked."
+    ],
+    [
+     "Collab network",
+     "pass",
+     "Bryson, the Bryan Bros, Si Woo Kim, Lydia Ko, Big John and the NZ crew."
+    ]
+   ]
+  ]
+ ],
+ "support_gate_line": "How fans follow and support the series",
+ "plan_gate_line": "3 phases, built around Golf Dates",
+ "welcome": {
+  "youtube_id": "",
+  "duration": "0:30",
+  "title": "Welcome to your studio, Harry.",
+  "text": "Thirty seconds on what's here, what's new, and how this page grows with you."
+ },
+ "earnings": {},
+ "locked_title": "Unlocks when you start your founding month",
+ "full_locked_title": "Your founding month files",
+ "handoff_url": "",
+ "access_labels": {
+  "cold": "Before booking",
+  "warm": "After booking",
+  "full": "Founding month"
+ }
+}

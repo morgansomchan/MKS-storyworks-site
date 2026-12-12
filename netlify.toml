@@ -3,6 +3,9 @@
 [build]
   publish = "."
   command = "sh scripts/tag-config.sh"
+  # Skip the deploy (saves Netlify credits) when the only changes since the
+  # last deploy are notes or page source data that is not served. Exit 0 = skip.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)for/_src' ':(exclude)*.md'"
 
 [[headers]]
   for = "/assets/img/*"

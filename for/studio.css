@@ -472,3 +472,14 @@ body[data-tab=schedule] .mini .chips[data-t=schedule],body[data-tab=earnings] .m
  .hero,.mini{margin-top:84px}
  .ov-earn{min-height:420px}
 }
+/* ===== round 6: schedule lock = visible blurred calendar with a banner on top ===== */
+.gate.cal{min-height:640px;align-items:flex-start;padding-top:clamp(22px,3vw,34px)!important}
+.gate.cal .tz{filter:blur(2.5px) brightness(.72) saturate(1.05);padding-top:clamp(150px,15vw,176px)}
+.gate.cal:after{background:linear-gradient(rgba(6,6,7,.55),rgba(6,6,7,.08) 40%,rgba(6,6,7,.2))}
+.gban{max-width:none;display:flex;align-items:center;gap:16px 22px;flex-wrap:wrap}
+.gban .glk{margin:0;flex:none}
+.gban .gbt{flex:1 1 300px}
+.gban h3{font-family:var(--fd);font-size:clamp(22px,2.4vw,28px);font-weight:400;line-height:1.15;margin:4px 0}
+.gban p{color:var(--dim);font-size:14px;margin:0}
+.tzd i.s{background:rgba(201,178,124,.5)}.tzd i.e{background:rgba(138,164,200,.5)}
+@media(max-width:900px){.gate.cal{min-height:560px}.gate.cal .tz{padding-top:250px}.gate.cal .tzd i{display:block;font-size:9px;padding:2px 3px}}
