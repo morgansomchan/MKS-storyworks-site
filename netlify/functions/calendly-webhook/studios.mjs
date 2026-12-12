@@ -20,6 +20,29 @@ export default {
   "preview": "q8mt",
   "handle": "@alexameltongolf"
  },
+ "evan-thompson-rkvt": {
+  "channel": "UCGKfVunhAgXOoYru_7LzMjg",
+  "videos": [
+   "m2sPoRVofqk",
+   "cMQ6aStbDt0",
+   "DHNHpIQhGDs",
+   "3zCFyuoGVy0",
+   "eM1XbOLm62A",
+   "JKmBPJ5mJq4",
+   "WfejF-PzEPc",
+   "sqTBGJDMKo0",
+   "tVCqHbQ81J4",
+   "7-0aUFVQRwo",
+   "jk3_k8-fT7g",
+   "vkreE5lAZyY",
+   "F28PolGnY6s"
+  ],
+  "default": "cold",
+  "name": "Evan Thompson",
+  "first": "Evan",
+  "preview": "mwhe",
+  "handle": "@evanthompsongolf"
+ },
  "harry-na-qczb": {
   "channel": "UCfNb2RIOaadJu0UF8pfSUCw",
   "videos": [
