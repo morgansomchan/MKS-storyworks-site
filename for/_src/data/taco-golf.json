@@ -1,0 +1,825 @@
+{
+ "slug": "taco-golf",
+ "code": "jkkd",
+ "name": "Taco",
+ "first": "Taco",
+ "peer_name": "Taco Golf",
+ "series_name": "9 Holes 9 Rules",
+ "handle": "@tacogolf",
+ "channel_id": "UCpMl4nfWUiYKdq8Il8ZICPQ",
+ "updated": "Dec 12",
+ "updated_note": "New: your free audit, your channel numbers and a quick win.",
+ "title_html": "9 Holes. <em>9 Rules.</em>",
+ "stats": {
+  "subscribers": 304000,
+  "subscribers_note": "Goal: 400K by summer",
+  "next_date": "When you're ready",
+  "next_label": "20-minute call with Morgan"
+ },
+ "note": {
+  "title": "Why I'm reaching out",
+  "text": "You're one of my favorites in the NZ crew. You have an incredible swing, you're hilarious, and your content is aesthetic, confident and a little cocky in the best way. 9 Holes 9 Rules is already a franchise. It just isn't packaged as one yet, and that's the part I'd love to help with."
+ },
+ "featured": {
+  "label": "Series plan · Dec 12",
+  "title": "9 Holes 9 Rules, run as a season.",
+  "text": "One title format, numbered episodes, a guest every episode and a season scoreboard that builds to a finale. Episode map and Ep. 1 thumbnail inside."
+ },
+ "series": {
+  "date": "Dec 12",
+  "title_html": "The series: 9 Holes. <em>9 Rules.</em>",
+  "lead": "Your three biggest episodes all have a guest, and even the solo ones beat your typical video. Give the show one name, number it, and keep a scoreboard of who survives the rules best, so every episode sends viewers to the next.",
+  "img": "series.jpg",
+  "badge": "9 Holes 9 Rules · S2 Ep. 1",
+  "thumb_html": "",
+  "thumb_label": "Ep. 1 thumbnail mock",
+  "thumb_title": "Put the episode on the thumbnail.",
+  "thumb_text": "Your rule-in-big-type thumbnails already work. One shared frame and an episode number tell fans it's the same show.",
+  "episodes": [
+   [
+    "Ep. 1",
+    "The season opener",
+    "A big guest and the season scoreboard, explained in the first minute."
+   ],
+   [
+    "Ep. 2",
+    "Crew episode",
+    "The NZ crew, new rules, points to the table."
+   ],
+   [
+    "Ep. 3",
+    "Pro episode",
+    "A tour pro plays your rules. The guest list is the draw."
+   ],
+   [
+    "Ep. 4",
+    "Creator from outside golf",
+    "Reach fans who aren't golfers yet, like Big Wedge does with the Sidemen."
+   ]
+  ],
+  "pillars": [
+   [
+    "01",
+    "One name",
+    "\"9 Holes 9 Rules\" in every title, with the episode number at the end."
+   ],
+   [
+    "02",
+    "A guest every episode",
+    "Guest episodes median about 836K, 3x your typical video."
+   ],
+   [
+    "03",
+    "A scoreboard",
+    "Who survives the rules best, carried from episode to episode."
+   ],
+   [
+    "04",
+    "A finale",
+    "The top of the table comes back for a season finale."
+   ]
+  ],
+  "how": "One title pattern ending in the episode number, the same thumbnail frame, and a pinned 9 Holes 9 Rules playlist linked from every end screen."
+ },
+ "ideas": {
+  "date": "Dec 12",
+  "title": "Three videos worth making next",
+  "lead": "Each one is built on something that already worked on your channel.",
+  "items": [
+   {
+    "img": "idea-1.jpg",
+    "badge": "S2 Ep. 1",
+    "thumb_html": "",
+    "title": "Open the season with a big guest",
+    "text": "Start Season 2 with the biggest name you can get, and introduce the scoreboard so every later episode counts.",
+    "why": "Bryan Bros 1.1M, The Lads 836K, Si Woo Kim 737K"
+   },
+   {
+    "img": "idea-2.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "A regular ASMR slot",
+    "text": "Late-night and morning rounds on beautiful courses, once a month. Calm and aesthetic, the side of the channel that fits your look.",
+    "why": "ASMR Golf in Norway: 492K views"
+   },
+   {
+    "img": "idea-3.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "The impression wheel, inside the rules",
+    "text": "Spin a wheel every hole and play it as that pro. Fold the impressions into 9 Holes 9 Rules instead of running them alone.",
+    "why": "9 Different Golf Swings: 278K. Solo impressions: about 150K"
+   }
+  ]
+ },
+ "sent": [
+  {
+   "title": "Taco's Franchise Formula",
+   "kind": "Deck",
+   "date": "Nov 29",
+   "file": "Tacos-Franchise-Formula.pdf",
+   "img": "deck.jpg"
+  },
+  {
+   "title": "On-screen graphics, black",
+   "kind": "Preview",
+   "date": "Dec 6",
+   "file": "Taco-graphics-black.mp4",
+   "img": "gfx-black.jpg"
+  },
+  {
+   "title": "On-screen graphics, liquid glass",
+   "kind": "Preview",
+   "date": "Dec 6",
+   "file": "Taco-graphics-glass.mp4",
+   "img": "gfx-glass.jpg"
+  }
+ ],
+ "locked": [
+  {
+   "img": "lock-1.jpg",
+   "title": "Brand deck",
+   "text": "Your look, your season and how to package them"
+  },
+  {
+   "img": "lock-2.jpg",
+   "title": "Performance report",
+   "text": "What's working on your channel and why"
+  },
+  {
+   "img": "lock-3.jpg",
+   "title": "Season kit",
+   "text": "Thumbnail frame, episode badge and IG covers"
+  },
+  {
+   "img": "lock-4.jpg",
+   "title": "On-screen graphics",
+   "text": "Rule cards, the scorecard and the season table, as Premiere templates"
+  },
+  {
+   "img": "lock-5.jpg",
+   "title": "Money plan",
+   "text": "Memberships, sponsors and the email list: which to launch first"
+  },
+  {
+   "img": "lock-6.jpg",
+   "title": "90-day calendar",
+   "text": "Uploads, guests and launches mapped out"
+  }
+ ],
+ "coming_up": [
+  [
+   "20-minute call with Morgan",
+   "When you're ready",
+   "",
+   true
+  ],
+  [
+   "Your 90-day plan: phase 1 opens after the call",
+   "Preview",
+   "#schedule",
+   false
+  ],
+  [
+   "Next drop: Season 2 thumbnail frame",
+   "Coming soon",
+   "",
+   false
+  ],
+  [
+   "S2 Ep. 1: the season opener",
+   "January",
+   "",
+   false
+  ]
+ ],
+ "performance": {
+  "title_html": "People are <em>watching.</em>",
+  "lead": "You pull the biggest typical audience in the NZ crew after Luke, and 9 Holes 9 Rules beats it almost every time. The next step is getting more of your 304K subscribers to show up for every episode."
+ },
+ "videos": [
+  {
+   "id": "Hi16hVQvrcc",
+   "title": "Our First Round In Japan got a little weird..",
+   "published": "2026-11-23",
+   "views": 270399,
+   "likes": 3318
+  },
+  {
+   "id": "dmJJLZUECZA",
+   "title": "Bogey = $$$",
+   "published": "2026-11-12",
+   "views": 176756,
+   "likes": 2687
+  },
+  {
+   "id": "N_qVCNeFvpk",
+   "title": "9 Holes. 9 Different Rules ft. Si Woo Kim",
+   "published": "2026-10-14",
+   "views": 736627,
+   "likes": 10597
+  },
+  {
+   "id": "WeTT2L_eNVM",
+   "title": "Taco Vs. Sam Heung Min",
+   "published": "2026-09-30",
+   "views": 266627,
+   "likes": 4637
+  },
+  {
+   "id": "KLvNlvnyYTY",
+   "title": "9 Holes. 9 Different Rules ft. The Lads",
+   "published": "2026-09-10",
+   "views": 835634,
+   "likes": 11459
+  },
+  {
+   "id": "VoxfJkE52nU",
+   "title": "YGT Made Me Take Golf Seriously Again",
+   "published": "2026-08-19",
+   "views": 212829,
+   "likes": 5348
+  },
+  {
+   "id": "gyHjUo43wG8",
+   "title": "9 Holes. 9 Different Golf Swings.",
+   "published": "2026-07-28",
+   "views": 278062,
+   "likes": 7272
+  },
+  {
+   "id": "oma7-MLNhrk",
+   "title": "9 Holes of Golf. 9 Bottles of Soju.",
+   "published": "2026-07-10",
+   "views": 470000
+  },
+  {
+   "id": "QQ9yfRqq3Z8",
+   "title": "9 Holes of Golf. 9 Rules Nobody Has Ever Tried.",
+   "published": "2026-06-20",
+   "views": 325000
+  },
+  {
+   "id": "5Lf8NxYhn1E",
+   "title": "2026 KOREA CUP",
+   "published": "2026-06-10",
+   "views": 336000
+  },
+  {
+   "id": "dOw00jhfmcw",
+   "title": "I Impersonated Jon Rahm (Jon Rahmen)",
+   "published": "2026-05-20",
+   "views": 147000
+  },
+  {
+   "id": "HNaWeZNPh4I",
+   "title": "The 2026 Green Jacket Major",
+   "published": "2026-05-10",
+   "views": 233000
+  }
+ ],
+ "plan": {
+  "label": "Your 90-day plan · January to March 2027",
+  "title_html": "Three phases, <em>one season.</em>",
+  "lead": "Built around Season 2 of 9 Holes 9 Rules. Phase 1 is open now. Phases 2 and 3 unlock when we start.",
+  "lead_full": "Built around Season 2 of 9 Holes 9 Rules. All three phases are open, week by week.",
+  "up_next": "When you're ready · 20-minute call with Morgan",
+  "done": "Done so far: franchise deck and graphics previews (Nov 29 and Dec 6), studio opened (Dec 12)",
+  "goals": [
+   {
+    "label": "Subscribers",
+    "value": "304K",
+    "of": "of 400K",
+    "pct": 76,
+    "note": "By summer 2027"
+   },
+   {
+    "label": "Season episodes",
+    "value": "0",
+    "of": "of 6",
+    "pct": 0,
+    "note": "One every other week"
+   },
+   {
+    "label": "Email list",
+    "value": "0",
+    "of": "of 2,000",
+    "pct": 0,
+    "note": "Fans you own, by summer"
+   }
+  ],
+  "phases": [
+   {
+    "days": "Days 1 to 30",
+    "title": "Launch the season",
+    "when": "January",
+    "open": true,
+    "weeks": [
+     [
+      "Week 1",
+      "One show, one shelf",
+      "Pick the title pattern, build the 9 Holes 9 Rules playlist with all 7 episodes, pin it on your home page.",
+      [
+       "Packaging",
+       "Playlist"
+      ]
+     ],
+     [
+      "Week 2",
+      "Lock the guest list",
+      "Pros, creators and the crew for six episodes, so every episode has a draw.",
+      [
+       "Guests"
+      ]
+     ],
+     [
+      "Week 3",
+      "S2 Ep. 1 goes up",
+      "Season scoreboard on screen, end screen to Ep. 2, three Shorts cut from it.",
+      [
+       "Long video",
+       "3 Shorts"
+      ]
+     ],
+     [
+      "Week 4",
+      "Thumbnail test and a sign-up",
+      "Three thumbnails in Test and Compare. A free season list goes in the pinned comment.",
+      [
+       "Testing",
+       "Email list"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 31 to 60",
+    "title": "Build the habit",
+    "when": "February",
+    "open": false,
+    "weeks": [
+     [
+      "Week 5",
+      "S2 Ep. 2",
+      "The crew episode.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 6",
+      "ASMR slot",
+      "The calm side of the channel.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 7",
+      "Sponsor one-pager",
+      "The season, for brands.",
+      [
+       "Sponsors"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 61 to 90",
+    "title": "Grow and get paid",
+    "when": "March",
+    "open": false,
+    "weeks": [
+     [
+      "Week 9",
+      "S2 Ep. 4",
+      "A creator from outside golf.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 10",
+      "Memberships",
+      "Early cuts and the scoreboard.",
+      [
+       "Memberships"
+      ]
+     ],
+     [
+      "Week 12",
+      "90-day review",
+      "What worked, what's next.",
+      [
+       "Report"
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "streams": [
+  [
+   "Live",
+   "Merch",
+   "wehitfairways.com, in your bio."
+  ],
+  [
+   "Live",
+   "Sponsors",
+   "Sponsored Shorts like Homebase."
+  ],
+  [
+   "Not checked",
+   "Memberships",
+   "A Join button for your biggest fans."
+  ],
+  [
+   "Not set up",
+   "Email list",
+   "Season updates and drops you own."
+  ]
+ ],
+ "locked_note": "Everything lands in one shared handoff folder, as editable files your editor can use from day one.",
+ "memberships_give": "Easy perks you already have: an early cut of each episode, the season scoreboard first, and a vote on next episode's rules.",
+ "funnel": {
+  "label": "Your fan funnel",
+  "title_html": "From viewer to <em>paying fan.</em>",
+  "lead": "How a viewer becomes someone who supports you every month. The first two steps already work. The rest gets built in your Money plan and switched on in phase 1.",
+  "steps": [
+   {
+    "label": "Watch",
+    "title": "Long videos and Shorts",
+    "stat": "live:typ",
+    "note": "typical views per video",
+    "state": "live"
+   },
+   {
+    "label": "Subscribe",
+    "title": "9 Holes 9 Rules, every other week",
+    "stat": "live:subs",
+    "note": "subscribers",
+    "state": "live"
+   },
+   {
+    "label": "Join the list",
+    "title": "Pinned comment, link in bio, one sign-up page",
+    "stat": "0",
+    "note": "of 2,000 by summer",
+    "state": "next"
+   },
+   {
+    "label": "Welcome emails",
+    "title": "3 emails: the show, the season, how to support",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   },
+   {
+    "label": "Support",
+    "title": "Memberships, drops and sponsors",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   }
+  ]
+ },
+ "brand_dash": {
+  "label": "We Hit Fairways · Separate dashboard",
+  "title": "Your We Hit Fairways dashboard",
+  "text": "A dashboard just for the brand, kept apart from your channel. Morgan opens it when you plan the brand side together.",
+  "items": [
+   "Drops and launches, mapped to your uploads",
+   "Which videos send people to the store",
+   "On-screen brand graphics for every episode"
+  ],
+  "cta": "Ask Morgan about it"
+ },
+ "access": "cold",
+ "preview_code": "fzxs",
+ "hero_note": {
+  "cold": "Your free audit and channel numbers, in one place.",
+  "full": "Your founding month is live. Everything is open."
+ },
+ "audit": {
+  "score": 71,
+  "date": "Dec 12",
+  "line": "You already have a breakout format and a look people love. What holds the brand back is that the format isn't packaged as a show, so fans can't follow it from one episode to the next.",
+  "areas": [
+   [
+    "Content engine",
+    83
+   ],
+   [
+    "Packaging",
+    75
+   ],
+   [
+    "Story and personality",
+    75
+   ],
+   [
+    "Brand consistency",
+    75
+   ],
+   [
+    "Income and partnerships",
+    75
+   ],
+   [
+    "Reach and influence",
+    67
+   ],
+   [
+    "Owned audience",
+    50
+   ]
+  ],
+  "not_checked": "Memberships, retention and click-through rate (private YouTube Analytics), Instagram and TikTok performance."
+ },
+ "quick_win": {
+  "title": "Map out your first series",
+  "text": "9 Holes 9 Rules, Season 2, Ep. 1 to 4 on one page: one line each for the guest, the headline rule and what's on the line. It turns your next four uploads into a season people follow.",
+  "effort": "30 min",
+  "when": "This week"
+ },
+ "insights_title": "The rules are the show.",
+ "insights": [
+  {
+   "n": "1.8x",
+   "title": "9 Holes 9 Rules",
+   "text": "The median episode gets about 485K views, 1.8x your typical 274K. Every episode has matched or beaten your typical video."
+  },
+  {
+   "n": "836K",
+   "title": "With a guest",
+   "text": "Bryan Bros, The Lads and Si Woo Kim are your three biggest episodes. A guest roughly triples your typical video."
+  },
+  {
+   "n": "0",
+   "title": "Playlists for the show",
+   "text": "Seven episodes and no shelf for them, so a new fan has no obvious Ep. 1."
+  }
+ ],
+ "peers": {
+  "title": "Where you sit in the crew",
+  "lead": "Typical views per subscriber. You have the biggest typical audience after Luke. The room to grow is getting more of your own subscribers to show up.",
+  "rows": [
+   [
+    "Dimchae",
+    2.05
+   ],
+   [
+    "Maddie the Caddie",
+    1.9
+   ],
+   [
+    "Sam Heung Min",
+    1.28
+   ],
+   [
+    "Taco Golf",
+    0.9
+   ]
+  ],
+  "note": "Typical = median views of the last 12 long videos. Taco and Sam on Dec 12, 2026; Dimchae on Dec 11; Maddie on Dec 6. Not apples to apples."
+ },
+ "formats": {
+  "title": "Guests set the ceiling. Impressions on their own don't.",
+  "rows": [
+   [
+    "9 Holes 9 Rules with a guest",
+    "3 episodes",
+    835634,
+    "Your three biggest episodes, about 3x your typical video."
+   ],
+   [
+    "9 Holes 9 Rules, no guest",
+    "4 episodes",
+    397500,
+    "Still about 1.5x typical. The concept earns the click by itself."
+   ],
+   [
+    "Solo impressions",
+    "4 videos",
+    149500,
+    "About half your typical video. The Rory one worked because it was played as 9 holes."
+   ]
+  ]
+ },
+ "packaging": {
+  "title": "A stranger should know it's the same show",
+  "now": "Big rule-in-type thumbnails that work. But the title changes between episodes and nothing is numbered, so it looks like separate videos.",
+  "try": "\"9 Holes 9 Rules ft. Si Woo Kim (S2 Ep. 1)\"",
+  "now_img": "v/N_qVCNeFvpk.jpg"
+ },
+ "support": {
+  "title": "Make it easy to follow, and support, the show",
+  "items": [
+   [
+    "A bio that says what it is",
+    "Right now it's only the store link. One line: golf rounds with new rules every hole, with friends and pros."
+   ],
+   [
+    "A list you own",
+    "A free season list catches fans between uploads and before each WHF drop."
+   ],
+   [
+    "Media kit",
+    "1.1M on your best episode and a guest list of tour pros are numbers sponsors buy. Put them on one page."
+   ],
+   [
+    "Something to join",
+    "A membership with early cuts and a vote on next episode's rules."
+   ]
+  ]
+ },
+ "holding_back": [
+  "Your best format isn't packaged as a show. Seven episodes, two title styles, no numbers and no playlist.",
+  "Impressions on their own get about half your typical views. They work inside 9 holes, not alone.",
+  "Fans have nowhere to go between uploads but the store. No email list or home page linked from the channel.",
+  "The bio is only a store link, so a new viewer can't tell what the channel is."
+ ],
+ "targets": [
+  [
+   "Map out 9 Holes 9 Rules, Season 2, Ep. 1 to 4",
+   "30 min",
+   "Taco",
+   "This week"
+  ],
+  [
+   "Build and pin the 9 Holes 9 Rules playlist",
+   "20 min",
+   "Taco",
+   "This week"
+  ],
+  [
+   "One title pattern and episode numbers",
+   "Per video",
+   "Taco or MKS",
+   "Next upload"
+  ],
+  [
+   "Rule cards and the scorecard on screen",
+   "Per video",
+   "Taco's editor or MKS",
+   "This month"
+  ],
+  [
+   "Add a free sign-up for season updates",
+   "20 min",
+   "Taco",
+   "When you're ready"
+  ],
+  [
+   "Build a one-page media kit and a membership",
+   "1 to 2 weeks",
+   "MKS",
+   "Next quarter"
+  ]
+ ],
+ "checks": [
+  [
+   "Reach and influence",
+   [
+    [
+     "Views per subscriber",
+     "partial",
+     "Typical long video (median of the last 12) is 274K views on 304K subscribers, about 0.9 views per subscriber."
+    ],
+    [
+     "Breakout ceiling",
+     "pass",
+     "\"9 Holes 9 Different Rules ft. Bryan Bros\" passed 1.1M views, about 4x your typical video."
+    ],
+    [
+     "Engagement",
+     "partial",
+     "Median like rate is about 1.5% across your recent long videos, up to 2.6% on 9 Different Golf Swings."
+    ]
+   ]
+  ],
+  [
+   "Content engine",
+   [
+    [
+     "Upload consistency",
+     "pass",
+     "12 long videos from May to November 2026, about one every 2 to 3 weeks."
+    ],
+    [
+     "Series that binge",
+     "partial",
+     "9 Holes 9 Rules has 7 episodes, but the titles change and no playlist links them."
+    ],
+    [
+     "Format focus",
+     "pass",
+     "The median 9 Holes 9 Rules episode gets about 1.8x your typical video."
+    ]
+   ]
+  ],
+  [
+   "Packaging",
+   [
+    [
+     "Titles make a clear promise",
+     "partial",
+     "Strong hooks, but the same show runs as \"9 Holes. 9 Different Rules\" and \"9 Holes of Golf. 9 ...\", so it reads as different shows."
+    ],
+    [
+     "Thumbnails",
+     "pass",
+     "Big faces and one rule in big type (\"RULE #1 NO LAUGHING\"). Clear in one glance."
+    ]
+   ]
+  ],
+  [
+   "Story and personality",
+   [
+    [
+     "Clear story arc",
+     "partial",
+     "Majors, the Korea Cup and the rule rounds are one-offs. Nothing carries from one video to the next."
+    ],
+    [
+     "Personality on camera",
+     "pass",
+     "Confident, funny and a little cocky. Impressions and the soju rounds show it."
+    ]
+   ]
+  ],
+  [
+   "Brand consistency",
+   [
+    [
+     "Same name everywhere",
+     "pass",
+     "Taco Golf on the channel, @tacogolf as the handle."
+    ],
+    [
+     "Channel bio says who you are",
+     "partial",
+     "The bio is only \"wehitfairways.com\" and doesn't say what the channel is."
+    ]
+   ]
+  ],
+  [
+   "Owned audience and assets",
+   [
+    [
+     "Email list",
+     "fail",
+     "No email sign-up linked from the channel."
+    ],
+    [
+     "Website or home base",
+     "partial",
+     "wehitfairways.com is in the bio, but it's a store, not a home for the channel."
+    ],
+    [
+     "Store or merch",
+     "pass",
+     "wehitfairways.com is in the bio."
+    ]
+   ]
+  ],
+  [
+   "Income and partnerships",
+   [
+    [
+     "Fan support or memberships",
+     "unknown",
+     "Not checked."
+    ],
+    [
+     "Sponsor-ready",
+     "partial",
+     "Sponsored Shorts like Homebase, but no media kit or partner page linked."
+    ],
+    [
+     "Collab network",
+     "pass",
+     "Si Woo Kim, the Bryan Bros, Grant Horvat, Ryan Fox and the NZ crew."
+    ]
+   ]
+  ]
+ ],
+ "support_gate_line": "How fans follow and support the show",
+ "plan_gate_line": "3 phases, built around Season 2",
+ "welcome": {
+  "youtube_id": "",
+  "duration": "0:30",
+  "title": "Welcome to your studio, Harry.",
+  "text": "Thirty seconds on what's here, what's new, and how this page grows with you."
+ },
+ "earnings": {},
+ "locked_title": "Unlocks when you start your founding month",
+ "full_locked_title": "Your founding month files",
+ "handoff_url": "",
+ "access_labels": {
+  "cold": "Before booking",
+  "warm": "After booking",
+  "full": "Founding month"
+ }
+}

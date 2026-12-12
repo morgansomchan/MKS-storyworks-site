@@ -41,5 +41,49 @@ export default {
   "first": "Harry",
   "preview": "hpjw",
   "handle": "@Harryokeh"
+ },
+ "sam-heung-min-xuwx": {
+  "channel": "UCHnRoCUsVI3l9OcDBh8PkIg",
+  "videos": [
+   "jd0ZbuIRS8A",
+   "AFsoHkO7cXg",
+   "vBUyG9OtWtQ",
+   "6lzKfgAdrbk",
+   "KAi5f68lA60",
+   "jJbXnPem4Ew",
+   "BBceLyvB1GU",
+   "oG54OHGNjtY",
+   "zi5HPQ090Qk",
+   "bEz-rrWZ6Zg",
+   "SAlAACkgmMs",
+   "fymv4Yx3Crs"
+  ],
+  "default": "cold",
+  "name": "Sam Heung Min",
+  "first": "Sam",
+  "preview": "acen",
+  "handle": "@SamHeungMin"
+ },
+ "taco-golf-jkkd": {
+  "channel": "UCpMl4nfWUiYKdq8Il8ZICPQ",
+  "videos": [
+   "Hi16hVQvrcc",
+   "dmJJLZUECZA",
+   "N_qVCNeFvpk",
+   "WeTT2L_eNVM",
+   "KLvNlvnyYTY",
+   "VoxfJkE52nU",
+   "gyHjUo43wG8",
+   "oma7-MLNhrk",
+   "QQ9yfRqq3Z8",
+   "5Lf8NxYhn1E",
+   "dOw00jhfmcw",
+   "HNaWeZNPh4I"
+  ],
+  "default": "cold",
+  "name": "Taco",
+  "first": "Taco",
+  "preview": "fzxs",
+  "handle": "@tacogolf"
  }
 };

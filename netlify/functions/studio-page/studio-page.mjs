@@ -31,4 +31,4 @@ export default async (req) => {
   });
 };
 
-export const config = { path: ["/for/alexa-melton-jbcs", "/for/alexa-melton-jbcs/", "/for/harry-na-qczb", "/for/harry-na-qczb/"] };
+export const config = { path: ["/for/alexa-melton-jbcs", "/for/alexa-melton-jbcs/", "/for/harry-na-qczb", "/for/harry-na-qczb/", "/for/sam-heung-min-xuwx", "/for/sam-heung-min-xuwx/", "/for/taco-golf-jkkd", "/for/taco-golf-jkkd/"] };

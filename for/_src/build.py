@@ -137,7 +137,7 @@ def render(d, view=None, base="", preview=False):
         for x in d["sent"])
     sent = "".join(
         f'<a class="c" href="files/{E(x["file"])}" target="_blank" rel="noopener"><div class="im"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async"></div>'
-        f'<div class="t">{E(x["title"])}<span>{E(x["kind"])} · {E(x["date"])} · Download PDF</span></div></a>'
+        f'<div class="t">{E(x["title"])}<span>{E(x["kind"])} · {E(x["date"])} · {"Watch" if x["file"].endswith(".mp4") else "Download PDF"}</span></div></a>'
         for x in d["sent"])
     idea_card = (f'<a class="c" href="#resources"><div class="im"><img src="img/{ide["items"][0]["img"]}" alt=""></div>'
                  f'<div class="t">{len(ide["items"])} video ideas<span class="new">New · {E(ide["date"])}</span></div></a>')
