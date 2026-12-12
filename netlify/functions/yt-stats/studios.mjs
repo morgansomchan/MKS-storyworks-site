@@ -18,7 +18,41 @@ export default {
   "name": "Alexa Melton",
   "first": "Alexa",
   "preview": "q8mt",
-  "handle": "@alexameltongolf"
+  "handle": "@alexameltongolf",
+  "peers": []
+ },
+ "evan-thompson-rkvt": {
+  "channel": "UCGKfVunhAgXOoYru_7LzMjg",
+  "videos": [
+   "m2sPoRVofqk",
+   "cMQ6aStbDt0",
+   "DHNHpIQhGDs",
+   "3zCFyuoGVy0",
+   "eM1XbOLm62A",
+   "JKmBPJ5mJq4",
+   "WfejF-PzEPc",
+   "sqTBGJDMKo0",
+   "tVCqHbQ81J4",
+   "7-0aUFVQRwo",
+   "jk3_k8-fT7g",
+   "vkreE5lAZyY",
+   "F28PolGnY6s"
+  ],
+  "default": "cold",
+  "name": "Evan Thompson",
+  "first": "Evan",
+  "preview": "mwhe",
+  "handle": "@evanthompsongolf",
+  "peers": [
+   "UCHnRoCUsVI3l9OcDBh8PkIg",
+   "UCfNb2RIOaadJu0UF8pfSUCw",
+   "UCtWmKnEfInKpxXH5DUb4myQ",
+   "UCgUueMmSpcl-aCTt5CuCKQw",
+   "UCdCxaD8rWfAj12rloIYS6jQ",
+   "UCfi-mPMOmche6WI-jkvnGXw",
+   "UCmGSpvkyiQdFgW9BmymcXbw",
+   "UCXTCMKXHFCwptU5A5HOqxNg"
+  ]
  },
  "harry-na-qczb": {
   "channel": "UCfNb2RIOaadJu0UF8pfSUCw",
@@ -40,7 +74,8 @@ export default {
   "name": "Harry Na",
   "first": "Harry",
   "preview": "hpjw",
-  "handle": "@Harryokeh"
+  "handle": "@Harryokeh",
+  "peers": []
  },
  "sam-heung-min-xuwx": {
   "channel": "UCHnRoCUsVI3l9OcDBh8PkIg",
@@ -62,7 +97,8 @@ export default {
   "name": "Sam Heung Min",
   "first": "Sam",
   "preview": "acen",
-  "handle": "@SamHeungMin"
+  "handle": "@SamHeungMin",
+  "peers": []
  },
  "taco-golf-jkkd": {
   "channel": "UCpMl4nfWUiYKdq8Il8ZICPQ",
@@ -84,6 +120,7 @@ export default {
   "name": "Taco",
   "first": "Taco",
   "preview": "fzxs",
-  "handle": "@tacogolf"
+  "handle": "@tacogolf",
+  "peers": []
  }
 };

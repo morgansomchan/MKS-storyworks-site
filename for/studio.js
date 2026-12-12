@@ -164,7 +164,7 @@
     .catch(function () {});
 
   /* ---------- earnings ---------- */
-  var COLORS = { memberships: 'var(--acc)', sponsors: '#c9b27c', merch: '#8aa4c8', other: '#b6b3ae' };
+  var COLORS = { youtube: '#d96c5f', memberships: 'var(--acc)', sponsors: '#c9b27c', merch: '#8aa4c8', other: '#b6b3ae' };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var EARN = D.earnings || {};
   var keys = Object.keys(EARN).sort();
@@ -200,7 +200,119 @@
     b.onclick = function () { $$('#eseg button').forEach(function (x) { x.classList.toggle('on', x === b); }); drawE(b.dataset.m); };
   });
   drawE('m');
+
+  /* ---------- Connect YouTube (partners): revenue, RPM, views, watch time from YouTube Analytics ---------- */
+  var ytc = $('#ytc');
+  if (ytc && !D.preview && !/[?&]preview\b/.test(location.search)) {
+    fetch('/api/yt-connect/data?s=' + encodeURIComponent(ytc.dataset.s)).then(function (r) { return r.json(); }).then(function (y) {
+      if (!y || !y.connected) return;
+      var b = $('#ytc-b');
+      if (y.error === 'reconnect') { $('#ytc-h').textContent = 'Reconnect your YouTube'; b.textContent = 'Reconnect'; return; }
+      if (!y.months) { $('#ytc-h').textContent = 'YouTube connected'; $('#ytc-p').textContent = 'Your numbers load here within a day.'; b.style.display = 'none'; return; }
+      ytc.classList.add('on');
+      $('#ytc-h').textContent = 'YouTube connected';
+      $('#ytc-p').textContent = 'Last 28 days, straight from YouTube. Revenue shows about 2 days behind.';
+      b.style.display = 'none';
+      var l = y.last28 || {}, n = function (v) { return (+v || 0).toLocaleString('en-US'); };
+      var tiles = [['Revenue', money(l.revenue || 0)], ['RPM', '$' + (+l.rpm || 0).toFixed(2)], ['Views', n(l.views)], ['Watch hours', n(l.hours)]];
+      if (l.ctr != null) tiles.push(['Click-through', l.ctr + '%']);
+      var st = $('#ytc-s'); st.hidden = false;
+      st.innerHTML = tiles.map(function (t) { return '<div><div class="lbl">' + t[0] + '</div><div class="n">' + t[1] + '</div></div>'; }).join('');
+      for (var k in y.months) { EARN[k] = EARN[k] || {}; EARN[k].youtube = y.months[k].youtube; }
+      keys = Object.keys(EARN).sort(); year = +keys[keys.length - 1].slice(0, 4);
+      drawE('m');
+    }).catch(function () {});
+  }
   if (keys.length && $('#esum')) { var last = EARN[keys[keys.length - 1]]; $('#esum').textContent = money(sum(last)) + ' last month'; $('#esum').style.color = ''; }
+
+  /* ---------- How you compare: crew, top of golf YouTube, similar size ---------- */
+  var PG = D.peers;
+  if (PG && $('#pgs')) {
+    var pgMode = 'typical';
+    var pesc = function (t) { var x = document.createElement('i'); x.textContent = t == null ? '' : String(t); return x.innerHTML; };
+    var fmt = function (k, v) {
+      if (v == null) return '–';
+      if (k === 'per_sub') return (+v).toFixed(2) + 'x';
+      if (k === 'uploads_30d') return v >= 30 ? '30+' : String(v);
+      return v >= 1e6 ? (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'M' : v >= 1e3 ? Math.round(v / 1e3) + 'K' : String(Math.round(v));
+    };
+    var pgAll = function () { return [PG.me].concat.apply([], PG.groups.map(function (g) { return g.rows; })); };
+    var drawPG = function () {
+      var k = pgMode, vals = pgAll().map(function (r) { return +r[k] || 0; }), mx = Math.max.apply(null, vals) || 1;
+      var sc = function (v) { return k === 'typical' ? Math.sqrt(v / mx) * 100 : v / mx * 100; };
+      var mine = +PG.me[k] || 0, meX = sc(mine);
+      var row = function (r, me) {
+        var v = +r[k] || 0, cls = me ? ' me' : v > mine ? ' up' : ' dn';
+        return '<div class="pg-r' + cls + '"><span>' + pesc(r.name) + '</span><i><b style="width:' + Math.max(1.5, sc(v)).toFixed(1) + '%"></b>' +
+          (me ? '' : '<s style="left:' + meX.toFixed(1) + '%"></s>') + '</i><em>' + fmt(k, r[k]) + '</em></div>';
+      };
+      $('#pgs').innerHTML = '<div class="pg pg-me">' + row(PG.me, true) + '</div>' + PG.groups.map(function (g) {
+        return '<div class="pg"><div class="pg-h"><b>' + pesc(g.label) + '</b><span>' + pesc(g.lead) + '</span></div>' + g.rows.map(function (r) { return row(r); }).join('') + '</div>';
+      }).join('');
+    };
+    $$('#pgm button').forEach(function (b) {
+      b.onclick = function () { $$('#pgm button').forEach(function (x) { x.classList.toggle('on', x === b); }); pgMode = b.dataset.m; drawPG(); };
+    });
+    drawPG();
+    if (!D.preview && !/[?&]preview\b/.test(location.search)) {
+      fetch('/api/studio-peers?s=' + encodeURIComponent(D.slug)).then(function (r) { return r.json(); }).then(function (j) {
+        var R = (j && j.rows) || {}, n = 0;
+        pgAll().forEach(function (r) {
+          var x = R[r.channel]; if (!x) return; n++;
+          ['subs', 'typical', 'per_sub', 'uploads_30d'].forEach(function (f) { if (x[f] != null) r[f] = x[f]; });
+        });
+        if (n) drawPG();
+      }).catch(function () {});
+    }
+  }
+
+  /* ---------- Since we started: Day 0 vs now (founding month). Typical views, subscribers and monthly
+     revenue always show; any extra metric Morgan ticks Share on in admin is added after them. ---------- */
+  var SN = { subs: ['Subscribers', 'n'], typical: ['Typical views', 'n'], per_sub: ['Views per subscriber', 'x'], uploads_30d: ['Long videos, last 30 days', 'i'],
+    like_rate: ['Like rate', 'p'], comment_rate: ['Comment rate', 'p'], yt_revenue: ['Monthly revenue', '$'], yt_rpm: ['Pay per 1,000 views', '$2'],
+    yt_views: ['Views, 28 days', 'n'], yt_hours: ['Watch hours, 28 days', 'n'], yt_ctr: ['Thumbnail click-through', 'p'] };
+  var TILE = { subs: 'subs', typical: 'typical', yt_revenue: 'mrr' };
+  var snf = function (f, v) {
+    if (f === 'n') return v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'K' : Math.round(v).toLocaleString('en-US');
+    if (f === 'x') return (+v).toFixed(2) + 'x';
+    if (f === 'p') return (+v).toFixed(1) + '%';
+    if (f === '$') return '$' + Math.round(v).toLocaleString('en-US');
+    if (f === '$2') return '$' + (+v).toFixed(2);
+    return String(v);
+  };
+  var drawSince = function (j) {
+    var M = (j && j.metrics) || {};
+    if (j && j.trial_start) {  // mark this week in "This month" on the Overview
+      var wk = Math.floor((Date.now() - Date.parse(j.trial_start)) / 6048e5) + 1, row = $('[data-w="' + wk + '"]');
+      if (row) { row.classList.add('wnow'); var sp = row.lastElementChild; if (sp) { sp.textContent = 'This week'; sp.className = 'acc'; } }
+    }
+    if (j && j.day0) $('#since-src').textContent = 'Day 0 = ' + new Date(j.day0 + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ', the day your free trial started. Updated daily.';
+    Object.keys(M).forEach(function (k) {
+      if (!SN[k]) return;
+      var m = M[k], f = SN[k][1], el = TILE[k] && $('.snc[data-k="' + TILE[k] + '"]');
+      if (!el) { el = document.createElement('div'); el.className = 'snc'; $('#sncs').appendChild(el); }
+      var html = '<div class="lbl">' + SN[k][0] + '</div>';
+      if (m.now == null) html += '<div class="n">' + snf(f, m.start) + '</div><div class="sn-d"><span>Day 0</span></div>';
+      else {
+        var ch = m.start ? (m.now - m.start) / Math.abs(m.start) * 100 : 0;
+        html += '<div class="n">' + snf(f, m.now) + '</div><div class="sn-d ' + (ch >= 0 ? 'up' : 'dn') + '">' + (ch >= 0 ? '▲ ' : '▼ ') + Math.abs(ch).toFixed(0) + '%<span> from ' + snf(f, m.start) + ' on Day 0</span></div>';
+      }
+      el.innerHTML = html;
+    });
+  };
+  if ($('#since') && !D.preview && !/[?&]preview\b/.test(location.search))
+    fetch('/api/studio-progress?s=' + encodeURIComponent(D.slug)).then(function (r) { return r.json(); }).then(drawSince).catch(function () {});
+
+  /* ---------- top 3 videos by outlier score (Performance, after booking) ---------- */
+  if ($('#top3') && D.videos && D.videos.length) {
+    var t3 = function () {
+      var cards = [].slice.call(document.querySelectorAll('#vgrid .vc')).sort(function (a, b) { return (+b.dataset.x) - (+a.dataset.x); }).slice(0, 3);
+      $('#top3').innerHTML = cards.map(function (c) { return c.outerHTML; }).join('');
+    };
+    t3();
+    var mo = new MutationObserver(function () { if (!$('#top3').dataset.busy) { $('#top3').dataset.busy = 1; t3(); delete $('#top3').dataset.busy; } });
+    mo.observe($('#vgrid'), { childList: true });
+  }
 
   /* ---------- 90-day plan phases ---------- */
   $$('.ph').forEach(function (b) {
@@ -272,4 +384,46 @@
       }).catch(function () {});
     } else if (LIVE) { tabPing(); }
   } catch (e) {}
+})();
+
+/* ---------- files open inside the page: PDFs as pages, videos in a player, always with Download ---------- */
+(function () {
+  var box = null;
+  function close() { if (!box) return; box.remove(); box = null; document.documentElement.style.overflow = ''; }
+  function open(a) {
+    var kind = a.dataset.view, href = a.getAttribute('href'), title = a.dataset.title || '';
+    var name = href.split('/').pop();
+    var body = '';
+    if (kind === 'pdf' && +a.dataset.pages) {
+      for (var i = 1; i <= +a.dataset.pages; i++) body += '<img src="' + a.dataset.base + 'p-' + i + '.jpg" alt="Page ' + i + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '">';
+    } else if (kind === 'pdf') {
+      body = '<iframe src="' + href + '#view=FitH" title="' + title.replace(/"/g, '') + '"></iframe>';
+    } else if (kind === 'cal') {
+      var u = href + (href.indexOf('?') < 0 ? '?' : '&') + 'embed_domain=' + encodeURIComponent(location.hostname) +
+        '&embed_type=Inline&hide_gdpr_banner=1&background_color=17181b&text_color=e9e9e6&primary_color=78b795';
+      body = '<iframe src="' + u + '" title="Book a call with Morgan"></iframe>';
+    } else if (kind === 'video') {
+      body = '<video src="' + href + '" controls playsinline autoplay allowfullscreen></video>';
+    } else {
+      body = '<img src="' + href + '" alt="">';
+    }
+    box = document.createElement('div');
+    box.className = 'fv'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    box.innerHTML = '<div class="fv-bar"><div class="fv-t"></div>' + (kind === 'cal' ? '' : '<a class="fv-dl" href="' + href + '" download="' + name + '">Download</a>') + '<button class="fv-x" aria-label="Close">Close</button></div>'
+      + '<div class="fv-body fv-' + kind + '">' + body + '</div>';
+    box.querySelector('.fv-t').textContent = title;
+    box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('.fv-x')) close(); });
+    document.body.appendChild(box); document.documentElement.style.overflow = 'hidden';
+    box.querySelector('.fv-x').focus();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-view]');
+    var c = !a && e.target.closest && e.target.closest('a[href*="calendly.com"]');
+    if (c && !e.metaKey && !e.ctrlKey) {  // booking opens inside the page too
+      e.preventDefault(); c.dataset.view = 'cal'; c.dataset.title = c.dataset.title || 'Book your 20-minute call'; open(c); return;
+    }
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); open(a);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();

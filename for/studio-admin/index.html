@@ -74,7 +74,15 @@ button.on,button.p{background:var(--acc);border-color:var(--acc);color:var(--ink
 .vis th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:500;border-top:0}
 .vis .t{white-space:nowrap}.vis .m{color:var(--mut)}.chip{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:0 4px 4px 0}
 .chip.b{border-color:rgba(120,183,149,.5);color:var(--acc)}
+.trial{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;border:1px solid rgba(120,183,149,.5);color:var(--acc)}
+.trial.soon{border-color:rgba(201,178,124,.55);color:var(--gold)}.trial.over{border-color:rgba(239,95,95,.55);color:var(--red)}
+.tbig{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap}.tbig .n{font:400 44px/1 Newsreader,Georgia,serif}
+.tbar{height:8px;border-radius:4px;background:#26272c;overflow:hidden;margin:14px 0 6px}.tbar b{display:block;height:100%;background:var(--acc)}
+.tbar.soon b{background:var(--gold)}.tbar.over b{background:var(--red)}
+input[type=date],input[type=number]{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;color-scheme:dark}
 @media (max-width:820px){.vis th:nth-child(3),.vis td:nth-child(3){display:none}.steps{flex-direction:column}.kpis{grid-template-columns:repeat(2,1fr)}.two,.vids{grid-template-columns:1fr}}
+.bt{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.bt th{text-align:left;font-weight:500;color:var(--mut);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}.bt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}.bt td.t{font-variant-numeric:tabular-nums;white-space:nowrap}@media(max-width:700px){.bt th:nth-child(5),.bt td:nth-child(5){display:none}}
+.m{color:var(--mut)}
 </style>
 </head>
 <body>
@@ -121,6 +129,16 @@ const day = (iso) => iso ? new Date(iso).toLocaleDateString('en-US', { month: 's
 const av = (s) => `/for/${encodeURIComponent(s.slug)}/img/avatar.jpg`;
 const hero = (s) => `/for/${encodeURIComponent(s.slug)}/img/hero.jpg`;
 const cur = () => decodeURIComponent(location.hash.slice(1));
+// free trial: starts when the founding month opens (or by hand), counts down to the deadline
+function trialInfo(t) {
+  if (!t || !t.start) return null;
+  const start = new Date(t.start), end = new Date(start.getTime() + t.days * 864e5);
+  const left = Math.ceil((end - Date.now()) / 864e5), used = Math.min(t.days, Math.max(0, t.days - left));
+  const cls = left <= 0 ? 'over' : left <= 7 ? 'soon' : '';
+  const label = left <= 0 ? `Trial ended ${day(end.toISOString())}` : `${left} day${left === 1 ? '' : 's'} left`;
+  return { start, end, left, used, cls, label, pct: Math.round(used / t.days * 100) };
+}
+const ymd = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 
 async function load() {
   const r = await api();
@@ -149,19 +167,114 @@ function renderList() {
       <div class="bd"><div class="nm">${esc(s.name)}</div><div class="hdl">${esc(s.handle || '')}</div>
         <div class="pipe">${LV.map((_, i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>
         <div class="pipel">Stage ${n + 1} of 3 · <b>${esc(LVN[s.level] || s.level)}</b></div>
+        ${(() => { const t = trialInfo(s.trial); return t ? `<div style="margin-top:10px"><span class="trial ${t.cls}">Free trial · ${esc(t.label)}</span>${t.left > 0 ? ` <span class="pipel">ends ${esc(day(t.end.toISOString()))}</span>` : ''}</div>` : ''; })()}
         <div class="meta"><span>${st.last ? 'Opened <b>' + esc(ago(st.last)) + '</b>' : 'Not opened yet'}</span><span><b>${st.opens || 0}</b> opens</span></div>
       </div></a>`; }).join('') || '<p class="empty">No studios yet.</p>';
 }
 window.addEventListener('hashchange', () => { if (DATA) route(); });
 
+// ---------- Benchmarks: Day 0 (free trial start) vs today, admin only ----------
+const CORE = ['subs', 'typical', 'yt_revenue'];
+const BM = [
+  ['subs', 'Subscribers', 'n'], ['typical', 'Normal views per video', 'n'], ['per_sub', 'Views per subscriber', 'x'],
+  ['uploads_30d', 'Long videos, last 30 days', 'i'], ['like_rate', 'Like rate', 'p'], ['comment_rate', 'Comment rate', 'p3'],
+  ['yt_revenue', 'Monthly revenue (YouTube, 28 days)', '$'], ['yt_rpm', 'RPM (pay per 1,000 views)', '$2'], ['yt_views', 'Views, 28 days', 'n'],
+  ['yt_hours', 'Watch hours, 28 days', 'n'], ['yt_ctr', 'Thumbnail click-through', 'p'],
+];
+function bfmt(f, v) {
+  if (v == null || isNaN(v)) return '-';
+  if (f === 'n') return v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'K' : Math.round(v).toLocaleString('en-US');
+  if (f === 'x') return (+v).toFixed(2) + 'x';
+  if (f === 'i') return String(v);
+  if (f === 'p') return (+v).toFixed(1) + '%';
+  if (f === 'p3') return (+v).toFixed(2) + '%';
+  if (f === '$') return '$' + Math.round(v).toLocaleString('en-US');
+  if (f === '$2') return '$' + (+v).toFixed(2);
+  return String(v);
+}
+function spark(vals) {
+  const v = vals.filter((x) => x != null);
+  if (v.length < 2) return '<span class="m">Builds up day by day</span>';
+  const mn = Math.min(...v), mx = Math.max(...v), w = 160, h = 34, r = mx - mn || 1;
+  const pts = v.map((x, i) => `${(i / (v.length - 1) * w).toFixed(1)},${(h - 3 - (x - mn) / r * (h - 6)).toFixed(1)}`).join(' ');
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="2"/></svg>`;
+}
+function benchBox(s) {
+  const b = s.bench || {}, hist = b.history || {}, days = Object.keys(hist).sort(), now = days.length ? hist[days[days.length - 1]] : null;
+  const base = b.baseline, yt = b.yt || {}, share = new Set(b.share || []);
+  const val = (k, which) => {
+    if (k.startsWith('yt_')) { const f = k.slice(3), src = which === 'start' ? yt.baseline : yt.last28; return src ? src[f] : null; }
+    const src = which === 'start' ? base && base.metrics : now; return src ? src[k] : null;
+  };
+  const rows = BM.map(([k, label, f]) => {
+    const a = val(k, 'start'), z = val(k, 'now');
+    if (a == null && z == null) return '';
+    const ch = a != null && z != null && a !== 0 ? (z - a) / Math.abs(a) * 100 : null;
+    const trend = k.startsWith('yt_') || !base ? '' : spark(days.filter((d) => d >= base.day0).map((d) => hist[d][k]));
+    return `<tr><td>${esc(label)}</td><td class="t">${bfmt(f, a)}</td><td class="t">${bfmt(f, z)}</td>
+      <td class="t ${ch == null ? '' : ch >= 0 ? 'up' : 'dn'}">${ch == null ? '-' : (ch >= 0 ? '+' : '') + ch.toFixed(0) + '%'}</td>
+      <td>${trend}</td><td><label class="row" style="gap:6px;color:var(--mut);font-size:13px"><input type="checkbox" class="shr" value="${k}" ${CORE.includes(k) ? 'checked disabled' : share.has(k) ? 'checked' : ''}> ${CORE.includes(k) ? 'Always' : 'Share'}</label></td></tr>`;
+  }).join('');
+  const peers = Object.values(b.peers || {});
+  const peerRows = peers.sort((x, y) => (y.typical || 0) - (x.typical || 0)).map((p) => `<tr><td>${esc(p.name)}</td><td class="t">${bfmt('n', p.subs)}</td><td class="t">${bfmt('n', p.typical)}</td><td class="t">${bfmt('x', p.per_sub)}</td><td class="t">${p.uploads_30d ?? '-'}</td></tr>`).join('');
+  const d0 = base ? `Day 0 = ${esc(new Date(base.day0 + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}` : 'Day 0 is saved on its own when the free trial starts';
+  return `<div class="box" id="benchbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Benchmarks</h2><span class="m">${d0}${yt.baseline ? ' · YouTube baseline = 28 days before the trial' : ''}</span></div>
+    ${rows ? `<table class="bt"><thead><tr><th>Metric</th><th>Day 0</th><th>Today</th><th>Change</th><th>Trend</th><th>On their page</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="row" style="gap:10px;margin-top:10px"><button class="bshare">Save sharing</button><button class="breport">Day 30 report (PDF)</button>${s.trial ? '<button class="breset">Reset Day 0 to the trial start</button>' : ''}<span class="msg" id="bmsg"></span></div>
+      <p class="m" style="margin:8px 0 0;font-size:13px">Their founding-month Overview opens on "Since we started": typical views, subscribers and monthly revenue always show there. Tick Share to add more. Revenue rows appear after they connect YouTube. Everything else here is only for you.</p>`
+      : '<p class="m" style="margin:10px 0 0">No numbers yet. The daily check saves their public numbers every day, starting the day this goes live.</p>'}
+    ${peerRows ? `<div class="k" style="margin-top:18px">Their comparison channels (public, daily)</div><table class="bt"><thead><tr><th>Channel</th><th>Subs</th><th>Normal views</th><th>Per sub</th><th>Videos, 30 days</th></tr></thead><tbody>${peerRows}</tbody></table>` : ''}
+  </div>`;
+}
+
+// ---------- Day 30 report: a printable one-pager (Save as PDF from the print dialog) ----------
+function day30Report(s) {
+  const b = s.bench || {}, hist = b.history || {}, days = Object.keys(hist).sort(), now = days.length ? hist[days[days.length - 1]] : null;
+  const base = b.baseline, yt = b.yt || {};
+  const val = (k, which) => {
+    if (k.startsWith('yt_')) { const f = k.slice(3), src = which === 'start' ? yt.baseline : yt.last28; return src ? src[f] : null; }
+    const src = which === 'start' ? base && base.metrics : now; return src ? src[k] : null;
+  };
+  const rows = BM.map(([k, label, f]) => {
+    const a = val(k, 'start'), z = val(k, 'now');
+    if (a == null || z == null) return '';
+    const ch = a ? (z - a) / Math.abs(a) * 100 : 0;
+    return `<tr><td>${esc(label)}</td><td>${bfmt(f, a)}</td><td>${bfmt(f, z)}</td><td class="${ch >= 0 ? 'up' : 'dn'}">${(ch >= 0 ? '+' : '') + ch.toFixed(0)}%</td></tr>`;
+  }).join('');
+  const hero = (k, label, f) => { const a = val(k, 'start'), z = val(k, 'now'); if (a == null && z == null) return '';
+    const ch = a && z != null ? (z - a) / Math.abs(a) * 100 : null;
+    return `<div class="h"><div class="l">${label}</div><div class="v">${bfmt(f, z ?? a)}</div><div class="c ${ch == null ? '' : ch >= 0 ? 'up' : 'dn'}">${ch == null ? 'Day 0' : (ch >= 0 ? '▲ ' : '▼ ') + Math.abs(ch).toFixed(0) + '% from ' + bfmt(f, a)}</div></div>`; };
+  const peers = Object.values(b.peers || {}).sort((x, y) => (y.typical || 0) - (x.typical || 0))
+    .map((p) => `<tr><td>${esc(p.name)}</td><td>${bfmt('n', p.subs)}</td><td>${bfmt('n', p.typical)}</td><td>${bfmt('x', p.per_sub)}</td></tr>`).join('');
+  const d0 = base ? new Date(base.day0 + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : 'not set';
+  const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const w = window.open('', '_blank');
+  w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(s.name)} · Day 30 report</title>
+<style>body{font:15px/1.5 Inter,system-ui,sans-serif;color:#141414;max-width:760px;margin:40px auto;padding:0 24px}
+h1{font:400 34px Newsreader,Georgia,serif;margin:0}.sub{color:#666;margin:4px 0 24px}
+.hs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 26px}.h{border:1px solid #ddd;border-radius:12px;padding:14px}
+.l{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#666}.v{font:400 32px Newsreader,Georgia,serif}.c{font-size:13px;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:8px 0 24px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #e5e5e5}th{font-size:12px;color:#666;font-weight:500}
+.up{color:#1E7B34}.dn{color:#B3261E}h2{font:400 22px Newsreader,Georgia,serif;margin:22px 0 4px}.foot{color:#888;font-size:12px;margin-top:30px}
+@media print{body{margin:0 auto}}</style>
+<h1>${esc(s.name)}: your first 30 days</h1><div class="sub">Day 0: ${d0} · Report date: ${today} · Prepared by MKS Storyworks</div>
+<div class="hs">${hero('typical', 'Typical views', 'n')}${hero('subs', 'Subscribers', 'n')}${hero('yt_revenue', 'Monthly revenue', '$')}</div>
+<h2>Day 0 vs today</h2><table><thead><tr><th>Metric</th><th>Day 0</th><th>Today</th><th>Change</th></tr></thead><tbody>${rows || '<tr><td colspan=4>No numbers yet.</td></tr>'}</tbody></table>
+${peers ? `<h2>How the comparison channels sit today</h2><table><thead><tr><th>Channel</th><th>Subs</th><th>Typical views</th><th>Views per sub</th></tr></thead><tbody>${peers}</tbody></table>` : ''}
+<div class="foot">Typical views = the middle of the last 12 long videos. Revenue, RPM and click-through come from YouTube Analytics (28 days, baseline = the 28 days before Day 0).</div>
+<script>setTimeout(()=>print(),300)<\/script>`);
+  w.document.close();
+}
+
 function select(slug) {
   const s = DATA.studios.find((x) => x.slug === slug), st = s.stats || {}, c = s.contact || {};
   const days = st.days || {}, last7 = Object.entries(days).filter(([d]) => (Date.now() - new Date(d)) < 7 * 864e5).reduce((a, [, n]) => a + n, 0);
   const tabs = st.tabs || {}, tmax = Math.max(1, ...TABS.map((t) => tabs[t] || 0));
-  const hist = Object.entries(s.channel || {}).sort(([a], [b]) => a.localeCompare(b));
+  const t0 = s.trial && s.trial.start ? String(s.trial.start).slice(0, 10) : null;  // growth counts only from the official start
+  const hist = t0 ? Object.entries(s.channel || {}).filter(([d]) => d >= t0).sort(([a], [b]) => a.localeCompare(b)) : [];
   const n = STAGE[s.level] ?? 0;
   const vis = (st.visits || []).slice().reverse(), tsec = vis.reduce((a, x) => a + (x.sec || 0), 0);
-  const TN = { overview: 'Overview', resources: 'Resources', performance: 'Performance', schedule: 'Schedule', earnings: 'Earnings' };
+  const TN = { overview: 'Overview', resources: 'Resources', performance: 'Performance', schedule: 'Schedule', earnings: 'Money' };
   const clk = (c) => [c.video ? `<span class="chip">${c.video} video${c.video > 1 ? 's' : ''}</span>` : '', c.file ? `<span class="chip">${c.file} file${c.file > 1 ? 's' : ''}</span>` : '', c.book ? '<span class="chip b">Book a call</span>' : ''].join('');
   const visRows = vis.map((x, i) => `<tr class="${i >= 12 ? 'more hid' : ''}"><td class="t">${esc(when(x.start))}</td><td class="t">${esc(dur(x.sec))}</td><td class="m">${esc(x.dev ? (x.dev === 'phone' ? 'Phone' : 'Desktop') : '')}</td>
     <td>${(x.tabs || []).map((t) => `<span class="chip">${esc(TN[t] || t)}</span>`).join('') || '<span class="m">Overview only</span>'}</td><td>${clk(x.clicks || {}) || '<span class="m">None</span>'}</td></tr>`).join('');
@@ -192,14 +305,30 @@ function select(slug) {
       <div class="msg" id="lvmsg"></div>
     </div>
 
+    ${benchBox(s)}
+    <div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">YouTube revenue</h2><span class="trial ${s.youtube ? '' : 'soon'}">${s.youtube ? 'Connected' : 'Not connected'}</span></div><p style="margin:8px 0 0;color:var(--mut)">${s.youtube ? `Signed in as ${esc(s.youtube.title)} on ${esc(new Date(s.youtube.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}. Revenue, RPM, views and watch time show on their Money tab.` : (s.level === 'full' ? 'They can press Connect YouTube on their Money tab.' : 'The Connect YouTube button opens when their page moves to Founding month.')}</p></div>
+    ${(() => { const t = trialInfo(s.trial); return `<div class="box" id="trialbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Free trial</h2>${t ? `<span class="trial ${t.cls}">${esc(t.label)}</span>` : ''}</div>
+      ${t ? `<div class="tbig" style="margin-top:14px">
+          <div><div class="k">Days left</div><div class="n ${t.cls === 'over' ? 'dn' : ''}">${Math.max(0, t.left)}</div></div>
+          <div><div class="k">Deadline</div><div style="font:400 24px Newsreader,serif">${esc(t.end.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }))}</div></div>
+          <div><div class="k">Started</div><div style="font:400 24px Newsreader,serif">${esc(day(t.start.toISOString()))}</div></div></div>
+        <div class="tbar ${t.cls}"><b style="width:${t.pct}%"></b></div>
+        <div class="msg" style="margin:0">Day ${Math.min(s.trial.days, t.used + 1)} of ${s.trial.days}. ${t.left <= 0 ? 'Time for the review call and the paid plan decision.' : t.left <= 7 ? 'Book the day-30 review call this week.' : ''}</div>
+        <div class="row" style="margin-top:14px;gap:8px"><span class="k" style="margin:0">Start</span><input type="date" class="tstart" value="${ymd(t.start)}">
+          <span class="k" style="margin:0 0 0 6px">Length</span><input type="number" class="tdays" min="1" max="365" value="${s.trial.days}" style="width:80px"><span class="pipel">days</span>
+          <button class="tsave">Save dates</button><button class="tclear">Remove trial</button></div>`
+      : `<p class="empty" style="margin:10px 0 0">Starts by itself when you move them to Founding month: 30 days, with a countdown here and on their card.</p>
+        <div class="row" style="margin-top:12px"><button class="p tstartnow">Start 30-day trial now</button></div>`}
+      <div class="msg" id="tmsg"></div></div>`; })()}
+
     <div class="two">
       <div class="box"><h2>What they look at</h2>
         ${st.opens ? TABS.map((t) => `<div class="bar"><span>${t[0].toUpperCase() + t.slice(1)}</span><i><b style="width:${Math.round((tabs[t] || 0) / tmax * 100)}%"></b></i><em>${tabs[t] || 0}</em></div>`).join('')
           + '<div class="msg">Visits that opened each tab. Your own visits with ?preview are not counted.</div>'
           : '<p class="empty">Nothing yet. Tabs show up here once they open the page.</p>'}
       </div>
-      <div class="box"><h2>Channel since the studio opened</h2>
-        <div id="growth">${hist.length ? '' : '<p class="empty">Tracking starts the first time the page or this admin loads live numbers. One reading a day.</p>'}</div>
+      <div class="box"><h2>Channel since we started</h2>
+        <div id="growth">${hist.length ? '' : t0 ? '<p class="empty">Counting from the trial start. The first reading lands today.</p>' : '<p class="empty">Growth counts from the official start date. It begins when their free trial starts.</p>'}</div>
         ${hist.length > 1 ? `<div class="spark" title="Subscribers, one reading a day">${(() => { const v = hist.map(([, h]) => h.subs), lo = Math.min(...v), hi = Math.max(...v); return hist.map(([d, h]) => `<i title="${esc(d)}: ${k(h.subs)}" style="height:${hi === lo ? 60 : Math.round(15 + (h.subs - lo) / (hi - lo) * 85)}%"></i>`).join(''); })()}</div>` : ''}
       </div>
     </div>
@@ -258,6 +387,27 @@ $('#main').addEventListener('click', async (e) => {
     document.querySelectorAll('[data-view]:not([data-view=phone])').forEach((b) => b.classList.toggle('on', b === vb));
     f.src = s.previews[w] + '?preview'; $('#vopen').href = f.src; return;
   }
+  if (e.target.classList.contains('breport')) { day30Report(s); return; }
+  if (e.target.classList.contains('bshare') || e.target.classList.contains('breset')) {
+    const body = e.target.classList.contains('bshare')
+      ? { action: 'share', slug, keys: [...document.querySelectorAll('.shr:checked')].filter((x) => !x.disabled).map((x) => x.value) }
+      : { action: 'baseline', slug };
+    if (body.action === 'baseline' && !confirm(`Reset ${s.name}'s Day 0 to the free trial's start date?`)) return;
+    const r = await api({ method: 'POST', body: JSON.stringify(body) });
+    if (!r.ok) { $('#bmsg').textContent = r.body.error || 'Something went wrong.'; $('#bmsg').className = 'msg bad'; return; }
+    s.bench = s.bench || {};
+    if (body.action === 'share') s.bench.share = r.body.share; else s.bench.baseline = r.body.baseline;
+    select(slug); $('#bmsg').textContent = 'Saved.'; $('#bmsg').className = 'msg good'; return;
+  }
+  if (e.target.closest('.tstartnow, .tsave, .tclear')) {
+    const b = e.target, body = { action: 'trial', slug };
+    if (b.classList.contains('tclear')) { if (!confirm(`Remove ${s.name}'s free trial dates?`)) return; body.clear = true; }
+    if (b.classList.contains('tstartnow')) body.start = new Date().toISOString();
+    if (b.classList.contains('tsave')) { body.start = new Date($('.tstart').value + 'T12:00:00').toISOString(); body.days = Number($('.tdays').value); }
+    const r = await api({ method: 'POST', body: JSON.stringify(body) });
+    if (!r.ok) { $('#tmsg').textContent = r.body.error || 'Something went wrong.'; $('#tmsg').className = 'msg bad'; return; }
+    s.trial = r.body.trial; select(slug); return;
+  }
   if (e.target.classList.contains('allv')) { document.querySelectorAll('.vis .more').forEach((r) => r.classList.remove('hid')); e.target.remove(); return; }
   if (e.target.classList.contains('rs')) {
     if (!confirm(`Clear every open, tab and visit recorded for ${s.name}? This can't be undone.`)) return;
@@ -273,7 +423,7 @@ $('#main').addEventListener('click', async (e) => {
   const r = await api({ method: 'POST', body: JSON.stringify({ slug, level: lv, email, notify }) });
   document.querySelectorAll('[data-lv]').forEach((b) => { b.disabled = false; });
   if (!r.ok) { msg.textContent = r.body.error || 'Something went wrong.'; msg.className = 'msg bad'; return; }
-  s.level = lv; s.contact = { ...(s.contact || {}), email }; select(slug);
+  s.level = lv; s.contact = { ...(s.contact || {}), email }; if (r.body.trial) s.trial = r.body.trial; select(slug);
   const m = r.body.mail || {}, msg2 = $('#lvmsg');
   msg2.textContent = `Now showing "${LVN[lv]}".` + (notify ? (m.sent ? ' Email sent.' : ' No email sent: ' + m.reason + '.') : '');
   msg2.className = 'msg ' + (!notify || m.sent ? 'good' : 'bad');
