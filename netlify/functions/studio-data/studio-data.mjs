@@ -1,0 +1,43 @@
+// Read-only data for the creator page.
+//   GET /api/studio-peers?s=<slug>      public numbers for the creator and every peer in their 3 groups
+//   GET /api/studio-progress?s=<slug>   "Since we started": Day 0 vs today, only the metrics Morgan
+//                                       switched to Share, and only once the page is at Founding month
+import { getStore } from '@netlify/blobs';
+import studios from './studios.mjs';
+
+const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+
+export default async (req) => {
+  const url = new URL(req.url);
+  const slug = url.searchParams.get('s');
+  const s = studios[slug];
+  if (!s) return json({ error: 'unknown' }, 404);
+
+  if (url.pathname.endsWith('/studio-peers')) {
+    const all = (await getStore('studio-peerstats').get('all', { type: 'json' })) || {};
+    const rows = {};
+    for (const id of [s.channel, ...(s.peers || [])]) if (all[id]) rows[id] = all[id];
+    return json({ rows });
+  }
+
+  let level = s.default;
+  try { level = (await getStore('studio-access').get(slug)) || s.default; } catch (e) {}
+  if (level !== 'full') return json({ locked: true });
+  const share = (await getStore('studio-share').get(slug, { type: 'json' })) || [];
+  if (!share.length) return json({ metrics: {} });
+  const base = await getStore('studio-baseline').get(slug, { type: 'json' });
+  const hist = (await getStore('studio-history').get(slug, { type: 'json' })) || {};
+  const days = Object.keys(hist).sort();
+  const now = days.length ? hist[days[days.length - 1]] : null;
+  const yt = await getStore('studio-yt-revenue').get(slug, { type: 'json' });
+  const metrics = {};
+  for (const k of share) {
+    if (k.startsWith('yt_')) {
+      const f = k.slice(3);
+      if (yt?.baseline?.[f] != null && yt?.last28?.[f] != null) metrics[k] = { start: yt.baseline[f], now: yt.last28[f] };
+    } else if (base?.metrics?.[k] != null && now?.[k] != null) metrics[k] = { start: base.metrics[k], now: now[k] };
+  }
+  return json({ day0: base?.day0 || null, metrics });
+};
+
+export const config = { path: ['/api/studio-peers', '/api/studio-progress'] };

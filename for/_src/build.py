@@ -204,7 +204,8 @@ def render(d, view=None, base="", preview=False):
     else:
         ov_cards = idea_card + sent_small + (card_lock(d["locked"][0], "Founding month") if warm else card_open(d["locked"][0], "", "Open here" if d["locked"][0].get("file") else "Being made"))
         rows = d["coming_up"]
-        overview = welcome + (f'<div class="sec"><div class="row"><div class="lbl acc">New this week</div></div><a class="feat" href="#resources">'
+        since = ('<div class="sec since" id="since" hidden><div class="lbl acc">Since we started</div><h3 id="since-h">Your channel since Day 0</h3><div class="sncs" id="sncs"></div></div>' if full else "")
+        overview = since + welcome + (f'<div class="sec"><div class="row"><div class="lbl acc">New this week</div></div><a class="feat" href="#resources">'
                               f'<div class="im"><img src="img/{se["img"]}" alt="">{tm(se["badge"], se["thumb_html"])}</div>'
                               f'<div class="tx"><div class="lbl">{E(d["featured"]["label"])}</div><h3>{E(d["featured"]["title"])}</h3><p>{E(d["featured"]["text"])}</p><div class="go">Open in Resources</div></div></a></div>')
     def cu(r):
@@ -260,6 +261,12 @@ def render(d, view=None, base="", preview=False):
     if d.get("insights"):
         ins = "".join(f'<div class="ins"><div class="n acc">{E(x["n"])}</div><b>{E(x["title"])}</b><p>{E(x["text"])}</p></div>' for x in d["insights"])
         perf += f'<div class="sec"><div class="lbl">What the data shows</div><h2>{E(d.get("insights_title", "People came for you, then had to wait."))}</h2><div class="inss">{ins}</div></div>'
+    pg = d.get("peer_groups")
+    if pg:
+        perf += (f'<div class="sec peers"><div class="row" style="margin:0;align-items:flex-end"><div><div class="lbl">{E(pg["title"])}</div><h2>{E(pg["h2"])}</h2></div>'
+                 '<div class="seg" id="pgm"><button class="on" data-m="typical">Normal views</button><button data-m="per_sub">Per subscriber</button><button data-m="uploads_30d">Videos, 30 days</button></div></div>'
+                 f'<p class="lead">{E(pg["lead"])}</p><div id="pgs" class="pgs"></div>'
+                 f'<p class="src" id="pgsrc">Normal views = the middle of your last 12 long videos (3 minutes or longer). Public YouTube numbers from {E(pg["date"])}, refreshed daily. The line in each bar is you.</p></div>')
     fm, pe = d.get("formats"), d.get("peers")
     if fm or pe:
         perf += '<div class="sec two2">'
@@ -383,7 +390,7 @@ def render(d, view=None, base="", preview=False):
             + "".join(f'<div class="chips" data-t="{t}">' + "".join(chip(c) for c in v) + '</div>' for t, v in chips.items()) + '</div>')
 
     page_data = {"slug": sc, "name": d["name"], "subs": s["subscribers"], "view": view, "videos": d["videos"],
-                 "earnings": d.get("earnings", {}) if full else {}, "limit": 3 if cold else 0, "base": base, "preview": preview}
+                 "earnings": d.get("earnings", {}) if full else {}, "peers": d.get("peer_groups"), "limit": 3 if cold else 0, "base": base, "preview": preview}
     data_js = json.dumps(page_data, ensure_ascii=False).replace("</", "<\\/")
     hero_note = d.get("hero_note", {}).get(view, d["updated_note"])
     next_date, next_label = (("Free trial", "Book a call to get started") if cold else
@@ -474,7 +481,8 @@ def main(args):
         sc = f'{d["slug"]}-{d["code"]}'
         allow[sc] = {"channel": d["channel_id"], "videos": [v["id"] for v in d["videos"]], "default": d.get("access", "warm"),
                    "name": d["name"], "first": d.get("first") or d["name"].split()[0],
-                   "preview": d.get("preview_code", ""), "handle": d.get("handle", "")}
+                   "preview": d.get("preview_code", ""), "handle": d.get("handle", ""),
+                   "peers": [r["channel"] for g in d.get("peer_groups", {}).get("groups", []) for r in g["rows"] if r.get("channel")]}
         pages[sc] = {v: render(json.loads(f.read_text()), v) for v in VIEWS}
     for f in files:
         d = json.loads(f.read_text())
@@ -490,10 +498,13 @@ def main(args):
                 pv.write_text(render(json.loads(f.read_text()), v, "../../", True))
                 print("wrote", pv.relative_to(ROOT), f"({v} preview)")
     head = "// Written by for/_src/build.py. Do not edit by hand.\n"
-    for fn in ("yt-stats", "calendly-webhook", "studio-access", "studio-page", "studio-ping", "yt-connect"):
+    for fn in ("yt-stats", "calendly-webhook", "studio-access", "studio-page", "studio-ping", "yt-connect", "studio-daily", "studio-data"):
         (FUNCS / fn).mkdir(parents=True, exist_ok=True)
         (FUNCS / fn / "studios.mjs").write_text(head + "export default " + json.dumps(allow, indent=1) + ";\n")
     mail = (ROOT / "for" / "_src" / "mail.mjs").read_text()
+    metrics = (ROOT / "for" / "_src" / "metrics.mjs").read_text()
+    for fn in ("studio-daily", "studio-data", "studio-access"):
+        (FUNCS / fn / "metrics.mjs").write_text("// Copied from for/_src/metrics.mjs by for/_src/build.py. Edit it there.\n" + metrics)
     for fn in ("calendly-webhook", "studio-access"):
         (FUNCS / fn / "mail.mjs").write_text("// Copied from for/_src/mail.mjs by for/_src/build.py. Edit it there.\n" + mail)
     (FUNCS / "studio-page" / "pages.mjs").write_text(head + "export default " + json.dumps(pages, ensure_ascii=False) + ";\n")

@@ -6,11 +6,29 @@
 //        sets cold / warm / full; with notify true it sends the unlock email for warm or full
 //   POST /api/studio-access {action: "trial", slug, start?, days?, clear?}  sets or clears the free trial dates
 //        (a trial also starts by itself the first time a page moves to full, the founding month)
+//   POST /api/studio-access {action: "share", slug, keys: [...]}   which Day 0 vs now metrics the creator sees
+//   POST /api/studio-access {action: "baseline", slug}   re-freezes Day 0 at the trial's start date
 //   POST /api/studio-access {action: "calendly-status"}   lists Calendly webhook subscriptions
 //   POST /api/studio-access {action: "calendly-connect"}  creates the booking webhook (needs CALENDLY_TOKEN)
 import { getStore } from '@netlify/blobs';
 import studios from './studios.mjs';
 import { sendUnlockEmail } from './mail.mjs';
+import { channelMetrics } from './metrics.mjs';
+
+// Day 0: the creator's public numbers on the day the free trial starts, frozen for before/after.
+// Uses the daily history for the trial's start date when there is one, otherwise today's live numbers.
+async function freezeBaseline(slug, trial, reset = false) {
+  const base = getStore('studio-baseline');
+  if (!reset && (await base.get(slug))) return;
+  const t0 = trial.start.slice(0, 10);
+  const hist = (await getStore('studio-history').get(slug, { type: 'json' })) || {};
+  const day = Object.keys(hist).sort().find((d) => d >= t0);
+  let metrics = day ? hist[day] : null, day0 = day;
+  if (!metrics && process.env.YOUTUBE_API_KEY) {
+    try { metrics = await channelMetrics(studios[slug].channel); day0 = new Date().toISOString().slice(0, 10); } catch (e) {}
+  }
+  if (metrics) await base.setJSON(slug, { day0, trial_start: t0, metrics, source: day ? 'daily' : 'live' });
+}
 
 const LEVELS = ['cold', 'warm', 'full'];
 const TRIAL_DAYS = 30;
@@ -73,6 +91,19 @@ export default async (req) => {
         trial: (await getStore('studio-trial').get(slug, { type: 'json' })) || null,
         stats: (await getStore('studio-stats').get(slug, { type: 'json' })) || null,
         channel: (await getStore('studio-channel').get(slug, { type: 'json' })) || null,
+        bench: await (async () => {
+          const hist = (await getStore('studio-history').get(slug, { type: 'json' })) || {};
+          const days = Object.keys(hist).sort().slice(-180);
+          const yt = await getStore('studio-yt-revenue').get(slug, { type: 'json' }).catch(() => null);
+          const all = (await getStore('studio-peerstats').get('all', { type: 'json' }).catch(() => null)) || {};
+          return {
+            baseline: (await getStore('studio-baseline').get(slug, { type: 'json' })) || null,
+            history: Object.fromEntries(days.map((d) => [d, hist[d]])),
+            share: (await getStore('studio-share').get(slug, { type: 'json' })) || [],
+            yt: yt ? { last28: yt.last28, baseline: yt.baseline || null, months: yt.months, updated: yt.updated } : null,
+            peers: Object.fromEntries((s.peers || []).filter((id) => all[id]).map((id) => [id, all[id]])),
+          };
+        })(),
         youtube: await getStore('studio-yt-auth').get(slug, { type: 'json' }).then((a) => (a ? { title: a.title, at: a.at } : null)).catch(() => null),
         link: `https://mksstoryworks.com/for/${slug}/`,
         previews: s.preview ? Object.fromEntries(LEVELS.map((l) => [l, `https://mksstoryworks.com/for/${slug}/views/${l}-${s.preview}/`])) : null,
@@ -94,7 +125,21 @@ export default async (req) => {
     if (isNaN(start) || !(days >= 1 && days <= 365)) return json(400, { error: 'check the start date and the number of days' });
     const trial = { start: start.toISOString(), days };
     await trials.setJSON(b.slug, trial);
+    await freezeBaseline(b.slug, trial);
     return json(200, { slug: b.slug, trial });
+  }
+  if (b.action === 'share') {
+    if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
+    const keys = (Array.isArray(b.keys) ? b.keys : []).filter((k) => /^[a-z_0-9]{2,20}$/.test(k)).slice(0, 20);
+    await getStore('studio-share').setJSON(b.slug, keys);
+    return json(200, { slug: b.slug, share: keys });
+  }
+  if (b.action === 'baseline') {
+    if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
+    const trial = await getStore('studio-trial').get(b.slug, { type: 'json' });
+    if (!trial) return json(400, { error: 'start a free trial first' });
+    await freezeBaseline(b.slug, trial, true);
+    return json(200, { slug: b.slug, baseline: await getStore('studio-baseline').get(b.slug, { type: 'json' }) });
   }
   if (b.action) return calendlyAction(b.action);
   const { slug, level } = b;
@@ -111,6 +156,7 @@ export default async (req) => {
   if (level === 'full' && !trial) {
     trial = { start: new Date().toISOString(), days: TRIAL_DAYS };
     await getStore('studio-trial').setJSON(slug, trial);
+    await freezeBaseline(slug, trial);
   }
   const mail = b.notify ? await sendUnlockEmail(contact.email, slug, studios[slug], level) : { sent: false, reason: 'not asked' };
   return json(200, { slug, level, mail, trial });

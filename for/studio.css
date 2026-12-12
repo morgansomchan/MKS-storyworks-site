@@ -534,3 +534,40 @@ body[data-tab=schedule] .mini .chips[data-t=schedule],body[data-tab=earnings] .m
 .sg.gC,.sg.gD{border-color:rgba(224,160,48,.55);background:rgba(224,160,48,.12)}
 .sg.gF{border-color:rgba(239,106,95,.55);background:rgba(239,106,95,.12)}
 .ar em .gA,.ar em .gB,.ar em .gC,.ar em .gD,.ar em .gF{font-weight:600}
+/* How you compare (peer groups) */
+.peers .row{flex-wrap:wrap;gap:14px}.peers .seg{flex-wrap:nowrap;white-space:nowrap}
+@media(max-width:600px){.peers .seg{width:100%;overflow-x:auto}.peers .seg button{flex:1 0 auto;padding-left:10px;padding-right:10px;font-size:10px}}
+.pgs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.pg{border:1px solid var(--gb);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.02)}
+.pg-me{grid-column:1/-1;border-color:rgba(120,183,149,.45);background:rgba(120,183,149,.07);padding:12px 18px}
+.pg-h{margin-bottom:8px}.pg-h b{display:block;font-size:14px}.pg-h span{font-size:12px;color:var(--mute)}
+.pg-r{display:grid;grid-template-columns:minmax(90px,120px) 1fr 52px;gap:10px;align-items:center;font-size:13px;color:var(--dim);padding:6px 0}
+.pg-r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-r i{position:relative;height:10px;border-radius:99px;background:rgba(255,255,255,.07)}
+.pg-r i b{display:block;height:100%;border-radius:99px;background:rgba(255,255,255,.32)}
+.pg-r i s{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--acc);border-radius:2px}
+.pg-r em{font-style:normal;text-align:right;color:var(--paper);font-variant-numeric:tabular-nums}
+.pg-r.me{color:var(--paper);font-weight:600}.pg-r.me i b{background:var(--acc)}
+.pg-r.up em{color:#5fc27a}.pg-r.dn em{color:var(--dim)}
+.pg-me .pg-r{grid-template-columns:minmax(90px,120px) 1fr 52px}
+@media(max-width:900px){.pgs{grid-template-columns:1fr}}
+.two2>div:only-child{grid-column:1/-1}
+.peers .seg{margin-bottom:10px}@media(max-width:600px){.peers .seg button{letter-spacing:.04em}}
+/* Since we started (founding month, shared by Morgan) */
+.since h3{font-family:var(--fd);font-weight:400;font-size:clamp(24px,2.4vw,30px);margin:6px 0 14px}
+.sncs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.snc{border:1px solid var(--gb);border-radius:14px;padding:14px 16px}
+.snc .n{font-size:30px;margin:4px 0 2px}
+.sn-d{font-size:13px;font-weight:600}.sn-d.up{color:#5fc27a}.sn-d.dn{color:#ef6a5f}.sn-d span{font-weight:400;color:var(--mute)}
+/* Compact pass (Morgan, Dec 12): shorter hero, tighter panels, smaller headings, so more fits on the first screen */
+@media(min-width:601px){
+ .hero{height:min(44vh,380px);min-height:300px}
+ .pane>.sec{padding:clamp(18px,2.4vw,28px)}
+ .gate{min-height:380px}
+}
+.pane>.sec{margin-top:12px}
+h2{font-size:clamp(26px,2.8vw,34px)}
+.lead{font-size:15px;line-height:1.55}
+.sec .lead{margin-bottom:4px}
+.sn{font-size:clamp(56px,6.4vw,80px)}
+@media(max-width:600px){.pane>.sec{padding:18px}.gate{min-height:340px}}

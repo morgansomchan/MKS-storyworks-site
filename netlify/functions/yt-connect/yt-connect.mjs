@@ -64,6 +64,7 @@ async function report(access, params) {
 async function pull(slug, auth) {
   const t = await token({ grant_type: 'refresh_token', refresh_token: auth.refresh_token });
   if (!t.access_token) throw new Error('reconnect');
+  const access = t.access_token;
   const end = new Date(Date.now() - 2 * 86400000); // YouTube's revenue lags ~2 days
   const start = new Date(Date.UTC(end.getUTCFullYear() - 1, 0, 1));
   const out = { updated: new Date().toISOString(), months: {}, last28: {} };
@@ -78,6 +79,20 @@ async function pull(slug, auth) {
   try { // thumbnail click-through rate; skipped quietly if the API does not offer it for this channel
     const [c] = await report(t.access_token, { startDate: ymd(s28), endDate: ymd(end), metrics: 'videoThumbnailImpressions,videoThumbnailImpressionsClickRate' });
     if (c) { out.last28.impressions = c.videoThumbnailImpressions; out.last28.ctr = +(+c.videoThumbnailImpressionsClickRate).toFixed(2); }
+  } catch (e) {}
+  // Day 0 baseline: the 28 days right before the free trial started (same length as "last 28 days",
+  // so the two compare fairly). Works even if the creator connects days after the trial began.
+  try {
+    const t = await getStore('studio-trial').get(slug, { type: 'json' });
+    if (t?.start) {
+      const be = new Date(Date.parse(t.start) - 86400000), bs = new Date(be.getTime() - 27 * 86400000);
+      const [b] = await report(access, { startDate: ymd(bs), endDate: ymd(be), metrics: 'estimatedRevenue,views,estimatedMinutesWatched' });
+      if (b) out.baseline = { from: ymd(bs), to: ymd(be), revenue: +(+b.estimatedRevenue).toFixed(2), views: b.views, hours: Math.round(b.estimatedMinutesWatched / 60), rpm: b.views ? +((b.estimatedRevenue / b.views) * 1000).toFixed(2) : 0 };
+      try {
+        const [c] = await report(access, { startDate: ymd(bs), endDate: ymd(be), metrics: 'videoThumbnailImpressions,videoThumbnailImpressionsClickRate' });
+        if (c && out.baseline) out.baseline.ctr = +(+c.videoThumbnailImpressionsClickRate).toFixed(2);
+      } catch (e) {}
+    }
   } catch (e) {}
   return out;
 }

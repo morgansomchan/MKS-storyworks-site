@@ -80,6 +80,8 @@ button.on,button.p{background:var(--acc);border-color:var(--acc);color:var(--ink
 .tbar.soon b{background:var(--gold)}.tbar.over b{background:var(--red)}
 input[type=date],input[type=number]{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;color-scheme:dark}
 @media (max-width:820px){.vis th:nth-child(3),.vis td:nth-child(3){display:none}.steps{flex-direction:column}.kpis{grid-template-columns:repeat(2,1fr)}.two,.vids{grid-template-columns:1fr}}
+.bt{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.bt th{text-align:left;font-weight:500;color:var(--mut);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}.bt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}.bt td.t{font-variant-numeric:tabular-nums;white-space:nowrap}@media(max-width:700px){.bt th:nth-child(5),.bt td:nth-child(5){display:none}}
+.m{color:var(--mut)}
 </style>
 </head>
 <body>
@@ -170,6 +172,59 @@ function renderList() {
 }
 window.addEventListener('hashchange', () => { if (DATA) route(); });
 
+// ---------- Benchmarks: Day 0 (free trial start) vs today, admin only ----------
+const BM = [
+  ['subs', 'Subscribers', 'n'], ['typical', 'Normal views per video', 'n'], ['per_sub', 'Views per subscriber', 'x'],
+  ['uploads_30d', 'Long videos, last 30 days', 'i'], ['like_rate', 'Like rate', 'p'], ['comment_rate', 'Comment rate', 'p3'],
+  ['yt_revenue', 'YouTube revenue, 28 days', '$'], ['yt_rpm', 'RPM (pay per 1,000 views)', '$2'], ['yt_views', 'Views, 28 days', 'n'],
+  ['yt_hours', 'Watch hours, 28 days', 'n'], ['yt_ctr', 'Thumbnail click-through', 'p'],
+];
+function bfmt(f, v) {
+  if (v == null || isNaN(v)) return '-';
+  if (f === 'n') return v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'K' : Math.round(v).toLocaleString('en-US');
+  if (f === 'x') return (+v).toFixed(2) + 'x';
+  if (f === 'i') return String(v);
+  if (f === 'p') return (+v).toFixed(1) + '%';
+  if (f === 'p3') return (+v).toFixed(2) + '%';
+  if (f === '$') return '$' + Math.round(v).toLocaleString('en-US');
+  if (f === '$2') return '$' + (+v).toFixed(2);
+  return String(v);
+}
+function spark(vals) {
+  const v = vals.filter((x) => x != null);
+  if (v.length < 2) return '<span class="m">Builds up day by day</span>';
+  const mn = Math.min(...v), mx = Math.max(...v), w = 160, h = 34, r = mx - mn || 1;
+  const pts = v.map((x, i) => `${(i / (v.length - 1) * w).toFixed(1)},${(h - 3 - (x - mn) / r * (h - 6)).toFixed(1)}`).join(' ');
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="2"/></svg>`;
+}
+function benchBox(s) {
+  const b = s.bench || {}, hist = b.history || {}, days = Object.keys(hist).sort(), now = days.length ? hist[days[days.length - 1]] : null;
+  const base = b.baseline, yt = b.yt || {}, share = new Set(b.share || []);
+  const val = (k, which) => {
+    if (k.startsWith('yt_')) { const f = k.slice(3), src = which === 'start' ? yt.baseline : yt.last28; return src ? src[f] : null; }
+    const src = which === 'start' ? base && base.metrics : now; return src ? src[k] : null;
+  };
+  const rows = BM.map(([k, label, f]) => {
+    const a = val(k, 'start'), z = val(k, 'now');
+    if (a == null && z == null) return '';
+    const ch = a != null && z != null && a !== 0 ? (z - a) / Math.abs(a) * 100 : null;
+    const trend = k.startsWith('yt_') ? '' : spark(days.map((d) => hist[d][k]));
+    return `<tr><td>${esc(label)}</td><td class="t">${bfmt(f, a)}</td><td class="t">${bfmt(f, z)}</td>
+      <td class="t ${ch == null ? '' : ch >= 0 ? 'up' : 'dn'}">${ch == null ? '-' : (ch >= 0 ? '+' : '') + ch.toFixed(0) + '%'}</td>
+      <td>${trend}</td><td><label class="row" style="gap:6px;color:var(--mut);font-size:13px"><input type="checkbox" class="shr" value="${k}" ${share.has(k) ? 'checked' : ''}> Share</label></td></tr>`;
+  }).join('');
+  const peers = Object.values(b.peers || {});
+  const peerRows = peers.sort((x, y) => (y.typical || 0) - (x.typical || 0)).map((p) => `<tr><td>${esc(p.name)}</td><td class="t">${bfmt('n', p.subs)}</td><td class="t">${bfmt('n', p.typical)}</td><td class="t">${bfmt('x', p.per_sub)}</td><td class="t">${p.uploads_30d ?? '-'}</td></tr>`).join('');
+  const d0 = base ? `Day 0 = ${esc(new Date(base.day0 + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}` : 'Day 0 is saved on its own when the free trial starts';
+  return `<div class="box" id="benchbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Benchmarks</h2><span class="m">${d0}${yt.baseline ? ' · YouTube baseline = 28 days before the trial' : ''}</span></div>
+    ${rows ? `<table class="bt"><thead><tr><th>Metric</th><th>Day 0</th><th>Today</th><th>Change</th><th>Trend</th><th>On their page</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="row" style="gap:10px;margin-top:10px"><button class="bshare">Save sharing</button>${s.trial ? '<button class="breset">Reset Day 0 to the trial start</button>' : ''}<span class="msg" id="bmsg"></span></div>
+      <p class="m" style="margin:8px 0 0;font-size:13px">Ticked metrics show on their Overview as "Since we started" once their page is at Founding month. Revenue rows appear after they connect YouTube.</p>`
+      : '<p class="m" style="margin:10px 0 0">No numbers yet. The daily check saves their public numbers every day, starting the day this goes live.</p>'}
+    ${peerRows ? `<div class="k" style="margin-top:18px">Their comparison channels (public, daily)</div><table class="bt"><thead><tr><th>Channel</th><th>Subs</th><th>Normal views</th><th>Per sub</th><th>Videos, 30 days</th></tr></thead><tbody>${peerRows}</tbody></table>` : ''}
+  </div>`;
+}
+
 function select(slug) {
   const s = DATA.studios.find((x) => x.slug === slug), st = s.stats || {}, c = s.contact || {};
   const days = st.days || {}, last7 = Object.entries(days).filter(([d]) => (Date.now() - new Date(d)) < 7 * 864e5).reduce((a, [, n]) => a + n, 0);
@@ -208,6 +263,7 @@ function select(slug) {
       <div class="msg" id="lvmsg"></div>
     </div>
 
+    ${benchBox(s)}
     <div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">YouTube revenue</h2><span class="trial ${s.youtube ? '' : 'soon'}">${s.youtube ? 'Connected' : 'Not connected'}</span></div><p style="margin:8px 0 0;color:var(--mut)">${s.youtube ? `Signed in as ${esc(s.youtube.title)} on ${esc(new Date(s.youtube.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}. Revenue, RPM, views and watch time show on their Earnings tab.` : (s.level === 'full' ? 'They can press Connect YouTube on their Earnings tab.' : 'The Connect YouTube button opens when their page moves to Founding month.')}</p></div>
     ${(() => { const t = trialInfo(s.trial); return `<div class="box" id="trialbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Free trial</h2>${t ? `<span class="trial ${t.cls}">${esc(t.label)}</span>` : ''}</div>
       ${t ? `<div class="tbig" style="margin-top:14px">
@@ -288,6 +344,17 @@ $('#main').addEventListener('click', async (e) => {
     if (w === 'phone') { const on = !vb.classList.contains('on'); vb.classList.toggle('on', on); f.style.width = on ? '390px' : '100%'; f.style.margin = on ? '0 auto' : ''; return; }
     document.querySelectorAll('[data-view]:not([data-view=phone])').forEach((b) => b.classList.toggle('on', b === vb));
     f.src = s.previews[w] + '?preview'; $('#vopen').href = f.src; return;
+  }
+  if (e.target.classList.contains('bshare') || e.target.classList.contains('breset')) {
+    const body = e.target.classList.contains('bshare')
+      ? { action: 'share', slug, keys: [...document.querySelectorAll('.shr:checked')].map((x) => x.value) }
+      : { action: 'baseline', slug };
+    if (body.action === 'baseline' && !confirm(`Reset ${s.name}'s Day 0 to the free trial's start date?`)) return;
+    const r = await api({ method: 'POST', body: JSON.stringify(body) });
+    if (!r.ok) { $('#bmsg').textContent = r.body.error || 'Something went wrong.'; $('#bmsg').className = 'msg bad'; return; }
+    s.bench = s.bench || {};
+    if (body.action === 'share') s.bench.share = r.body.share; else s.bench.baseline = r.body.baseline;
+    select(slug); $('#bmsg').textContent = 'Saved.'; $('#bmsg').className = 'msg good'; return;
   }
   if (e.target.closest('.tstartnow, .tsave, .tclear')) {
     const b = e.target, body = { action: 'trial', slug };

@@ -225,6 +225,75 @@
   }
   if (keys.length && $('#esum')) { var last = EARN[keys[keys.length - 1]]; $('#esum').textContent = money(sum(last)) + ' last month'; $('#esum').style.color = ''; }
 
+  /* ---------- How you compare: crew, top of golf YouTube, similar size ---------- */
+  var PG = D.peers;
+  if (PG && $('#pgs')) {
+    var pgMode = 'typical';
+    var pesc = function (t) { var x = document.createElement('i'); x.textContent = t == null ? '' : String(t); return x.innerHTML; };
+    var fmt = function (k, v) {
+      if (v == null) return '–';
+      if (k === 'per_sub') return (+v).toFixed(2) + 'x';
+      if (k === 'uploads_30d') return v >= 30 ? '30+' : String(v);
+      return v >= 1e6 ? (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'M' : v >= 1e3 ? Math.round(v / 1e3) + 'K' : String(Math.round(v));
+    };
+    var pgAll = function () { return [PG.me].concat.apply([], PG.groups.map(function (g) { return g.rows; })); };
+    var drawPG = function () {
+      var k = pgMode, vals = pgAll().map(function (r) { return +r[k] || 0; }), mx = Math.max.apply(null, vals) || 1;
+      var sc = function (v) { return k === 'typical' ? Math.sqrt(v / mx) * 100 : v / mx * 100; };
+      var mine = +PG.me[k] || 0, meX = sc(mine);
+      var row = function (r, me) {
+        var v = +r[k] || 0, cls = me ? ' me' : v > mine ? ' up' : ' dn';
+        return '<div class="pg-r' + cls + '"><span>' + pesc(r.name) + '</span><i><b style="width:' + Math.max(1.5, sc(v)).toFixed(1) + '%"></b>' +
+          (me ? '' : '<s style="left:' + meX.toFixed(1) + '%"></s>') + '</i><em>' + fmt(k, r[k]) + '</em></div>';
+      };
+      $('#pgs').innerHTML = '<div class="pg pg-me">' + row(PG.me, true) + '</div>' + PG.groups.map(function (g) {
+        return '<div class="pg"><div class="pg-h"><b>' + pesc(g.label) + '</b><span>' + pesc(g.lead) + '</span></div>' + g.rows.map(function (r) { return row(r); }).join('') + '</div>';
+      }).join('');
+    };
+    $$('#pgm button').forEach(function (b) {
+      b.onclick = function () { $$('#pgm button').forEach(function (x) { x.classList.toggle('on', x === b); }); pgMode = b.dataset.m; drawPG(); };
+    });
+    drawPG();
+    if (!D.preview && !/[?&]preview\b/.test(location.search)) {
+      fetch('/api/studio-peers?s=' + encodeURIComponent(D.slug)).then(function (r) { return r.json(); }).then(function (j) {
+        var R = (j && j.rows) || {}, n = 0;
+        pgAll().forEach(function (r) {
+          var x = R[r.channel]; if (!x) return; n++;
+          ['subs', 'typical', 'per_sub', 'uploads_30d'].forEach(function (f) { if (x[f] != null) r[f] = x[f]; });
+        });
+        if (n) drawPG();
+      }).catch(function () {});
+    }
+  }
+
+  /* ---------- Since we started: Day 0 vs today, only what Morgan shares (founding month) ---------- */
+  var SN = { subs: ['Subscribers', 'n'], typical: ['Normal views per video', 'n'], per_sub: ['Views per subscriber', 'x'], uploads_30d: ['Long videos, last 30 days', 'i'],
+    like_rate: ['Like rate', 'p'], comment_rate: ['Comment rate', 'p'], yt_revenue: ['YouTube revenue, 28 days', '$'], yt_rpm: ['Pay per 1,000 views', '$2'],
+    yt_views: ['Views, 28 days', 'n'], yt_hours: ['Watch hours, 28 days', 'n'], yt_ctr: ['Thumbnail click-through', 'p'] };
+  var snf = function (f, v) {
+    if (f === 'n') return v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'K' : Math.round(v).toLocaleString('en-US');
+    if (f === 'x') return (+v).toFixed(2) + 'x';
+    if (f === 'p') return (+v).toFixed(1) + '%';
+    if (f === '$') return '$' + Math.round(v).toLocaleString('en-US');
+    if (f === '$2') return '$' + (+v).toFixed(2);
+    return String(v);
+  };
+  var drawSince = function (j) {
+    var keys = Object.keys((j && j.metrics) || {}).filter(function (k) { return SN[k]; });
+    if (!keys.length || !$('#since')) return;
+    if (j.day0) $('#since-h').textContent = 'Your channel since ' + new Date(j.day0 + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    $('#sncs').innerHTML = keys.map(function (k) {
+      var m = j.metrics[k], f = SN[k][1], ch = m.start ? (m.now - m.start) / Math.abs(m.start) * 100 : 0;
+      return '<div class="snc"><div class="lbl">' + SN[k][0] + '</div><div class="n">' + snf(f, m.now) + '</div><div class="sn-d ' + (ch >= 0 ? 'up' : 'dn') + '">' +
+        (ch >= 0 ? '▲ ' : '▼ ') + Math.abs(ch).toFixed(0) + '%<span> from ' + snf(f, m.start) + '</span></div></div>';
+    }).join('');
+    $('#since').hidden = false;
+  };
+  if ($('#since')) {
+    if (!D.preview && !/[?&]preview\b/.test(location.search))
+      fetch('/api/studio-progress?s=' + encodeURIComponent(D.slug)).then(function (r) { return r.json(); }).then(drawSince).catch(function () {});
+  }
+
   /* ---------- 90-day plan phases ---------- */
   $$('.ph').forEach(function (b) {
     b.onclick = function () {
