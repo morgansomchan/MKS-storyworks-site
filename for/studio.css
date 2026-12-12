@@ -573,3 +573,5 @@ h2{font-size:clamp(26px,2.8vw,34px)}
 @media(max-width:600px){.pane>.sec{padding:18px}.gate{min-height:340px}}
 .strip[hidden]{display:none!important}.vgrid.top3{margin-top:12px}
 .vgrid.top3{grid-template-columns:repeat(3,1fr)}@media(max-width:600px){.vgrid.top3{grid-template-columns:1fr}}
+.feat .im{position:relative}.ftag{position:absolute;left:14px;top:14px;background:rgba(12,12,13,.78);border:1px solid rgba(120,183,149,.55);color:var(--acc);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.list .wnow{background:rgba(120,183,149,.08);border-radius:10px}

@@ -282,6 +282,10 @@
   };
   var drawSince = function (j) {
     var M = (j && j.metrics) || {};
+    if (j && j.trial_start) {  // mark this week in "This month" on the Overview
+      var wk = Math.floor((Date.now() - Date.parse(j.trial_start)) / 6048e5) + 1, row = $('[data-w="' + wk + '"]');
+      if (row) { row.classList.add('wnow'); var sp = row.lastElementChild; if (sp) { sp.textContent = 'This week'; sp.className = 'acc'; } }
+    }
     if (j && j.day0) $('#since-src').textContent = 'Day 0 = ' + new Date(j.day0 + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ', the day your free trial started. Updated daily.';
     Object.keys(M).forEach(function (k) {
       if (!SN[k]) return;

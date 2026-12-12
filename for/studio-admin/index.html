@@ -219,11 +219,50 @@ function benchBox(s) {
   const d0 = base ? `Day 0 = ${esc(new Date(base.day0 + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}` : 'Day 0 is saved on its own when the free trial starts';
   return `<div class="box" id="benchbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Benchmarks</h2><span class="m">${d0}${yt.baseline ? ' · YouTube baseline = 28 days before the trial' : ''}</span></div>
     ${rows ? `<table class="bt"><thead><tr><th>Metric</th><th>Day 0</th><th>Today</th><th>Change</th><th>Trend</th><th>On their page</th></tr></thead><tbody>${rows}</tbody></table>
-      <div class="row" style="gap:10px;margin-top:10px"><button class="bshare">Save sharing</button>${s.trial ? '<button class="breset">Reset Day 0 to the trial start</button>' : ''}<span class="msg" id="bmsg"></span></div>
+      <div class="row" style="gap:10px;margin-top:10px"><button class="bshare">Save sharing</button><button class="breport">Day 30 report (PDF)</button>${s.trial ? '<button class="breset">Reset Day 0 to the trial start</button>' : ''}<span class="msg" id="bmsg"></span></div>
       <p class="m" style="margin:8px 0 0;font-size:13px">Their founding-month Overview opens on "Since we started": typical views, subscribers and monthly revenue always show there. Tick Share to add more. Revenue rows appear after they connect YouTube. Everything else here is only for you.</p>`
       : '<p class="m" style="margin:10px 0 0">No numbers yet. The daily check saves their public numbers every day, starting the day this goes live.</p>'}
     ${peerRows ? `<div class="k" style="margin-top:18px">Their comparison channels (public, daily)</div><table class="bt"><thead><tr><th>Channel</th><th>Subs</th><th>Normal views</th><th>Per sub</th><th>Videos, 30 days</th></tr></thead><tbody>${peerRows}</tbody></table>` : ''}
   </div>`;
+}
+
+// ---------- Day 30 report: a printable one-pager (Save as PDF from the print dialog) ----------
+function day30Report(s) {
+  const b = s.bench || {}, hist = b.history || {}, days = Object.keys(hist).sort(), now = days.length ? hist[days[days.length - 1]] : null;
+  const base = b.baseline, yt = b.yt || {};
+  const val = (k, which) => {
+    if (k.startsWith('yt_')) { const f = k.slice(3), src = which === 'start' ? yt.baseline : yt.last28; return src ? src[f] : null; }
+    const src = which === 'start' ? base && base.metrics : now; return src ? src[k] : null;
+  };
+  const rows = BM.map(([k, label, f]) => {
+    const a = val(k, 'start'), z = val(k, 'now');
+    if (a == null || z == null) return '';
+    const ch = a ? (z - a) / Math.abs(a) * 100 : 0;
+    return `<tr><td>${esc(label)}</td><td>${bfmt(f, a)}</td><td>${bfmt(f, z)}</td><td class="${ch >= 0 ? 'up' : 'dn'}">${(ch >= 0 ? '+' : '') + ch.toFixed(0)}%</td></tr>`;
+  }).join('');
+  const hero = (k, label, f) => { const a = val(k, 'start'), z = val(k, 'now'); if (a == null && z == null) return '';
+    const ch = a && z != null ? (z - a) / Math.abs(a) * 100 : null;
+    return `<div class="h"><div class="l">${label}</div><div class="v">${bfmt(f, z ?? a)}</div><div class="c ${ch == null ? '' : ch >= 0 ? 'up' : 'dn'}">${ch == null ? 'Day 0' : (ch >= 0 ? '▲ ' : '▼ ') + Math.abs(ch).toFixed(0) + '% from ' + bfmt(f, a)}</div></div>`; };
+  const peers = Object.values(b.peers || {}).sort((x, y) => (y.typical || 0) - (x.typical || 0))
+    .map((p) => `<tr><td>${esc(p.name)}</td><td>${bfmt('n', p.subs)}</td><td>${bfmt('n', p.typical)}</td><td>${bfmt('x', p.per_sub)}</td></tr>`).join('');
+  const d0 = base ? new Date(base.day0 + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : 'not set';
+  const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const w = window.open('', '_blank');
+  w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(s.name)} · Day 30 report</title>
+<style>body{font:15px/1.5 Inter,system-ui,sans-serif;color:#141414;max-width:760px;margin:40px auto;padding:0 24px}
+h1{font:400 34px Newsreader,Georgia,serif;margin:0}.sub{color:#666;margin:4px 0 24px}
+.hs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 26px}.h{border:1px solid #ddd;border-radius:12px;padding:14px}
+.l{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#666}.v{font:400 32px Newsreader,Georgia,serif}.c{font-size:13px;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:8px 0 24px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #e5e5e5}th{font-size:12px;color:#666;font-weight:500}
+.up{color:#1E7B34}.dn{color:#B3261E}h2{font:400 22px Newsreader,Georgia,serif;margin:22px 0 4px}.foot{color:#888;font-size:12px;margin-top:30px}
+@media print{body{margin:0 auto}}</style>
+<h1>${esc(s.name)}: your first 30 days</h1><div class="sub">Day 0: ${d0} · Report date: ${today} · Prepared by MKS Storyworks</div>
+<div class="hs">${hero('typical', 'Typical views', 'n')}${hero('subs', 'Subscribers', 'n')}${hero('yt_revenue', 'Monthly revenue', '$')}</div>
+<h2>Day 0 vs today</h2><table><thead><tr><th>Metric</th><th>Day 0</th><th>Today</th><th>Change</th></tr></thead><tbody>${rows || '<tr><td colspan=4>No numbers yet.</td></tr>'}</tbody></table>
+${peers ? `<h2>How the comparison channels sit today</h2><table><thead><tr><th>Channel</th><th>Subs</th><th>Typical views</th><th>Views per sub</th></tr></thead><tbody>${peers}</tbody></table>` : ''}
+<div class="foot">Typical views = the middle of the last 12 long videos. Revenue, RPM and click-through come from YouTube Analytics (28 days, baseline = the 28 days before Day 0).</div>
+<script>setTimeout(()=>print(),300)<\/script>`);
+  w.document.close();
 }
 
 function select(slug) {
@@ -233,7 +272,7 @@ function select(slug) {
   const hist = Object.entries(s.channel || {}).sort(([a], [b]) => a.localeCompare(b));
   const n = STAGE[s.level] ?? 0;
   const vis = (st.visits || []).slice().reverse(), tsec = vis.reduce((a, x) => a + (x.sec || 0), 0);
-  const TN = { overview: 'Overview', resources: 'Resources', performance: 'Performance', schedule: 'Schedule', earnings: 'Earnings' };
+  const TN = { overview: 'Overview', resources: 'Resources', performance: 'Performance', schedule: 'Schedule', earnings: 'Money' };
   const clk = (c) => [c.video ? `<span class="chip">${c.video} video${c.video > 1 ? 's' : ''}</span>` : '', c.file ? `<span class="chip">${c.file} file${c.file > 1 ? 's' : ''}</span>` : '', c.book ? '<span class="chip b">Book a call</span>' : ''].join('');
   const visRows = vis.map((x, i) => `<tr class="${i >= 12 ? 'more hid' : ''}"><td class="t">${esc(when(x.start))}</td><td class="t">${esc(dur(x.sec))}</td><td class="m">${esc(x.dev ? (x.dev === 'phone' ? 'Phone' : 'Desktop') : '')}</td>
     <td>${(x.tabs || []).map((t) => `<span class="chip">${esc(TN[t] || t)}</span>`).join('') || '<span class="m">Overview only</span>'}</td><td>${clk(x.clicks || {}) || '<span class="m">None</span>'}</td></tr>`).join('');
@@ -265,7 +304,7 @@ function select(slug) {
     </div>
 
     ${benchBox(s)}
-    <div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">YouTube revenue</h2><span class="trial ${s.youtube ? '' : 'soon'}">${s.youtube ? 'Connected' : 'Not connected'}</span></div><p style="margin:8px 0 0;color:var(--mut)">${s.youtube ? `Signed in as ${esc(s.youtube.title)} on ${esc(new Date(s.youtube.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}. Revenue, RPM, views and watch time show on their Earnings tab.` : (s.level === 'full' ? 'They can press Connect YouTube on their Earnings tab.' : 'The Connect YouTube button opens when their page moves to Founding month.')}</p></div>
+    <div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">YouTube revenue</h2><span class="trial ${s.youtube ? '' : 'soon'}">${s.youtube ? 'Connected' : 'Not connected'}</span></div><p style="margin:8px 0 0;color:var(--mut)">${s.youtube ? `Signed in as ${esc(s.youtube.title)} on ${esc(new Date(s.youtube.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}. Revenue, RPM, views and watch time show on their Money tab.` : (s.level === 'full' ? 'They can press Connect YouTube on their Money tab.' : 'The Connect YouTube button opens when their page moves to Founding month.')}</p></div>
     ${(() => { const t = trialInfo(s.trial); return `<div class="box" id="trialbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Free trial</h2>${t ? `<span class="trial ${t.cls}">${esc(t.label)}</span>` : ''}</div>
       ${t ? `<div class="tbig" style="margin-top:14px">
           <div><div class="k">Days left</div><div class="n ${t.cls === 'over' ? 'dn' : ''}">${Math.max(0, t.left)}</div></div>
@@ -346,6 +385,7 @@ $('#main').addEventListener('click', async (e) => {
     document.querySelectorAll('[data-view]:not([data-view=phone])').forEach((b) => b.classList.toggle('on', b === vb));
     f.src = s.previews[w] + '?preview'; $('#vopen').href = f.src; return;
   }
+  if (e.target.classList.contains('breport')) { day30Report(s); return; }
   if (e.target.classList.contains('bshare') || e.target.classList.contains('breset')) {
     const body = e.target.classList.contains('bshare')
       ? { action: 'share', slug, keys: [...document.querySelectorAll('.shr:checked')].filter((x) => !x.disabled).map((x) => x.value) }

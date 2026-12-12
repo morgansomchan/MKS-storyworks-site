@@ -190,8 +190,8 @@ def render(d, view=None, base="", preview=False):
         f'<a class="c" {view_attrs(x["file"], x["title"])}><div class="im"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async"></div>'
         f'<div class="t">{E(x["title"])}<span>{E(x["kind"])} · {E(x["date"])} · {"Watch" if x["file"].endswith(".mp4") else "View or download"}</span></div></a>'
         for x in d["sent"])
-    idea_card = (f'<a class="c" href="#resources"><div class="im"><img src="img/{ide["items"][0]["img"]}" alt=""></div>'
-                 f'<div class="t">{len(ide["items"])} video ideas<span class="new">New · {E(ide["date"])}</span></div></a>')
+    idea_card = (f'<a class="c" href="#resources"><div class="im"><img src="img/{se["img"]}" alt=""></div>'
+                 f'<div class="t">Your first series<span>{E(d.get("series_name", ""))}</span><span class="new">New · {E(ide["date"])}</span></div></a>')
     if full:
         files = "".join(card_open(x, "", "Open here" if x.get("file") else "Being made · lands here") for x in d["locked"])
         files_title, files_lbl = d.get("full_locked_title", "Your founding month files"), "Your files"
@@ -205,12 +205,16 @@ def render(d, view=None, base="", preview=False):
     # ---------- OVERVIEW ----------
     if cold:
         ov_cards = sent_small + card_lock({"img": se["img"], "title": "Your series plan", "text": "Episode map and Ep. 1 thumbnail"}, "Unlocks when you book") \
-            + card_lock({"img": ide["items"][0]["img"], "title": f'{len(ide["items"])} video ideas', "text": "Built on your best videos"}, "Unlocks when you book")
+            + card_lock({"img": se["img"], "title": "Your first series", "text": "Built on your best videos"}, "Unlocks when you book")
         rows = [["Book a 20-minute call with Morgan", "This week", book, True]]
         overview = welcome + note + audit_card
     else:
         ov_cards = idea_card + sent_small + (card_lock(d["locked"][0], "Founding month") if warm else card_open(d["locked"][0], "", "Open here" if d["locked"][0].get("file") else "Being made"))
         rows = d["coming_up"]
+        if full and pl.get("phases"):  # founding month: that month's weekly deliverables, current week marked live
+            rows = [(f'{w[0]}: {w[1]}', ", ".join(w[3]) if len(w) > 3 else "", "#schedule", False) for w in pl["phases"][0]["weeks"]]
+        feat_im = (f'<div class="im"><img src="img/{E(d["featured"]["img"])}" alt=""><span class="ftag">{E(d["featured"].get("tag", "Concept coming soon"))}</span></div>' if d["featured"].get("img")
+                   else f'<div class="im"><img src="img/{se["img"]}" alt="">{tm(se["badge"], se["thumb_html"])}</div>')
         since = ('<div class="sec since" id="since"><div class="lbl acc">Since we started</div><h3 id="since-h">Where we started, and where you are now</h3>'
                  '<div class="sncs" id="sncs">'
                  + "".join(f'<div class="snc" data-k="{k}"><div class="lbl">{lab}</div><div class="n">{val}</div><div class="sn-d"><span>{sub}</span></div></div>'
@@ -219,21 +223,22 @@ def render(d, view=None, base="", preview=False):
                                                     ("mrr", "Monthly revenue", "-", "Shows once you connect YouTube")))
                  + '</div><p class="src" id="since-src">Day 0 is the day your free trial started. Updated daily.</p></div>') if full else ""
         overview = since + welcome + ("" if full else f'<div class="sec"><div class="row"><div class="lbl acc">New this week</div></div><a class="feat" href="#resources">'
-                              f'<div class="im"><img src="img/{se["img"]}" alt="">{tm(se["badge"], se["thumb_html"])}</div>'
+                              f'{feat_im}'
                               f'<div class="tx"><div class="lbl">{E(d["featured"]["label"])}</div><h3>{E(d["featured"]["title"])}</h3><p>{E(d["featured"]["text"])}</p><div class="go">Open in Resources</div></div></a></div>')
     def cu(r):
         text, when, link, hi = r
         t = (f'<a href="{E(link)}"' + (' target="_blank" rel="noopener"' if link.startswith("http") else "") + f' style="text-decoration:none">{E(text)}</a>') if link else f"<span>{E(text)}</span>"
-        return f'<div>{t}<span{" class=acc" if hi else ""}>{E(when)}</span></div>'
+        wk = text.split(":")[0].replace("Week ", "") if text.startswith("Week ") else ""
+        return f'<div{f" data-w={wk}" if wk else ""}>{t}<span{" class=acc" if hi else ""}>{E(when)}</span></div>'
     coming = "".join(cu(r) for r in rows)
     earn_small = ("Not set up yet", "Memberships, an email list and sponsors show up here once they're live.") if full else \
                  ("Locked", "Opens when you book a call." if cold else "Opens in your founding month.")
     if not full:  # a key number: shown high on the Overview, locked with a placeholder teaser
-        overview += G("Earnings", ["Memberships, sponsors and merch, tracked month by month", "Your fan funnel, from viewer to paying fan",
+        overview += G("Money", ["Memberships, sponsors and merch, tracked month by month", "Your fan funnel, from viewer to paying fan",
                                    "Which income stream to launch first"], tz_chart()).replace('class="sec gate"', 'class="sec gate ov-earn"', 1)
     overview += (("" if full else f'<div class="sec"><div class="row"><div class="lbl">Resources</div><a href="#resources">See all</a></div><div class="cards">{ov_cards}</div></div>')
-                 + f'<div class="sec{" two" if full else ""}"><div><div class="row"><div class="lbl">Coming up</div>{"" if cold else "<a href=#schedule>Full schedule</a>"}</div><div class="list">{coming}</div></div>'
-                 + (f'<div><div class="row"><div class="lbl">Earnings</div><a href="#earnings">Details</a></div><div class="n" style="color:var(--mute)" id="esum">{earn_small[0]}</div>'
+                 + f'<div class="sec{" two" if full else ""}"><div><div class="row"><div class="lbl">{"This month" if full else "Coming up"}</div>{"" if cold else "<a href=#schedule>Full schedule</a>"}</div><div class="list">{coming}</div></div>'
+                 + (f'<div><div class="row"><div class="lbl">Money</div><a href="#earnings">Details</a></div><div class="n" style="color:var(--mute)" id="esum">{earn_small[0]}</div>'
                     f'<p class="s" style="margin-top:6px">{earn_small[1]}</p></div>' if full else "") + '</div>')
 
     # ---------- RESOURCES ----------
@@ -364,12 +369,12 @@ def render(d, view=None, base="", preview=False):
                 f'<a class="ytbtn" id="ytc-b" href="/api/yt-connect?s={E(sc)}">Connect YouTube</a>'
                 '<div class="ytstats" id="ytc-s" hidden></div></div>')
     if cold:
-        earnings = G("Earnings", ["Your fan funnel, from viewer to paying fan", "Which income stream to launch first", "An earnings tracker for memberships, sponsors and merch"], tz_chart()) + ytc_locked
+        earnings = G("Money", ["Your fan funnel, from viewer to paying fan", "Which income stream to launch first", "An earnings tracker for memberships, sponsors and merch"], tz_chart()) + ytc_locked
     elif warm:
-        earnings = G("Earnings", ["Your Money plan: merch, memberships, sponsor one-pager", "Earnings tracker, monthly and annual", "The welcome emails and support steps of your funnel"], tz_chart()) + ytc_locked + funnel
+        earnings = G("Money", ["Your Money plan: merch, memberships, sponsor one-pager", "Earnings tracker, monthly and annual", "The welcome emails and support steps of your funnel"], tz_chart()) + ytc_locked + funnel
     else:
         streams = "".join(f'<div class="st"><div class="lbl">{E(a)}</div><b>{E(b)}</b><p>{E(c)}</p></div>' for a, b, c in d["streams"])
-        earnings = ('<div class="sec"><div class="lbl">Earnings</div><h2>Every income stream, in one place</h2></div>' + ytc_open +
+        earnings = ('<div class="sec"><div class="lbl">Money</div><h2>Every income stream, in one place</h2></div>' + ytc_open +
                     '<div class="sec ech"><div class="row" style="margin:0"><div><div class="lbl" id="etitle"></div><div class="n" style="color:var(--mute)" id="etotal">$0</div></div>'
                     '<div class="seg" id="eseg"><button class="on" data-m="m">Monthly</button><button data-m="y">Annual</button></div></div><div class="ebars" id="ebars"></div><div class="exl" id="exl"></div>'
                     '<div class="legend"><span><i style="background:#d96c5f"></i>YouTube</span><span><i style="background:var(--acc)"></i>Memberships</span><span><i style="background:#c9b27c"></i>Sponsors</span><span><i style="background:#8aa4c8"></i>Merch</span><span><i style="background:#b6b3ae"></i>Email and other</span></div></div>'
@@ -399,7 +404,7 @@ def render(d, view=None, base="", preview=False):
     }
     if not d["sent"]:
         chips["resources"] = [c for c in chips["resources"] if "sent to you" not in c]
-    titles = {"resources": "Resources", "performance": "Performance", "schedule": "Schedule", "earnings": "Earnings"}
+    titles = {"resources": "Resources", "performance": "Performance", "schedule": "Schedule", "earnings": "Money"}
     mini = ('<div class="mini"><img class="av" src="img/avatar.jpg" alt=""><div class="mt"><div class="lbl acc">' + E(d["name"]) + ' · Studio</div>'
             + "".join(f'<h1 data-t="{t}">{v}</h1>' for t, v in titles.items()) + '</div>'
             + "".join(f'<div class="chips" data-t="{t}">' + "".join(chip(c) for c in v) + '</div>' for t, v in chips.items()) + '</div>')
@@ -437,7 +442,7 @@ def render(d, view=None, base="", preview=False):
     <a href="#resources" data-t="resources">Resources</a>
     <a href="#performance" data-t="performance">Performance</a>
     <a href="#schedule" data-t="schedule">Schedule</a>
-    <a href="#earnings" data-t="earnings">Earnings</a>
+    <a href="#earnings" data-t="earnings">Money</a>
   </nav>
   <a class="cta" href="{E(book)}" target="_blank" rel="noopener">{"Book a call" if view == "full" else "Claim free 30 days"}</a>
 </header>

@@ -37,7 +37,8 @@ export default async (req) => {
       if (yt?.baseline?.[f] != null && yt?.last28?.[f] != null) metrics[k] = { start: yt.baseline[f], now: yt.last28[f] };
     } else if (base?.metrics?.[k] != null) metrics[k] = { start: base.metrics[k], now: now?.[k] ?? null };
   }
-  return json({ day0: base?.day0 || null, metrics });
+  const trial = await getStore('studio-trial').get(slug, { type: 'json' });
+  return json({ day0: base?.day0 || null, trial_start: trial?.start || null, metrics });
 };
 
 export const config = { path: ['/api/studio-peers', '/api/studio-progress'] };
