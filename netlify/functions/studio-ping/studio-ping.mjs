@@ -25,8 +25,12 @@ export default async (req) => {
   const st = (await store.get(b.s, { type: 'json' })) || {};
   st.opens = st.opens || 0; st.book = st.book || 0; st.tabs = st.tabs || {}; st.days = st.days || {}; st.visits = st.visits || [];
   let v = st.visits.find((x) => x.v === b.v);
-  if (!v && b.e !== 'open') { // a ping from a visit that started before the log existed
-    v = { v: b.v, start: now, tabs: [], sec: 0, clicks: {} }; st.visits.push(v);
+  if (!v && b.e !== 'open') {
+    // A tab, click or time ping from a visit we haven't logged: its open ping was lost or raced
+    // this one, so count the open here. A later open ping for the same visit is then ignored.
+    v = { v: b.v, start: now, dev: b.m === 'phone' ? 'phone' : 'desktop', tabs: [], sec: 0, clicks: {} }; st.visits.push(v);
+    st.opens += 1; st.first = st.first || now; st.last = now;
+    st.days[day] = (st.days[day] || 0) + 1;
   }
 
   if (b.e === 'open') {

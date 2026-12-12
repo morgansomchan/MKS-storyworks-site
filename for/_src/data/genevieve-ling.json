@@ -1,0 +1,845 @@
+{
+ "slug": "genevieve-ling",
+ "code": "fwrs",
+ "name": "Genevieve Ling",
+ "first": "Gen",
+ "peer_name": "Genevieve Ling",
+ "series_name": "Golf with Gen",
+ "handle": "@GenevieveLingGolf",
+ "channel_id": "UCqvuAAWoGA4uwnTXRFCC6kQ",
+ "updated": "Dec 12",
+ "updated_note": "New: your free audit, your channel numbers and a quick win.",
+ "title_html": "Golf with <em>Gen.</em>",
+ "stats": {
+  "subscribers": 51700,
+  "subscribers_note": "Goal: 75K",
+  "next_date": "When you're ready",
+  "next_label": "20-minute call with Morgan",
+  "next_date_booked": "Booked"
+ },
+ "note": {
+  "title": "Why I'm reaching out",
+  "text": "You're one of very few tour pros showing the real life of a touring player. I'd love to help you bring Golf with Gen back with a season story fans can follow."
+ },
+ "featured": {
+  "label": "Series plan · Dec 12",
+  "title": "Golf with Gen: the 2027 season.",
+  "text": "Where you rank, what you're chasing and every event. Episode map and thumbnail look inside."
+ },
+ "series": {
+  "date": "Dec 12",
+  "title_html": "The series: <em>Golf with Gen.</em>",
+  "lead": "Golf with Gen already works. Make it the season: where you rank, what you're chasing, and every event as an episode, with a finale at the end of the year.",
+  "img": "series.jpg",
+  "badge": "Golf with Gen · Ep. 1",
+  "thumb_html": "",
+  "thumb_label": "Series look",
+  "thumb_title": "One name, one number, one look.",
+  "thumb_text": "A series badge and an episode number tell a new viewer there's an Ep. 1 to start from.",
+  "episodes": [
+   [
+    "Ep. 1",
+    "Season opener",
+    "Where I rank and what I'm chasing in 2027."
+   ],
+   [
+    "Ep. 2",
+    "Tournament week",
+    "Practice round to final putt, with the leaderboard on screen."
+   ],
+   [
+    "Ep. 3",
+    "Golf with Gen at home",
+    "A Malaysian course, a round with you, real tips."
+   ],
+   [
+    "Ep. 4",
+    "Season finale",
+    "The last event, the final ranking and what's next."
+   ]
+  ],
+  "pillars": [
+   [
+    "01",
+    "A clear goal",
+    "Your 2027 target, said out loud."
+   ],
+   [
+    "02",
+    "Progression",
+    "Your ranking updated every episode."
+   ],
+   [
+    "03",
+    "Stakes",
+    "Every event moves the season."
+   ],
+   [
+    "04",
+    "Payoff",
+    "A finale that lands, good year or hard one."
+   ]
+  ],
+  "how": "The series name and episode number in every title and thumbnail, a pinned playlist linked on every end screen, and one look so fans spot it in their feed."
+ },
+ "ideas": {
+  "date": "Dec 12",
+  "title": "Three videos worth making next",
+  "lead": "New videos, each one built on something that already works on your channel.",
+  "items": [
+   {
+    "img": "idea-1.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Can I beat a 10 HCP from the back tees?",
+    "text": "A tour pro against a 10 handicap, but you play the tips. A fair fight and a fun one.",
+    "why": "The Biggest Mistakes Good Golfers Make: 21K"
+   },
+   {
+    "img": "idea-2.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Season opener: where I rank and what I'm chasing",
+    "text": "Start 2027 with the story: your status, your goal and the events ahead.",
+    "why": "WPG Ladies Open: My Best Finish on Tour: 21K"
+   },
+   {
+    "img": "idea-3.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Malaysia's hardest course with Gen",
+    "text": "The toughest course at home, every shot, how a pro plays it.",
+    "why": "Mountain Golf + Illegal Pin Positions: 37K"
+   }
+  ]
+ },
+ "sent": [
+  {
+   "title": "Genevieve Ling Brand Audit",
+   "kind": "Audit",
+   "date": "Dec 11",
+   "date_label": "Made for you",
+   "file": "Genevieve-Ling-Brand-Audit.pdf",
+   "img": "deck.jpg"
+  }
+ ],
+ "locked": [
+  {
+   "img": "lock-1.jpg",
+   "title": "Brand deck",
+   "text": "One mark, one color and one thumbnail frame"
+  },
+  {
+   "img": "lock-2.jpg",
+   "title": "Performance report",
+   "text": "What's working on your channel and why"
+  },
+  {
+   "img": "lock-3.jpg",
+   "title": "Series kit",
+   "text": "Golf with Gen: badge, thumbnail frame and IG covers"
+  },
+  {
+   "img": "lock-4.jpg",
+   "title": "Shorts kit",
+   "text": "Clips and an end card that points to the full video"
+  },
+  {
+   "img": "lock-5.jpg",
+   "title": "Money plan",
+   "text": "Sponsors, memberships and more: one home, which first"
+  },
+  {
+   "img": "lock-6.jpg",
+   "title": "90-day calendar",
+   "text": "Episodes, collabs and launches mapped out"
+  }
+ ],
+ "coming_up": [
+  [
+   "20-minute call with Morgan",
+   "When you're ready",
+   "",
+   true
+  ],
+  [
+   "Your 90-day plan: phase 1 opens after the call",
+   "Preview",
+   "#schedule",
+   false
+  ],
+  [
+   "Next drop: Golf with Gen thumbnail frame",
+   "Coming soon",
+   "",
+   false
+  ],
+  [
+   "Golf with Gen, Ep. 1",
+   "January",
+   "",
+   false
+  ]
+ ],
+ "performance": {
+  "title_html": "People are <em>watching.</em>",
+  "lead": "Golf with Gen and your tour vlogs reach well past your typical video. The next step is a season story, so every event is an episode fans follow."
+ },
+ "videos": [
+  {
+   "id": "PDj7CoADqXw",
+   "title": "BTS of a Tournament Practice Round @ Golf Club Bergisch Land ",
+   "published": "2026-06-22",
+   "views": 9189,
+   "likes": 495
+  },
+  {
+   "id": "g6PiOz2EHCE",
+   "title": "Golf with Gen: Another Week on Tour in Prague ",
+   "published": "2026-06-15",
+   "views": 7707,
+   "likes": 665
+  },
+  {
+   "id": "AMH6fy2rqWs",
+   "title": "My Week in France",
+   "published": "2026-06-12",
+   "views": 6772,
+   "likes": 672
+  },
+  {
+   "id": "XaGXvxauqzo",
+   "title": "Golf with Gen: CTBC Ladies Open Tournament Vlog (Day 2)",
+   "published": "2026-06-01",
+   "views": 32368,
+   "likes": 1130
+  },
+  {
+   "id": "r1cwrHsQHQ0",
+   "title": "Last Round on This Golf Course- KLGCC East One",
+   "published": "2025-12-28",
+   "views": 22266,
+   "likes": 643
+  },
+  {
+   "id": "1EZcQpIMlkQ",
+   "title": "I Shot My Lowest Tournament Round So Far- 2025 Jingmao Ladies Open",
+   "published": "2025-10-20",
+   "views": 27338,
+   "likes": 1188
+  },
+  {
+   "id": "XExyhWwLatU",
+   "title": "Mountain Golf + Illegal Pin Positions 🫣 Golfing with Gen @ Berjaya Hills Golf Club",
+   "published": "2025-09-17",
+   "views": 36592,
+   "likes": 830
+  },
+  {
+   "id": "bpCFRPkmboY",
+   "title": "Play Like a Pro: Mic'ed Up Shot by Shot",
+   "published": "2025-08-01",
+   "views": 15805,
+   "likes": 531
+  },
+  {
+   "id": "QiouAbZFcIU",
+   "title": "One Golf Exercise to Increase Strength and Speed",
+   "published": "2025-06-09",
+   "views": 19990,
+   "likes": 701
+  },
+  {
+   "id": "IzgIApP9UmE",
+   "title": "WPG Ladies Open: 24 Holes In One Day (My Best Finish on Tour So Far)",
+   "published": "2025-05-23",
+   "views": 20889,
+   "likes": 833
+  },
+  {
+   "id": "av7kvD4F27g",
+   "title": "I Played 30 Holes of Tournament Golf",
+   "published": "2025-05-16",
+   "views": 12460,
+   "likes": 465
+  },
+  {
+   "id": "09brad8eUbE",
+   "title": "The Biggest Mistakes Good Golfers Make",
+   "published": "2025-12-12",
+   "views": 21000,
+   "likes": null
+  }
+ ],
+ "plan": {
+  "label": "Your 90-day plan · January to March 2027",
+  "title_html": "Three phases, <em>one season.</em>",
+  "lead": "Built around Golf with Gen. Phase 1 is open now. Phases 2 and 3 unlock when we start.",
+  "lead_full": "Built around Golf with Gen. All three phases are open, week by week.",
+  "up_next": "When you're ready · 20-minute call with Morgan",
+  "done": "Done so far: free audit (Dec 11), studio opened (Dec 12)",
+  "goals": [
+   {
+    "label": "Subscribers",
+    "value": "52K",
+    "of": "of 75K",
+    "pct": 69,
+    "note": "By the end of the season"
+   },
+   {
+    "label": "Golf with Gen",
+    "value": "0",
+    "of": "of 4",
+    "pct": 0,
+    "note": "Episodes"
+   },
+   {
+    "label": "Email list",
+    "value": "0",
+    "of": "of 1,000",
+    "pct": 0,
+    "note": "Fans you own, by summer"
+   }
+  ],
+  "phases": [
+   {
+    "days": "Days 1 to 30",
+    "title": "Fix the front door",
+    "when": "January",
+    "open": true,
+    "weeks": [
+     [
+      "Week 1",
+      "Links and description",
+      "Who you are, when you post, your links and a sign-up.",
+      [
+       "Channel page",
+       "Links"
+      ]
+     ],
+     [
+      "Week 2",
+      "One playlist",
+      "Golf with Gen named, numbered and pinned on your home page.",
+      [
+       "Playlist",
+       "Packaging"
+      ]
+     ],
+     [
+      "Week 3",
+      "Series look",
+      "Badge and thumbnail frame for Golf with Gen.",
+      [
+       "Brand system"
+      ]
+     ],
+     [
+      "Week 4",
+      "Thumbnail test",
+      "Three thumbnails in YouTube's Test and Compare.",
+      [
+       "Testing"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 31 to 60",
+    "title": "Launch the series",
+    "when": "February",
+    "open": false,
+    "weeks": [
+     [
+      "Week 5",
+      "Golf with Gen, Ep. 1",
+      "Season opener.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 6",
+      "Can I beat a 10 HCP from the back tees?",
+      "A new video built on what already works.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 7",
+      "Media kit",
+      "Your reach, for brands.",
+      [
+       "Sponsors"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 61 to 90",
+    "title": "Grow and get paid",
+    "when": "March",
+    "open": false,
+    "weeks": [
+     [
+      "Week 9",
+      "Golf with Gen, Ep. 2",
+      "Tournament week.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 10",
+      "Email list live",
+      "Series updates straight to fans.",
+      [
+       "Email"
+      ]
+     ],
+     [
+      "Week 12",
+      "90-day review",
+      "What worked, what's next.",
+      [
+       "Report"
+      ]
+     ]
+    ]
+   }
+  ],
+  "up_next_booked": "Booked · 20-minute call with Morgan"
+ },
+ "streams": [
+  [
+   "Live",
+   "Sponsors",
+   "Titleist and tour partners."
+  ],
+  [
+   "Not set up",
+   "Memberships",
+   "Fans who want to support your season."
+  ],
+  [
+   "Not set up",
+   "Email list",
+   "Your season updates, straight to fans."
+  ]
+ ],
+ "locked_note": "Everything opens right here on this page, to view or download, in files your editor can use from day one.",
+ "memberships_give": "Easy perks you already have: full tournament rounds, your yardage notes and Q&As from tour weeks.",
+ "funnel": {
+  "label": "Your fan funnel",
+  "title_html": "From viewer to <em>paying fan.</em>",
+  "lead": "How a viewer becomes someone who supports you every month. The first two steps already work. The rest gets built in your Money plan and switched on in phase 1.",
+  "steps": [
+   {
+    "label": "Watch",
+    "title": "Long videos and Shorts",
+    "stat": "live:typ",
+    "note": "typical views per video",
+    "state": "live"
+   },
+   {
+    "label": "Subscribe",
+    "title": "Golf with Gen, every week",
+    "stat": "live:subs",
+    "note": "subscribers",
+    "state": "live"
+   },
+   {
+    "label": "Join the list",
+    "title": "Pinned comment, link in bio, one sign-up page",
+    "stat": "0",
+    "note": "of 1,000 by summer",
+    "state": "next"
+   },
+   {
+    "label": "Welcome emails",
+    "title": "3 emails: who you are, the series, what's next",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   },
+   {
+    "label": "Support",
+    "title": "Memberships, drops and sponsors",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   }
+  ]
+ },
+ "access": "cold",
+ "preview_code": "kpda",
+ "hero_note": {
+  "cold": "Your free audit and channel numbers, in one place.",
+  "full": "Your founding month is live. Everything is open."
+ },
+ "audit": {
+  "score": 48,
+  "date": "Dec 11",
+  "line": "What's holding the channel back is that uploads have stopped for 5 months, your best format (Golfing with Gen) is used on and off instead of as a numbered series, and the tour season has no story on screen (where you rank, what you're chasing).",
+  "areas": [
+   [
+    "Packaging",
+    100
+   ],
+   [
+    "Story and personality",
+    75
+   ],
+   [
+    "Brand consistency",
+    75
+   ],
+   [
+    "Reach and influence",
+    67
+   ],
+   [
+    "Content engine",
+    33
+   ],
+   [
+    "Income and partnerships",
+    25
+   ],
+   [
+    "Owned audience",
+    0
+   ]
+  ],
+  "not_checked": "Thumbnails, likes and comments, retention and click-through rate (private YouTube Analytics), channel memberships, Instagram and TikTok performance."
+ },
+ "quick_win": {
+  "title": "Post a season update",
+  "text": "A Community post: where you are, what's next and when Golf with Gen is back.",
+  "effort": "10 min",
+  "when": "This week"
+ },
+ "insights_title": "Fans show up for life on tour.",
+ "insights": [
+  {
+   "n": "80K",
+   "title": "Golfing with Gen: How to Shoot 65",
+   "text": "Your biggest video, 4x your typical. People want to play a round with a pro."
+  },
+  {
+   "n": "20K to 32K",
+   "title": "Tournament vlogs",
+   "text": "Your tour weeks travel. They just don't tell the season story yet."
+  },
+  {
+   "n": "5 mo",
+   "title": "Since your last upload",
+   "text": "Fans who follow your season have nothing new to watch."
+  }
+ ],
+ "formats": {
+  "title": "Fans show up for life on tour.",
+  "rows": [
+   [
+    "Golf with Gen rounds",
+    "4 videos",
+    28796,
+    "How to Shoot 65 at 80K, mountain golf at 37K."
+   ],
+   [
+    "Tournament vlogs",
+    "7 videos",
+    20889,
+    "CTBC 32K, Jingmao 27K, WPG 21K."
+   ],
+   [
+    "Tips and challenges",
+    "6 videos",
+    17897,
+    "Mistakes good golfers make 21K, 3 birdies challenge."
+   ]
+  ]
+ },
+ "packaging": {
+  "title": "Your series is hiding in plain sight.",
+  "now": "\"Golf with Gen: CTBC Ladies Open Tournament Vlog (Day 2)\" A great week on tour, but nothing tells viewers where it sits in your season.",
+  "try": "One series name, one badge and an episode number on every Golf with Gen video.",
+  "now_img": "v/XaGXvxauqzo.jpg",
+  "try_img": "try.jpg"
+ },
+ "support": {
+  "title": "Turn viewers into fans who come back",
+  "items": [
+   [
+    "A new front door",
+    "A description, links and a sign-up, so new fans can follow you."
+   ],
+   [
+    "One series",
+    "Golf with Gen named, numbered and pinned."
+   ],
+   [
+    "Shorts",
+    "Clips that end on the full video, where YouTube shows them to new people."
+   ],
+   [
+    "One home",
+    "A sign-up and a place to support you, so the fans you win stay yours."
+   ]
+  ]
+ },
+ "holding_back": [
+  "Uploads have stopped. No long video in the last 5 months, after about 2 a month through last year.",
+  "Your best format isn't a series. Golfing with Gen rounds hit 80K twice, but the name is used on and off with no episode numbers or playlist.",
+  "The tour season has no story. Tournament vlogs (CTBC 32K, Jingmao 27K) don't show your ranking, status or goal for the season.",
+  "Fans have nowhere to go. The only link is Instagram. No email list, website, store or membership."
+ ],
+ "targets": [
+  [
+   "Bring back Golfing with Gen as a numbered series with a pinned playlist",
+   "1 hr",
+   "Genevieve",
+   "Next upload"
+  ],
+  [
+   "Open every tour vlog with your season goal and where you stand",
+   "10 min",
+   "Genevieve",
+   "Next event"
+  ],
+  [
+   "Add a free email sign-up (\"tour diary\") to the channel links",
+   "20 min",
+   "Genevieve",
+   "This week"
+  ],
+  [
+   "Post one long video every 2 weeks, even off-season",
+   "Per video",
+   "Genevieve",
+   "This month"
+  ],
+  [
+   "Build a one-page media kit for sponsors and a simple membership",
+   "1-2 weeks",
+   "MKS",
+   "Next quarter"
+  ]
+ ],
+ "checks": [
+  [
+   "Reach and influence",
+   [
+    [
+     "Views per subscriber",
+     "partial",
+     "Typical long video (median of the last 12) is about 20K views on 51.7K subscribers, 0.4 views per subscriber."
+    ],
+    [
+     "Breakout ceiling",
+     "pass",
+     "\"Golfing with Gen: How to Shoot 65\" reached 80K, 4 times typical."
+    ],
+    [
+     "Collab network",
+     "partial",
+     "Father-daughter matches and tour players, but few creator collaborations."
+    ]
+   ]
+  ],
+  [
+   "Content engine",
+   [
+    [
+     "Upload consistency",
+     "fail",
+     "No long video in 5 months."
+    ],
+    [
+     "Series that binge",
+     "partial",
+     "Golfing with Gen exists as a name but isn't numbered or pinned."
+    ],
+    [
+     "Format focus",
+     "partial",
+     "Tour vlogs, tips and challenges are mixed together."
+    ]
+   ]
+  ],
+  [
+   "Packaging",
+   [
+    [
+     "Titles make a clear promise",
+     "pass",
+     "\"How Many Holes Will It Take Me To Make My First Birdie of 2025?\" makes a clear promise."
+    ]
+   ]
+  ],
+  [
+   "Story and personality",
+   [
+    [
+     "Clear story arc",
+     "partial",
+     "Life on tour is a real arc, but your status and season goal aren't on screen."
+    ],
+    [
+     "Personal story on camera",
+     "pass",
+     "\"Professional golfer making unprofessional golf videos\" sets the tone well."
+    ]
+   ]
+  ],
+  [
+   "Brand consistency",
+   [
+    [
+     "Same name everywhere",
+     "pass",
+     "Genevieve Ling on YouTube, genevieveling on Instagram."
+    ],
+    [
+     "Channel bio says who you are",
+     "partial",
+     "The bio is one line and doesn't mention the tour or Malaysia."
+    ]
+   ]
+  ],
+  [
+   "Owned audience",
+   [
+    [
+     "Email list",
+     "fail",
+     "No email sign-up in the channel links or bio."
+    ],
+    [
+     "Website or home base",
+     "fail",
+     "The only channel link is Instagram."
+    ],
+    [
+     "Store or merch",
+     "fail",
+     "No store or merch found."
+    ]
+   ]
+  ],
+  [
+   "Income and partnerships",
+   [
+    [
+     "Sponsor-ready",
+     "partial",
+     "A business email is listed on YouTube, but there's no media kit."
+    ],
+    [
+     "Recurring income",
+     "fail",
+     "No store, membership or affiliate links found."
+    ]
+   ]
+  ]
+ ],
+ "support_gate_line": "How viewers become fans who come back",
+ "plan_gate_line": "3 phases, built around Golf with Gen",
+ "welcome": {
+  "youtube_id": "",
+  "duration": "0:30",
+  "title": "Welcome to your studio, Gen.",
+  "text": "Thirty seconds on what's here, what's new, and how this page grows with you."
+ },
+ "earnings": {},
+ "locked_title": "Unlocks when you start your founding month",
+ "full_locked_title": "Your founding month files",
+ "access_labels": {
+  "cold": "Before booking",
+  "warm": "After booking",
+  "full": "Founding month"
+ },
+ "hero_pos": "50% 40%",
+ "peer_groups": {
+  "title": "How you compare",
+  "h2": "The top, and channels your size",
+  "lead": "A normal video of yours gets about 20K views. A series fans come back for is how that number grows every week.",
+  "me": {
+   "name": "You",
+   "channel": "UCqvuAAWoGA4uwnTXRFCC6kQ",
+   "subs": 51700.0,
+   "typical": 19500.0,
+   "per_sub": 0.38,
+   "uploads_30d": 0
+  },
+  "date": "Dec 12",
+  "groups": [
+   {
+    "key": "top",
+    "label": "Top of golf YouTube",
+    "lead": "Where the biggest channels sit",
+    "rows": [
+     {
+      "name": "Grant Horvat Golf",
+      "channel": "UCgUueMmSpcl-aCTt5CuCKQw",
+      "subs": 1860000.0,
+      "typical": 2750000.0,
+      "per_sub": 1.48,
+      "uploads_30d": 5
+     },
+     {
+      "name": "Good Good",
+      "channel": "UCfi-mPMOmche6WI-jkvnGXw",
+      "subs": 2180000.0,
+      "typical": 550500.0,
+      "per_sub": 0.25,
+      "uploads_30d": 30
+     },
+     {
+      "name": "Claire Hogle",
+      "channel": "UCQxac_V6gra1q9iB0c9ahRQ",
+      "subs": 159000.0,
+      "typical": 40000.0,
+      "per_sub": 0.25,
+      "uploads_30d": 1
+     }
+    ]
+   },
+   {
+    "key": "similar",
+    "label": "Similar size",
+    "lead": "Channels with a similar following",
+    "rows": [
+     {
+      "name": "Alexa Melton",
+      "channel": "UC9D3UKeWf9NS3EyzoHSGOlw",
+      "subs": 18100.0,
+      "typical": 29500.0,
+      "per_sub": 1.63,
+      "uploads_30d": 3
+     },
+     {
+      "name": "Lily golf 김효은프로",
+      "channel": "UC-OGZ8lT76D7D0Jnp8B8xtA",
+      "subs": 32400.0,
+      "typical": 14500.0,
+      "per_sub": 0.45,
+      "uploads_30d": 11
+     },
+     {
+      "name": "Sabrina Andolpho",
+      "channel": "UCHOsTeu6Ss2JJ1cnq94k_lw",
+      "subs": 59700.0,
+      "typical": 39500.0,
+      "per_sub": 0.66,
+      "uploads_30d": 0
+     }
+    ]
+   }
+  ]
+ },
+ "sent_label": "Made for you",
+ "sent_title": "Your audit",
+ "sent_chip": "made for you"
+}

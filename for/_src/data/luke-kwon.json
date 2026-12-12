@@ -1,0 +1,795 @@
+{
+ "slug": "luke-kwon",
+ "code": "fyxe",
+ "name": "Luke Kwon",
+ "first": "Luke",
+ "peer_name": "Luke Kwon",
+ "series_name": "Your first series",
+ "handle": "@LukeKwonGolf",
+ "channel_id": "UCJcc1x6emfrQquiV8Oe_pug",
+ "updated": "Dec 12",
+ "updated_note": "New: your brand report, your channel numbers and a quick win.",
+ "title_html": "The road to <em>500K.</em>",
+ "stats": {
+  "subscribers": 450000,
+  "subscribers_note": "Goal: 500K",
+  "next_date": "When you're ready",
+  "next_label": "20-minute call with Morgan",
+  "next_date_booked": "Booked"
+ },
+ "note": {
+  "title": "Why I'm reaching out",
+  "text": "You're 50K from 500K, and your trips are some of the best golf travel on YouTube. Japan's Hardest just passed a million. I'd love to help the big trips look and feel like the events they are."
+ },
+ "featured": {
+  "label": "Your first series · Concept in progress",
+  "title": "Your next series, mapped out together.",
+  "text": "We'll shape it around what already works on your channel. The episode map and thumbnail look land here once it's set."
+ },
+ "series": {
+  "date": "Dec 12",
+  "title_html": "Your first series: <em>in progress.</em>",
+  "lead": "We'll shape your first series together, around what already works on your channel. The name, episode map and thumbnail look land here once it's set.",
+  "img": "series.jpg",
+  "badge": "",
+  "thumb_html": "",
+  "thumb_label": "Concept in progress",
+  "thumb_title": "Make the big trips look like events.",
+  "thumb_text": "Japan, Korea, London and NZ are your best binge content. One name, a numbered episode and one look turn one view into five.",
+  "episodes": [],
+  "pillars": [],
+  "how": ""
+ },
+ "ideas": {
+  "date": "Dec 12",
+  "title": "Three videos worth making next",
+  "lead": "New videos, each one built on something that already works on your channel.",
+  "items": [
+   {
+    "img": "idea-1.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Korea's Hardest Golf Course",
+    "text": "The sequel to your biggest video of the year: the toughest course in Korea, with the same stakes and the same look.",
+    "why": "This is Japan's HARDEST Golf Course: 1.0M"
+   },
+   {
+    "img": "idea-2.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "How I play golf",
+    "text": "What goes through your head on every shot: the read, the club, the miss you're avoiding, and how you film it all at the same time.",
+    "why": "Your solo course videos: about 180K to 265K"
+   },
+   {
+    "img": "idea-3.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Taking on the local club champion",
+    "text": "Wherever the trip lands, the crew takes on the club champion on their home course. A local hero, a pro and real stakes.",
+    "why": "I challenged a 14 year old golf phenom to a match: 732K"
+   }
+  ]
+ },
+ "sent": [
+  {
+   "title": "What Luke Kwon Golf Needs",
+   "kind": "Deck",
+   "date": "Oct 24",
+   "file": "What-Luke-Kwon-Golf-NEEDS.pdf",
+   "img": "deck0.jpg"
+  },
+  {
+   "title": "Luke Kwon Golf Brand Report",
+   "kind": "Report",
+   "date": "Dec 7",
+   "file": "Luke-Kwon-Golf-Brand-Report.pdf",
+   "img": "deck.jpg"
+  },
+  {
+   "title": "Japan Series kit",
+   "kind": "Kit",
+   "date": "Dec 7",
+   "file": "Luke-Kwon-Japan-Series-Kit.pdf",
+   "img": "kit.jpg"
+  }
+ ],
+ "locked": [
+  {
+   "img": "lock-1.jpg",
+   "title": "Brand deck",
+   "text": "One mark, one accent and how to package the big trips"
+  },
+  {
+   "img": "lock-2.jpg",
+   "title": "Performance report",
+   "text": "What's working on your channel and why"
+  },
+  {
+   "img": "lock-3.jpg",
+   "title": "Your new series kit",
+   "text": "Badge, thumbnail frame and IG covers for your first series"
+  },
+  {
+   "img": "lock-4.jpg",
+   "title": "Shorts kit",
+   "text": "LK end card and caption style for Shorts, Reels and TikTok"
+  },
+  {
+   "img": "lock-5.jpg",
+   "title": "Money plan",
+   "text": "Programs, patrons, sponsors and memberships: one home, which first"
+  },
+  {
+   "img": "lock-6.jpg",
+   "title": "90-day calendar",
+   "text": "Trips, matches and launches mapped out"
+  }
+ ],
+ "coming_up": [
+  [
+   "20-minute call with Morgan",
+   "When you're ready",
+   "",
+   true
+  ],
+  [
+   "Your 90-day plan: phase 1 opens after the call",
+   "Preview",
+   "#schedule",
+   false
+  ],
+  [
+   "Your first series, mapped out together",
+   "After the call",
+   "",
+   false
+  ]
+ ],
+ "performance": {
+  "title_html": "People are <em>watching.</em>",
+  "lead": "Your trips pull a crowd, and Japan's Hardest just passed a million. The next step is making the big trips feel like events, and turning crew viewers into your subscribers."
+ },
+ "videos": [
+  {
+   "id": "VuCIbFfAGZk",
+   "title": "This is Japan's most EXTRAVAGANT Golf Course",
+   "published": "2026-12-11",
+   "views": 181532,
+   "likes": 1937
+  },
+  {
+   "id": "dnquzfLS9zE",
+   "title": "The Japan Strokeplay Invitational.",
+   "published": "2026-12-01",
+   "views": 314582,
+   "likes": 3594
+  },
+  {
+   "id": "0vYz_Z_dOmY",
+   "title": "Mt Fuji's Golf Course is MAGICAL",
+   "published": "2026-11-25",
+   "views": 265242,
+   "likes": 3334
+  },
+  {
+   "id": "RRmRjE9oUKY",
+   "title": "This is Japan’s HARDEST Golf Course (BRUTAL)",
+   "published": "2026-11-17",
+   "views": 1028448,
+   "likes": 8918
+  },
+  {
+   "id": "jHNbzPFIfxk",
+   "title": "One of my favorite courses in America (I bet you've never heard of it)",
+   "published": "2026-11-08",
+   "views": 164026,
+   "likes": 2512
+  },
+  {
+   "id": "WOODiS4nBwI",
+   "title": "PRO vs PRO at Whistling Straits (18 Holes)",
+   "published": "2026-10-29",
+   "views": 246142,
+   "likes": 3776
+  },
+  {
+   "id": "94cRJX5IF7I",
+   "title": "This is the nicest golf course I've ever played",
+   "published": "2026-10-19",
+   "views": 226312,
+   "likes": 2993
+  },
+  {
+   "id": "OlV_HQ_5Cpc",
+   "title": "We played on Korea’s BEAUTIFUL Golf Island",
+   "published": "2026-10-12",
+   "views": 280560,
+   "likes": 3207
+  },
+  {
+   "id": "RGiP5DDTyto",
+   "title": "My FIRST EVER golf video in KOREA!",
+   "published": "2026-10-05",
+   "views": 244068,
+   "likes": 3036
+  },
+  {
+   "id": "G3NJoTCzXk0",
+   "title": "Drunk Golf in Texas!",
+   "published": "2026-09-28",
+   "views": 357204,
+   "likes": 4439
+  },
+  {
+   "id": "Rky7YqYty_w",
+   "title": "Our DREAM Round at Torrey Pines (18 holes)",
+   "published": "2026-09-23",
+   "views": 347335,
+   "likes": 5152
+  },
+  {
+   "id": "ckJnyiwRSBA",
+   "title": "BONUS MATCH @ YGT Rams Hill",
+   "published": "2026-09-15",
+   "views": 316965,
+   "likes": 4062
+  }
+ ],
+ "plan": {
+  "label": "Your 90-day plan · January to March 2027",
+  "title_html": "Three phases, <em>one season.</em>",
+  "lead": "Built around your trips, your crew and the road to 500K. Phase 1 is open now. Phases 2 and 3 unlock when we start.",
+  "lead_full": "Built around your trips, your crew and the road to 500K. All three phases are open, week by week.",
+  "up_next": "When you're ready · 20-minute call with Morgan",
+  "done": "Done so far: brand report (Dec 7), studio opened (Dec 12)",
+  "goals": [
+   {
+    "label": "Subscribers",
+    "value": "450K",
+    "of": "of 500K",
+    "pct": 90,
+    "note": "The road to 500K"
+   },
+   {
+    "label": "YouTube Shorts",
+    "value": "1",
+    "of": "of 30",
+    "pct": 3,
+    "note": "In 90 days"
+   },
+   {
+    "label": "Email list",
+    "value": "0",
+    "of": "of 5,000",
+    "pct": 0,
+    "note": "Fans you own, by summer"
+   }
+  ],
+  "phases": [
+   {
+    "days": "Days 1 to 30",
+    "title": "Fix the front door",
+    "when": "January",
+    "open": true,
+    "weeks": [
+     [
+      "Week 1",
+      "Trailer and description",
+      "Japan's Hardest as the trailer, a channel description that says who you are and when you post, and your links.",
+      [
+       "Channel page",
+       "Links"
+      ]
+     ],
+     [
+      "Week 2",
+      "Shorts from what's working",
+      "Your best TikTok cuts on Shorts, with the LK end card.",
+      [
+       "Shorts",
+       "Brand system"
+      ]
+     ],
+     [
+      "Week 3",
+      "Your first series, Ep. 1",
+      "One name, one look, episode number on the thumbnail.",
+      [
+       "Long video",
+       "Playlist"
+      ]
+     ],
+     [
+      "Week 4",
+      "Thumbnail test",
+      "Three thumbnails in YouTube's Test and Compare.",
+      [
+       "Testing"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 31 to 60",
+    "title": "Build the habit",
+    "when": "February",
+    "open": false,
+    "weeks": [
+     [
+      "Week 5",
+      "Korea's Hardest",
+      "The sequel to 1M.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 6",
+      "One website",
+      "Your story past 2019, programs in one place.",
+      [
+       "Website"
+      ]
+     ],
+     [
+      "Week 7",
+      "Media kit",
+      "Your crew reach, for brands.",
+      [
+       "Sponsors"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 61 to 90",
+    "title": "Grow and get paid",
+    "when": "March",
+    "open": false,
+    "weeks": [
+     [
+      "Week 9",
+      "Local club champion",
+      "A new format on the road.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 10",
+      "Programs relaunch",
+      "To the list first.",
+      [
+       "Products"
+      ]
+     ],
+     [
+      "Week 12",
+      "90-day review",
+      "What worked, what's next.",
+      [
+       "Report"
+      ]
+     ]
+    ]
+   }
+  ],
+  "up_next_booked": "Booked · 20-minute call with Morgan"
+ },
+ "streams": [
+  [
+   "Live",
+   "Sponsors",
+   "Manors (KWON15), Takomo, Legato, Bruce Bolt and Courtyard."
+  ],
+  [
+   "Live",
+   "Programs",
+   "Products and patrons on your website, from two different eras."
+  ],
+  [
+   "Not set up",
+   "YouTube Shorts",
+   "One Short, and it's an ad."
+  ],
+  [
+   "Not set up",
+   "Email list",
+   "Trip drops and programs you own."
+  ]
+ ],
+ "locked_note": "Everything opens right here on this page, to view or download, in files your editor can use from day one.",
+ "memberships_give": "Easy perks you already have: full uncut rounds from every trip, your yardage notes, and a vote on the next course.",
+ "funnel": {
+  "label": "Your fan funnel",
+  "title_html": "From viewer to <em>paying fan.</em>",
+  "lead": "How a viewer becomes someone who supports you every month. The first two steps already work. The rest gets built in your Money plan and switched on in phase 1.",
+  "steps": [
+   {
+    "label": "Watch",
+    "title": "Long videos and Shorts",
+    "stat": "live:typ",
+    "note": "typical views per video",
+    "state": "live"
+   },
+   {
+    "label": "Subscribe",
+    "title": "Trips, matches and the crew, every week",
+    "stat": "live:subs",
+    "note": "subscribers",
+    "state": "live"
+   },
+   {
+    "label": "Join the list",
+    "title": "Pinned comment, link in bio, one sign-up page",
+    "stat": "0",
+    "note": "of 5,000 by summer",
+    "state": "next"
+   },
+   {
+    "label": "Welcome emails",
+    "title": "3 emails: who you are, the series, your programs",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   },
+   {
+    "label": "Support",
+    "title": "Memberships, drops and sponsors",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   }
+  ]
+ },
+ "access": "cold",
+ "preview_code": "jqtw",
+ "hero_note": {
+  "cold": "Your brand report and channel numbers, in one place.",
+  "full": "Your founding month is live. Everything is open."
+ },
+ "audit": {
+  "score": 44,
+  "date": "Dec 7",
+  "line": "Your long videos and your crew are as strong as anyone's in golf. What holds the brand back is everything around them: a 2019 trailer, an empty Shorts tab and a website that stops in 2019.",
+  "areas": [
+   [
+    "Long-form content",
+    100
+   ],
+   [
+    "Collabs and the crew",
+    100
+   ],
+   [
+    "Thumbnails and titles",
+    50
+   ],
+   [
+    "Brand system",
+    50
+   ],
+   [
+    "Instagram",
+    50
+   ],
+   [
+    "TikTok",
+    50
+   ],
+   [
+    "Channel page",
+    0
+   ],
+   [
+    "YouTube Shorts",
+    0
+   ],
+   [
+    "Website and programs",
+    0
+   ]
+  ],
+  "not_checked": "Retention and click-through rate (private YouTube Analytics), memberships and program sales."
+ },
+ "quick_win": {
+  "title": "Swap your channel trailer",
+  "text": "New visitors meet a 2019 PGA Tour China highlight. Put Japan's Hardest (1M) or a 60-second \"who is Luke\" cut there instead. Five minutes, and every new visitor meets 2026 Luke.",
+  "effort": "5 min",
+  "when": "This week"
+ },
+ "insights_title": "Your trips are the engine.",
+ "insights": [
+  {
+   "n": "1.0M",
+   "title": "Japan's Hardest Golf Course",
+   "text": "Your biggest video of the year, almost 4x your typical 273K. A bucket-list course and real stakes."
+  },
+  {
+   "n": "273K",
+   "title": "Japan and Korea",
+   "text": "Median of six trip videos in a row. Great binge content, but each one is packaged like a one-off."
+  },
+  {
+   "n": "1",
+   "title": "YouTube Short",
+   "text": "And it's an ad. Your TikTok clips already reach 70K to 148K. The same cuts on Shorts find new subscribers."
+  }
+ ],
+ "formats": {
+  "title": "Trips and games carry the channel.",
+  "rows": [
+   [
+    "Games and challenges",
+    "2 videos",
+    337000,
+    "Drunk Golf in Texas 357K, the YGT bonus match 317K."
+   ],
+   [
+    "Japan and Korea trips",
+    "6 videos",
+    272900,
+    "Japan's Hardest reached 1M. Six in a row, none numbered."
+   ],
+   [
+    "US bucket-list courses",
+    "4 videos",
+    236200,
+    "Torrey Pines 347K. Steady, with the crew beside you."
+   ]
+  ]
+ },
+ "packaging": {
+  "title": "Your big trips don't look like events yet.",
+  "now": "\"My FIRST EVER golf video in KOREA!\" Great thumbnail, but nothing tells a new viewer it's part one of a trip they can binge.",
+  "try": "One series name and an episode number on every trip video, in one look.",
+  "now_img": "v/RGiP5DDTyto.jpg",
+  "try_img": "try.jpg"
+ },
+ "support": {
+  "title": "Turn crew viewers into your subscribers",
+  "items": [
+   [
+    "A new front door",
+    "Trailer, description and links that say who you are in 2026."
+   ],
+   [
+    "Shorts",
+    "Your TikTok clips already travel. Put them where YouTube shows them to new people."
+   ],
+   [
+    "One brand",
+    "The LK mark and one accent everywhere: thumbnails, Shorts, site and Instagram."
+   ],
+   [
+    "One home",
+    "A single website with your story past 2019, programs and a sign-up."
+   ]
+  ]
+ },
+ "holding_back": [
+  "Shorts is empty. One Short, and it's an ad, while your TikTok clips reach 70K to 148K.",
+  "New visitors meet 2019 Luke: a 7-year-old trailer and no channel description.",
+  "Two logos and six yellows across banner, thumbnails and site.",
+  "Your big trips are packaged like one-offs, so one view doesn't turn into five."
+ ],
+ "targets": [
+  [
+   "Swap the channel trailer and add a description",
+   "15 min",
+   "Luke",
+   "This week"
+  ],
+  [
+   "Post your best TikTok clips as Shorts with an LK end card",
+   "1 hr",
+   "Luke or editor",
+   "This week"
+  ],
+  [
+   "Pick one accent color and carry the LK mark onto thumbnails",
+   "1 week",
+   "MKS",
+   "This month"
+  ],
+  [
+   "Map out your first series with Morgan",
+   "20-minute call",
+   "Luke and Morgan",
+   "This month"
+  ],
+  [
+   "One website: your story past 2019 and programs in one place",
+   "2 to 3 weeks",
+   "MKS",
+   "Next quarter"
+  ]
+ ],
+ "checks": [
+  [
+   "YouTube",
+   [
+    [
+     "Long-form content",
+     "pass",
+     "Weekly uploads, a 273K typical video and Japan's Hardest at 1M."
+    ],
+    [
+     "Channel page",
+     "fail",
+     "A 2019 PGA Tour China trailer, no channel description, two links."
+    ],
+    [
+     "YouTube Shorts",
+     "fail",
+     "One Short, and it's a game ad (18K views)."
+    ],
+    [
+     "Thumbnails and titles",
+     "partial",
+     "Strong thumbnails, but four text styles and the big trips aren't numbered."
+    ]
+   ]
+  ],
+  [
+   "Brand",
+   [
+    [
+     "Brand system",
+     "partial",
+     "The LK monogram is strong but appears only on the banner. Two wordmarks and six yellows elsewhere."
+    ],
+    [
+     "Collabs and the crew",
+     "pass",
+     "Taco, Sam, Tooms, Dimchae and Ruffels: 650K+ combined reach."
+    ]
+   ]
+  ],
+  [
+   "Social",
+   [
+    [
+     "Instagram",
+     "partial",
+     "330K followers, but the bio says \"Professional Golfer\" only and highlights date from '20 and '21."
+    ],
+    [
+     "TikTok",
+     "partial",
+     "86.8K followers and clips at 70K to 148K, with no LK mark or end card."
+    ]
+   ]
+  ],
+  [
+   "Owned",
+   [
+    [
+     "Website and programs",
+     "fail",
+     "Two sites from two eras. The About story stops in 2019 and the trailer's investment link returns a 404."
+    ]
+   ]
+  ]
+ ],
+ "support_gate_line": "How crew viewers become your subscribers",
+ "plan_gate_line": "3 phases, built around your trips and the road to 500K",
+ "welcome": {
+  "youtube_id": "",
+  "duration": "0:30",
+  "title": "Welcome to your studio, Luke.",
+  "text": "Thirty seconds on what's here, what's new, and how this page grows with you."
+ },
+ "earnings": {},
+ "locked_title": "Unlocks when you start your founding month",
+ "full_locked_title": "Your founding month files",
+ "handoff_url": "",
+ "access_labels": {
+  "cold": "Before booking",
+  "warm": "After booking",
+  "full": "Founding month"
+ },
+ "hero_pos": "50% 50%",
+ "peer_groups": {
+  "title": "How you compare",
+  "h2": "Your crew, the top, and channels your size",
+  "lead": "A normal video of yours gets about 273K views, about 0.6 views per subscriber. Your crew gets more from each subscriber. A series and Shorts are how you bring yours back every week.",
+  "me": {
+   "name": "You",
+   "channel": "UCJcc1x6emfrQquiV8Oe_pug",
+   "subs": 450000.0,
+   "typical": 272500.0,
+   "per_sub": 0.61,
+   "uploads_30d": 8
+  },
+  "date": "Dec 12",
+  "groups": [
+   {
+    "key": "crew",
+    "label": "Your crew",
+    "lead": "Golfers you've played on camera",
+    "rows": [
+     {
+      "name": "Sam Heung Min",
+      "channel": "UCHnRoCUsVI3l9OcDBh8PkIg",
+      "subs": 188000.0,
+      "typical": 241500.0,
+      "per_sub": 1.28,
+      "uploads_30d": 5
+     },
+     {
+      "name": "Taco Golf",
+      "channel": "UCpMl4nfWUiYKdq8Il8ZICPQ",
+      "subs": 304000.0,
+      "typical": 274500.0,
+      "per_sub": 0.9,
+      "uploads_30d": 3
+     },
+     {
+      "name": "Ryan Ruffels",
+      "channel": "UCmGSpvkyiQdFgW9BmymcXbw",
+      "subs": 145000.0,
+      "typical": 385000.0,
+      "per_sub": 2.66,
+      "uploads_30d": 4
+     }
+    ]
+   },
+   {
+    "key": "top",
+    "label": "Top of golf YouTube",
+    "lead": "Where the biggest channels sit",
+    "rows": [
+     {
+      "name": "Grant Horvat",
+      "channel": "UCgUueMmSpcl-aCTt5CuCKQw",
+      "subs": 1860000.0,
+      "typical": 2750000.0,
+      "per_sub": 1.48,
+      "uploads_30d": 5
+     },
+     {
+      "name": "Bryan Bros",
+      "channel": "UCdCxaD8rWfAj12rloIYS6jQ",
+      "subs": 992000.0,
+      "typical": 1050000.0,
+      "per_sub": 1.06,
+      "uploads_30d": 6
+     },
+     {
+      "name": "Good Good",
+      "channel": "UCfi-mPMOmche6WI-jkvnGXw",
+      "subs": 2180000.0,
+      "typical": 550500.0,
+      "per_sub": 0.25,
+      "uploads_30d": 30
+     }
+    ]
+   },
+   {
+    "key": "similar",
+    "label": "Similar size",
+    "lead": "Channels with a similar following",
+    "rows": [
+     {
+      "name": "Micah Morris",
+      "channel": "UCfdYeBYjouhibG64ep_m4Vw",
+      "subs": 547000.0,
+      "typical": 111500.0,
+      "per_sub": 0.2,
+      "uploads_30d": 4
+     },
+     {
+      "name": "Tooms Golf",
+      "channel": "UCzTit_OditLhXPVOOametuA",
+      "subs": 125000.0,
+      "typical": 179000.0,
+      "per_sub": 1.43,
+      "uploads_30d": 4
+     }
+    ]
+   }
+  ]
+ }
+}

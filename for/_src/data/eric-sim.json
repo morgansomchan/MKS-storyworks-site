@@ -1,0 +1,845 @@
+{
+ "slug": "eric-sim",
+ "code": "hqbn",
+ "name": "Eric Sim",
+ "first": "Eric",
+ "peer_name": "Eric Sim",
+ "series_name": "Eric Breaks 80",
+ "handle": "@KingofJUCOGolf",
+ "channel_id": "UCLCsMdT0pgfhWuNE-zZuEyg",
+ "updated": "Dec 12",
+ "updated_note": "New: your free audit, your channel numbers and a quick win.",
+ "title_html": "Eric breaks <em>80.</em>",
+ "stats": {
+  "subscribers": 55800,
+  "subscribers_note": "Goal: 100K",
+  "next_date": "When you're ready",
+  "next_label": "20-minute call with Morgan",
+  "next_date_booked": "Booked"
+ },
+ "note": {
+  "title": "Why I'm reaching out",
+  "text": "Your challenges are fun and your tour fitting video showed people want to watch you get better. I'd love to help turn that into one goal fans follow all season."
+ },
+ "featured": {
+  "label": "Series plan · Dec 12",
+  "title": "One goal for the season.",
+  "text": "Break 80, with the score tracked every episode. Episode map and thumbnail look inside."
+ },
+ "series": {
+  "date": "Dec 12",
+  "title_html": "The series: <em>Eric Breaks 80.</em>",
+  "lead": "You already chase numbers. Pick one for the season, Break 80, and every video becomes a step toward it: the fitting, the practice, the rounds and the finale.",
+  "img": "series.jpg",
+  "badge": "Eric Breaks 80 · Ep. 1",
+  "thumb_html": "",
+  "thumb_label": "Series look",
+  "thumb_title": "One name, one number, one look.",
+  "thumb_text": "A series badge and an episode number tell a new viewer there's an Ep. 1 to start from.",
+  "episodes": [
+   [
+    "Ep. 1",
+    "Where I'm starting",
+    "Your average score today, the goal and the plan."
+   ],
+   [
+    "Ep. 2",
+    "The fitting",
+    "Tour-fitted clubs: does it actually help?"
+   ],
+   [
+    "Ep. 3",
+    "Playing with a pro",
+    "A lesson on the course and a round to test it."
+   ],
+   [
+    "Ep. 4",
+    "The finale",
+    "18 holes, one try at breaking 80."
+   ]
+  ],
+  "pillars": [
+   [
+    "01",
+    "A clear goal",
+    "Break 80. Everyone knows what that means."
+   ],
+   [
+    "02",
+    "Progression",
+    "Your score on screen every episode."
+   ],
+   [
+    "03",
+    "Stakes",
+    "Every round moves the season average."
+   ],
+   [
+    "04",
+    "Payoff",
+    "The round where you break it, or don't."
+   ]
+  ],
+  "how": "The series name and episode number in every title and thumbnail, a pinned playlist linked on every end screen, and one look so fans spot it in their feed."
+ },
+ "ideas": {
+  "date": "Dec 12",
+  "title": "Three videos worth making next",
+  "lead": "New videos, each one built on something that already works on your channel.",
+  "items": [
+   {
+    "img": "idea-1.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Can tour fittings actually make you better?",
+    "text": "Back to the fitting 30 days later: did the new clubs lower your scores? The sequel to your biggest video.",
+    "why": "Can A Tour Fitting Help A Bad Golfer?: 198K"
+   },
+   {
+    "img": "idea-2.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Holliday Brothers rematch",
+    "text": "Same guests, a new number to chase. Fans already know the story.",
+    "why": "Can We Break 30 with the Holliday Brothers: 96K"
+   },
+   {
+    "img": "idea-3.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Break 80 for the first time",
+    "text": "The season finale: 18 holes, one try, the score on screen the whole way.",
+    "why": "Can I Break 80 In 9 Holes?: 38K"
+   }
+  ]
+ },
+ "sent": [
+  {
+   "title": "Eric Sim Brand Audit",
+   "kind": "Audit",
+   "date": "Dec 11",
+   "date_label": "Made for you",
+   "file": "Eric-Sim-Brand-Audit.pdf",
+   "img": "deck.jpg"
+  }
+ ],
+ "locked": [
+  {
+   "img": "lock-1.jpg",
+   "title": "Brand deck",
+   "text": "One mark, one color and one thumbnail frame"
+  },
+  {
+   "img": "lock-2.jpg",
+   "title": "Performance report",
+   "text": "What's working on your channel and why"
+  },
+  {
+   "img": "lock-3.jpg",
+   "title": "Series kit",
+   "text": "Eric Breaks 80: badge, thumbnail frame and IG covers"
+  },
+  {
+   "img": "lock-4.jpg",
+   "title": "Shorts kit",
+   "text": "Clips and an end card that points to the full video"
+  },
+  {
+   "img": "lock-5.jpg",
+   "title": "Money plan",
+   "text": "Sponsors, memberships and more: one home, which first"
+  },
+  {
+   "img": "lock-6.jpg",
+   "title": "90-day calendar",
+   "text": "Episodes, collabs and launches mapped out"
+  }
+ ],
+ "coming_up": [
+  [
+   "20-minute call with Morgan",
+   "When you're ready",
+   "",
+   true
+  ],
+  [
+   "Your 90-day plan: phase 1 opens after the call",
+   "Preview",
+   "#schedule",
+   false
+  ],
+  [
+   "Next drop: Eric Breaks 80 thumbnail frame",
+   "Coming soon",
+   "",
+   false
+  ],
+  [
+   "Eric Breaks 80, Ep. 1",
+   "January",
+   "",
+   false
+  ]
+ ],
+ "performance": {
+  "title_html": "People are <em>watching.</em>",
+  "lead": "Your fitting video and your guest challenges pull a crowd. The next step is one goal that ties every video together, so one view turns into a season."
+ },
+ "videos": [
+  {
+   "id": "f5k-uxDy66Y",
+   "title": "I Played Night Golf in Japan",
+   "published": "2026-11-30",
+   "views": 70618,
+   "likes": 497
+  },
+  {
+   "id": "iO0sw10NGrU",
+   "title": "Can A Tour Fitting Help A Bad Golfer?",
+   "published": "2026-11-18",
+   "views": 198245,
+   "likes": 1151
+  },
+  {
+   "id": "eOn4uBWWubQ",
+   "title": "Can A Good Golfer Beat Me with 1 Club?",
+   "published": "2026-11-07",
+   "views": 38746,
+   "likes": 350
+  },
+  {
+   "id": "Mp8859nXgas",
+   "title": "We Played The Hardest Course In Arizona",
+   "published": "2026-10-21",
+   "views": 42678,
+   "likes": 411
+  },
+  {
+   "id": "3DOYbkVpoVk",
+   "title": "Can I Break 100 at Arizona's Best Course",
+   "published": "2026-10-08",
+   "views": 45460,
+   "likes": 491
+  },
+  {
+   "id": "mJNGRuFFKx4",
+   "title": "We Played A Cheap vs Expensive Golf Match",
+   "published": "2026-09-30",
+   "views": 86720,
+   "likes": 510
+  },
+  {
+   "id": "hmNTZjIWSOE",
+   "title": "Can I Survive The Hottest Golf Challenge",
+   "published": "2026-09-23",
+   "views": 33902,
+   "likes": 360
+  },
+  {
+   "id": "xIj7cWp8dDM",
+   "title": "Can I Survive The Worst Golf Course?",
+   "published": "2026-09-09",
+   "views": 63247,
+   "likes": 475
+  },
+  {
+   "id": "MCWiUTmpHP4",
+   "title": "I Tried To Win The US Open",
+   "published": "2026-09-02",
+   "views": 29273,
+   "likes": 394
+  },
+  {
+   "id": "ufH_k4k5Ck8",
+   "title": "I Tested Cheap Golf Training Aids To Shoot My Best Score Ever",
+   "published": "2026-08-26",
+   "views": 55975,
+   "likes": 598
+  },
+  {
+   "id": "Vj7kIcZbDOY",
+   "title": "Can We Finish 30 Donuts in 9 Holes?",
+   "published": "2026-08-19",
+   "views": 38858,
+   "likes": 540
+  },
+  {
+   "id": "p7CLep5gaEQ",
+   "title": "Can We Break 30 with the Holliday Brothers",
+   "published": "2026-09-13",
+   "views": 96000,
+   "likes": null
+  }
+ ],
+ "plan": {
+  "label": "Your 90-day plan · January to March 2027",
+  "title_html": "Three phases, <em>one season.</em>",
+  "lead": "Built around Eric Breaks 80. Phase 1 is open now. Phases 2 and 3 unlock when we start.",
+  "lead_full": "Built around Eric Breaks 80. All three phases are open, week by week.",
+  "up_next": "When you're ready · 20-minute call with Morgan",
+  "done": "Done so far: free audit (Dec 11), studio opened (Dec 12)",
+  "goals": [
+   {
+    "label": "Subscribers",
+    "value": "56K",
+    "of": "of 100K",
+    "pct": 56,
+    "note": "By the end of the season"
+   },
+   {
+    "label": "Eric Breaks 80",
+    "value": "0",
+    "of": "of 4",
+    "pct": 0,
+    "note": "Episodes"
+   },
+   {
+    "label": "Email list",
+    "value": "0",
+    "of": "of 1,000",
+    "pct": 0,
+    "note": "Fans you own, by summer"
+   }
+  ],
+  "phases": [
+   {
+    "days": "Days 1 to 30",
+    "title": "Fix the front door",
+    "when": "January",
+    "open": true,
+    "weeks": [
+     [
+      "Week 1",
+      "Links and description",
+      "Who you are, when you post, your links and a sign-up.",
+      [
+       "Channel page",
+       "Links"
+      ]
+     ],
+     [
+      "Week 2",
+      "One playlist",
+      "Eric Breaks 80 named, numbered and pinned on your home page.",
+      [
+       "Playlist",
+       "Packaging"
+      ]
+     ],
+     [
+      "Week 3",
+      "Series look",
+      "Badge and thumbnail frame for Eric Breaks 80.",
+      [
+       "Brand system"
+      ]
+     ],
+     [
+      "Week 4",
+      "Thumbnail test",
+      "Three thumbnails in YouTube's Test and Compare.",
+      [
+       "Testing"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 31 to 60",
+    "title": "Launch the series",
+    "when": "February",
+    "open": false,
+    "weeks": [
+     [
+      "Week 5",
+      "Eric Breaks 80, Ep. 1",
+      "Where I'm starting.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 6",
+      "Can tour fittings actually make you better?",
+      "A new video built on what already works.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 7",
+      "Media kit",
+      "Your reach, for brands.",
+      [
+       "Sponsors"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 61 to 90",
+    "title": "Grow and get paid",
+    "when": "March",
+    "open": false,
+    "weeks": [
+     [
+      "Week 9",
+      "Eric Breaks 80, Ep. 2",
+      "The fitting.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 10",
+      "Email list live",
+      "Series updates straight to fans.",
+      [
+       "Email"
+      ]
+     ],
+     [
+      "Week 12",
+      "90-day review",
+      "What worked, what's next.",
+      [
+       "Report"
+      ]
+     ]
+    ]
+   }
+  ],
+  "up_next_booked": "Booked · 20-minute call with Morgan"
+ },
+ "streams": [
+  [
+   "Live",
+   "Sponsors",
+   "Gear partners on your fitting videos."
+  ],
+  [
+   "Not set up",
+   "Memberships",
+   "Uncut rounds and a vote on the next challenge."
+  ],
+  [
+   "Not set up",
+   "Email list",
+   "Season updates you own."
+  ]
+ ],
+ "locked_note": "Everything opens right here on this page, to view or download, in files your editor can use from day one.",
+ "memberships_give": "Easy perks you already have: uncut rounds, your fitting specs and a vote on the next challenge.",
+ "funnel": {
+  "label": "Your fan funnel",
+  "title_html": "From viewer to <em>paying fan.</em>",
+  "lead": "How a viewer becomes someone who supports you every month. The first two steps already work. The rest gets built in your Money plan and switched on in phase 1.",
+  "steps": [
+   {
+    "label": "Watch",
+    "title": "Long videos and Shorts",
+    "stat": "live:typ",
+    "note": "typical views per video",
+    "state": "live"
+   },
+   {
+    "label": "Subscribe",
+    "title": "Eric Breaks 80, every week",
+    "stat": "live:subs",
+    "note": "subscribers",
+    "state": "live"
+   },
+   {
+    "label": "Join the list",
+    "title": "Pinned comment, link in bio, one sign-up page",
+    "stat": "0",
+    "note": "of 1,000 by summer",
+    "state": "next"
+   },
+   {
+    "label": "Welcome emails",
+    "title": "3 emails: who you are, the series, what's next",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   },
+   {
+    "label": "Support",
+    "title": "Memberships, drops and sponsors",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   }
+  ]
+ },
+ "access": "cold",
+ "preview_code": "zcrm",
+ "hero_note": {
+  "cold": "Your free audit and channel numbers, in one place.",
+  "full": "Your founding month is live. Everything is open."
+ },
+ "audit": {
+  "score": 39,
+  "date": "Dec 11",
+  "line": "What's holding the channel back is that there's no thread between videos.",
+  "areas": [
+   [
+    "Reach and influence",
+    100
+   ],
+   [
+    "Packaging",
+    100
+   ],
+   [
+    "Content engine",
+    50
+   ],
+   [
+    "Brand consistency",
+    25
+   ],
+   [
+    "Income and partnerships",
+    25
+   ],
+   [
+    "Story and personality",
+    0
+   ],
+   [
+    "Owned audience",
+    0
+   ]
+  ],
+  "not_checked": "Thumbnails, likes and comments, retention and click-through rate (private YouTube Analytics), channel memberships, Instagram and TikTok performance."
+ },
+ "quick_win": {
+  "title": "Add links to your channel",
+  "text": "Instagram, TikTok and a sign-up in your channel links and at the top of every description.",
+  "effort": "15 min",
+  "when": "This week"
+ },
+ "insights_title": "People want to watch you get better.",
+ "insights": [
+  {
+   "n": "198K",
+   "title": "Can A Tour Fitting Help A Bad Golfer?",
+   "text": "Your biggest video, about 4x your typical. A real question with a real answer."
+  },
+  {
+   "n": "96K",
+   "title": "Break 30 with the Holliday Brothers",
+   "text": "Big guests and a number to chase work on your channel."
+  },
+  {
+   "n": "0",
+   "title": "Links on the channel",
+   "text": "No Instagram, store or sign-up, so new fans have nowhere to go."
+  }
+ ],
+ "formats": {
+  "title": "People want to watch you get better.",
+  "rows": [
+   [
+    "Break a number",
+    "8 videos",
+    46230,
+    "Break 100, 90, 80, 69 and par attempts. They come and go with no thread."
+   ],
+   [
+    "Gear and fittings",
+    "3 videos",
+    86720,
+    "The tour fitting at 198K, cheap vs expensive 87K."
+   ],
+   [
+    "Guests and pros",
+    "6 videos",
+    39873,
+    "MLB players, D1 golfers, a PGA pro, the Holliday Brothers."
+   ]
+  ]
+ },
+ "packaging": {
+  "title": "Your series is hiding in plain sight.",
+  "now": "\"Can We Break 35 From The Front Tees?\" Strong thumbnail, but nothing ties it to the next attempt, so viewers don't know there's a season.",
+  "try": "One series name, one badge and an episode number on every Eric Breaks 80 video.",
+  "now_img": "v/rPX0eOcNW_w.jpg",
+  "try_img": "try.jpg"
+ },
+ "support": {
+  "title": "Turn viewers into fans who come back",
+  "items": [
+   [
+    "A new front door",
+    "A description, links and a sign-up, so new fans can follow you."
+   ],
+   [
+    "One series",
+    "Eric Breaks 80 named, numbered and pinned."
+   ],
+   [
+    "Shorts",
+    "Clips that end on the full video, where YouTube shows them to new people."
+   ],
+   [
+    "One home",
+    "A sign-up and a place to support you, so the fans you win stay yours."
+   ]
+  ]
+ },
+ "holding_back": [
+  "No links at all. The channel has no links: no email list, website, store or socials.",
+  "Your breakouts aren't followed up. The tour fitting (196K) did 3.5 times typical, with no follow-up.",
+  "No series to binge. Break 100, break 90 and break par attempts aren't connected or numbered.",
+  "Your story isn't on screen. \"King of JUCO\" is a great hook, but no video explains it."
+ ],
+ "targets": [
+  [
+   "Turn the scoring attempts into one named journey with your handicap on thumbnails",
+   "1 hr",
+   "Eric",
+   "Next upload"
+  ],
+  [
+   "Add links: a free email sign-up and Instagram",
+   "20 min",
+   "Eric",
+   "This week"
+  ],
+  [
+   "Make the gear and fitting test a monthly series",
+   "Per video",
+   "Eric",
+   "This month"
+  ],
+  [
+   "Film the King of JUCO origin story",
+   "Per video",
+   "Eric",
+   "This month"
+  ],
+  [
+   "Build a one-page media kit and a simple store",
+   "1-2 weeks",
+   "MKS",
+   "Next quarter"
+  ]
+ ],
+ "checks": [
+  [
+   "Reach and influence",
+   [
+    [
+     "Views per subscriber",
+     "pass",
+     "Typical long video is about 55K views on 55.8K subscribers, 1 view per subscriber."
+    ],
+    [
+     "Breakout ceiling",
+     "pass",
+     "\"Can A Tour Fitting Help A Bad Golfer?\" reached 196K, 3.5 times typical."
+    ],
+    [
+     "Collab network",
+     "pass",
+     "Holliday Brothers, an MLB player, good golfers."
+    ]
+   ]
+  ],
+  [
+   "Content engine",
+   [
+    [
+     "Upload consistency",
+     "pass",
+     "About 2 long videos a month recently."
+    ],
+    [
+     "Series that binge",
+     "fail",
+     "No numbered series or playlist."
+    ],
+    [
+     "Format focus",
+     "partial",
+     "Gear and challenge videos do best, but they're mixed with everything else."
+    ]
+   ]
+  ],
+  [
+   "Packaging",
+   [
+    [
+     "Titles make a clear promise",
+     "pass",
+     "\"Can I Survive The Worst Golf Course?\" style titles are clear."
+    ]
+   ]
+  ],
+  [
+   "Story and personality",
+   [
+    [
+     "Clear story arc",
+     "fail",
+     "No stated goal tying the scoring attempts together."
+    ],
+    [
+     "Personal story on camera",
+     "fail",
+     "The King of JUCO story isn't told on the channel."
+    ]
+   ]
+  ],
+  [
+   "Brand consistency",
+   [
+    [
+     "Same name everywhere",
+     "partial",
+     "Channel name Eric Sim Golf, handle KingofJUCOGolf."
+    ],
+    [
+     "Channel bio says who you are",
+     "fail",
+     "The bio is one line."
+    ]
+   ]
+  ],
+  [
+   "Owned audience",
+   [
+    [
+     "Email list",
+     "fail",
+     "No email sign-up."
+    ],
+    [
+     "Website or home base",
+     "fail",
+     "No links at all on the channel."
+    ],
+    [
+     "Store or merch",
+     "fail",
+     "No store or merch found."
+    ]
+   ]
+  ],
+  [
+   "Income and partnerships",
+   [
+    [
+     "Sponsor-ready",
+     "partial",
+     "A management email is listed, no media kit."
+    ],
+    [
+     "Recurring income",
+     "fail",
+     "No store, membership or affiliate links found."
+    ]
+   ]
+  ]
+ ],
+ "support_gate_line": "How viewers become fans who come back",
+ "plan_gate_line": "3 phases, built around Eric Breaks 80",
+ "welcome": {
+  "youtube_id": "",
+  "duration": "0:30",
+  "title": "Welcome to your studio, Eric.",
+  "text": "Thirty seconds on what's here, what's new, and how this page grows with you."
+ },
+ "earnings": {},
+ "locked_title": "Unlocks when you start your founding month",
+ "full_locked_title": "Your founding month files",
+ "access_labels": {
+  "cold": "Before booking",
+  "warm": "After booking",
+  "full": "Founding month"
+ },
+ "hero_pos": "50% 12%",
+ "peer_groups": {
+  "title": "How you compare",
+  "h2": "The top, and channels your size",
+  "lead": "A normal video of yours gets about 50K views. A series fans come back for is how that number grows every week.",
+  "me": {
+   "name": "You",
+   "channel": "UCLCsMdT0pgfhWuNE-zZuEyg",
+   "subs": 55800.0,
+   "typical": 50000.0,
+   "per_sub": 0.9,
+   "uploads_30d": 4
+  },
+  "date": "Dec 12",
+  "groups": [
+   {
+    "key": "top",
+    "label": "Top of golf YouTube",
+    "lead": "Where the biggest channels sit",
+    "rows": [
+     {
+      "name": "Grant Horvat Golf",
+      "channel": "UCgUueMmSpcl-aCTt5CuCKQw",
+      "subs": 1860000.0,
+      "typical": 2750000.0,
+      "per_sub": 1.48,
+      "uploads_30d": 5
+     },
+     {
+      "name": "Good Good",
+      "channel": "UCfi-mPMOmche6WI-jkvnGXw",
+      "subs": 2180000.0,
+      "typical": 550500.0,
+      "per_sub": 0.25,
+      "uploads_30d": 30
+     },
+     {
+      "name": "Bryan Bros Golf",
+      "channel": "UCdCxaD8rWfAj12rloIYS6jQ",
+      "subs": 992000.0,
+      "typical": 1050000.0,
+      "per_sub": 1.06,
+      "uploads_30d": 6
+     }
+    ]
+   },
+   {
+    "key": "similar",
+    "label": "Similar size",
+    "lead": "Channels with a similar following",
+    "rows": [
+     {
+      "name": "Evan Thompson",
+      "channel": "UCGKfVunhAgXOoYru_7LzMjg",
+      "subs": 126000.0,
+      "typical": 109500.0,
+      "per_sub": 0.87,
+      "uploads_30d": 8
+     },
+     {
+      "name": "BustaGolfs",
+      "channel": "UCd-ANZflxAmcquRvRg5ERPA",
+      "subs": 132000.0,
+      "typical": 194000.0,
+      "per_sub": 1.47,
+      "uploads_30d": 4
+     },
+     {
+      "name": "ShortGameKing",
+      "channel": "UCNnci6nX9CjqrneLCMDqdYQ",
+      "subs": 60100.0,
+      "typical": 86000.0,
+      "per_sub": 1.43,
+      "uploads_30d": 9
+     }
+    ]
+   }
+  ]
+ },
+ "sent_label": "Made for you",
+ "sent_title": "Your audit",
+ "sent_chip": "made for you"
+}

@@ -1,0 +1,900 @@
+{
+ "slug": "madison-pool",
+ "code": "hvpx",
+ "name": "Madison Pool",
+ "first": "Maddie",
+ "peer_name": "Madison Pool",
+ "series_name": "Pure Golf",
+ "handle": "@MaddieTheCaddie",
+ "channel_id": "UCE6U7COvgQUf2wiJ635BVWw",
+ "updated": "Dec 12",
+ "updated_note": "New: your free audit, your channel numbers and a quick win.",
+ "title_html": "Pure <em>Golf.</em>",
+ "stats": {
+  "subscribers": 27100,
+  "subscribers_note": "Goal: 50K by summer",
+  "next_date": "When you're ready",
+  "next_label": "20-minute call with Morgan",
+  "next_date_booked": "Booked"
+ },
+ "note": {
+  "title": "Why I'm reaching out",
+  "text": "Your no-talking rounds are some of the most beautiful golf on YouTube, and nobody else has a ranch, a goat named Wedge and a Nippy Fish sign-off. I think that mix can be a brand you own, not just reach you rent."
+ },
+ "featured": {
+  "label": "Series plan · Dec 12",
+  "title": "Your quiet rounds, made into a show.",
+  "text": "One stunning course a month, the same ritual every time and numbered episodes fans can binge. Episode map and thumbnail look inside."
+ },
+ "series": {
+  "date": "Dec 12",
+  "title_html": "The series: Pure <em>Golf.</em>",
+  "lead": "Your no-talking rounds are your biggest format, and you've only made three. Make it a monthly show: one stunning course, the same ritual every time, numbered episodes fans can binge.",
+  "img": "series.jpg",
+  "badge": "Pure Golf · Ep. 4",
+  "thumb_html": "",
+  "thumb_label": "Series look",
+  "thumb_title": "Number the episodes.",
+  "thumb_text": "Your quiet thumbnails already look like a show. A Pure Golf badge and an episode number tell a new viewer there's more to binge.",
+  "episodes": [
+   [
+    "Ep. 4",
+    "Sunrise on the ranch course",
+    "Your home turf at first light. The same cold open you'll use every episode."
+   ],
+   [
+    "Ep. 5",
+    "A desert storm round",
+    "Nine holes as the weather rolls in. The sound does the work."
+   ],
+   [
+    "Ep. 6",
+    "A resort that hosts you",
+    "A course you'd visit anyway, shot as Pure Golf. Easy to sell as a sponsored episode."
+   ],
+   [
+    "Ep. 7",
+    "Golden hour, 18 holes",
+    "The longest episode yet, for the fans who watch every one."
+   ]
+  ],
+  "pillars": [
+   [
+    "01",
+    "A place",
+    "One stunning course per episode. Black Desert and the red rocks already proved it."
+   ],
+   [
+    "02",
+    "A ritual",
+    "Same cold open, same sound, same Nippy Fish sign-off, so it feels like a show."
+   ],
+   [
+    "03",
+    "A playlist",
+    "Numbered episodes and a pinned playlist turn one view into five."
+   ],
+   [
+    "04",
+    "A sponsor",
+    "Resorts already host you. A named series is easy to sell as a package."
+   ]
+  ],
+  "how": "\"Pure Golf, Ep. N\" in every title and thumbnail, a pinned playlist linked on every end screen, and one new episode a month alongside your matches."
+ },
+ "ideas": {
+  "date": "Dec 12",
+  "title": "Three videos worth making next",
+  "lead": "New videos, each one built on something that already works on your channel.",
+  "items": [
+   {
+    "img": "idea-1.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Pure Golf: sunrise on the ranch course",
+    "text": "No talking, first light, your home course. The next numbered episode, with the ritual every episode will share.",
+    "why": "9 Holes of Pure Golf (No Talking): 290K"
+   },
+   {
+    "img": "idea-2.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "The Nippy Fish Cup",
+    "text": "Your matches as a season: the same rivals, a running points table and a trophy final. Every match feeds the next.",
+    "why": "Your matches: a median of about 105K"
+   },
+   {
+    "img": "idea-3.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Ranch to Range",
+    "text": "A short ranch segment opens each golf video: Wedge, the animals, the truck. Then straight to the course.",
+    "why": "I brought my goat to the golf course: your best like rate"
+   }
+  ]
+ },
+ "sent": [
+  {
+   "title": "Madison Pool Creator Brand Audit",
+   "kind": "Report",
+   "date": "Dec 12",
+   "date_label": "Made for you",
+   "file": "Madison-Pool-Creator-Brand-Audit.pdf",
+   "img": "deck.jpg"
+  },
+  {
+   "title": "What Madison Pool Needs Next",
+   "kind": "Deck",
+   "date": "Dec 12",
+   "date_label": "Made for you",
+   "file": "What-Madison-Pool-Needs-Next.pdf",
+   "img": "deck-2.jpg"
+  }
+ ],
+ "locked": [
+  {
+   "img": "lock-1.jpg",
+   "title": "Brand deck",
+   "text": "One name, your look and how to package Pure Golf"
+  },
+  {
+   "img": "lock-2.jpg",
+   "title": "Performance report",
+   "text": "What's working on your channel and why"
+  },
+  {
+   "img": "lock-3.jpg",
+   "title": "Season kit",
+   "text": "Pure Golf badge, thumbnail frame and IG covers"
+  },
+  {
+   "img": "lock-4.jpg",
+   "title": "On-screen graphics",
+   "text": "Episode titles, course cards and the Nippy Fish Cup table"
+  },
+  {
+   "img": "lock-5.jpg",
+   "title": "Money plan",
+   "text": "Your own list and Nippy Fish merch, sponsors and memberships: which first"
+  },
+  {
+   "img": "lock-6.jpg",
+   "title": "90-day calendar",
+   "text": "Episodes, matches and launches mapped out"
+  }
+ ],
+ "coming_up": [
+  [
+   "20-minute call with Morgan",
+   "When you're ready",
+   "",
+   true
+  ],
+  [
+   "Your 90-day plan: phase 1 opens after the call",
+   "Preview",
+   "#schedule",
+   false
+  ],
+  [
+   "Next drop: Pure Golf thumbnail frame",
+   "Coming soon",
+   "",
+   false
+  ],
+  [
+   "Pure Golf, Ep. 4",
+   "January",
+   "",
+   false
+  ]
+ ],
+ "performance": {
+  "title_html": "People are <em>watching.</em>",
+  "lead": "Your typical long video reaches more than twice as many people as you have subscribers. The next step is a series that brings them back, and a list that keeps them."
+ },
+ "videos": [
+  {
+   "id": "wuhy9vhzuBs",
+   "title": "ashton and i finally reunited in florida…",
+   "published": "2026-12-03",
+   "views": 63157,
+   "likes": 877
+  },
+  {
+   "id": "YXOtPXoO-CM",
+   "title": "the part of my life golf doesn’t show (Arizona ranch vlog)",
+   "published": "2026-11-26",
+   "views": 52356,
+   "likes": 1196
+  },
+  {
+   "id": "0sf7NVJjD98",
+   "title": "We Shouldn't Have Teamed Up...(2v2 Golf)",
+   "published": "2026-11-18",
+   "views": 121984,
+   "likes": 1499
+  },
+  {
+   "id": "ZsBrJP_bckA",
+   "title": "Golf Match: Maddie vs Mazalyn (Loser Drinks)!",
+   "published": "2026-11-03",
+   "views": 42149,
+   "likes": 1017
+  },
+  {
+   "id": "sEthXoW6tv0",
+   "title": "Quiet Evening Desert Golf (No Talking)",
+   "published": "2026-10-21",
+   "views": 60344,
+   "likes": 1180
+  },
+  {
+   "id": "m9QhnwW6boU",
+   "title": "We Played the Divot Dudes for Cash!",
+   "published": "2026-10-12",
+   "views": 93256,
+   "likes": 1633
+  },
+  {
+   "id": "6KrDSAxTGcY",
+   "title": "we got invited to one of Nashville’s most exclusive golf courses",
+   "published": "2026-10-13",
+   "views": 43000,
+   "likes": null
+  },
+  {
+   "id": "DLvfc3vSwAk",
+   "title": "apparently he wanted revenge....(1v1)",
+   "published": "2026-10-13",
+   "views": 116000,
+   "likes": null
+  },
+  {
+   "id": "mc-rQRpEdeg",
+   "title": "Is this the best golf destination in the US?",
+   "published": "2026-10-13",
+   "views": 33000,
+   "likes": null
+  },
+  {
+   "id": "iy8fonPOj-c",
+   "title": "9 Holes of Pure Golf (No Talking)",
+   "published": "2026-09-13",
+   "views": 290000,
+   "likes": null
+  },
+  {
+   "id": "RzZdxd44DYk",
+   "title": "the 2v2 no one asked for...",
+   "published": "2026-09-13",
+   "views": 255000,
+   "likes": null
+  },
+  {
+   "id": "0jFnshOKFmk",
+   "title": "this golf match was ridiculous!",
+   "published": "2026-08-14",
+   "views": 57000,
+   "likes": null
+  }
+ ],
+ "plan": {
+  "label": "Your 90-day plan · January to March 2027",
+  "title_html": "Three phases, <em>one season.</em>",
+  "lead": "Built around Pure Golf and your matches. Phase 1 is open now. Phases 2 and 3 unlock when we start.",
+  "lead_full": "Built around Pure Golf and your matches. All three phases are open, week by week.",
+  "up_next": "When you're ready · 20-minute call with Morgan",
+  "done": "Done so far: brand audit (Dec 6), studio opened (Dec 12)",
+  "goals": [
+   {
+    "label": "Subscribers",
+    "value": "27.1K",
+    "of": "of 50K",
+    "pct": 54,
+    "note": "By summer 2027"
+   },
+   {
+    "label": "Pure Golf episodes",
+    "value": "3",
+    "of": "of 6",
+    "pct": 50,
+    "note": "One a month"
+   },
+   {
+    "label": "Email list",
+    "value": "0",
+    "of": "of 2,000",
+    "pct": 0,
+    "note": "Fans you own, by summer"
+   }
+  ],
+  "phases": [
+   {
+    "days": "Days 1 to 30",
+    "title": "Launch the series",
+    "when": "January",
+    "open": true,
+    "weeks": [
+     [
+      "Week 1",
+      "One name, one code",
+      "Pick one name and one code, then match the handle, bio and links everywhere. Free Nippy Fish Club sign-up in your links.",
+      [
+       "Brand system",
+       "Email list"
+      ]
+     ],
+     [
+      "Week 2",
+      "Pure Golf, Ep. 4",
+      "Sunrise on the ranch course, with the new cold open. Playlist pinned with Eps. 1 to 3.",
+      [
+       "Long video",
+       "Playlist"
+      ]
+     ],
+     [
+      "Week 3",
+      "A match with Ranch to Range",
+      "Wedge opens the video, then straight to the course. Three Shorts cut from it.",
+      [
+       "Long video",
+       "3 Shorts"
+      ]
+     ],
+     [
+      "Week 4",
+      "Thumbnail test",
+      "Three thumbnails in YouTube's Test and Compare. Next episode teased on the Community tab.",
+      [
+       "Testing",
+       "Community"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 31 to 60",
+    "title": "Build the habit",
+    "when": "February",
+    "open": false,
+    "weeks": [
+     [
+      "Week 5",
+      "Nippy Fish Cup, match 1",
+      "The points table goes live.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 6",
+      "Pure Golf, Ep. 5",
+      "A desert storm round.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 7",
+      "Media kit",
+      "Pure Golf, for resorts and brands.",
+      [
+       "Sponsors"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 61 to 90",
+    "title": "Grow and get paid",
+    "when": "March",
+    "open": false,
+    "weeks": [
+     [
+      "Week 9",
+      "Pure Golf, Ep. 6",
+      "A sponsored resort episode.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 10",
+      "Nippy Fish drop",
+      "First merch, to the list first.",
+      [
+       "Merch"
+      ]
+     ],
+     [
+      "Week 12",
+      "90-day review",
+      "What worked, what's next.",
+      [
+       "Report"
+      ]
+     ]
+    ]
+   }
+  ],
+  "up_next_booked": "Booked · 20-minute call with Morgan"
+ },
+ "streams": [
+  [
+   "Live",
+   "Sponsors",
+   "LMNT, Huel, Incogni, Whatnot, Courtyard, Fanatics Markets and Hazy Golf."
+  ],
+  [
+   "Live",
+   "Memberships",
+   "Channel memberships with members-only videos."
+  ],
+  [
+   "Not set up",
+   "Merch",
+   "Nippy Fish closes nearly every video, with nothing to buy."
+  ],
+  [
+   "Not set up",
+   "Email list",
+   "New rounds, ranch updates and drops you own."
+  ]
+ ],
+ "locked_note": "Everything opens right here on this page, to view or download, in files your editor can use from day one.",
+ "memberships_give": "Easy perks you already have: full uncut Pure Golf rounds, ranch updates with Wedge, and a vote on the next course.",
+ "funnel": {
+  "label": "Your fan funnel",
+  "title_html": "From viewer to <em>paying fan.</em>",
+  "lead": "How a viewer becomes someone who supports you every month. The first two steps already work. The rest gets built in your Money plan and switched on in phase 1.",
+  "steps": [
+   {
+    "label": "Watch",
+    "title": "Long videos and Shorts",
+    "stat": "live:typ",
+    "note": "typical views per video",
+    "state": "live"
+   },
+   {
+    "label": "Subscribe",
+    "title": "Pure Golf and your matches, every week",
+    "stat": "live:subs",
+    "note": "subscribers",
+    "state": "live"
+   },
+   {
+    "label": "Join the list",
+    "title": "The Nippy Fish Club: one sign-up page",
+    "stat": "0",
+    "note": "of 2,000 by summer",
+    "state": "next"
+   },
+   {
+    "label": "Welcome emails",
+    "title": "3 emails: who you are, Pure Golf, how to support",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   },
+   {
+    "label": "Support",
+    "title": "Memberships, drops and sponsors",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   }
+  ]
+ },
+ "access": "cold",
+ "preview_code": "ngsk",
+ "hero_note": {
+  "cold": "Your free audit and channel numbers, in one place.",
+  "full": "Your founding month is live. Everything is open."
+ },
+ "audit": {
+  "score": 51,
+  "date": "Dec 6",
+  "line": "YouTube pushes your videos further than almost anyone, at more than two views per subscriber, and seven brands have paid to be in them. What holds the brand back is that almost all of it is rented: eight names, no list and nothing of yours to buy.",
+  "areas": [
+   [
+    "Reach and influence",
+    83
+   ],
+   [
+    "Income and partnerships",
+    83
+   ],
+   [
+    "Story and personality",
+    75
+   ],
+   [
+    "Content engine",
+    67
+   ],
+   [
+    "Packaging",
+    50
+   ],
+   [
+    "Brand consistency",
+    0
+   ],
+   [
+    "Owned audience",
+    0
+   ]
+  ],
+  "not_checked": "Thumbnails, Shorts, retention and click-through rate (private YouTube Analytics), membership numbers, Instagram performance."
+ },
+ "quick_win": {
+  "title": "Map out your first series",
+  "text": "Pure Golf on one page: the next three courses, the ritual that opens and closes every episode, and the playlist name. It turns your best format into a show.",
+  "effort": "30 min",
+  "when": "This week"
+ },
+ "insights_title": "Your quietest videos are your loudest hits.",
+ "insights": [
+  {
+   "n": "290K",
+   "title": "9 Holes of Pure Golf",
+   "text": "Your biggest video, about 4.7x your typical 62K, with no talking at all."
+  },
+  {
+   "n": "130K",
+   "title": "Your no-talking rounds",
+   "text": "Median of your three ASMR rounds, about 2x typical. You've only made three."
+  },
+  {
+   "n": "48K",
+   "title": "Ranch and travel vlogs",
+   "text": "Median of your last four vlogs. Your story is there, but the titles read like a diary."
+  }
+ ],
+ "formats": {
+  "title": "Quiet rounds and matches do the work.",
+  "rows": [
+   [
+    "No-talking rounds",
+    "3 videos",
+    130000,
+    "9 Holes of Pure Golf reached 290K. Only three made so far."
+   ],
+   [
+    "Matches with punishments",
+    "6 videos",
+    104628,
+    "Two breakouts: the 2v2 at 255K and the Tooms 2v2 at 122K."
+   ],
+   [
+    "Ranch and travel vlogs",
+    "4 videos",
+    47678,
+    "Under typical. Lovely shots, diary-style titles."
+   ]
+  ]
+ },
+ "packaging": {
+  "title": "Vlogs read like a diary. Matches read like a promise.",
+  "now": "\"Is this the best golf destination in the US?\" got 33K. Beautiful shots, but nothing tells a stranger it's part of something they can binge.",
+  "try": "\"Pure Golf, Ep. 5: 9 Holes in the Red Rocks (No Talking)\"",
+  "now_img": "v/mc-rQRpEdeg.jpg",
+  "try_img": "try.jpg"
+ },
+ "support": {
+  "title": "Make it easy to follow, and support, the show",
+  "items": [
+   [
+    "One name, one code",
+    "Madison Pool, Maddie the Caddie, @officialmaddiepool and five codes. Pick one of each."
+   ],
+   [
+    "The Nippy Fish Club",
+    "A free list for new rounds, ranch updates and drops. The one audience no platform can take away."
+   ],
+   [
+    "Media kit",
+    "2.3 views per subscriber, a 290K breakout and seven partners are numbers brands pay for."
+   ],
+   [
+    "Nippy Fish merch",
+    "Your sign-off closes nearly every video. A small drop to the list first tests demand."
+   ]
+  ]
+ },
+ "holding_back": [
+  "Your biggest format is your rarest. The two no-talking ASMR rounds average 169K views, about 3x your vlogs, but they're 2 of your last 13 videos.",
+  "Eight names for one brand. Madison Pool, Maddie the Caddie, @officialmaddiepool and five discount codes make you harder to find and harder for sponsors to measure.",
+  "Fans have nowhere to go. There's no email list, website or store, so every viewer you win lives on platforms you don't control.",
+  "Nippy Fish is a brand with nothing to buy. Your sign-off is the most recognizable thing on the channel, and there's no merch, drop or community built on it."
+ ],
+ "targets": [
+  [
+   "Map out Pure Golf: the next three courses and the ritual",
+   "30 min",
+   "Maddie",
+   "This week"
+  ],
+  [
+   "Add a free email sign-up (Nippy Fish club: new rounds, ranch updates, drops) to channel links and pinned comments",
+   "20 min",
+   "Maddie",
+   "This week"
+  ],
+  [
+   "Make ASMR a monthly named series (\"Pure Golf, Ep. X\") with a pinned playlist",
+   "Per video",
+   "Maddie and Ry",
+   "This month"
+  ],
+  [
+   "Pick one name and one code, then match the handle, bio and links everywhere",
+   "1 hr",
+   "Maddie",
+   "This month"
+  ],
+  [
+   "Launch a small Nippy Fish merch drop to the email list",
+   "2-3 weeks",
+   "MKS",
+   "Next quarter"
+  ],
+  [
+   "Build a one-page media kit with audience, formats and past partners",
+   "1 week",
+   "MKS",
+   "Next quarter"
+  ]
+ ],
+ "checks": [
+  [
+   "Reach and influence",
+   [
+    [
+     "Views per subscriber",
+     "pass",
+     "Typical long video (median of the last 13) is 57.3K views on 26.7K subscribers, 2.1 views per subscriber."
+    ],
+    [
+     "Breakout ceiling",
+     "pass",
+     "\"9 Holes of Pure Golf (No Talking)\" reached 280K views and \"the 2v2 no one asked for...\" reached 250K, over 4x your typical video."
+    ],
+    [
+     "Engagement",
+     "partial",
+     "Median like rate is 1.8%. Comments are strong (814 on the top ASMR round), but likes trail the views."
+    ]
+   ]
+  ],
+  [
+   "Content engine",
+   [
+    [
+     "Upload consistency",
+     "pass",
+     "13 long videos from Jul 20 to Dec 3, 2026, about one a week, with an editor (Ry) on the team."
+    ],
+    [
+     "Series that binge",
+     "partial",
+     "1v1 and 2v2 punishment matches recur, but no title names a series, so a new viewer can't binge them in order."
+    ],
+    [
+     "Format focus",
+     "partial",
+     "ASMR rounds have the highest median (169K views) but only 2 of 13 videos. Matches median 102K. Travel and ranch vlogs median 38K."
+    ]
+   ]
+  ],
+  [
+   "Packaging",
+   [
+    [
+     "Titles make a clear promise",
+     "partial",
+     "Match titles tease conflict (\"apparently he wanted revenge....\", 116K). Vlog titles are diary-style (\"ashton and i finally reunited in florida...\") and get under half the views."
+    ],
+    [
+     "Thumbnails",
+     "unknown",
+     "Not checked."
+    ]
+   ]
+  ],
+  [
+   "Story and personality",
+   [
+    [
+     "Clear story arc",
+     "partial",
+     "Golf, travel and ranch life are all there, but there's no stated goal or journey tying the channel together."
+    ],
+    [
+     "Personal story on camera",
+     "pass",
+     "Ranch life, Wedge the goat and the \"Nippy Fish & Nippy Chips\" sign-off give the channel a personality nobody else has."
+    ]
+   ]
+  ],
+  [
+   "Brand consistency",
+   [
+    [
+     "Same name everywhere",
+     "fail",
+     "Channel name Madison Pool, handle @MaddieTheCaddie, Instagram @officialmaddiepool, sponsor codes MADISONPOOL, MADDIE15, MTC, NippyFish and maddiegolfs."
+    ],
+    [
+     "Channel bio says who you are",
+     "fail",
+     "Bio reads \"Nippy fish & nippy chips!\" and doesn't tell a new viewer or sponsor what the channel is."
+    ]
+   ]
+  ],
+  [
+   "Owned audience and assets",
+   [
+    [
+     "Email list",
+     "fail",
+     "No email sign-up linked from the channel or video descriptions."
+    ],
+    [
+     "Website or home base",
+     "fail",
+     "No website linked. Channel links section is empty."
+    ],
+    [
+     "Store or merch",
+     "fail",
+     "No store, even though \"Nippy Fish & Nippy Chips\" closes nearly every video."
+    ]
+   ]
+  ],
+  [
+   "Income and partnerships",
+   [
+    [
+     "Fan support or memberships",
+     "pass",
+     "Channel memberships are live, with members-only videos."
+    ],
+    [
+     "Sponsor-ready",
+     "partial",
+     "Seven partners since July (LMNT, Huel, Incogni, Whatnot, Courtyard, Fanatics Markets, Hazy Golf) plus resort hosts, but no media kit or partner page."
+    ],
+    [
+     "Collab network",
+     "pass",
+     "JnA Golf, Alexa Melton, Ryan Ruffels, TheDODKing, ToomsGolf, Divot Dudes, Chaz and Rebecca Lee-Bentham."
+    ]
+   ]
+  ]
+ ],
+ "support_gate_line": "How fans follow and support Pure Golf",
+ "plan_gate_line": "3 phases, built around Pure Golf",
+ "welcome": {
+  "youtube_id": "",
+  "duration": "0:30",
+  "title": "Welcome to your studio, Maddie.",
+  "text": "Thirty seconds on what's here, what's new, and how this page grows with you."
+ },
+ "earnings": {},
+ "locked_title": "Unlocks when you start your founding month",
+ "full_locked_title": "Your founding month files",
+ "handoff_url": "",
+ "access_labels": {
+  "cold": "Before booking",
+  "warm": "After booking",
+  "full": "Founding month"
+ },
+ "hero_pos": "60% 45%",
+ "peer_groups": {
+  "title": "How you compare",
+  "h2": "Your crew, the top, and channels your size",
+  "lead": "A normal video of yours gets about 62K views, more than two views per subscriber. That's ahead of most of your crew and the biggest channels in golf. YouTube already finds you new people. A series and a list keep them.",
+  "me": {
+   "name": "You",
+   "channel": "UCE6U7COvgQUf2wiJ635BVWw",
+   "subs": 27100.0,
+   "typical": 61500.0,
+   "per_sub": 2.27,
+   "uploads_30d": 6
+  },
+  "date": "Dec 12",
+  "groups": [
+   {
+    "key": "crew",
+    "label": "Your crew",
+    "lead": "Golfers you've played on camera",
+    "rows": [
+     {
+      "name": "Chazzy Golf",
+      "channel": "UC1FoFncR_SvhBl-CLPdtvyg",
+      "subs": 35000.0,
+      "typical": 45500.0,
+      "per_sub": 1.3,
+      "uploads_30d": 0
+     },
+     {
+      "name": "Mazelynt",
+      "channel": "UCSsRUjUbJFslRn3YIstA8ng",
+      "subs": 30500.0,
+      "typical": 22000.0,
+      "per_sub": 0.72,
+      "uploads_30d": 8
+     },
+     {
+      "name": "JnA Golf",
+      "channel": "UCXvDkP2X3aE9yrPavNMJv0A",
+      "subs": 189000.0,
+      "typical": 191500.0,
+      "per_sub": 1.01,
+      "uploads_30d": 2
+     }
+    ]
+   },
+   {
+    "key": "top",
+    "label": "Top of golf YouTube",
+    "lead": "Where the biggest channels sit",
+    "rows": [
+     {
+      "name": "Grant Horvat",
+      "channel": "UCgUueMmSpcl-aCTt5CuCKQw",
+      "subs": 1860000.0,
+      "typical": 2750000.0,
+      "per_sub": 1.48,
+      "uploads_30d": 5
+     },
+     {
+      "name": "Good Good",
+      "channel": "UCfi-mPMOmche6WI-jkvnGXw",
+      "subs": 2180000.0,
+      "typical": 550500.0,
+      "per_sub": 0.25,
+      "uploads_30d": 30
+     },
+     {
+      "name": "Claire Hogle",
+      "channel": "UCQxac_V6gra1q9iB0c9ahRQ",
+      "subs": 159000.0,
+      "typical": 40000.0,
+      "per_sub": 0.25,
+      "uploads_30d": 1
+     }
+    ]
+   },
+   {
+    "key": "similar",
+    "label": "Similar size",
+    "lead": "Channels with a similar following",
+    "rows": [
+     {
+      "name": "Alexa Melton",
+      "channel": "UC9D3UKeWf9NS3EyzoHSGOlw",
+      "subs": 18100.0,
+      "typical": 29500.0,
+      "per_sub": 1.63,
+      "uploads_30d": 3
+     },
+     {
+      "name": "Dimchae",
+      "channel": "UCfNb2RIOaadJu0UF8pfSUCw",
+      "subs": 41900.0,
+      "typical": 85500.0,
+      "per_sub": 2.04,
+      "uploads_30d": 5
+     }
+    ]
+   }
+  ]
+ },
+ "sent_label": "Made for you",
+ "sent_title": "Your audit and ideas",
+ "sent_chip": "made for you"
+}
