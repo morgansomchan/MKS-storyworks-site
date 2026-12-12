@@ -595,3 +595,16 @@ h2{font-size:clamp(26px,2.8vw,34px)}
 .fv-cal iframe{width:100%;max-width:1060px;flex:1;min-height:calc(100vh - 110px);border:0;border-radius:12px;background:#17181b}.fv-cal{padding-top:10px}
 
 .esegs{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}@media(max-width:600px){.ech>.row{flex-wrap:wrap;gap:12px}.esegs{width:100%;justify-content:flex-start}.esegs .seg button{padding-left:10px;padding-right:10px;font-size:10px;letter-spacing:.06em}}
+/* before booking: quiet locks + one end card */
+.qlk{display:flex;gap:14px;align-items:flex-start;padding:16px 20px!important}
+.qlk p{margin:4px 0 0;color:var(--mute);font-size:14px;line-height:1.5}
+.qli{flex:0 0 28px;height:28px;border-radius:9px;background:rgba(120,183,149,.12);border:1px solid rgba(120,183,149,.35);position:relative}
+.qli:before{content:"";position:absolute;left:8.5px;top:12.5px;width:10px;height:8px;border-radius:2px;background:var(--acc)}
+.qli:after{content:"";position:absolute;left:10px;top:6.5px;width:7px;height:7px;border:1.6px solid var(--acc);border-bottom:0;border-radius:5px 5px 0 0}
+.sec .more{display:inline-block;margin-top:14px;font-size:13px;color:var(--acc);text-decoration:none}
+.endc{display:flex;align-items:center;justify-content:space-between;gap:24px;background:radial-gradient(600px 300px at 90% 0%,rgba(120,183,149,.14),transparent 70%),var(--glass)!important}
+.endc h2{margin:6px 0 8px}
+.endc .gbtn{flex:0 0 auto}
+@media (max-width:700px){.endc{flex-direction:column;align-items:flex-start}}
+.sec.two .mvs{grid-template-columns:1fr!important;display:grid}
+.sec.two .mv{align-items:center}
