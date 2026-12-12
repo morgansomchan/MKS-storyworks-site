@@ -58,6 +58,14 @@ def pdf_pages(slug_dir, name):
 VIEW_DIR = None   # set per creator in build(): for/<slug>-<code>
 
 
+def grade(score):
+    """Letter grade, same scale as the audit PDFs: A 90+, B 80+, C 70+, D 60+, else F."""
+    for g, cut in (("A", 90), ("B", 80), ("C", 70), ("D", 60)):
+        if score >= cut:
+            return g
+    return "F"
+
+
 def view_attrs(name, title):
     """Attributes that open a file in the in-page viewer instead of a new tab."""
     kind = "video" if name.endswith(".mp4") else "pdf" if name.endswith(".pdf") else "image"
@@ -101,11 +109,11 @@ def gate(view, label, items, teaser, slug_code):
     if view == "cold":
         title, text, cta, url = ("Unlocks when you book a call",
                                  "Free trial: book a 20-minute call to get started. This opens as soon as your booking comes through.",
-                                 "Start free trial", book_url(slug_code))
+                                 "Claim free 30 days", book_url(slug_code))
     else:
         title, text, cta, url = ("Unlocks when you start your founding month",
                                  "You're invited as one of 5 founding creators. Your first 30 days are free.",
-                                 "Start your free trial", book_url(slug_code))
+                                 "Claim free 30 days", book_url(slug_code))
     lis = "".join(f"<li>{E(i)}</li>" for i in items)
     if "tz-cal" in teaser:
         return (f'<div class="sec gate cal">{teaser}<div class="gin gban"><div class="glk" aria-hidden="true"></div>'
@@ -162,10 +170,10 @@ def render(d, view=None, base="", preview=False):
 
     audit_card = ""
     if au:
-        bars = "".join(f'<div class="ar"><span>{E(a)}</span><i><b style="width:{int(v)}%"></b></i><em>{int(v)}</em></div>' for a, v in au["areas"])
+        bars = "".join(f'<div class="ar"><span>{E(a)}</span><i><b style="width:{int(v)}%"></b></i><em>{int(v)} · {grade(int(v))}</em></div>' for a, v in au["areas"])
         qwh = (f'<div class="qw"><div class="lbl acc">Quick win · {E(qw["effort"])} · {E(qw["when"])}</div><b>{E(qw["title"])}</b><p>{E(qw["text"])}</p></div>') if qw else ""
         audit_card = (f'<div class="sec aud"><div class="audl"><div class="lbl">Your free audit · {E(au["date"])}</div>'
-                      f'<div class="score"><span class="sn">{int(au["score"])}</span><span class="so">/ 100</span></div>'
+                      f'<div class="score"><span class="sn">{int(au["score"])}</span><span class="so">/ 100</span><span class="sg" title="Grade">{grade(int(au["score"]))}</span></div>'
                       f'<p class="lead">{E(au["line"])}</p>{qwh}</div><div class="audr">{bars}</div></div>')
 
     sent_small = "".join(
@@ -272,11 +280,11 @@ def render(d, view=None, base="", preview=False):
         perf += G("Every video", [f'All {len(d["videos"])} long videos with outlier scores', "Why your best videos worked", "Your full brand audit, check by check"], tz_cards(vimg[3:9]))
     if au and not cold:
         hb = "".join(f"<li>{E(x)}</li>" for x in d.get("holding_back", []))
-        bars = "".join(f'<div class="ar"><span>{E(a)}</span><i><b style="width:{int(v)}%"></b></i><em>{int(v)}</em></div>' for a, v in au["areas"])
+        bars = "".join(f'<div class="ar"><span>{E(a)}</span><i><b style="width:{int(v)}%"></b></i><em>{int(v)} · {grade(int(v))}</em></div>' for a, v in au["areas"])
         mark = {"pass": "Pass", "fail": "Fix", "partial": "Partial", "unknown": "Not checked"}
         chk = "".join(f'<div class="ckg"><div class="lbl">{E(a)}</div>' + "".join(
             f'<div class="ck"><span class="mk {E(m)}">{mark.get(m, m)}</span><b>{E(i)}</b><p>{E(ev)}</p></div>' for i, m, ev in cs) + "</div>" for a, cs in d.get("checks", []))
-        perf += (f'<div class="sec"><div class="lbl">Your brand audit · {E(au["date"])}</div><div class="aud2"><div><div class="score"><span class="sn">{int(au["score"])}</span><span class="so">/ 100</span></div>{bars}</div>'
+        perf += (f'<div class="sec"><div class="lbl">Your brand audit · {E(au["date"])}</div><div class="aud2"><div><div class="score"><span class="sn">{int(au["score"])}</span><span class="so">/ 100</span><span class="sg" title="Grade">{grade(int(au["score"]))}</span></div>{bars}</div>'
                  f'<div><div class="lbl">What\'s holding it back</div><ol class="hb">{hb}</ol></div></div>'
                  + (f'<details class="cks"><summary>See every check ({sum(len(c) for _, c in d.get("checks", []))})</summary>{chk}'
                     + (f'<p class="src">Not checked yet: {E(au.get("not_checked", ""))}</p>' if au.get("not_checked") else "") + '</details>' if d.get("checks") else "")
@@ -301,7 +309,7 @@ def render(d, view=None, base="", preview=False):
             else:  # placeholder rows only: the real weeks don't ship until the founding month
                 fake = "".join(f'<div class="wk"><div class="lbl">Week {j}</div><div><b>Planned week</b><span class="s">Uploads, tests and launches for this week.</span></div><div><span class="tagl">Long video</span></div></div>' for j in range(i * 4 + 1, i * 4 + 5))
                 panes += (f'<div class="phd lockd" data-p="{i}"><div class="mh"><div class="lbl acc">Phase {i+1} · {E(p["days"])}</div><h3>{E(p["title"])}</h3></div>'
-                          f'<div class="wks">{fake}</div><div class="lockmsg"><span>Unlocks in your free trial</span><a class="gbtn sm" href="{E(book)}" target="_blank" rel="noopener">Start your free trial</a></div></div>')
+                          f'<div class="wks">{fake}</div><div class="lockmsg"><span>Unlocks in your free trial</span><a class="gbtn sm" href="{E(book)}" target="_blank" rel="noopener">Claim free 30 days</a></div></div>')
         goals = "".join(f'<div class="goal"><div class="lbl">{E(g["label"])}</div><div class="n">{E(g["value"])} <span class="s">{E(g["of"])}</span></div>'
                         f'<div class="track"><i style="width:{int(g["pct"])}%"></i></div><div class="s">{E(g["note"])}</div></div>' for g in pl["goals"])
         tg = "".join(f'<div class="tg"><span class="tn">{i + 1}</span><b>{E(a)}</b><span>{E(b)}</span><span>{E(c)}</span><span class="acc">{E(dd)}</span></div>' for i, (a, b, c, dd) in enumerate(d.get("targets", [])))
@@ -409,7 +417,7 @@ def render(d, view=None, base="", preview=False):
     <a href="#schedule" data-t="schedule">Schedule</a>
     <a href="#earnings" data-t="earnings">Earnings</a>
   </nav>
-  <a class="cta" href="{E(book)}" target="_blank" rel="noopener">{"Book a call" if view == "full" else "Start free trial"}</a>
+  <a class="cta" href="{E(book)}" target="_blank" rel="noopener">{"Book a call" if view == "full" else "Claim free 30 days"}</a>
 </header>
 
 <div class="hero" style="background-image:url('img/hero.jpg'){';background-position:' + E(d['hero_pos']) if d.get('hero_pos') else ''}">
