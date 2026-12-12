@@ -34,7 +34,7 @@
   "img": "series.jpg",
   "badge": "Dimchae Majors · Ep. 1",
   "thumb_html": "Who wins <i>the season?</i>",
-  "thumb_label": "Ep. 1 thumbnail mock",
+  "thumb_label": "Series look",
   "thumb_title": "Put the season on the thumbnail.",
   "thumb_text": "Your thumbnails already sell the rivalry. A season badge tells a new viewer there's an Ep. 1 to start from and a table to follow.",
   "episodes": [
@@ -90,7 +90,7 @@
   "items": [
    {
     "img": "idea-1.jpg",
-    "badge": "Major 1",
+    "badge": "",
     "thumb_html": "",
     "title": "Bring back the big field",
     "text": "Open the season with six players, real prizes and a punishment for last. More players means more rivalries to follow.",
@@ -98,7 +98,7 @@
    },
    {
     "img": "idea-2.jpg",
-    "badge": "Away major",
+    "badge": "",
     "thumb_html": "",
     "title": "Your next trip as a major",
     "text": "Play the next country trip as a numbered major, not a one-off, so the trip feeds the season table.",
@@ -114,7 +114,22 @@
    }
   ]
  },
- "sent": [],
+ "sent": [
+  {
+   "title": "Dimchae's Unique Advantage",
+   "kind": "Deck",
+   "date": "Nov 29",
+   "file": "Dimchaes-Unique-Advantage.pdf",
+   "img": "deck.jpg"
+  },
+  {
+   "title": "Dimchae Brand Manager Plan",
+   "kind": "Deck",
+   "date": "Nov 30",
+   "file": "Dimchae-Brand-Manager-Plan.pdf",
+   "img": "plan.jpg"
+  }
+ ],
  "locked_title": "Unlocks when you start your founding month",
  "locked": [
   {
@@ -595,7 +610,8 @@
   "title": "A stranger should know which season they're in",
   "now": "Strong thumbnails and titles that sell the rivalry. But only one title names a series and none are numbered, so a new viewer can't find Ep. 1.",
   "try": "\"Dimchae Majors, Ep. 3: Can We Make Someone Lose On Purpose?\"",
-  "now_img": "v/v3WES24lueQ.jpg"
+  "now_img": "v/v3WES24lueQ.jpg",
+  "try_img": "try.jpg"
  },
  "support": {
   "title": "Make it easy to follow, and support, the season",
