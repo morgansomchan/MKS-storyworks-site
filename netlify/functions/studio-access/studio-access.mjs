@@ -11,7 +11,10 @@
 //   POST /api/studio-access {action: "calendly-status"}   lists Calendly webhook subscriptions
 //   POST /api/studio-access {action: "calendly-connect"}  creates the booking webhook (needs CALENDLY_TOKEN)
 //   POST /api/studio-access {action: "reset-stats", slug}  clears that studio's opens, tabs and visit log
+//   POST /api/studio-access {action: "ideas", ideas: [...]}  saves the admin Idea bank (Blobs "studio-ideas")
+//   POST /api/studio-access {action: "research", research: {...}}  replaces the Research outliers feed (Blobs "studio-research")
 import { getStore } from '@netlify/blobs';
+import RESEARCH from './research.mjs';
 import studios from './studios.mjs';
 import { sendUnlockEmail } from './mail.mjs';
 import { channelMetrics } from './metrics.mjs';
@@ -111,7 +114,9 @@ export default async (req) => {
         handle: s.handle || '',
       });
     }
-    return json(200, { studios: out, email_ready: Boolean(process.env.RESEND_API_KEY), calendly_token: Boolean(process.env.CALENDLY_TOKEN) });
+    const research = (await getStore('studio-research').get('feed', { type: 'json' }).catch(() => null)) || RESEARCH;
+    const ideas = (await getStore('studio-ideas').get('all', { type: 'json' }).catch(() => null)) || [];
+    return json(200, { studios: out, research, ideas, email_ready: Boolean(process.env.RESEND_API_KEY), calendly_token: Boolean(process.env.CALENDLY_TOKEN) });
   }
   if (req.method !== 'POST') return json(405, { error: 'method not allowed' });
 
@@ -141,6 +146,22 @@ export default async (req) => {
     if (!trial) return json(400, { error: 'start a free trial first' });
     await freezeBaseline(b.slug, trial, true);
     return json(200, { slug: b.slug, baseline: await getStore('studio-baseline').get(b.slug, { type: 'json' }) });
+  }
+  if (b.action === 'ideas') {
+    if (!Array.isArray(b.ideas)) return json(400, { error: 'ideas must be a list' });
+    const clean = b.ideas.slice(0, 500).map((i) => ({
+      id: String(i.id || '').slice(0, 40), title: String(i.title || '').slice(0, 200), note: String(i.note || '').slice(0, 1000),
+      creator: studios[i.creator] ? i.creator : '', status: ['saved', 'assigned', 'scheduled', 'published'].includes(i.status) ? i.status : 'saved',
+      source: i.source && typeof i.source === 'object' ? { id: String(i.source.id || '').slice(0, 20), channel: String(i.source.channel || '').slice(0, 80), x: Number(i.source.x) || null } : null,
+      created: String(i.created || new Date().toISOString()).slice(0, 30),
+    })).filter((i) => i.id && i.title);
+    await getStore('studio-ideas').setJSON('all', clean);
+    return json(200, { ideas: clean });
+  }
+  if (b.action === 'research') {
+    if (!b.research || !Array.isArray(b.research.items)) return json(400, { error: 'research.items must be a list' });
+    await getStore('studio-research').setJSON('feed', b.research);
+    return json(200, { ok: true, count: b.research.items.length });
   }
   if (b.action === 'reset-stats') {
     if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
