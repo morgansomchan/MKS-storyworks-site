@@ -117,7 +117,7 @@ def tz_calendar():
 
 def tz_chart():
     hs = [18, 26, 22, 34, 41, 38, 52, 47, 61, 58, 72, 80]
-    bars = "".join(f'<div class="tzb"><i style="height:{h * .45:.0f}%;background:var(--acc)"></i><i style="height:{h * .35:.0f}%;background:#c9b27c"></i><i style="height:{h * .2:.0f}%;background:#8aa4c8"></i></div>' for h in hs)
+    bars = "".join(f'<div class="tzb"><i style="height:{h * .45:.0f}%;background:#d96c5f"></i><i style="height:{h * .35:.0f}%;background:#c9b27c"></i><i style="height:{h * .2:.0f}%;background:#8aa4c8"></i></div>' for h in hs)
     return (f'<div class="tz tz-chart"><div class="tzk"><span class="lbl">Monthly</span><div class="n">$0,000</div></div>'
             f'<div class="tzbars">{bars}</div><div class="tzf"><span></span><span></span><span></span><span></span><span></span></div></div>')
 
@@ -410,15 +410,16 @@ def render(d, view=None, base="", preview=False):
                 f'<a class="ytbtn" id="ytc-b" href="/api/yt-connect?s={E(sc)}">Connect YouTube</a>'
                 '<div class="ytstats" id="ytc-s" hidden></div></div>')
     if cold:
-        earnings = G("Money", ["Your fan funnel, from viewer to paying fan", "Which income stream to launch first", "An earnings tracker for memberships, sponsors and merch"], tz_chart()) + ytc_locked
+        earnings = G("Money", ["Your fan funnel, from viewer to paying fan", "Which income stream to launch first", "An earnings tracker: YouTube, sponsors and other income, together or one at a time"], tz_chart()) + ytc_locked
     elif warm:
-        earnings = G("Money", ["Your Money plan: merch, memberships, sponsor one-pager", "Earnings tracker, monthly and annual", "The welcome emails and support steps of your funnel"], tz_chart()) + ytc_locked + funnel
+        earnings = G("Money", ["Your Money plan: merch, memberships, sponsor one-pager", "Earnings tracker: YouTube, sponsors and other, monthly and annual", "The welcome emails and support steps of your funnel"], tz_chart()) + ytc_locked + funnel
     else:
         streams = "".join(f'<div class="st"><div class="lbl">{E(a)}</div><b>{E(b)}</b><p>{E(c)}</p></div>' for a, b, c in d["streams"])
         earnings = ('<div class="sec"><div class="lbl">Money</div><h2>Every income stream, in one place</h2></div>' + ytc_open +
                     '<div class="sec ech"><div class="row" style="margin:0"><div><div class="lbl" id="etitle"></div><div class="n" style="color:var(--mute)" id="etotal">$0</div></div>'
-                    '<div class="seg" id="eseg"><button class="on" data-m="m">Monthly</button><button data-m="y">Annual</button></div></div><div class="ebars" id="ebars"></div><div class="exl" id="exl"></div>'
-                    '<div class="legend"><span><i style="background:#d96c5f"></i>YouTube</span><span><i style="background:var(--acc)"></i>Memberships</span><span><i style="background:#c9b27c"></i>Sponsors</span><span><i style="background:#8aa4c8"></i>Merch</span><span><i style="background:#b6b3ae"></i>Email and other</span></div></div>'
+                    '<div class="esegs"><div class="seg" id="esrc"><button class="on" data-g="all">All</button><button data-g="youtube">YouTube</button><button data-g="sponsors">Sponsors</button><button data-g="other">Other</button></div>'
+                    '<div class="seg" id="eseg"><button class="on" data-m="m">Monthly</button><button data-m="y">Annual</button></div></div></div><div class="ebars" id="ebars"></div><div class="exl" id="exl"></div>'
+                    '<div class="legend" id="elegend"><span data-g="youtube"><i style="background:#d96c5f"></i>YouTube</span><span data-g="sponsors"><i style="background:#c9b27c"></i>Sponsors</span><span data-g="other"><i style="background:#8aa4c8"></i>Other: memberships, merch, email</span></div></div>'
                     + funnel + f'<div class="sec"><div class="lbl">Streams</div><div class="streams" style="margin-top:14px">{streams}</div></div>'
                     '<div class="sec"><div class="lbl">How fans pay you back</div><h2>Memberships, in plain English</h2><div class="exp" style="margin-top:16px">'
                     '<div><b>What it is</b><p>A Join button on your channel. Fans pick a monthly tier you set and get perks like badges, members-only posts and early videos.</p></div>'

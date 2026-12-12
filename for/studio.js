@@ -164,18 +164,26 @@
     .catch(function () {});
 
   /* ---------- earnings ---------- */
-  var COLORS = { youtube: '#d96c5f', memberships: 'var(--acc)', sponsors: '#c9b27c', merch: '#8aa4c8', other: '#b6b3ae' };
+  /* Three groups Morgan tracks: YouTube (AdSense, from Connect YouTube), Sponsors, Other (memberships, merch, email, products).
+     All = the three stacked; each toggle shows one group on its own. */
+  var GROUPS = { youtube: ['youtube'], sponsors: ['sponsors'], other: ['memberships', 'merch', 'other', 'products', 'email'] };
+  var COLORS = { youtube: '#d96c5f', sponsors: '#c9b27c', other: '#8aa4c8' };
+  var GLABEL = { all: 'All income', youtube: 'YouTube', sponsors: 'Sponsors', other: 'Other' };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var EARN = D.earnings || {};
   var keys = Object.keys(EARN).sort();
   var thisYear = new Date().getFullYear();
   var year = keys.length ? +keys[keys.length - 1].slice(0, 4) : thisYear;
-  function sum(o) { var t = 0; for (var s in o) t += +o[s] || 0; return t; }
+  var eMode = 'm', eSrc = 'all';
+  function grp(o, g) { var t = 0; GROUPS[g].forEach(function (s) { t += +o[s] || 0; }); return t; }
+  function sum(o) { var t = 0; for (var g in GROUPS) t += grp(o, g); return t; }
+  function pick(o) { return eSrc === 'all' ? sum(o) : grp(o, eSrc); }
   var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
   function drawE(mode) {
+    if (mode) eMode = mode;
     if (!$('#ebars')) return;
     var cols = [];
-    if (mode === 'm') {
+    if (eMode === 'm') {
       for (var m = 1; m <= 12; m++) { var key = year + '-' + (m < 10 ? '0' : '') + m; cols.push({ l: MONTHS[m - 1], v: EARN[key] || {} }); }
     } else {
       var years = {};
@@ -183,21 +191,26 @@
       var y0 = keys.length ? +keys[0].slice(0, 4) : thisYear - 1;
       for (var y = Math.min(y0, thisYear - 1); y <= Math.max(year, thisYear); y++) cols.push({ l: String(y), v: years[y] || {} });
     }
-    var total = cols.reduce(function (a, c) { return a + sum(c.v); }, 0);
-    var mx = Math.max.apply(null, cols.map(function (c) { return sum(c.v); })) || 1;
-    $('#etitle').textContent = mode === 'm' ? 'Monthly · ' + year : 'Annual';
+    var total = cols.reduce(function (a, c) { return a + pick(c.v); }, 0);
+    var mx = Math.max.apply(null, cols.map(function (c) { return pick(c.v); })) || 1;
+    $('#etitle').textContent = GLABEL[eSrc] + ' · ' + (eMode === 'm' ? 'Monthly · ' + year : 'Annual');
     $('#etotal').textContent = money(total);
     $('#etotal').style.color = total ? 'var(--paper)' : 'var(--mute)';
+    var gs = eSrc === 'all' ? Object.keys(GROUPS) : [eSrc];
     $('#ebars').innerHTML = cols.map(function (c) {
-      var t = sum(c.v);
+      var t = pick(c.v);
       if (!t) return '<div class="eb"><i></i></div>';
-      var segs = Object.keys(COLORS).map(function (s) { var n = +c.v[s] || 0; return n ? '<i style="height:' + (n / t * 100) + '%;background:' + COLORS[s] + '"></i>' : ''; }).join('');
+      var segs = gs.map(function (g) { var n = grp(c.v, g); return n ? '<i style="height:' + (n / t * 100) + '%;background:' + COLORS[g] + '"></i>' : ''; }).join('');
       return '<div class="eb" title="' + money(t) + '"><div class="stk" style="height:' + (t / mx * 100) + '%">' + segs + '</div></div>';
-    }).join('') + (total ? '' : '<div class="empty">Nothing to show yet. Your first membership, sponsor or merch sale lands here.</div>');
+    }).join('') + (total ? '' : '<div class="empty">' + (eSrc === 'all' ? 'Nothing to show yet. Your first YouTube payout, sponsor deal or sale lands here.' : 'No ' + GLABEL[eSrc].toLowerCase() + ' income logged yet.') + '</div>');
     $('#exl').innerHTML = cols.map(function (c) { return '<span>' + c.l + '</span>'; }).join('');
+    $$('#elegend span').forEach(function (x) { x.style.opacity = eSrc === 'all' || x.dataset.g === eSrc ? '' : '.35'; });
   }
   $$('#eseg button').forEach(function (b) {
     b.onclick = function () { $$('#eseg button').forEach(function (x) { x.classList.toggle('on', x === b); }); drawE(b.dataset.m); };
+  });
+  $$('#esrc button').forEach(function (b) {
+    b.onclick = function () { $$('#esrc button').forEach(function (x) { x.classList.toggle('on', x === b); }); eSrc = b.dataset.g; drawE(); };
   });
   drawE('m');
 
@@ -220,7 +233,7 @@
       st.innerHTML = tiles.map(function (t) { return '<div><div class="lbl">' + t[0] + '</div><div class="n">' + t[1] + '</div></div>'; }).join('');
       for (var k in y.months) { EARN[k] = EARN[k] || {}; EARN[k].youtube = y.months[k].youtube; }
       keys = Object.keys(EARN).sort(); year = +keys[keys.length - 1].slice(0, 4);
-      drawE('m');
+      drawE();
     }).catch(function () {});
   }
   if (keys.length && $('#esum')) { var last = EARN[keys[keys.length - 1]]; $('#esum').textContent = money(sum(last)) + ' last month'; $('#esum').style.color = ''; }

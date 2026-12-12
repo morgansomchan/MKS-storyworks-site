@@ -593,3 +593,5 @@ h2{font-size:clamp(26px,2.8vw,34px)}
 @media(max-width:760px){.mvs{grid-template-columns:1fr}}
 .fv-video video{max-height:calc(100vh - 110px)}
 .fv-cal iframe{width:100%;max-width:1060px;flex:1;min-height:calc(100vh - 110px);border:0;border-radius:12px;background:#17181b}.fv-cal{padding-top:10px}
+
+.esegs{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}@media(max-width:600px){.ech>.row{flex-wrap:wrap;gap:12px}.esegs{width:100%;justify-content:flex-start}.esegs .seg button{padding-left:10px;padding-right:10px;font-size:10px;letter-spacing:.06em}}
