@@ -1,0 +1,850 @@
+{
+ "slug": "lily-golf",
+ "code": "nbvf",
+ "name": "Lily Golf",
+ "first": "Lily",
+ "peer_name": "Lily Golf",
+ "series_name": "Release Lab",
+ "handle": "@hyoeun5",
+ "channel_id": "UC-OGZ8lT76D7D0Jnp8B8xtA",
+ "updated": "Dec 12",
+ "updated_note": "New: your free audit, your channel numbers and a quick win.",
+ "title_html": "Release <em>lab.</em>",
+ "stats": {
+  "subscribers": 32400,
+  "subscribers_note": "Goal: 60K",
+  "next_date": "When you're ready",
+  "next_label": "20-minute call with Morgan",
+  "next_date_booked": "Booked"
+ },
+ "note": {
+  "title": "Why I'm reaching out",
+  "text": "Your lessons are clear, simple and some of them go far. I'd love to help turn your best drills into a series golfers follow step by step."
+ },
+ "featured": {
+  "label": "Series plan · Dec 12",
+  "title": "Release Lab, one drill at a time.",
+  "text": "A numbered series that builds step by step. Episode map and thumbnail look inside."
+ },
+ "series": {
+  "date": "Dec 12",
+  "title_html": "The series: <em>Release Lab.</em>",
+  "lead": "Your best videos are all about release. Make it a series that builds step by step, so a golfer who finds one drill follows the whole path.",
+  "img": "series.jpg",
+  "badge": "Release Lab · Ep. 1",
+  "thumb_html": "",
+  "thumb_label": "Series look",
+  "thumb_title": "One name, one number, one look.",
+  "thumb_text": "A series badge and an episode number tell a new viewer there's an Ep. 1 to start from.",
+  "episodes": [
+   [
+    "Ep. 1",
+    "Stop spinning out, part 2",
+    "The follow-up drill to your biggest video."
+   ],
+   [
+    "Ep. 2",
+    "The grip",
+    "The trick that unlocks the whip."
+   ],
+   [
+    "Ep. 3",
+    "The arms",
+    "Stop bleeding speed."
+   ],
+   [
+    "Ep. 4",
+    "Put it together",
+    "One full swing, every piece in place."
+   ]
+  ],
+  "pillars": [
+   [
+    "01",
+    "A clear goal",
+    "Release the club like a pro."
+   ],
+   [
+    "02",
+    "Progression",
+    "Each drill builds on the last."
+   ],
+   [
+    "03",
+    "Proof",
+    "Before and after on every episode."
+   ],
+   [
+    "04",
+    "Payoff",
+    "A full swing that puts it all together."
+   ]
+  ],
+  "how": "The series name and episode number in every title and thumbnail, a pinned playlist linked on every end screen, and one look so fans spot it in their feed."
+ },
+ "ideas": {
+  "date": "Dec 12",
+  "title": "Three videos worth making next",
+  "lead": "New videos, each one built on something that already works on your channel.",
+  "items": [
+   {
+    "img": "idea-1.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Release Lab, Ep. 1: Stop Spinning Out, part 2",
+    "text": "The next drill for everyone who watched your biggest video.",
+    "why": "Stop Spinning Out!: 128K"
+   },
+   {
+    "img": "idea-2.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "30 days with one student",
+    "text": "One golfer, one month, filmed start to finish. Proof your lessons work.",
+    "why": "The 3-Step Driver Trick: 24K"
+   },
+   {
+    "img": "idea-3.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Fix a viewer's swing",
+    "text": "Fans send a video, you fix it on camera. Every episode builds your list.",
+    "why": "The Vertical Drop Secret: 16K"
+   }
+  ]
+ },
+ "sent": [
+  {
+   "title": "Lily Golf Brand Audit",
+   "kind": "Audit",
+   "date": "Dec 11",
+   "date_label": "Made for you",
+   "file": "Lily-Golf-Brand-Audit.pdf",
+   "img": "deck.jpg"
+  }
+ ],
+ "locked": [
+  {
+   "img": "lock-1.jpg",
+   "title": "Brand deck",
+   "text": "One mark, one color and one thumbnail frame"
+  },
+  {
+   "img": "lock-2.jpg",
+   "title": "Performance report",
+   "text": "What's working on your channel and why"
+  },
+  {
+   "img": "lock-3.jpg",
+   "title": "Series kit",
+   "text": "Release Lab: badge, thumbnail frame and IG covers"
+  },
+  {
+   "img": "lock-4.jpg",
+   "title": "Shorts kit",
+   "text": "Clips and an end card that points to the full video"
+  },
+  {
+   "img": "lock-5.jpg",
+   "title": "Money plan",
+   "text": "Sponsors, memberships and more: one home, which first"
+  },
+  {
+   "img": "lock-6.jpg",
+   "title": "90-day calendar",
+   "text": "Episodes, collabs and launches mapped out"
+  }
+ ],
+ "coming_up": [
+  [
+   "20-minute call with Morgan",
+   "When you're ready",
+   "",
+   true
+  ],
+  [
+   "Your 90-day plan: phase 1 opens after the call",
+   "Preview",
+   "#schedule",
+   false
+  ],
+  [
+   "Next drop: Release Lab thumbnail frame",
+   "Coming soon",
+   "",
+   false
+  ],
+  [
+   "Release Lab, Ep. 1",
+   "January",
+   "",
+   false
+  ]
+ ],
+ "performance": {
+  "title_html": "People are <em>watching.</em>",
+  "lead": "Your release drills reach far past your typical video. The next step is a path, so one drill leads to the next and viewers stay."
+ },
+ "videos": [
+  {
+   "id": "MqjE-X0ycQY",
+   "title": "Do THIS With Your Left Leg to Compress Your Irons Every Single Time",
+   "published": "2026-12-08",
+   "views": 8573,
+   "likes": 286
+  },
+  {
+   "id": "rnGO9MvrMaw",
+   "title": "Loose Wrists + 1 O'Clock = Insane Clubhead Speed (How to Truly Release the Club)",
+   "published": "2026-12-04",
+   "views": 8207,
+   "likes": 271
+  },
+  {
+   "id": "esklexdAUJ4",
+   "title": "Can't Turn Your Shoulders? Try This Alignment Stick Belt Loop Drill!",
+   "published": "2026-11-29",
+   "views": 7150,
+   "likes": 223
+  },
+  {
+   "id": "t_6hEQOo8No",
+   "title": "The \"Wide Arc\" Secret to Whipping the Clubhead & Crushing Your Driver",
+   "published": "2026-11-22",
+   "views": 14603,
+   "likes": 467
+  },
+  {
+   "id": "abC9OwD4IhU",
+   "title": "Stop Lunging at the Ball! The 3-Step Secret to Release the Clubhead First",
+   "published": "2026-11-17",
+   "views": 22782,
+   "likes": 544
+  },
+  {
+   "id": "DbJsDMDnUrs",
+   "title": "How to Effortlessly Whip the Clubhead (The \"Palm Press\" Release Drill)",
+   "published": "2026-11-12",
+   "views": 18232,
+   "likes": 541
+  },
+  {
+   "id": "cZtZZPmxtxI",
+   "title": "How to Use the Ground for Effortless Driver Distance (The 3-Step Secret)",
+   "published": "2026-11-06",
+   "views": 10165,
+   "likes": 363
+  },
+  {
+   "id": "sG5QFUpLQQU",
+   "title": "Lower Your Hands Like THIS for the Ultimate Driver Backswing",
+   "published": "2026-11-02",
+   "views": 27383,
+   "likes": 593
+  },
+  {
+   "id": "Wh0SJ_5AJ-A",
+   "title": "The \"Vertical Drop\" Secret to NEVER Come Over the Top Again",
+   "published": "2026-10-25",
+   "views": 15903,
+   "likes": 464
+  },
+  {
+   "id": "DJavcWTjQYA",
+   "title": "Stop Chopping Your Driver! Do THIS to Hit Up on the Ball",
+   "published": "2026-10-20",
+   "views": 14128,
+   "likes": 420
+  },
+  {
+   "id": "Ct4DWqiT_cw",
+   "title": "Stop Leaving Your Arms Behind! The Secret to Perfect Timing ",
+   "published": "2026-10-14",
+   "views": 17584,
+   "likes": 489
+  },
+  {
+   "id": "mO203yaYH88",
+   "title": "The \"Stay Down\" Secret to Compress the Golf Ball",
+   "published": "2026-10-09",
+   "views": 72001,
+   "likes": 959
+  }
+ ],
+ "plan": {
+  "label": "Your 90-day plan · January to March 2027",
+  "title_html": "Three phases, <em>one season.</em>",
+  "lead": "Built around Release Lab. Phase 1 is open now. Phases 2 and 3 unlock when we start.",
+  "lead_full": "Built around Release Lab. All three phases are open, week by week.",
+  "up_next": "When you're ready · 20-minute call with Morgan",
+  "done": "Done so far: free audit (Dec 11), studio opened (Dec 12)",
+  "goals": [
+   {
+    "label": "Subscribers",
+    "value": "32K",
+    "of": "of 60K",
+    "pct": 54,
+    "note": "By the end of the season"
+   },
+   {
+    "label": "Release Lab",
+    "value": "0",
+    "of": "of 4",
+    "pct": 0,
+    "note": "Episodes"
+   },
+   {
+    "label": "Email list",
+    "value": "0",
+    "of": "of 1,000",
+    "pct": 0,
+    "note": "Fans you own, by summer"
+   }
+  ],
+  "phases": [
+   {
+    "days": "Days 1 to 30",
+    "title": "Fix the front door",
+    "when": "January",
+    "open": true,
+    "weeks": [
+     [
+      "Week 1",
+      "Links and description",
+      "Who you are, when you post, your links and a sign-up.",
+      [
+       "Channel page",
+       "Links"
+      ]
+     ],
+     [
+      "Week 2",
+      "One playlist",
+      "Release Lab named, numbered and pinned on your home page.",
+      [
+       "Playlist",
+       "Packaging"
+      ]
+     ],
+     [
+      "Week 3",
+      "Series look",
+      "Badge and thumbnail frame for Release Lab.",
+      [
+       "Brand system"
+      ]
+     ],
+     [
+      "Week 4",
+      "Thumbnail test",
+      "Three thumbnails in YouTube's Test and Compare.",
+      [
+       "Testing"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 31 to 60",
+    "title": "Launch the series",
+    "when": "February",
+    "open": false,
+    "weeks": [
+     [
+      "Week 5",
+      "Release Lab, Ep. 1",
+      "Stop spinning out, part 2.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 6",
+      "Release Lab, Ep. 1: Stop Spinning Out, part 2",
+      "A new video built on what already works.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 7",
+      "Media kit",
+      "Your reach, for brands.",
+      [
+       "Sponsors"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 61 to 90",
+    "title": "Grow and get paid",
+    "when": "March",
+    "open": false,
+    "weeks": [
+     [
+      "Week 9",
+      "Release Lab, Ep. 2",
+      "The grip.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 10",
+      "Email list live",
+      "Series updates straight to fans.",
+      [
+       "Email"
+      ]
+     ],
+     [
+      "Week 12",
+      "90-day review",
+      "What worked, what's next.",
+      [
+       "Report"
+      ]
+     ]
+    ]
+   }
+  ],
+  "up_next_booked": "Booked · 20-minute call with Morgan"
+ },
+ "streams": [
+  [
+   "Live",
+   "Lessons",
+   "In-person lessons at your studio."
+  ],
+  [
+   "Not set up",
+   "Online lessons",
+   "A step-by-step program for viewers anywhere."
+  ],
+  [
+   "Not set up",
+   "Email list",
+   "A free drill plan that builds your list."
+  ]
+ ],
+ "locked_note": "Everything opens right here on this page, to view or download, in files your editor can use from day one.",
+ "memberships_give": "Easy perks you already have: drill plans, a monthly swing review and members-only lessons.",
+ "funnel": {
+  "label": "Your fan funnel",
+  "title_html": "From viewer to <em>paying fan.</em>",
+  "lead": "How a viewer becomes someone who supports you every month. The first two steps already work. The rest gets built in your Money plan and switched on in phase 1.",
+  "steps": [
+   {
+    "label": "Watch",
+    "title": "Long videos and Shorts",
+    "stat": "live:typ",
+    "note": "typical views per video",
+    "state": "live"
+   },
+   {
+    "label": "Subscribe",
+    "title": "Release Lab, every week",
+    "stat": "live:subs",
+    "note": "subscribers",
+    "state": "live"
+   },
+   {
+    "label": "Join the list",
+    "title": "Pinned comment, link in bio, one sign-up page",
+    "stat": "0",
+    "note": "of 1,000 by summer",
+    "state": "next"
+   },
+   {
+    "label": "Welcome emails",
+    "title": "3 emails: who you are, the series, what's next",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   },
+   {
+    "label": "Support",
+    "title": "Memberships, drops and sponsors",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   }
+  ]
+ },
+ "access": "cold",
+ "preview_code": "sjpe",
+ "hero_note": {
+  "cold": "Your free audit and channel numbers, in one place.",
+  "full": "Your founding month is live. Everything is open."
+ },
+ "audit": {
+  "score": 40,
+  "date": "Dec 11",
+  "line": "What's holding the channel back is that the breakouts aren't followed up, there are no playlists, so a viewer who loves one drill can't find the next step, the bio is one line, and there's nothing to buy: no online lesson, course or email list, even though people come to you to fix their swing.",
+  "areas": [
+   [
+    "Packaging",
+    100
+   ],
+   [
+    "Content engine",
+    67
+   ],
+   [
+    "Reach and influence",
+    50
+   ],
+   [
+    "Story and personality",
+    50
+   ],
+   [
+    "Brand consistency",
+    25
+   ],
+   [
+    "Income and partnerships",
+    17
+   ],
+   [
+    "Owned audience",
+    0
+   ]
+  ],
+  "not_checked": "Thumbnails, likes and comments, retention and click-through rate (private YouTube Analytics), channel memberships, Instagram and TikTok performance."
+ },
+ "quick_win": {
+  "title": "Make a Release playlist",
+  "text": "Put your release drills in order, from first step to full swing, and pin it on your home page.",
+  "effort": "20 min",
+  "when": "This week"
+ },
+ "insights_title": "Your release drills break out.",
+ "insights": [
+  {
+   "n": "128K",
+   "title": "Stop Spinning Out",
+   "text": "About 9x your typical video. Golfers want this fix."
+  },
+  {
+   "n": "96K",
+   "title": "The Secret Grip Trick",
+   "text": "Release and speed drills are your lane."
+  },
+  {
+   "n": "0",
+   "title": "Playlists",
+   "text": "A golfer who loves one drill can't find the next step."
+  }
+ ],
+ "formats": {
+  "title": "Your release drills break out.",
+  "rows": [
+   [
+    "Release and speed",
+    "12 videos",
+    27825,
+    "Stop Spinning Out 128K, grip trick 96K."
+   ],
+   [
+    "Driver",
+    "6 videos",
+    14365,
+    "Lower your hands 27K, wide arc 15K."
+   ],
+   [
+    "Irons and compression",
+    "4 videos",
+    15675,
+    "Stay Down 72K."
+   ]
+  ]
+ },
+ "packaging": {
+  "title": "Your series is hiding in plain sight.",
+  "now": "\"How to Release the Clubhead for Explosive Distance\" A great drill, but no series name or number, so viewers don't know where it fits.",
+  "try": "One series name, one badge and an episode number on every Release Lab video.",
+  "now_img": "v/dJcZyZc2e20.jpg",
+  "try_img": "try.jpg"
+ },
+ "support": {
+  "title": "Turn viewers into fans who come back",
+  "items": [
+   [
+    "A new front door",
+    "A description, links and a sign-up, so new fans can follow you."
+   ],
+   [
+    "One series",
+    "Release Lab named, numbered and pinned."
+   ],
+   [
+    "Shorts",
+    "Clips that end on the full video, where YouTube shows them to new people."
+   ],
+   [
+    "One home",
+    "A sign-up and a place to support you, so the fans you win stay yours."
+   ]
+  ]
+ },
+ "holding_back": [
+  "Your breakouts aren't followed up. \"Stop Spinning Out\" did 127K and the grip trick 96K, about 8 and 6 times typical, but the next videos went back to 7K to 15K.",
+  "Nothing to binge. No playlists or numbered series, so a viewer who loves one release drill can't find the next step.",
+  "Viewers don't know who you are. The bio is one line and the channel name mixes English and Korean, so new viewers don't learn your story or credentials.",
+  "There's nothing to buy. No online lessons, course, email list or store, even though people come to you to fix their swing."
+ ],
+ "targets": [
+  [
+   "Group the release and speed videos into one pinned playlist in learning order",
+   "1 hr",
+   "Lily",
+   "This week"
+  ],
+  [
+   "Make a follow-up to every video that beats 50K within 2 weeks",
+   "Per video",
+   "Lily",
+   "This month"
+  ],
+  [
+   "Rewrite the bio with your pro credentials and what to watch first",
+   "15 min",
+   "Lily",
+   "This week"
+  ],
+  [
+   "Add a free drill sheet in exchange for an email",
+   "1 day",
+   "MKS",
+   "This month"
+  ],
+  [
+   "Launch online swing reviews or a short course",
+   "1-2 weeks",
+   "MKS",
+   "Next quarter"
+  ]
+ ],
+ "checks": [
+  [
+   "Reach and influence",
+   [
+    [
+     "Views per subscriber",
+     "partial",
+     "Typical long video (median of the last 12) is about 15K views on 32.4K subscribers, 0.46 views per subscriber."
+    ],
+    [
+     "Breakout ceiling",
+     "pass",
+     "\"Stop Spinning Out! Master the TRUE Hit & Rotate\" reached 127K, about 8 times typical."
+    ],
+    [
+     "Collab network",
+     "fail",
+     "No creator collaborations found."
+    ]
+   ]
+  ],
+  [
+   "Content engine",
+   [
+    [
+     "Upload consistency",
+     "pass",
+     "About one long video a week."
+    ],
+    [
+     "Series that binge",
+     "fail",
+     "No playlists or numbered series."
+    ],
+    [
+     "Format focus",
+     "pass",
+     "Almost every video is about release and speed, a clear focus."
+    ]
+   ]
+  ],
+  [
+   "Packaging",
+   [
+    [
+     "Titles make a clear promise",
+     "pass",
+     "\"Stop Spinning Out! Master the TRUE Hit & Rotate\" makes a clear promise."
+    ]
+   ]
+  ],
+  [
+   "Story and personality",
+   [
+    [
+     "Clear story arc",
+     "partial",
+     "No video tells your story as a Korean pro or why you teach."
+    ],
+    [
+     "Personal story on camera",
+     "partial",
+     "You're on camera every video, but the channel doesn't introduce you."
+    ]
+   ]
+  ],
+  [
+   "Brand consistency",
+   [
+    [
+     "Same name everywhere",
+     "partial",
+     "Channel name mixes Lily golf and 김효은프로, and the handle is hyoeun5."
+    ],
+    [
+     "Channel bio says who you are",
+     "fail",
+     "The bio is one line."
+    ]
+   ]
+  ],
+  [
+   "Owned audience",
+   [
+    [
+     "Email list",
+     "fail",
+     "No email sign-up in the channel links or bio."
+    ],
+    [
+     "Website or home base",
+     "fail",
+     "No website or channel links."
+    ],
+    [
+     "Store or merch",
+     "fail",
+     "No store, course or lessons found."
+    ]
+   ]
+  ],
+  [
+   "Income and partnerships",
+   [
+    [
+     "Fan support or memberships",
+     "fail",
+     "No online lessons, coaching or membership offered."
+    ],
+    [
+     "Sponsor-ready",
+     "partial",
+     "A business email is listed on YouTube, but there's no media kit."
+    ],
+    [
+     "Recurring income",
+     "fail",
+     "No recurring income found."
+    ]
+   ]
+  ]
+ ],
+ "support_gate_line": "How viewers become fans who come back",
+ "plan_gate_line": "3 phases, built around Release Lab",
+ "welcome": {
+  "youtube_id": "",
+  "duration": "0:30",
+  "title": "Welcome to your studio, Lily.",
+  "text": "Thirty seconds on what's here, what's new, and how this page grows with you."
+ },
+ "earnings": {},
+ "locked_title": "Unlocks when you start your founding month",
+ "full_locked_title": "Your founding month files",
+ "access_labels": {
+  "cold": "Before booking",
+  "warm": "After booking",
+  "full": "Founding month"
+ },
+ "hero_pos": "50% 40%",
+ "peer_groups": {
+  "title": "How you compare",
+  "h2": "The top, and channels your size",
+  "lead": "A normal video of yours gets about 14K views. A series fans come back for is how that number grows every week.",
+  "me": {
+   "name": "You",
+   "channel": "UC-OGZ8lT76D7D0Jnp8B8xtA",
+   "subs": 32400.0,
+   "typical": 14500.0,
+   "per_sub": 0.45,
+   "uploads_30d": 11
+  },
+  "date": "Dec 12",
+  "groups": [
+   {
+    "key": "top",
+    "label": "Top of golf YouTube",
+    "lead": "Where the biggest channels sit",
+    "rows": [
+     {
+      "name": "Grant Horvat Golf",
+      "channel": "UCgUueMmSpcl-aCTt5CuCKQw",
+      "subs": 1860000.0,
+      "typical": 2750000.0,
+      "per_sub": 1.48,
+      "uploads_30d": 5
+     },
+     {
+      "name": "Good Good",
+      "channel": "UCfi-mPMOmche6WI-jkvnGXw",
+      "subs": 2180000.0,
+      "typical": 550500.0,
+      "per_sub": 0.25,
+      "uploads_30d": 30
+     },
+     {
+      "name": "Bryan Bros Golf",
+      "channel": "UCdCxaD8rWfAj12rloIYS6jQ",
+      "subs": 992000.0,
+      "typical": 1050000.0,
+      "per_sub": 1.06,
+      "uploads_30d": 6
+     }
+    ]
+   },
+   {
+    "key": "similar",
+    "label": "Similar size",
+    "lead": "Channels with a similar following",
+    "rows": [
+     {
+      "name": "kevinhwangjr",
+      "channel": "UCuf68rfOJk0uWB3UmUuxQFw",
+      "subs": 62600.0,
+      "typical": 21000.0,
+      "per_sub": 0.34,
+      "uploads_30d": 10
+     },
+     {
+      "name": "Genevieve Ling",
+      "channel": "UCqvuAAWoGA4uwnTXRFCC6kQ",
+      "subs": 51700.0,
+      "typical": 19500.0,
+      "per_sub": 0.38,
+      "uploads_30d": 0
+     },
+     {
+      "name": "HL GOLF",
+      "channel": "UC9XiKaySD5x9uZXe99cfGUA",
+      "subs": 37600.0,
+      "typical": 11000.0,
+      "per_sub": 0.29,
+      "uploads_30d": 0
+     }
+    ]
+   }
+  ]
+ },
+ "sent_label": "Made for you",
+ "sent_title": "Your audit",
+ "sent_chip": "made for you"
+}

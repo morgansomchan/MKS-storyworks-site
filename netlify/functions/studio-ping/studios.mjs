@@ -21,6 +21,36 @@ export default {
   "handle": "@alexameltongolf",
   "peers": []
  },
+ "eric-sim-hqbn": {
+  "channel": "UCLCsMdT0pgfhWuNE-zZuEyg",
+  "videos": [
+   "f5k-uxDy66Y",
+   "iO0sw10NGrU",
+   "eOn4uBWWubQ",
+   "Mp8859nXgas",
+   "3DOYbkVpoVk",
+   "mJNGRuFFKx4",
+   "hmNTZjIWSOE",
+   "xIj7cWp8dDM",
+   "MCWiUTmpHP4",
+   "ufH_k4k5Ck8",
+   "Vj7kIcZbDOY",
+   "p7CLep5gaEQ"
+  ],
+  "default": "cold",
+  "name": "Eric Sim",
+  "first": "Eric",
+  "preview": "zcrm",
+  "handle": "@KingofJUCOGolf",
+  "peers": [
+   "UCgUueMmSpcl-aCTt5CuCKQw",
+   "UCfi-mPMOmche6WI-jkvnGXw",
+   "UCdCxaD8rWfAj12rloIYS6jQ",
+   "UCGKfVunhAgXOoYru_7LzMjg",
+   "UCd-ANZflxAmcquRvRg5ERPA",
+   "UCNnci6nX9CjqrneLCMDqdYQ"
+  ]
+ },
  "evan-thompson-rkvt": {
   "channel": "UCGKfVunhAgXOoYru_7LzMjg",
   "videos": [
@@ -54,6 +84,36 @@ export default {
    "UCXTCMKXHFCwptU5A5HOqxNg"
   ]
  },
+ "genevieve-ling-fwrs": {
+  "channel": "UCqvuAAWoGA4uwnTXRFCC6kQ",
+  "videos": [
+   "PDj7CoADqXw",
+   "g6PiOz2EHCE",
+   "AMH6fy2rqWs",
+   "XaGXvxauqzo",
+   "r1cwrHsQHQ0",
+   "1EZcQpIMlkQ",
+   "XExyhWwLatU",
+   "bpCFRPkmboY",
+   "QiouAbZFcIU",
+   "IzgIApP9UmE",
+   "av7kvD4F27g",
+   "09brad8eUbE"
+  ],
+  "default": "cold",
+  "name": "Genevieve Ling",
+  "first": "Gen",
+  "preview": "kpda",
+  "handle": "@GenevieveLingGolf",
+  "peers": [
+   "UCgUueMmSpcl-aCTt5CuCKQw",
+   "UCfi-mPMOmche6WI-jkvnGXw",
+   "UCQxac_V6gra1q9iB0c9ahRQ",
+   "UC9D3UKeWf9NS3EyzoHSGOlw",
+   "UC-OGZ8lT76D7D0Jnp8B8xtA",
+   "UCHOsTeu6Ss2JJ1cnq94k_lw"
+  ]
+ },
  "harry-na-qczb": {
   "channel": "UCfNb2RIOaadJu0UF8pfSUCw",
   "videos": [
@@ -76,6 +136,36 @@ export default {
   "preview": "hpjw",
   "handle": "@Harryokeh",
   "peers": []
+ },
+ "lily-golf-nbvf": {
+  "channel": "UC-OGZ8lT76D7D0Jnp8B8xtA",
+  "videos": [
+   "MqjE-X0ycQY",
+   "rnGO9MvrMaw",
+   "esklexdAUJ4",
+   "t_6hEQOo8No",
+   "abC9OwD4IhU",
+   "DbJsDMDnUrs",
+   "cZtZZPmxtxI",
+   "sG5QFUpLQQU",
+   "Wh0SJ_5AJ-A",
+   "DJavcWTjQYA",
+   "Ct4DWqiT_cw",
+   "mO203yaYH88"
+  ],
+  "default": "cold",
+  "name": "Lily Golf",
+  "first": "Lily",
+  "preview": "sjpe",
+  "handle": "@hyoeun5",
+  "peers": [
+   "UCgUueMmSpcl-aCTt5CuCKQw",
+   "UCfi-mPMOmche6WI-jkvnGXw",
+   "UCdCxaD8rWfAj12rloIYS6jQ",
+   "UCuf68rfOJk0uWB3UmUuxQFw",
+   "UCqvuAAWoGA4uwnTXRFCC6kQ",
+   "UC9XiKaySD5x9uZXe99cfGUA"
+  ]
  },
  "luke-kwon-fyxe": {
   "channel": "UCJcc1x6emfrQquiV8Oe_pug",
@@ -141,6 +231,36 @@ export default {
    "UCfNb2RIOaadJu0UF8pfSUCw"
   ]
  },
+ "ron-chang-tmzh": {
+  "channel": "UCmvtjAlUhOHQfB-DY4-07hw",
+  "videos": [
+   "sjhL5pqgXCk",
+   "P9Fb-3sGQTA",
+   "KNyC2IOeqHg",
+   "862Ylc0XLgU",
+   "-62dsfouDGE",
+   "vp3sI7BH8hw",
+   "SX3V28hevHo",
+   "UtttkI905Mw",
+   "3kT7Y-E2uJM",
+   "NWPFhR8YOOI",
+   "kEqR28wA0II",
+   "fzXsaYBxviU"
+  ],
+  "default": "cold",
+  "name": "Ron Chang",
+  "first": "Ron",
+  "preview": "wdyq",
+  "handle": "@RonChangGolf",
+  "peers": [
+   "UCgUueMmSpcl-aCTt5CuCKQw",
+   "UCfi-mPMOmche6WI-jkvnGXw",
+   "UCdCxaD8rWfAj12rloIYS6jQ",
+   "UC9XiKaySD5x9uZXe99cfGUA",
+   "UCuf68rfOJk0uWB3UmUuxQFw",
+   "UC-OGZ8lT76D7D0Jnp8B8xtA"
+  ]
+ },
  "ryan-ruffels-wqzd": {
   "channel": "UCmGSpvkyiQdFgW9BmymcXbw",
   "videos": [
@@ -173,6 +293,37 @@ export default {
    "UCGKfVunhAgXOoYru_7LzMjg"
   ]
  },
+ "sabrina-andolpho-pgkw": {
+  "channel": "UCHOsTeu6Ss2JJ1cnq94k_lw",
+  "videos": [
+   "DxHsBdfvAkU",
+   "mepCApU6nU8",
+   "JeeLjQNbVMs",
+   "67zIzKuhjug",
+   "lBRvvoDomNI",
+   "4zDgHje4sDo",
+   "VG1uJVFAzHQ",
+   "bOTPLgkWZV8",
+   "YfvF6ViTjl8",
+   "6BKchwYY3Bw",
+   "DXGGbjhHRXc",
+   "8a4HIMFhzh0"
+  ],
+  "default": "cold",
+  "name": "Sabrina Andolpho",
+  "first": "Sabrina",
+  "preview": "xvje",
+  "handle": "@sabrinaandolpho",
+  "peers": [
+   "UC9D3UKeWf9NS3EyzoHSGOlw",
+   "UCE6U7COvgQUf2wiJ635BVWw",
+   "UCgUueMmSpcl-aCTt5CuCKQw",
+   "UCfi-mPMOmche6WI-jkvnGXw",
+   "UCQxac_V6gra1q9iB0c9ahRQ",
+   "UCiSQyADq9IC632Fw-6oeaBg",
+   "UCqvuAAWoGA4uwnTXRFCC6kQ"
+  ]
+ },
  "sam-heung-min-xuwx": {
   "channel": "UCHnRoCUsVI3l9OcDBh8PkIg",
   "videos": [
@@ -195,6 +346,36 @@ export default {
   "preview": "acen",
   "handle": "@SamHeungMin",
   "peers": []
+ },
+ "shee-golfs-mxcl": {
+  "channel": "UCiSQyADq9IC632Fw-6oeaBg",
+  "videos": [
+   "LO2j2iOGOoc",
+   "J-iBx5W64m8",
+   "XQze6x0r9NQ",
+   "UIgab8IQDps",
+   "zWDA2L25Uz0",
+   "yKggarC5Oig",
+   "YKtiqeGLPFQ",
+   "jf3OFiivTiM",
+   "ss5eMgbF-XE",
+   "tb-EDl0Mc44",
+   "07chMvJbDLQ",
+   "z956x6IbXLM"
+  ],
+  "default": "cold",
+  "name": "Shee Golfs",
+  "first": "Kat and Isabelle",
+  "preview": "gtvu",
+  "handle": "@sheegolfs",
+  "peers": [
+   "UCNnci6nX9CjqrneLCMDqdYQ",
+   "UCgUueMmSpcl-aCTt5CuCKQw",
+   "UCfi-mPMOmche6WI-jkvnGXw",
+   "UCQxac_V6gra1q9iB0c9ahRQ",
+   "UCHOsTeu6Ss2JJ1cnq94k_lw",
+   "UCqvuAAWoGA4uwnTXRFCC6kQ"
+  ]
  },
  "taco-golf-jkkd": {
   "channel": "UCpMl4nfWUiYKdq8Il8ZICPQ",
