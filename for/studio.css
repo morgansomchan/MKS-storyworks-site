@@ -506,3 +506,23 @@ body[data-tab=schedule] .mini .chips[data-t=schedule],body[data-tab=earnings] .m
  .ht p{font-size:15px;margin-top:6px}
  .strip>div{padding:16px 14px}
 }
+/* Connect YouTube panel (Earnings) */
+.ytc{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px 28px}
+.ytl{display:flex;gap:18px;align-items:flex-start}
+.ytc h3{font-family:Newsreader,serif;font-weight:400;font-size:clamp(24px,2.4vw,30px);margin:6px 0 6px}
+.ytc p{color:var(--mute);margin:0;max-width:640px;font-size:15px}
+.ytic{flex:0 0 44px;height:44px;border-radius:14px;background:rgba(217,108,95,.16);border:1px solid rgba(217,108,95,.45);position:relative}
+.ytic:after{content:"";position:absolute;left:17px;top:13px;border-left:13px solid #d96c5f;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.ytc .glk{position:relative;right:auto;top:auto;flex:0 0 44px}
+.ytbtn{display:inline-block;padding:13px 22px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.ytbtn.off{background:transparent;color:var(--mute);border:1px solid var(--gb);cursor:not-allowed}
+.ytc-lk{grid-template-columns:1fr auto;row-gap:6px}
+.ytc-lk .ytnote{grid-column:2;justify-self:center;font-size:12px;color:var(--acc)}
+.ytstats{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.ytstats>div{border:1px solid var(--gb);border-radius:14px;padding:14px 16px}
+.ytstats .n{font-size:26px;margin-top:4px}
+@media(max-width:600px){.ytc,.ytc-lk{grid-template-columns:1fr}.ytc-lk .ytnote{grid-column:1;justify-self:start}.ytbtn{text-align:center}}
+.ytc .glk{width:44px;height:44px;border-radius:14px;background:rgba(120,183,149,.14);border:1px solid rgba(120,183,149,.4)}
+.ytc .glk:before{content:"";position:absolute;left:14px;top:20px;width:16px;height:12px;border-radius:3px;background:var(--acc)}
+.ytc .glk:after{content:"";position:absolute;left:16.5px;top:11px;width:11px;height:11px;border:2px solid var(--acc);border-bottom:0;border-radius:7px 7px 0 0}
+.ytbtn.off:before{content:"";display:inline-block;width:9px;height:7px;margin-right:8px;border-radius:2px;background:currentColor;vertical-align:0;box-shadow:0 -5px 0 -2px transparent}

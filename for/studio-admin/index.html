@@ -208,6 +208,7 @@ function select(slug) {
       <div class="msg" id="lvmsg"></div>
     </div>
 
+    <div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">YouTube revenue</h2><span class="trial ${s.youtube ? '' : 'soon'}">${s.youtube ? 'Connected' : 'Not connected'}</span></div><p style="margin:8px 0 0;color:var(--mut)">${s.youtube ? `Signed in as ${esc(s.youtube.title)} on ${esc(new Date(s.youtube.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}. Revenue, RPM, views and watch time show on their Earnings tab.` : (s.level === 'full' ? 'They can press Connect YouTube on their Earnings tab.' : 'The Connect YouTube button opens when their page moves to Founding month.')}</p></div>
     ${(() => { const t = trialInfo(s.trial); return `<div class="box" id="trialbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Free trial</h2>${t ? `<span class="trial ${t.cls}">${esc(t.label)}</span>` : ''}</div>
       ${t ? `<div class="tbig" style="margin-top:14px">
           <div><div class="k">Days left</div><div class="n ${t.cls === 'over' ? 'dn' : ''}">${Math.max(0, t.left)}</div></div>

@@ -73,6 +73,7 @@ export default async (req) => {
         trial: (await getStore('studio-trial').get(slug, { type: 'json' })) || null,
         stats: (await getStore('studio-stats').get(slug, { type: 'json' })) || null,
         channel: (await getStore('studio-channel').get(slug, { type: 'json' })) || null,
+        youtube: await getStore('studio-yt-auth').get(slug, { type: 'json' }).then((a) => (a ? { title: a.title, at: a.at } : null)).catch(() => null),
         link: `https://mksstoryworks.com/for/${slug}/`,
         previews: s.preview ? Object.fromEntries(LEVELS.map((l) => [l, `https://mksstoryworks.com/for/${slug}/views/${l}-${s.preview}/`])) : null,
         handle: s.handle || '',

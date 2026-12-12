@@ -323,16 +323,26 @@ def render(d, view=None, base="", preview=False):
                         for i, x in enumerate(fn["steps"]))
         funnel = (f'<div class="sec"><div class="lbl acc">{E(fn["label"])}</div><h2>{fn["title_html"]}</h2><p class="lead">{E(fn["lead"])}</p><div class="funnel">{steps}</div>'
                   '<div class="flegend"><span><i class="f-live"></i>Working now</span><span><i class="f-next"></i>Next up</span><span><i class="f-locked"></i>Founding month</span></div></div>')
+    # ---------- Connect YouTube: open for partners (full), shown locked before ----------
+    yt_lock_note = "Unlocks in your free trial"
+    ytc_locked = ('<div class="sec ytc ytc-lk"><div class="ytl"><div class="glk" aria-hidden="true"></div><div><div class="lbl acc">YouTube Studio</div>'
+                  '<h3>Connect your YouTube</h3><p>Once you partner with MKS, one sign-in pulls your YouTube revenue, RPM, views and watch time into this page every day. Read-only.</p></div></div>'
+                  f'<span class="ytbtn off" aria-disabled="true">Connect YouTube</span><span class="ytnote">{E(yt_lock_note)}</span></div>')
+    ytc_open = (f'<div class="sec ytc" id="ytc" data-s="{E(sc)}"><div class="ytl"><div class="ytic" aria-hidden="true"></div><div><div class="lbl acc">YouTube Studio</div>'
+                '<h3 id="ytc-h">Connect your YouTube</h3><p id="ytc-p">One sign-in with Google pulls your YouTube revenue, RPM, views and watch time into this page every day. '
+                'Read-only: nothing on your channel can be changed, and you can remove access any time in your Google account.</p></div></div>'
+                f'<a class="ytbtn" id="ytc-b" href="/api/yt-connect?s={E(sc)}">Connect YouTube</a>'
+                '<div class="ytstats" id="ytc-s" hidden></div></div>')
     if cold:
-        earnings = G("Earnings", ["Your fan funnel, from viewer to paying fan", "Which income stream to launch first", "An earnings tracker for memberships, sponsors and merch"], tz_chart())
+        earnings = G("Earnings", ["Your fan funnel, from viewer to paying fan", "Which income stream to launch first", "An earnings tracker for memberships, sponsors and merch"], tz_chart()) + ytc_locked
     elif warm:
-        earnings = G("Earnings", ["Your Money plan: merch, memberships, sponsor one-pager", "Earnings tracker, monthly and annual", "The welcome emails and support steps of your funnel"], tz_chart()) + funnel
+        earnings = G("Earnings", ["Your Money plan: merch, memberships, sponsor one-pager", "Earnings tracker, monthly and annual", "The welcome emails and support steps of your funnel"], tz_chart()) + ytc_locked + funnel
     else:
         streams = "".join(f'<div class="st"><div class="lbl">{E(a)}</div><b>{E(b)}</b><p>{E(c)}</p></div>' for a, b, c in d["streams"])
-        earnings = ('<div class="sec"><div class="lbl">Earnings</div><h2>Income beyond YouTube ads</h2></div>'
+        earnings = ('<div class="sec"><div class="lbl">Earnings</div><h2>Every income stream, in one place</h2></div>' + ytc_open +
                     '<div class="sec ech"><div class="row" style="margin:0"><div><div class="lbl" id="etitle"></div><div class="n" style="color:var(--mute)" id="etotal">$0</div></div>'
                     '<div class="seg" id="eseg"><button class="on" data-m="m">Monthly</button><button data-m="y">Annual</button></div></div><div class="ebars" id="ebars"></div><div class="exl" id="exl"></div>'
-                    '<div class="legend"><span><i style="background:var(--acc)"></i>Memberships</span><span><i style="background:#c9b27c"></i>Sponsors</span><span><i style="background:#8aa4c8"></i>Merch</span><span><i style="background:#b6b3ae"></i>Email and other</span></div></div>'
+                    '<div class="legend"><span><i style="background:#d96c5f"></i>YouTube</span><span><i style="background:var(--acc)"></i>Memberships</span><span><i style="background:#c9b27c"></i>Sponsors</span><span><i style="background:#8aa4c8"></i>Merch</span><span><i style="background:#b6b3ae"></i>Email and other</span></div></div>'
                     + funnel + f'<div class="sec"><div class="lbl">Streams</div><div class="streams" style="margin-top:14px">{streams}</div></div>'
                     '<div class="sec"><div class="lbl">How fans pay you back</div><h2>Memberships, in plain English</h2><div class="exp" style="margin-top:16px">'
                     '<div><b>What it is</b><p>A Join button on your channel. Fans pick a monthly tier you set and get perks like badges, members-only posts and early videos.</p></div>'
@@ -472,7 +482,7 @@ def main(args):
                 pv.write_text(render(json.loads(f.read_text()), v, "../../", True))
                 print("wrote", pv.relative_to(ROOT), f"({v} preview)")
     head = "// Written by for/_src/build.py. Do not edit by hand.\n"
-    for fn in ("yt-stats", "calendly-webhook", "studio-access", "studio-page", "studio-ping"):
+    for fn in ("yt-stats", "calendly-webhook", "studio-access", "studio-page", "studio-ping", "yt-connect"):
         (FUNCS / fn).mkdir(parents=True, exist_ok=True)
         (FUNCS / fn / "studios.mjs").write_text(head + "export default " + json.dumps(allow, indent=1) + ";\n")
     mail = (ROOT / "for" / "_src" / "mail.mjs").read_text()

@@ -164,7 +164,7 @@
     .catch(function () {});
 
   /* ---------- earnings ---------- */
-  var COLORS = { memberships: 'var(--acc)', sponsors: '#c9b27c', merch: '#8aa4c8', other: '#b6b3ae' };
+  var COLORS = { youtube: '#d96c5f', memberships: 'var(--acc)', sponsors: '#c9b27c', merch: '#8aa4c8', other: '#b6b3ae' };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var EARN = D.earnings || {};
   var keys = Object.keys(EARN).sort();
@@ -200,6 +200,29 @@
     b.onclick = function () { $$('#eseg button').forEach(function (x) { x.classList.toggle('on', x === b); }); drawE(b.dataset.m); };
   });
   drawE('m');
+
+  /* ---------- Connect YouTube (partners): revenue, RPM, views, watch time from YouTube Analytics ---------- */
+  var ytc = $('#ytc');
+  if (ytc && !D.preview && !/[?&]preview\b/.test(location.search)) {
+    fetch('/api/yt-connect/data?s=' + encodeURIComponent(ytc.dataset.s)).then(function (r) { return r.json(); }).then(function (y) {
+      if (!y || !y.connected) return;
+      var b = $('#ytc-b');
+      if (y.error === 'reconnect') { $('#ytc-h').textContent = 'Reconnect your YouTube'; b.textContent = 'Reconnect'; return; }
+      if (!y.months) { $('#ytc-h').textContent = 'YouTube connected'; $('#ytc-p').textContent = 'Your numbers load here within a day.'; b.style.display = 'none'; return; }
+      ytc.classList.add('on');
+      $('#ytc-h').textContent = 'YouTube connected';
+      $('#ytc-p').textContent = 'Last 28 days, straight from YouTube. Revenue shows about 2 days behind.';
+      b.style.display = 'none';
+      var l = y.last28 || {}, n = function (v) { return (+v || 0).toLocaleString('en-US'); };
+      var tiles = [['Revenue', money(l.revenue || 0)], ['RPM', '$' + (+l.rpm || 0).toFixed(2)], ['Views', n(l.views)], ['Watch hours', n(l.hours)]];
+      if (l.ctr != null) tiles.push(['Click-through', l.ctr + '%']);
+      var st = $('#ytc-s'); st.hidden = false;
+      st.innerHTML = tiles.map(function (t) { return '<div><div class="lbl">' + t[0] + '</div><div class="n">' + t[1] + '</div></div>'; }).join('');
+      for (var k in y.months) { EARN[k] = EARN[k] || {}; EARN[k].youtube = y.months[k].youtube; }
+      keys = Object.keys(EARN).sort(); year = +keys[keys.length - 1].slice(0, 4);
+      drawE('m');
+    }).catch(function () {});
+  }
   if (keys.length && $('#esum')) { var last = EARN[keys[keys.length - 1]]; $('#esum').textContent = money(sum(last)) + ' last month'; $('#esum').style.color = ''; }
 
   /* ---------- 90-day plan phases ---------- */
