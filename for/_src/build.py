@@ -190,7 +190,7 @@ def render(d, view=None, base="", preview=False):
         f'<a class="c" {view_attrs(x["file"], x["title"])}><div class="im"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async"></div>'
         f'<div class="t">{E(x["title"])}<span>{E(x["kind"])} · {E(x["date"])} · {"Watch" if x["file"].endswith(".mp4") else "View or download"}</span></div></a>'
         for x in d["sent"])
-    idea_card = (f'<a class="c" href="#resources"><div class="im"><img src="img/{se["img"]}" alt=""></div>'
+    idea_card = (f'<a class="c" href="#resources"><div class="im"><img src="img/{(d.get("packaging") or {}).get("try_img") or se["img"]}" alt=""></div>'
                  f'<div class="t">Your first series<span>{E(d.get("series_name", ""))}</span><span class="new">New · {E(ide["date"])}</span></div></a>')
     if full:
         files = "".join(card_open(x, "", "Open here" if x.get("file") else "Being made · lands here") for x in d["locked"])
