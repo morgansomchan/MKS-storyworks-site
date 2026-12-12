@@ -422,7 +422,7 @@
   [
    "Live",
    "Merch",
-   "wehitfairways.com, in your bio."
+   "A store link in your bio."
   ],
   [
    "Live",
@@ -483,17 +483,6 @@
     "state": "locked"
    }
   ]
- },
- "brand_dash": {
-  "label": "We Hit Fairways · Separate dashboard",
-  "title": "Your We Hit Fairways dashboard",
-  "text": "A dashboard just for the brand, kept apart from your channel. Morgan opens it when you plan the brand side together.",
-  "items": [
-   "Drops and launches, mapped to your uploads",
-   "Which videos send people to the store",
-   "On-screen brand graphics for every episode"
-  ],
-  "cta": "Ask Morgan about it"
  },
  "access": "cold",
  "preview_code": "fzxs",
@@ -623,7 +612,7 @@
    ],
    [
     "A list you own",
-    "A free season list catches fans between uploads and before each WHF drop."
+    "A free season list catches fans between uploads."
    ],
    [
     "Media kit",
