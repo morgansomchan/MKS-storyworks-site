@@ -199,7 +199,7 @@ def render(d, view=None, base="", preview=False):
                       f'<p class="lead">{E(au["line"])}</p>{qwh}</div><div class="audr">{bars}</div></div>')
 
     sent_small = "".join(
-        f'<a class="c" href="#resources"><div class="im"><img src="img/{x["img"]}" alt=""></div><div class="t">{E(x["title"])}<span>{E(x["kind"])} · Sent {E(x["date"])}</span></div></a>'
+        f'<a class="c" href="#resources"><div class="im"><img src="img/{x["img"]}" alt=""></div><div class="t">{E(x["title"])}<span>{E(x["kind"])} · {E(x.get("date_label") or "Sent " + x["date"])}</span></div></a>'
         for x in d["sent"])
     sent = "".join(
         f'<a class="c" {view_attrs(x["file"], x["title"])}><div class="im"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async"></div>'
@@ -285,7 +285,7 @@ def render(d, view=None, base="", preview=False):
             items = "".join(f'<div class="st"><b>{E(a)}</b><p>{E(b)}</p></div>' for a, b in sp["items"])
             resources += f'<div class="sec"><div class="lbl">Fans and income</div><h2>{E(sp["title"])}</h2><div class="streams" style="margin-top:16px">{items}</div></div>'
     if d["sent"]:
-        resources += f'<div class="sec"><div class="lbl">Sent to you</div><h2>Earlier work</h2><div class="cards" style="margin-top:16px">{sent}</div></div>'
+        resources += f'<div class="sec"><div class="lbl">{E(d.get("sent_label", "Sent to you"))}</div><h2>{E(d.get("sent_title", "Earlier work"))}</h2><div class="cards" style="margin-top:16px">{sent}</div></div>'
     resources += files_sec
 
     # ---------- PERFORMANCE ----------
@@ -433,8 +433,8 @@ def render(d, view=None, base="", preview=False):
     goal0 = pl["goals"][0] if pl["goals"] else None
     n_live = sum(1 for x in d["streams"] if x[0].lower() not in ("not set up", "not checked"))
     chips = {
-        "resources": ([f'<b>{len(d["sent"])}</b> sent to you', "Your plan opens when you book"] if cold else
-                      [f'<b>{len(ide["items"]) + 1}</b> new · {E(ide["date"])}', f'<b>{len(d["sent"])}</b> sent to you',
+        "resources": ([f'<b>{len(d["sent"])}</b> {E(d.get("sent_chip", "sent to you"))}', "Your plan opens when you book"] if cold else
+                      [f'<b>{len(ide["items"]) + 1}</b> new · {E(ide["date"])}', f'<b>{len(d["sent"])}</b> {E(d.get("sent_chip", "sent to you"))}',
                        f'<b>{len(d["locked"])}</b> files ready' if full else f'<b>{len(d["locked"])}</b> unlock in your founding month']),
         "performance": [f'<b>{len(d["videos"])}</b> long videos tracked', "Public YouTube data, refreshed hourly"],
         "schedule": (["Opens when you book a call"] if cold else
@@ -445,7 +445,7 @@ def render(d, view=None, base="", preview=False):
                      ["Opens when you book a call" if cold else "Opens in your founding month"]),
     }
     if not d["sent"]:
-        chips["resources"] = [c for c in chips["resources"] if "sent to you" not in c]
+        chips["resources"] = [c for c in chips["resources"] if "sent to you" not in c and d.get("sent_chip", "sent to you") not in c]
     titles = {"resources": "Resources", "performance": "Performance", "schedule": "Schedule", "earnings": "Money"}
     mini = ('<div class="mini"><img class="av" src="img/avatar.jpg" alt=""><div class="mt"><div class="lbl acc">' + E(d["name"]) + ' · Studio</div>'
             + "".join(f'<h1 data-t="{t}">{v}</h1>' for t, v in titles.items()) + '</div>'

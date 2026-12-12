@@ -117,14 +117,16 @@
   {
    "title": "Madison Pool Creator Brand Audit",
    "kind": "Report",
-   "date": "Dec 7",
+   "date": "Dec 12",
+   "date_label": "Made for you",
    "file": "Madison-Pool-Creator-Brand-Audit.pdf",
    "img": "deck.jpg"
   },
   {
    "title": "What Madison Pool Needs Next",
    "kind": "Deck",
-   "date": "Dec 7",
+   "date": "Dec 12",
+   "date_label": "Made for you",
    "file": "What-Madison-Pool-Needs-Next.pdf",
    "img": "deck-2.jpg"
   }
@@ -283,7 +285,7 @@
   "lead": "Built around Pure Golf and your matches. Phase 1 is open now. Phases 2 and 3 unlock when we start.",
   "lead_full": "Built around Pure Golf and your matches. All three phases are open, week by week.",
   "up_next": "When you're ready · 20-minute call with Morgan",
-  "done": "Done so far: brand audit (Dec 7), studio opened (Dec 12)",
+  "done": "Done so far: brand audit (Dec 6), studio opened (Dec 12)",
   "goals": [
    {
     "label": "Subscribers",
@@ -577,7 +579,7 @@
  "packaging": {
   "title": "Vlogs read like a diary. Matches read like a promise.",
   "now": "\"Is this the best golf destination in the US?\" got 33K. Beautiful shots, but nothing tells a stranger it's part of something they can binge.",
-  "try": "\"Pure Golf, Ep. 5: 9 Holes Under a Desert Storm (No Talking)\"",
+  "try": "\"Pure Golf, Ep. 5: 9 Holes in the Red Rocks (No Talking)\"",
   "now_img": "v/mc-rQRpEdeg.jpg",
   "try_img": "try.jpg"
  },
@@ -891,5 +893,8 @@
     ]
    }
   ]
- }
+ },
+ "sent_label": "Made for you",
+ "sent_title": "Your audit and ideas",
+ "sent_chip": "made for you"
 }
