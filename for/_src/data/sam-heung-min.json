@@ -32,7 +32,7 @@
   "img": "series.jpg",
   "badge": "Golf Dates #2",
   "thumb_html": "",
-  "thumb_label": "Ep. 2 thumbnail mock",
+  "thumb_label": "Series look",
   "thumb_title": "Put the number on the thumbnail.",
   "thumb_text": "Your date thumbnail already works. A Golf Dates badge and a number tell a new viewer there's an Ep. 1 to go back to.",
   "episodes": [
@@ -84,31 +84,31 @@
  "ideas": {
   "date": "Dec 12",
   "title": "Three videos worth making next",
-  "lead": "Each one is built on something that already worked on your channel.",
+  "lead": "New formats, each one built on something that already works on your channel.",
   "items": [
    {
     "img": "idea-1.jpg",
-    "badge": "Golf Dates #2",
+    "badge": "",
     "thumb_html": "",
-    "title": "Golf Date #2",
-    "text": "The same setup as Alexa's date with a new guest, and the series tag in the title from day one.",
-    "why": "Golf Date #1: 491K views, 2x typical"
+    "title": "Big John: the decider",
+    "text": "One match settles the beef for good, with a trophy, a running record and a punishment the fans pick in the comments.",
+    "why": "The rematch: 540K in 3 days, your best start this year"
    },
    {
     "img": "idea-2.jpg",
     "badge": "",
     "thumb_html": "",
-    "title": "Pros vs Sam, with a record",
-    "text": "Give every pro match one name, one thumbnail frame and a running win-loss record, so each guest adds to a story.",
-    "why": "Bryan Bros 468K, Bryson 449K, Si Woo Kim 435K"
+    "title": "Sam plays it straight",
+    "text": "One serious round a month: your real score, your stats on screen and what you're working on. Fans finally see how good you actually are.",
+    "why": "Your one serious match this fall reached 276K"
    },
    {
     "img": "idea-3.jpg",
     "badge": "",
     "thumb_html": "",
-    "title": "The Qook'd Tour",
-    "text": "Run your championships as stops on one tour, with a points table and a Qook'd Championship finale.",
-    "why": "Chicago 235K, Korea 276K, each one a one-off today"
+    "title": "The caddie date",
+    "text": "Your guest caddies for you and picks every club. Slower, more talk, and you hear how they got into golf.",
+    "why": "Golf Date #1: 491K, 2x your typical video"
    }
   ]
  },
@@ -589,7 +589,8 @@
   "title": "A stranger should know there's a series",
   "now": "Strong faces and matchups. But nothing is numbered and the playlists are small or stale, so a new viewer has nowhere obvious to go next.",
   "try": "\"Golf Dates #2: She Bet Dinner I Couldn't Break 40 (ft. Guest)\"",
-  "now_img": "v/vBUyG9OtWtQ.jpg"
+  "now_img": "v/vBUyG9OtWtQ.jpg",
+  "try_img": "try.jpg"
  },
  "support": {
   "title": "Make it easy to follow, and support, the series",

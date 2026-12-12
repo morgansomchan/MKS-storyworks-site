@@ -49,8 +49,10 @@ def card_open(x, url, note):
 
 # ---------- placeholder teasers that sit blurred behind a lock (no real locked data) ----------
 def tz_calendar():
-    pills = {2: "Long video", 5: "Shorts", 9: "Long video", 11: "Thumbnail test", 16: "Long video", 19: "Shorts", 23: "Long video", 25: "Email", 30: "Long video"}
-    cells = "".join(f'<div class="tzd"><span>{i + 1}</span>' + (f'<i>{pills[i]}</i>' if i in pills else "") + "</div>" for i in range(35))
+    pills = {1: ("Plan the month", "e"), 2: ("Long video", ""), 4: ("Shorts", "s"), 6: ("Thumbnail test", "e"), 9: ("Long video", ""),
+             11: ("Shorts", "s"), 12: ("Email", "e"), 16: ("Long video", ""), 18: ("Shorts", "s"), 20: ("Community post", "e"),
+             23: ("Long video", ""), 25: ("Email", "e"), 26: ("Shorts", "s"), 30: ("Long video", ""), 32: ("Monthly report", "e")}
+    cells = "".join(f'<div class="tzd"><span>{i + 1 if i < 31 else i - 30}</span>' + (f'<i class="{pills[i][1]}">{pills[i][0]}</i>' if i in pills else "") + "</div>" for i in range(35))
     days = "".join(f"<b>{d}</b>" for d in ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])
     return f'<div class="tz tz-cal"><div class="tzh">January</div><div class="tzw">{days}</div><div class="tzg">{cells}</div></div>'
 
@@ -77,6 +79,10 @@ def gate(view, label, items, teaser, slug_code):
                                  "You're invited as one of 5 founding creators. Your first 30 days are free.",
                                  "Start your founding month", book_url(slug_code))
     lis = "".join(f"<li>{E(i)}</li>" for i in items)
+    if "tz-cal" in teaser:
+        return (f'<div class="sec gate cal">{teaser}<div class="gin gban"><div class="glk" aria-hidden="true"></div>'
+                f'<div class="gbt"><div class="lbl acc">{E(label)}</div><h3>{E(title)}</h3><p>{E(text)}</p></div>'
+                f'<a class="gbtn" href="{E(url)}" target="_blank" rel="noopener">{E(cta)}</a></div></div>')
     return (f'<div class="sec gate">{teaser}<div class="gin"><div class="glk" aria-hidden="true"></div><div class="lbl acc">{E(label)}</div>'
             f'<h2>{E(title)}</h2><p class="lead">{E(text)}</p><ul class="gl">{lis}</ul>'
             f'<a class="gbtn" href="{E(url)}" target="_blank" rel="noopener">{E(cta)}</a></div></div>')
@@ -195,7 +201,7 @@ def render(d, view=None, base="", preview=False):
         if pk:
             resources += (f'<div class="sec"><div class="lbl">Packaging</div><h2>{E(pk["title"])}</h2><div class="nt">'
                           f'<div class="ntc"><div class="lbl">Now</div><div class="im"><img src="img/{pk["now_img"]}" alt="" loading="lazy"></div><p>{E(pk["now"])}</p></div>'
-                          f'<div class="ntc try"><div class="lbl acc">Try</div><div class="im" style="position:relative"><img src="img/{se["img"]}" alt="" loading="lazy">{tm(se["badge"], se["thumb_html"])}</div><p>{E(pk["try"])}</p></div></div></div>')
+                          f'<div class="ntc try"><div class="lbl acc">Try</div><div class="im" style="position:relative">{(f'<img src="img/{pk["try_img"]}" alt="" loading="lazy">') if pk.get("try_img") else (f'<img src="img/{se["img"]}" alt="" loading="lazy">' + tm(se["badge"], se["thumb_html"]))}</div><p>{E(pk["try"])}</p></div></div></div>')
         ideas = "".join(
             f'<div class="c"><div class="im" style="position:relative"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async">{tm(x["badge"], x["thumb_html"])}</div>'
             f'<div class="t">{E(x["title"])}<span>{E(x["text"])}</span><span class="why">{E(x["why"])}</span></div></div>' for x in ide["items"])

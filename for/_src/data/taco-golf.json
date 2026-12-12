@@ -84,31 +84,31 @@
  "ideas": {
   "date": "Dec 12",
   "title": "Three videos worth making next",
-  "lead": "Each one is built on something that already worked on your channel.",
+  "lead": "New formats, each one built on something that already works on your channel.",
   "items": [
    {
     "img": "idea-1.jpg",
-    "badge": "S2 Ep. 1",
+    "badge": "",
     "thumb_html": "",
-    "title": "Open the season with a big guest",
-    "text": "Start Season 2 with the biggest name you can get, and introduce the scoreboard so every later episode counts.",
-    "why": "Bryan Bros 1.1M, The Lads 836K, Si Woo Kim 737K"
+    "title": "Fans write the rules",
+    "text": "Fans vote on all nine rules in a Community post, and you play whatever wins. The episode opens on the results, so fans tune in to see their rule.",
+    "why": "Rule episodes beat your typical video almost every time. This gives fans a stake in them."
    },
    {
     "img": "idea-2.jpg",
     "badge": "",
     "thumb_html": "",
-    "title": "A regular ASMR slot",
-    "text": "Late-night and morning rounds on beautiful courses, once a month. Calm and aesthetic, the side of the channel that fits your look.",
-    "why": "ASMR Golf in Norway: 492K views"
+    "title": "Teach a non-golfer, then play by your rules",
+    "text": "A creator from outside golf gets one lesson from you, then you play 9 holes with rules that even it out. It reaches fans who aren't golfers yet.",
+    "why": "Guests already triple your views. Big Wedge grew this way with the Sidemen."
    },
    {
     "img": "idea-3.jpg",
     "badge": "",
     "thumb_html": "",
-    "title": "The impression wheel, inside the rules",
-    "text": "Spin a wheel every hole and play it as that pro. Fold the impressions into 9 Holes 9 Rules instead of running them alone.",
-    "why": "9 Different Golf Swings: 278K. Solo impressions: about 150K"
+    "title": "Taco vs. 9 Rules, solo",
+    "text": "Just you on a beautiful course. Make par on every hole under a new rule, or the crew picks your punishment. A solo format that still has stakes.",
+    "why": "Your solo ASMR round reached 492K. Rule rounds run 1.8x typical."
    }
   ]
  },
@@ -611,7 +611,8 @@
   "title": "A stranger should know it's the same show",
   "now": "Big rule-in-type thumbnails that work. But the title changes between episodes and nothing is numbered, so it looks like separate videos.",
   "try": "\"9 Holes 9 Rules ft. Si Woo Kim (S2 Ep. 1)\"",
-  "now_img": "v/N_qVCNeFvpk.jpg"
+  "now_img": "v/N_qVCNeFvpk.jpg",
+  "try_img": "try.jpg"
  },
  "support": {
   "title": "Make it easy to follow, and support, the show",
