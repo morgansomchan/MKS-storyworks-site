@@ -210,7 +210,7 @@ function benchBox(s) {
     const a = val(k, 'start'), z = val(k, 'now');
     if (a == null && z == null) return '';
     const ch = a != null && z != null && a !== 0 ? (z - a) / Math.abs(a) * 100 : null;
-    const trend = k.startsWith('yt_') ? '' : spark(days.map((d) => hist[d][k]));
+    const trend = k.startsWith('yt_') || !base ? '' : spark(days.filter((d) => d >= base.day0).map((d) => hist[d][k]));
     return `<tr><td>${esc(label)}</td><td class="t">${bfmt(f, a)}</td><td class="t">${bfmt(f, z)}</td>
       <td class="t ${ch == null ? '' : ch >= 0 ? 'up' : 'dn'}">${ch == null ? '-' : (ch >= 0 ? '+' : '') + ch.toFixed(0) + '%'}</td>
       <td>${trend}</td><td><label class="row" style="gap:6px;color:var(--mut);font-size:13px"><input type="checkbox" class="shr" value="${k}" ${CORE.includes(k) ? 'checked disabled' : share.has(k) ? 'checked' : ''}> ${CORE.includes(k) ? 'Always' : 'Share'}</label></td></tr>`;
@@ -270,7 +270,8 @@ function select(slug) {
   const s = DATA.studios.find((x) => x.slug === slug), st = s.stats || {}, c = s.contact || {};
   const days = st.days || {}, last7 = Object.entries(days).filter(([d]) => (Date.now() - new Date(d)) < 7 * 864e5).reduce((a, [, n]) => a + n, 0);
   const tabs = st.tabs || {}, tmax = Math.max(1, ...TABS.map((t) => tabs[t] || 0));
-  const hist = Object.entries(s.channel || {}).sort(([a], [b]) => a.localeCompare(b));
+  const t0 = s.trial && s.trial.start ? String(s.trial.start).slice(0, 10) : null;  // growth counts only from the official start
+  const hist = t0 ? Object.entries(s.channel || {}).filter(([d]) => d >= t0).sort(([a], [b]) => a.localeCompare(b)) : [];
   const n = STAGE[s.level] ?? 0;
   const vis = (st.visits || []).slice().reverse(), tsec = vis.reduce((a, x) => a + (x.sec || 0), 0);
   const TN = { overview: 'Overview', resources: 'Resources', performance: 'Performance', schedule: 'Schedule', earnings: 'Money' };
@@ -326,8 +327,8 @@ function select(slug) {
           + '<div class="msg">Visits that opened each tab. Your own visits with ?preview are not counted.</div>'
           : '<p class="empty">Nothing yet. Tabs show up here once they open the page.</p>'}
       </div>
-      <div class="box"><h2>Channel since the studio opened</h2>
-        <div id="growth">${hist.length ? '' : '<p class="empty">Tracking starts the first time the page or this admin loads live numbers. One reading a day.</p>'}</div>
+      <div class="box"><h2>Channel since we started</h2>
+        <div id="growth">${hist.length ? '' : t0 ? '<p class="empty">Counting from the trial start. The first reading lands today.</p>' : '<p class="empty">Growth counts from the official start date. It begins when their free trial starts.</p>'}</div>
         ${hist.length > 1 ? `<div class="spark" title="Subscribers, one reading a day">${(() => { const v = hist.map(([, h]) => h.subs), lo = Math.min(...v), hi = Math.max(...v); return hist.map(([d, h]) => `<i title="${esc(d)}: ${k(h.subs)}" style="height:${hi === lo ? 60 : Math.round(15 + (h.subs - lo) / (hi - lo) * 85)}%"></i>`).join(''); })()}</div>` : ''}
       </div>
     </div>
