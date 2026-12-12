@@ -259,7 +259,7 @@ def render(d, view=None, base="", preview=False):
 
     # ---------- RESOURCES ----------
     if cold:
-        resources = G("Your plan", [f'Series plan: {d.get("series_name", "Road to the LPGA")}, {len(se["episodes"])}-episode map', "Ep. 1 thumbnail mock and the packaging fix",
+        resources = G("Your plan", [(f'Series plan: {d.get("series_name", "Road to the LPGA")}, {len(se["episodes"])}-episode map' if se["episodes"] else "Your first series, mapped out with Morgan"), "Ep. 1 thumbnail mock and the packaging fix",
                                     f'{len(ide["items"])} video ideas built on your best videos', d.get("support_gate_line", "How fans follow and support the journey")],
                       tz_cards(vimg[2:5]))
     else:
@@ -268,7 +268,7 @@ def render(d, view=None, base="", preview=False):
         resources = (f'<div class="sec"><div class="lbl acc">New · {E(se["date"])}</div><h2>{se["title_html"]}</h2><p class="lead">{E(se["lead"])}</p>'
                      f'<div class="feat" style="margin-top:20px"><div class="im"><img src="img/{se["img"]}" alt="" loading="lazy" decoding="async">{tm(se["badge"], se["thumb_html"])}</div>'
                      f'<div class="tx"><div class="lbl">{E(se["thumb_label"])}</div><h3>{E(se["thumb_title"])}</h3><p>{E(se["thumb_text"])}</p></div></div>'
-                     f'<div class="pils">{pillars}</div><div class="lbl" style="margin-top:26px">Episode map</div><div class="eps">{eps}</div>'
+                     + (f'<div class="pils">{pillars}</div>' if pillars else '') + (f'<div class="lbl" style="margin-top:26px">Episode map</div><div class="eps">{eps}</div>' if eps else '')
                      + (f'<p class="howto"><b>How:</b> {E(se["how"])}</p>' if se.get("how") else "") + '</div>')
         pk = d.get("packaging")
         if pk:

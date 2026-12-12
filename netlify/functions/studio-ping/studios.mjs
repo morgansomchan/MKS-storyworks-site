@@ -77,6 +77,38 @@ export default {
   "handle": "@Harryokeh",
   "peers": []
  },
+ "luke-kwon-fyxe": {
+  "channel": "UCJcc1x6emfrQquiV8Oe_pug",
+  "videos": [
+   "VuCIbFfAGZk",
+   "dnquzfLS9zE",
+   "0vYz_Z_dOmY",
+   "RRmRjE9oUKY",
+   "jHNbzPFIfxk",
+   "WOODiS4nBwI",
+   "94cRJX5IF7I",
+   "OlV_HQ_5Cpc",
+   "RGiP5DDTyto",
+   "G3NJoTCzXk0",
+   "Rky7YqYty_w",
+   "ckJnyiwRSBA"
+  ],
+  "default": "cold",
+  "name": "Luke Kwon",
+  "first": "Luke",
+  "preview": "jqtw",
+  "handle": "@LukeKwonGolf",
+  "peers": [
+   "UCHnRoCUsVI3l9OcDBh8PkIg",
+   "UCpMl4nfWUiYKdq8Il8ZICPQ",
+   "UCmGSpvkyiQdFgW9BmymcXbw",
+   "UCgUueMmSpcl-aCTt5CuCKQw",
+   "UCdCxaD8rWfAj12rloIYS6jQ",
+   "UCfi-mPMOmche6WI-jkvnGXw",
+   "UCfdYeBYjouhibG64ep_m4Vw",
+   "UCzTit_OditLhXPVOOametuA"
+  ]
+ },
  "madison-pool-hvpx": {
   "channel": "UCE6U7COvgQUf2wiJ635BVWw",
   "videos": [
