@@ -177,7 +177,15 @@ table.dt{width:100%;border-collapse:collapse;font-size:14px}table.dt td,table.dt
 .tchip{border:1px solid rgba(120,183,149,.4);border-radius:12px;padding:6px 12px;font-size:13px;color:var(--mut)}.tchip b{font:400 22px Newsreader,serif;color:var(--acc);margin-right:4px}.tchip span{display:block;font-size:11px}
 .tchip.soon b{color:var(--gold)}.tchip.over b{color:var(--red)}
 button.lnk{background:none;border:0;padding:4px 2px;color:var(--mut);font-weight:500;font-size:13px}button.lnk:hover{color:var(--txt)}
-.pgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:stretch}.pgrid .box,.two>.box{margin:0}.two{margin:14px 0}
+.vp{border-top:1px solid var(--line);padding:20px 0 6px}.vph{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.vph h3{font:400 22px Newsreader,serif;margin:8px 0 0}
+.vpt{display:flex;gap:6px;flex-wrap:wrap}.tg{font-size:12px;padding:4px 10px;background:none;color:var(--mut)}.tg.on{border-color:var(--acc);color:var(--acc);background:rgba(120,183,149,.1)}
+.vpb{display:grid;grid-template-columns:300px 1fr;gap:22px;margin-top:14px}.vpex img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;background:#222328}
+.vpex b{display:block;font-size:14px;line-height:1.35}.vpex span{display:block;font-size:12px;color:var(--mut);margin-top:3px}.vpno{aspect-ratio:16/9;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--mut);font-size:13px;text-align:center;padding:10px}
+.vpw label{display:block;font-size:12px;color:var(--mut);margin-top:8px}.vpw textarea{display:block;width:100%;min-height:54px;margin-top:4px;background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 11px;font:14px/1.45 "Inter Tight",sans-serif;resize:vertical}
+.vpw textarea.vpa{min-height:90px;border-color:rgba(120,183,149,.35)}
+#asgbox select,#asgbox input{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 11px;font:inherit;font-size:14px}
+@media (max-width:900px){.vpb{grid-template-columns:1fr}}
 textarea.notes{width:100%;min-height:150px;background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font:14px/1.5 inherit;font-family:inherit;resize:vertical;margin-bottom:8px}
 .vrow{display:grid;grid-template-columns:1fr;gap:2px;padding:8px 0;border-top:1px solid #24252a;font-size:13px}.vrow i.chip{font-style:normal;margin-right:4px}
 .asg{display:grid;grid-template-columns:96px 1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #24252a}
@@ -434,6 +442,7 @@ function select(slug) {
     <div class="box stage">
       <div class="trk big ${n === 2 ? 'done' : ''}">${LV.map(([v, tt], i) => `${i ? `<em class="${i <= n ? 'on' : ''}"></em>` : ''}<div class="ts ${i <= n ? 'on' : ''}"><i></i><b>${tt}</b><small>${i === n ? 'Now' : i < n ? 'Done' : ''}</small></div>`).join('')}</div>
       <div class="stg-r">
+        ${(() => { const nc = (CALLS || []).find((c2) => c2.slug === s.slug && new Date(c2.end || c2.start) > Date.now()); return nc ? `<div class="tchip"><b style="font-size:16px">${esc(new Date(nc.start).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }))}</b>Next call<span>${esc(new Date(nc.start).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))}</span></div>` : ''; })()}
         ${t ? `<div class="tchip ${t.cls}"><b>${Math.max(0, t.left)}</b> days left<span>ends ${esc(day(t.end.toISOString()))}</span></div>` : ''}
         ${next ? `<button class="p" data-lv="${next[0]}">Move to ${next[1]}</button><label class="nlab"><input type="checkbox" class="nt" checked> Email them</label>` : ''}
         ${n > 0 ? `<button class="lnk" data-lv="${LV[n - 1][0]}">Move back</button>` : ''}
@@ -449,40 +458,74 @@ function select(slug) {
       <div class="kpi"><div class="k">Book clicks</div><div class="n">${st.book || 0}</div><div class="s">${c.booked ? 'Booked ' + esc(day(c.booked)) : 'No booking yet'}</div></div>
     </div>
 
-    <div class="pgrid"><div class="pcol">
-      ${benchBox(s)}
-      ${assignedBox(s)}
-      ${docsBox(s)}
-      ${incomeBox(s)}
-    </div><div class="pcol">
+    <div class="pgrid">
       <div class="box"><h2>Notes</h2><textarea class="notes" placeholder="Only you see this. Call notes, what they care about, next steps.">${esc(s.notes || '')}</textarea><div class="row" style="justify-content:space-between"><span class="msg" id="nmsg"></span><button class="nsave">Save notes</button></div></div>
       <div class="box"><h2>What they look at</h2>
         ${st.opens ? ['overview', 'kickoff', 'resources', 'performance', 'schedule', 'earnings'].filter((t2) => tabs[t2] || t2 !== 'kickoff').map((t2) => `<div class="bar"><span>${TN[t2]}</span><i><b style="width:${Math.round((tabs[t2] || 0) / tmax * 100)}%"></b></i><em>${tabs[t2] || 0}</em></div>`).join('') : '<p class="empty">Nothing yet.</p>'}
         ${visRows ? `<div class="k" style="margin-top:16px">Recent visits</div>${visRows}` : ''}
         <button class="lnk rs" style="margin-top:10px">Reset visits</button>
       </div>
-    </div></div>`;
+    </div>
+    ${benchBox(s)}
+    <div class="two">${docsBox(s)}${incomeBox(s)}</div>
+    ${assignedBox(s)}`;
   live(s);
 }
 
-// ---------- Assigned videos: private ideas for this creator, from Research or typed in ----------
+// ---------- Video plan: private ideas for this creator, each with a type, an example video and a breakdown ----------
 const AST = [['assigned', 'Assigned'], ['scheduled', 'Scheduled'], ['published', 'Published']];
+const VTYPES = [
+  ['challenge', 'Challenge', /challenge|until|can i |can you|try to|attempt|record|impossible|\$\d|win |prize|survive|last to|eliminat/i, 'Clear stakes in the title. The payoff or the struggle is the thumbnail.'],
+  ['versus', 'Versus', /\bvs\.?\b|1v1|versus|against|battle|duel|scramble|match/i, 'Two sides you can picture. The thumbnail shows both faces and the stakes.'],
+  ['travel', 'Travel', /train|countr|world|travel|island|trip|every state|hotel|stayed/i, 'A place people want to see. The landmark carries the thumbnail.'],
+  ['howto', 'How-to', /how to|ways|tips|mistake|wrong|fix|guide|explain|secret|steps|change|know about|concept/i, 'Promises a fix to a problem the viewer already has.'],
+  ['progress', 'Progress', /\d+ days?|weeks?|road to|journey|break \d+|from \d|transform|learn|progress|season/i, 'A before and after with a deadline. Viewers come back to see if it worked.'],
+  ['collab', 'Collab', /\bft\.?\b|feat|with (a |an )?(pro|tour|legend|celebrity)/i, 'A recognizable guest. Their face sells the click.'],
+  ['solo', 'Solo', /./, 'One person, one bold claim. The thumbnail is a face reacting to it.'],
+];
+const VTN = Object.fromEntries(VTYPES.map(([k2, t]) => [k2, t]));
+const FMT = { 'Epic journey': 'travel', 'How many in X days': 'challenge', 'Pro vs creator 1v1': 'versus', 'Record attempt': 'challenge', 'Impossible task + prize': 'challenge' };
+const guessType = (title, fmt) => FMT[fmt] || (VTYPES.find(([, , re]) => re.test(title || '')) || ['solo'])[0];
+// the most similar proven video: same type, highest outlier score in the Research feed
+const exampleFor = (type) => (RES.items || []).filter((r) => guessType(r.title, r.format) === type).sort((x, y) => (y.x || 0) - (x.x || 0))[0];
+function ideaEx(i) {
+  if (i.ex && i.ex.id) return i.ex;
+  if (i.source && i.source.id) { const r = (RES.items || []).find((x) => x.id === i.source.id); return { id: i.source.id, channel: i.source.channel, x: i.source.x, title: r ? r.title : '' }; }
+  const r = exampleFor(i.type || guessType(i.title)); return r ? { id: r.id, channel: r.channel, x: r.x, title: r.title, auto: true } : null;
+}
 function assignedBox(s) {
   const L = IDEAS.filter((i) => i.creator === s.slug);
-  return `<div class="box" id="asgbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Assigned videos</h2><a class="btn sm" href="#research">Find in Research</a></div>
-    <p class="msg" style="margin:4px 0 12px">Only you see these. Pick from Research outliers or add your own.</p>
-    ${L.map((i) => `<div class="asg">${i.source && i.source.id ? `<img src="https://i.ytimg.com/vi/${esc(i.source.id)}/mqdefault.jpg" alt="">` : '<div class="asgph"></div>'}
-      <div><b>${esc(i.title)}</b>${i.note && i.note !== i.title ? `<span>${esc(i.note.slice(0, 160))}</span>` : ''}${i.source && i.source.x ? `<span class="m">Based on ${esc(i.source.channel || '')} · ${(+i.source.x).toFixed(1)}x outlier</span>` : ''}</div>
-      <select class="ast" data-id="${esc(i.id)}">${AST.map(([v, tt]) => `<option value="${v}" ${i.status === v ? 'selected' : ''}>${tt}</option>`).join('')}</select>
-      <button class="lnk adel" data-id="${esc(i.id)}">Remove</button></div>`).join('') || '<p class="empty" style="margin:0 0 10px">No videos assigned yet.</p>'}
-    <div class="row" style="gap:8px;margin-top:10px"><input class="atit" placeholder="Video idea title" style="flex:1;min-width:200px"><button class="p aadd">Add</button></div></div>`;
+  const card = (i) => { const t = i.type || guessType(i.title), ex = ideaEx(i), hint = (VTYPES.find((v) => v[0] === t) || [])[3] || '';
+    return `<div class="vp" data-id="${esc(i.id)}">
+      <div class="vph"><div><div class="vpt">${VTYPES.map(([v, tt]) => `<button class="tg ${v === t ? 'on' : ''}" data-t="${v}">${tt}</button>`).join('')}</div><h3>${esc(i.title)}</h3></div>
+        <div class="row" style="gap:6px"><select class="ast">${AST.map(([v, tt]) => `<option value="${v}" ${i.status === v ? 'selected' : ''}>${tt}</option>`).join('')}</select><button class="lnk adel">Remove</button></div></div>
+      <div class="vpb">
+        <div class="vpex">${ex ? `<a href="https://www.youtube.com/watch?v=${esc(ex.id)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${esc(ex.id)}/hqdefault.jpg" alt="" loading="lazy"></a>
+          <div class="k" style="margin:8px 0 2px">${ex.auto ? 'Most similar proven video' : 'Example'}</div><b>${esc(ex.title || '')}</b><span>${esc(ex.channel || '')}${ex.x ? ` · ${(+ex.x).toFixed(1)}x their normal views` : ''}</span>`
+          : '<div class="vpno">No example yet. Pick one in Research.</div>'}</div>
+        <div class="vpw">
+          <div class="k">Why it worked</div>
+          <label>Concept<textarea data-f="why_concept" placeholder="${esc(hint)}">${esc(i.why_concept || '')}</textarea></label>
+          <label>Title<textarea data-f="why_title" placeholder="What the title promises, in how few words">${esc(i.why_title || '')}</textarea></label>
+          <label>Thumbnail<textarea data-f="why_thumb" placeholder="Face, emotion, one object, 3 words max">${esc(i.why_thumb || '')}</textarea></label>
+          <div class="k" style="margin-top:12px">How we make it golf, for ${esc(s.name.split(' ')[0])}</div>
+          <textarea data-f="apply" class="vpa" placeholder="The golf version: setup, stakes, title and thumbnail">${esc(i.apply || i.note || '')}</textarea>
+          <div class="row" style="justify-content:flex-end;gap:8px"><span class="msg vmsg"></span><button class="vsave">Save</button></div>
+        </div></div></div>`; };
+  return `<div class="box" id="asgbox"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Video plan</h2><p class="msg" style="margin:4px 0 0">Only you see this. Tag the type and the closest proven video shows up. Break down why it worked, then the golf version.</p></div><a class="btn sm" href="#research">Find in Research</a></div>
+    <div class="row" style="gap:8px;margin:14px 0 4px"><input class="atit" placeholder="New video idea title" style="flex:1;min-width:220px"><select class="atyp"><option value="">Type: auto</option>${VTYPES.map(([v, tt]) => `<option value="${v}">${tt}</option>`).join('')}</select><button class="p aadd">Add idea</button></div>
+    ${L.map(card).join('') || '<p class="empty" style="margin:10px 0 0">No videos planned yet.</p>'}</div>`;
 }
 $('#main').addEventListener('click', async (e) => {
   const s = DATA.studios.find((x) => x.slug === cur()); if (!s) return;
   if (e.target.closest('.aadd')) { const v = $('.atit').value.trim(); if (!v) return;
-    IDEAS.push({ id: 'i' + Date.now().toString(36), title: v, note: '', creator: s.slug, status: 'assigned', source: null, created: new Date().toISOString() });
+    IDEAS.push({ id: 'i' + Date.now().toString(36), title: v, note: '', creator: s.slug, status: 'assigned', type: $('.atyp').value || guessType(v), source: null, created: new Date().toISOString() });
     await saveIdeas(); $('#asgbox').outerHTML = assignedBox(s); return; }
-  const d = e.target.closest('.adel'); if (d) { IDEAS = IDEAS.filter((i) => i.id !== d.dataset.id); await saveIdeas(); $('#asgbox').outerHTML = assignedBox(s); return; }
+  const vp = e.target.closest('.vp'), idea = vp && IDEAS.find((i) => i.id === vp.dataset.id);
+  if (idea && e.target.closest('.adel')) { if (!confirm('Remove this idea?')) return; IDEAS = IDEAS.filter((i) => i !== idea); await saveIdeas(); $('#asgbox').outerHTML = assignedBox(s); return; }
+  if (idea && e.target.closest('.tg')) { idea.type = e.target.closest('.tg').dataset.t; if (!(idea.source && idea.source.id)) idea.ex = null; await saveIdeas(); $('#asgbox').outerHTML = assignedBox(s); return; }
+  if (idea && e.target.closest('.vsave')) { vp.querySelectorAll('textarea[data-f]').forEach((t) => { idea[t.dataset.f] = t.value; }); const ex = ideaEx(idea); if (ex && ex.auto) idea.ex = { id: ex.id, channel: ex.channel, title: ex.title, x: ex.x };
+    await saveIdeas(); const m = vp.querySelector('.vmsg'); m.className = 'msg good vmsg'; m.textContent = 'Saved.'; return; }
   if (e.target.closest('.edl')) { $('.pedit').classList.toggle('hid'); return; }
   if (e.target.closest('.esave') || e.target.closest('.nsave')) {
     const body = e.target.closest('.nsave') ? { action: 'profile', slug: s.slug, notes: $('.notes').value } : { action: 'profile', slug: s.slug, instagram: $('.eig').value, email: $('.em').value };
@@ -499,7 +542,7 @@ $('#main').addEventListener('click', async (e) => {
 });
 $('#main').addEventListener('change', async (e) => {
   const a = e.target.closest('.ast'); if (!a) return;
-  const i = IDEAS.find((x) => x.id === a.dataset.id); if (i) { i.status = a.value; await saveIdeas(); }
+  const i = IDEAS.find((x) => x.id === a.closest('.vp').dataset.id); if (i) { i.status = a.value; await saveIdeas(); }
 });
 
 async function live(s) {
@@ -633,7 +676,7 @@ function counts() {
 async function loadCalls() {
   const r = await api({ method: 'POST', body: JSON.stringify({ action: 'calls' }) });
   CALLS = r.ok ? r.body.calls : null; CALLERR = r.ok ? (r.body.error || '') : 'Could not load calls.';
-  counts(); const v = hv(); if (v === 'calls') renderCalls(); if (v === 'portfolio' || !v) renderPortfolio();
+  counts(); const v = hv(); if (v === 'calls') renderCalls(); if (v === 'portfolio' || !v) renderPortfolio(); if (cur() && !document.querySelector('#main textarea:focus')) select(cur());
 }
 
 // ---------- Portfolio ----------

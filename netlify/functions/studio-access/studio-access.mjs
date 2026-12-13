@@ -178,6 +178,11 @@ export default async (req) => {
       creator: studios[i.creator] ? i.creator : '', status: ['saved', 'assigned', 'scheduled', 'published'].includes(i.status) ? i.status : 'saved',
       source: i.source && typeof i.source === 'object' ? { id: String(i.source.id || '').slice(0, 20), channel: String(i.source.channel || '').slice(0, 80), x: Number(i.source.x) || null } : null,
       created: String(i.created || new Date().toISOString()).slice(0, 30),
+      // video plan: type tag, the example it borrows from, and the breakdown (why it worked, how it fits golf)
+      type: String(i.type || '').slice(0, 30),
+      ex: i.ex && typeof i.ex === 'object' ? { id: String(i.ex.id || '').slice(0, 20), channel: String(i.ex.channel || '').slice(0, 80), title: String(i.ex.title || '').slice(0, 200), x: Number(i.ex.x) || null } : null,
+      why_concept: String(i.why_concept || '').slice(0, 2000), why_title: String(i.why_title || '').slice(0, 2000),
+      why_thumb: String(i.why_thumb || '').slice(0, 2000), apply: String(i.apply || '').slice(0, 3000),
     })).filter((i) => i.id && i.title);
     await getStore('studio-ideas').setJSON('all', clean);
     return json(200, { ideas: clean });
