@@ -236,7 +236,9 @@ def render(d, view=None, base="", preview=False):
         hb = "".join(f"<li>{E(x)}</li>" for x in d.get("holding_back", []))
         diy = [t for t in d.get("targets", [])[1 if qw else 0:] if t[2].strip().upper() != "MKS"][:4]
         dl = "".join(f'<div class="mv"><span class="mvn">{i + 1}</span><div class="mvt"><b>{E(a)}</b><span>{E(b)}</span></div><span class="due">{E(dd)}</span></div>' for i, (a, b, c, dd) in enumerate(diy))
-        gaps = (f'<div class="sec two"><div><div class="lbl">What\'s holding you back</div><ol class="hb">{hb}</ol><a class="more" href="#performance">See the full audit</a></div>'
+        arep = next((x for x in d["sent"] if "audit" in (x["title"] + x["kind"]).lower() or x["kind"].lower().startswith("report")), None)
+        arep_card = (f'<a class="arep" {view_attrs(arep["file"], arep["title"])}><img src="img/{arep["img"]}" alt=""><div><div class="lbl acc">Your audit report</div><b>{E(arep["title"])}</b><span>{E(arep["kind"])} · Open here</span></div></a>') if arep else ""
+        gaps = (f'<div class="sec two gaps"><div><div class="lbl">What\'s holding you back</div><ol class="hb hbn">{hb}</ol>{arep_card}<a class="more" href="#performance">See every check</a></div>'
                 f'<div><div class="lbl acc">What you can do right now</div><div class="mvs">{dl}</div><a class="more" href="#schedule">All first moves</a></div></div>') if hb or dl else ""
         overview = welcome + note + audit_card + gaps
     else:
