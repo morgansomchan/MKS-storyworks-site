@@ -608,3 +608,4 @@ h2{font-size:clamp(26px,2.8vw,34px)}
 @media (max-width:700px){.endc{flex-direction:column;align-items:flex-start}}
 .sec.two .mvs{grid-template-columns:1fr!important;display:grid}
 .sec.two .mv{align-items:center}
+.endc .spots{margin:12px 0 0;font-size:13px;letter-spacing:.04em;color:var(--acc)}

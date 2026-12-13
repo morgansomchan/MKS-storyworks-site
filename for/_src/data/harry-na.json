@@ -84,33 +84,33 @@
   "how": "The season name and major number in every title and thumbnail, a pinned playlist linked on every end screen, and the points table on screen at the end of each major."
  },
  "ideas": {
-  "date": "Dec 11",
+  "date": "Dec 12",
   "title": "Three videos worth making next",
-  "lead": "Each one is built on something that already worked on your channel.",
+  "lead": "Three videos for week one, each built on something that already works on your channel.",
   "items": [
    {
     "img": "idea-1.jpg",
     "badge": "",
     "thumb_html": "",
-    "title": "Bring back the big field",
-    "text": "Open the season with six players, real prizes and a punishment for last. More players means more rivalries to follow.",
-    "why": "Your 6-man matchup: 144.8K views"
+    "title": "How I'm going to beat the Kiwi boys",
+    "text": "Walk the course before the match and plan every hole out loud: where to miss, when to lay up, where to attack. Then play it and see if the plan holds.",
+    "why": "Group matches: about 92K views. Solo videos: about 46K"
    },
    {
     "img": "idea-2.jpg",
     "badge": "",
     "thumb_html": "",
-    "title": "Your next trip as a major",
-    "text": "Play the next country trip as a numbered major, not a one-off, so the trip feeds the season table.",
-    "why": "Vietnam: 142K views. Japan Series: 115K"
+    "title": "What golf in Mongolia is like",
+    "text": "Take viewers somewhere almost no golf channel has been: the courses, the people, what a round costs and whether you can score there.",
+    "why": "Trips are your biggest videos: Japan Series 115K, Japan Major 111.5K"
    },
    {
     "img": "idea-3.jpg",
     "badge": "",
     "thumb_html": "",
-    "title": "Q School, told through the crew",
-    "text": "The crew sets your target score before each round, with stakes on it. Your road to the tour, inside the format people already watch.",
-    "why": "Solo Q School videos: about 46K. Group matches: about 92K"
+    "title": "How I train for Q School",
+    "text": "A real week of practice: the drills, the numbers you track and the score you need. It sets up every Q School round that follows.",
+    "why": "Your Q School prep video: 46K views. Training gives the season a goal"
    }
   ]
  },
