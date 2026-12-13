@@ -175,6 +175,102 @@ def k(n):
     return f"{n / 1000:.1f}K".replace(".0K", "K") if n < 100000 else f"{round(n / 1000)}K"
 
 
+
+def insights_tab(d):
+    """Insights: what the channel's own public data says, in plain words, each with a next step."""
+    import statistics as st
+    from datetime import date
+    vids = [v for v in d["videos"] if v.get("views")]
+    if len(vids) < 4:
+        return '<div class="sec"><div class="lbl">Insights</div><h2>Not enough videos yet.</h2></div>'
+    med = st.median(v["views"] for v in vids)
+    has_c = sum(1 for v in vids if v.get("comments")) >= len(vids) // 2
+    lr = lambda v: (v.get("likes") or 0) / v["views"] * 100
+    cr = lambda v: (v.get("comments") or 0) / v["views"] * 1000
+    pats = [
+        ("A rival or guest in the title", r"\bvs\.?\b|\bft\.?\b|\bfeat|\bw/|\bwith (?!me\b)|\bagainst\b|\bme and\b"),
+        ("A match or the crew", r"\bwe\b|\bour\b|match|major|championship|crew|lads|boys|team|\d+ ?man\b|\bvs\.?\b"),
+        ("Stakes or a challenge", r"can (i|we)|\bbeat\b|\bwin\b|\blose\b|break \d+|challenge|\$|money|punish|bet\b|decides|settle"),
+        ("A question in the title", r"\?"),
+        ("A number in the title", r"\d"),
+    ]
+    rows, best = [], None
+    for name, rx in pats:
+        yes = [v["views"] for v in vids if re.search(rx, v["title"], re.I)]
+        no = [v["views"] for v in vids if not re.search(rx, v["title"], re.I)]
+        if len(yes) >= 3 and len(no) >= 3:
+            a, b = st.median(yes), st.median(no)
+            lift = a / b - 1 if b else 0
+            rows.append((name, a, b, len(yes), len(no), lift))
+            if lift >= .2 and (best is None or lift > best[5]):
+                best = rows[-1]
+    out = sorted([v for v in vids if v["views"] >= 1.5 * med], key=lambda v: -v["views"])[:3]
+
+    def why(v):
+        tags = [n for n, rx in pats[:3] if re.search(rx, v["title"], re.I)]
+        if lr(v) >= 1.2 * st.median(lr(x) for x in vids):
+            tags.append("More likes per view than usual")
+        if has_c and cr(v) >= 1.5 * st.median(cr(x) for x in vids):
+            tags.append("People talked about it")
+        return tags
+    ds = sorted(date.fromisoformat(v["published"]) for v in vids if v.get("published"))
+    gaps = [(b - a).days for a, b in zip(ds, ds[1:])]
+    longest = max(gaps) if gaps else 0
+    lg_i = gaps.index(longest) if gaps else 0
+    after_gap = None
+    if gaps and longest >= 45:
+        nxt = sorted([v for v in vids if v.get("published")], key=lambda v: v["published"])[lg_i + 1]
+        after_gap = nxt["views"] / med
+    recent = [x for x in ds if (ds[-1] - x).days <= 90]
+    per_month = len(recent) / 3
+    k = lambda n: f"{n/1e6:.1f}M" if n >= 1e6 else (f"{n/1e3:.1f}K".replace(".0K", "K") if n >= 1e3 else str(int(n)))
+
+    # three takeaways, each with a next step
+    tk = []
+    if out:
+        o = out[0]
+        tk.append((f"{o['views']/med:.1f}x", "Your best recent video", f"“{o['title']}” got {k(o['views'])} views, {o['views']/med:.1f} times your typical video.",
+                   "Make a follow-up to it: same setup, new stakes, and say it's a part 2 in the title."))
+    if best:
+        tk.append((f"+{best[5]*100:.0f}%", best[0], f"Videos with {best[0].lower()} get {k(best[1])} views. The rest get {k(best[2])}.",
+                   f"Put {best[0].lower()} in every title for the next 4 uploads, then compare."))
+    if longest >= 45:
+        tk.append((f"{longest} days", "Your longest break", f"Your longest gap between long videos was {longest} days. Every break makes YouTube and your fans start over.",
+                   "Film 3 videos before the next one goes up, so there's always one ready."))
+    elif per_month:
+        tk.append((f"{per_month:.1f}", "Long videos a month", f"You posted {len(recent)} long videos in the last 90 days.",
+                   "Pick one day a week and keep it. A steady day trains fans to come back."))
+    while len(tk) < 3:
+        m = st.median(lr(v) for v in vids)
+        tk.append((f"{m:.1f}%", "Like rate", f"About {m:.1f} of every 100 viewers press like on a typical video.",
+                   "Ask for the like at the moment the video pays off, not at the start."))
+        break
+    tk_html = "".join(f'<div class="ik"><div class="n acc">{E(a)}</div><b>{E(b)}</b><p>{E(c)}</p><div class="do"><span>Try this</span>{E(t)}</div></div>' for a, b, c, t in tk[:3])
+
+    oc = "".join(f'<a class="oc" href="https://www.youtube.com/watch?v={E(v["id"])}" target="_blank" rel="noopener"><div class="im"><img src="img/v/{E(v["id"])}.jpg" alt="" loading="lazy"><span class="x">{v["views"]/med:.1f}x</span></div>'
+                 f'<div class="t"><b>{E(v["title"])}</b><span>{k(v["views"])} views · {lr(v):.1f}% likes{f" · {int(v.get('comments') or 0)} comments" if has_c else ""}</span>'
+                 f'<div class="tags">' + "".join(f'<i>{E(t)}</i>' for t in why(v)) + '</div></div></a>' for v in out)
+    mx = max([max(r[1], r[2]) for r in rows] or [1])
+    pr = "".join(f'<div class="ip"><b>{E(n)}</b><div class="ipb"><div><span>With</span><i><em style="width:{a/mx*100:.0f}%"></em></i><u>{k(a)}</u></div>'
+                 f'<div class="no"><span>Without</span><i><em style="width:{b/mx*100:.0f}%"></em></i><u>{k(b)}</u></div></div>'
+                 f'<p>{"Worth doing more" if l >= .2 else ("Doesn’t move views much" if l > -.2 else "Views drop with it")} · {ny} vs {nn} videos</p></div>' for n, a, b, ny, nn, l in rows)
+    gap_line = (f"Your longest break was {longest} days. The video after it got {after_gap:.1f}x your typical views." if after_gap is not None
+                else f"Your longest break between long videos was {longest} days.")
+    ml, mc = st.median(lr(v) for v in vids), st.median(cr(v) for v in vids)
+    bl = max(vids, key=lr)
+    hand = ""
+    if d.get("insights"):
+        hand = "".join(f'<div class="ins"><div class="n acc">{E(x["n"])}</div><b>{E(x["title"])}</b><p>{E(x["text"])}</p></div>' for x in d["insights"])
+        hand = f'<div class="sec"><div class="lbl">From your audit</div><h2>{E(d.get("insights_title", "What the data shows"))}</h2><div class="inss">{hand}</div></div>'
+    return (f'<div class="sec"><div class="lbl acc">Insights · your last {len(vids)} long videos</div><h2>Three things your numbers are <em>telling you.</em></h2>'
+            f'<p class="lead">Everything here comes from your public YouTube numbers. Each one ends with something to try on your next upload.</p><div class="iks">{tk_html}</div></div>'
+            + (f'<div class="sec"><div class="lbl">Your outliers</div><h2>The videos that beat your typical {k(med)}</h2><p class="lead">What they have in common is the recipe for the next one.</p><div class="ocs">{oc}</div></div>' if oc else "")
+            + (f'<div class="sec"><div class="lbl">What your titles tell us</div><h2>Typical views, with and without</h2><div class="ips">{pr}</div><p class="src">Middle (median) views of your last {len(vids)} long videos, grouped by what’s in the title.</p></div>' if pr else "")
+            + f'<div class="sec two2"><div><div class="lbl">Posting rhythm</div><h3 class="h3">{per_month:.1f} long videos a month</h3><p class="s">{E(gap_line)} In the last 90 days you posted {len(recent)}.</p></div>'
+            f'<div><div class="lbl">How fans react</div><h3 class="h3">{ml:.1f}% like rate{f" · {mc:.1f} comments per 1,000 views" if has_c else ""}</h3><p class="s">Your most-liked video by rate: “{E(bl["title"])}” at {lr(bl):.1f}%.</p></div></div>'
+            + hand)
+
+
 def render(d, view=None, base="", preview=False):
     global VIEW_DIR
     VIEW_DIR = str(ROOT / "for" / f"{d['slug']}-{d['code']}")
@@ -335,7 +431,7 @@ def render(d, view=None, base="", preview=False):
                  f'<p class="src" id="pgsrc">Normal views = the middle of your last 12 long videos (3 minutes or longer). Public YouTube numbers from {E(pg["date"])}, refreshed daily. The line in each bar is you.</p></div>')
     perf += ('<div class="sec chart"><div class="row" style="margin:0"><div class="lbl">Views per long video, oldest to newest</div><div class="lbl"><span class="acc">■</span> 30%+ above typical</div></div>'
             '<div class="bars" id="bars"></div><div class="axis"><span id="ax0"></span><span id="ax1"></span></div></div>')
-    if d.get("insights"):
+    if False:
         ins = "".join(f'<div class="ins"><div class="n acc">{E(x["n"])}</div><b>{E(x["title"])}</b><p>{E(x["text"])}</p></div>' for x in d["insights"])
         perf += f'<div class="sec"><div class="lbl">What the data shows</div><h2>{E(d.get("insights_title", "People came for you, then had to wait."))}</h2><div class="inss">{ins}</div></div>'
     fm, pe = d.get("formats"), d.get("peers")
@@ -473,6 +569,7 @@ def render(d, view=None, base="", preview=False):
                       [f'<b>{len(ide["items"]) + 1}</b> new · {E(ide["date"])}', f'<b>{len(d["sent"])}</b> {E(d.get("sent_chip", "sent to you"))}',
                        f'<b>{len(d["locked"])}</b> files ready' if full else f'<b>{len(d["locked"])}</b> unlock in your founding month']),
         "performance": [f'<b>{len(d["videos"])}</b> long videos tracked', "Public YouTube data, refreshed hourly"],
+        "insights": ["What your numbers say", "Each with a next step"],
         "schedule": ([f'<b>{len(d.get("targets", []))}</b> first moves'] if cold else
                      ([f'<b>{len(d.get("targets", []))}</b> first moves', f'Next due · <b>{E(d["targets"][0][3])}</b>', "Calendar opens in your founding month"] if warm and d.get("targets") else
                       [f'Next · <b>{E(s.get("next_date_booked", s["next_date"]) if warm else s["next_date"])}</b> {E(s["next_label"])}', "All 3 phases · <b>open</b>" if full else "Phase 1 · <b>open</b>"])
@@ -482,7 +579,7 @@ def render(d, view=None, base="", preview=False):
     }
     if not d["sent"]:
         chips["resources"] = [c for c in chips["resources"] if "sent to you" not in c and d.get("sent_chip", "sent to you") not in c]
-    titles = {"resources": "Resources", "performance": "Performance", "schedule": "Schedule", "earnings": "Money"}
+    titles = {"resources": "Resources", "performance": "Performance", "insights": "Insights", "schedule": "Schedule", "earnings": "Money"}
     mini = ('<div class="mini"><img class="av" src="img/avatar.jpg" alt=""><div class="mt"><div class="lbl acc">' + E(d["name"]) + ' · Studio</div>'
             + "".join(f'<h1 data-t="{t}">{v}</h1>' for t, v in titles.items()) + '</div>'
             + "".join(f'<div class="chips" data-t="{t}">' + "".join(chip(c) for c in v) + '</div>' for t, v in chips.items()) + '</div>')
@@ -528,6 +625,7 @@ def render(d, view=None, base="", preview=False):
     <a href="#overview" data-t="overview">Overview</a>
     <a href="#resources" data-t="resources">Resources</a>
     <a href="#performance" data-t="performance">Performance</a>
+    <a href="#insights" data-t="insights">Insights</a>
     <a href="#schedule" data-t="schedule">Schedule</a>
     <a href="#earnings" data-t="earnings">Money</a>
   </nav>
@@ -558,6 +656,7 @@ def render(d, view=None, base="", preview=False):
 <section class="pane" id="p-overview">{overview}</section>
 <section class="pane" id="p-resources">{resources}</section>
 <section class="pane" id="p-performance">{perf}</section>
+<section class="pane" id="p-insights">{insights_tab(d)}</section>
 <section class="pane" id="p-schedule">{schedule}</section>
 <section class="pane" id="p-earnings">{earnings}</section>
 </main>
