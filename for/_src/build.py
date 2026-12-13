@@ -514,7 +514,8 @@ def render(d, view=None, base="", preview=False):
             f'<div class="c"><div class="im" style="position:relative"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async">{tm(x["badge"], x["thumb_html"])}</div>'
             f'<div class="t">{E(x["title"])}<span>{E(x["text"])}</span><span class="why">{E(x["why"])}</span></div></div>' for x in ide["items"])
         resources += (f'<div class="sec"><div class="lbl acc">New · {E(ide["date"])}</div><h2>{E(ide["title"])}</h2><p class="lead">{E(ide["lead"])}</p>'
-                      f'<div class="cards" style="grid-template-columns:repeat(3,1fr);margin-top:20px">{ideas}</div></div>')
+                      f'<div class="icw"><div class="cards icar" style="grid-template-columns:repeat(3,1fr);margin-top:20px">{ideas}</div>'
+                      '<button class="ica prev" type="button" aria-label="Previous idea"></button><button class="ica next" type="button" aria-label="Next idea"></button><div class="icn"></div></div></div>')
         sp = d.get("support")
         if sp:
             items = "".join(f'<div class="st"><b>{E(a)}</b><p>{E(b)}</p></div>' for a, b in sp["items"])

@@ -672,3 +672,18 @@ body[data-tab=insights] .mini .chips[data-t=insights]{display:flex}
 .vt .vwhy{display:block;margin-top:6px;font-size:12px;color:var(--acc)}
 #vgrid .vwhy{display:none}
 @media(max-width:600px){.hero.hm{background-image:var(--him)!important;background-size:100% auto;background-position:0 0!important}}
+
+/* phone: idea cards become a one-at-a-time carousel with arrows */
+.icw{position:relative}.ica,.icn{display:none}
+@media(max-width:700px){
+ .icar{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .icar::-webkit-scrollbar{display:none}
+ .icar>.c{flex:0 0 100%;scroll-snap-align:start}
+ .ica{display:block;position:absolute;top:calc(20px + (100vw - 2*var(--g) - 40px) * .28 - 20px);width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(12,12,13,.72);cursor:pointer;z-index:2}
+ .ica.prev{left:8px}.ica.next{right:8px}
+ .ica:after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-top:2px solid #fff;border-right:2px solid #fff}
+ .ica.next:after{transform:translate(-65%,-50%) rotate(45deg)}.ica.prev:after{transform:translate(-35%,-50%) rotate(-135deg)}
+ .ica[disabled]{opacity:.3}
+ .icn{display:flex;justify-content:center;gap:6px;margin-top:12px}
+ .icn i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25)}.icn i.on{background:var(--acc)}
+}

@@ -448,4 +448,18 @@
     e.preventDefault(); open(a);
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+  /* idea carousels (phone) */
+  [].forEach.call(document.querySelectorAll('.icw'), function (w) {
+    var c = w.querySelector('.icar'), n = c.children.length, dots = w.querySelector('.icn');
+    dots.innerHTML = new Array(n + 1).join('<i></i>');
+    function idx() { return Math.round(c.scrollLeft / (c.clientWidth || 1)); }
+    function upd() { var i = idx(); [].forEach.call(dots.children, function (d, k) { d.className = k === i ? 'on' : ''; });
+      w.querySelector('.prev').disabled = i <= 0; w.querySelector('.next').disabled = i >= n - 1; }
+    function go(d) { c.scrollTo({ left: (idx() + d) * c.clientWidth, behavior: 'smooth' }); }
+    w.querySelector('.prev').onclick = function () { go(-1); };
+    w.querySelector('.next').onclick = function () { go(1); };
+    c.addEventListener('scroll', function () { clearTimeout(c._t); c._t = setTimeout(upd, 60); });
+    upd();
+  });
 })();
