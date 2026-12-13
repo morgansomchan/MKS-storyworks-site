@@ -88,7 +88,13 @@
       return '<a class="b" href="' + url(v) + '" target="_blank" rel="noopener" title="' + esc(v.title) + '"><div class="bv' + (v.views > med * 1.3 ? ' hi' : '') +
         '" style="height:' + Math.round(v.views / mx * 100) + '%"><span>' + k(v.views) + '</span></div></a>';
     }).join('');
-    $('#ax0').textContent = monthYear(V[V.length - 1].published); $('#ax1').textContent = monthYear(V[0].published);
+    var py = '';
+    $('.axis', $('#bars').parentNode).innerHTML = V.slice().reverse().map(function (v) {
+      var dt = new Date(v.published + 'T12:00:00Z'), y = String(dt.getUTCFullYear());
+      var md = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+      var yl = y !== py ? y : ''; py = y;
+      return '<span><b>' + md + '</b>' + (yl ? '<i>' + yl + '</i>' : '') + '</span>';
+    }).join('');
 
     score(V, med);
     var G = V.map(function (v, i) { v._i = i; return v; });
@@ -101,7 +107,8 @@
         (v.ctr ? ' · ' + v.ctr.toFixed(1) + '% CTR' : '');
       return '<a class="vc" href="' + url(v) + '" target="_blank" rel="noopener" data-i="' + i + '" data-v="' + v.views + '" data-x="' + x.toFixed(3) + '" title="Outlier score ' + x.toFixed(1) + 'x: ' + esc(v._why) + '">' +
         '<div class="vim"><img src="' + img(v) + '" alt="" loading="lazy" decoding="async"><span class="play"></span><span class="ox ' + cls + '">' + x.toFixed(1) + 'x</span></div>' +
-        '<div class="vt"><b>' + esc(v.title) + '</b><span>' + k(v.views) + ' views <em class="pct ' + (vx >= 1 ? 'pos' : 'neg') + '">' + pct(vx) + '</em>' + eng + ' · <time datetime="' + v.published + '">' + ago(v.published) + '</time></span></div></a>';
+        '<div class="vt"><b>' + esc(v.title) + '</b><span>' + k(v.views) + ' views <em class="pct ' + (vx >= 1 ? 'pos' : 'neg') + '">' + pct(vx) + '</em>' + eng + ' · <time datetime="' + v.published + '">' + ago(v.published) + '</time></span>' +
+        (v._best ? '<span class="vwhy">Why it\'s here: ' + v._best.r.toFixed(1) + 'x your usual ' + ({ views: 'views', likes: 'likes per view', comments: 'comments per view', 'meaningful comments': 'real comments', CTR: 'click-through' })[v._best.n] + '</span>' : '') + '</div></a>';
     }).join('');
     sortGrid();
   }
@@ -126,6 +133,7 @@
       S.forEach(function (s) {
         var x = s.f(v); if (!s.m || x == null) return;
         var r = Math.min(x / s.m, 3); tw += s.w; t += s.w * r; parts.push(s.n + ' ' + r.toFixed(1) + 'x');
+        if (!v._best || r > v._best.r) v._best = { n: s.n, r: r };
       });
       v._x = tw ? t / tw : 1; v._why = parts.join(', ') + ' vs your typical';
     });
