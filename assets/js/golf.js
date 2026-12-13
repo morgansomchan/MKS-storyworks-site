@@ -53,14 +53,24 @@ const BOOKING_URL = 'https://calendly.com/morgan-mksstoryworks/20min?utm_source=
   });
 
   /* ---------------------------------------------------- audit form submit -- */
-  var form = document.querySelector('form[name="golf-audit"]');
-  if (form) {
+  Array.prototype.forEach.call(document.querySelectorAll('form[name="golf-audit"]'), function (form) {
     var submitBtn = form.querySelector('button[type="submit"]');
-    var thanksBox = document.getElementById('golf-audit-thanks');
-    var errorBox = document.getElementById('golf-audit-error');
+    var thanksBox = document.getElementById(form.getAttribute('data-thanks'));
+    var errorBox = document.getElementById(form.getAttribute('data-error'));
+    var ch = form.querySelector('input[name="channel"]');
+    if (ch) {  /* accept youtube.com/@name or @name without https:// */
+      ch.type = 'text';
+      ch.addEventListener('blur', function () {
+        var v = ch.value.trim();
+        if (/^@/.test(v)) v = 'https://www.youtube.com/' + v;
+        else if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v;
+        ch.value = v;
+      });
+    }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (ch) ch.dispatchEvent(new Event('blur'));
       if (errorBox) errorBox.hidden = true;
       if (submitBtn) submitBtn.disabled = true;
 
@@ -80,14 +90,14 @@ const BOOKING_URL = 'https://calendly.com/morgan-mksstoryworks/20min?utm_source=
             thanksBox.focus({ preventScroll: true });
             thanksBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
-          trackEvent('generate_lead', { form: 'golf_audit' }, 'Lead');
+          trackEvent('generate_lead', { form: form.classList.contains('gh-form') ? 'golf_audit_hero' : 'golf_audit' }, 'Lead');
         })
         .catch(function () {
           if (submitBtn) submitBtn.disabled = false;
           if (errorBox) errorBox.hidden = false;
         });
     });
-  }
+  });
 })();
 
 /* Phones: arrow buttons for the kit carousel (.gk). Desktop keeps the grid. */

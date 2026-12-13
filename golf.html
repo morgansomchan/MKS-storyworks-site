@@ -59,20 +59,29 @@
       <p class="gh-kicker">For golf YouTubers going full time</p>
       <h1>Build a golf brand no one can copy. <em>Then get paid for it.</em></h1>
       <p class="gh-sub">Brand decks built around your personality, performance reports from your own numbers, and a plan for the money side.</p>
-      <ul class="gh-pills">
+      <form class="gh-form audit-quick" name="golf-audit" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-thanks="gh-audit-thanks" data-error="gh-audit-error">
+        <input type="hidden" name="form-name" value="golf-audit" />
+        <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="gh-fields">
+          <label><span>YouTube channel link</span><input name="channel" type="url" inputmode="url" placeholder="youtube.com/@yourchannel" required /></label>
+          <label><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@email.com" required /></label>
+        </div>
+        <button class="btn" type="submit">
+          <span class="btn-label">Get my free audit</span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 8h10M8.8 4.2 12.6 8l-3.8 3.8"/></svg>
+          </span>
+        </button>
+        <p class="gh-form-note">Free PDF report, 9 areas scored. No call needed.</p>
+        <p class="golf-form-error" id="gh-audit-error" role="alert" hidden>Something went wrong sending your request. Please try again or email Morgan@mksstoryworks.com.</p>
+      </form>
+      <div class="golf-thanks gh-thanks" id="gh-audit-thanks" role="status" aria-live="polite" hidden>
+        <p class="golf-thanks-t">Received!</p>
+        <p>Your report will be sent to your email shortly. If you don't see it, check your spam folder.</p>
+      </div>
+      <ul class="gh-pills gh-pills--after">
         <li>Brand decks</li><li>Performance reports</li><li>Merch, memberships, sponsors</li>
       </ul>
-      <div class="golf-actions">
-        <a class="btn" href="#audit">
-          <span class="btn-label">Get a free channel audit</span>
-          <span class="btn-icon" aria-hidden="true">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 8h10M8.8 4.2 12.6 8l-3.8 3.8"/></svg>
-        </span>
-        </a>
-        <a class="btn-ghost" href="#audit" data-booking-link data-booking-loc="hero">
-          <span>Book a 20-minute call</span>
-        </a>
-      </div>
       <p class="gh-for">Made for <b>Luke Kwon Golf</b> and <b>Taco Golf</b>.</p>
     </div>
     <div class="fan" role="group" aria-label="Pages from MKS Storyworks golf decks and reports">
@@ -273,13 +282,11 @@
         </div>
       </div>
       <div class="golf-form-card reveal">
-        <form class="audit-form" name="golf-audit" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <form class="audit-form" name="golf-audit" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-thanks="golf-audit-thanks" data-error="golf-audit-error">
           <input type="hidden" name="form-name" value="golf-audit" />
           <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
-          <label>Name<input name="name" type="text" autocomplete="name" required /></label>
+          <label>YouTube channel link<input name="channel" type="url" inputmode="url" placeholder="youtube.com/@yourchannel" required /></label>
           <label>Email<input name="email" type="email" autocomplete="email" required /></label>
-          <label>YouTube channel link<input name="channel" type="url" inputmode="url" placeholder="https://youtube.com/@yourchannel" required /></label>
-          <label>What's your goal for 2027?<textarea name="goal" rows="3"></textarea></label>
           <button class="btn" type="submit">
             <span class="btn-label">Get a free channel audit</span>
             <span class="btn-icon" aria-hidden="true">
