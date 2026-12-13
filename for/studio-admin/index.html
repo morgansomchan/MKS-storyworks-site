@@ -147,11 +147,18 @@ input[type=date],input[type=number]{background:#0f1012;border:1px solid var(--li
 .rlib{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rlib .box{margin:0;display:flex;flex-direction:column;gap:10px}
 .rlib .kd{font-size:12px;color:var(--acc);letter-spacing:.06em;text-transform:uppercase;font-weight:600}.rlib p{margin:0;color:var(--mut);font-size:14px}
 .rsend{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.rsend select{flex:1;min-width:160px;background:#111214;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:inherit;font-size:14px}
-.dst{display:flex;gap:0;align-items:center}.dst span{font-size:12px;padding:3px 10px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
-.dst span:first-child{border-radius:999px 0 0 999px}.dst span:last-child{border-radius:0 999px 999px 0}.dst span+span{border-left:0}
-.dst span.on{background:rgba(120,183,149,.14);border-color:rgba(120,183,149,.5);color:var(--acc)}
+.trk{display:flex;align-items:flex-start;gap:0;min-width:240px}.trk .ts{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;text-align:center}
+.trk .ts i{width:14px;height:14px;border-radius:50%;border:2px solid #3a3b41;background:var(--ink);box-sizing:border-box}.trk .ts.on i{background:var(--acc);border-color:var(--acc)}
+.trk.done .ts:last-of-type i{box-shadow:0 0 0 4px rgba(120,183,149,.2)}
+.trk .ts b{font-size:12px;font-weight:600;color:var(--mut)}.trk .ts.on b{color:var(--txt)}.trk .ts small{font-size:11px;color:var(--mut)}
+.trk em{flex:1;height:2px;background:#3a3b41;margin-top:6px;min-width:18px;margin-left:-25px;margin-right:-25px}.trk em.on{background:var(--acc)}
+.trk.mini{align-items:center;min-width:0}.trk.mini .ts{width:auto}.trk.mini .ts i{width:10px;height:10px}.trk.mini em{flex:0 0 22px;margin:0 4px;min-width:0}
+.trk.mini .tl{margin-left:12px;font-size:13px;color:var(--mut);white-space:nowrap}.trk.mini.done .tl{color:var(--acc)}
+.strow{display:grid;grid-template-columns:minmax(180px,1.2fr) 1fr 1fr;gap:16px;align-items:center;padding:12px 10px;border-top:1px solid var(--line);text-decoration:none;color:var(--txt);border-radius:10px}
+.strow:hover{background:#1c1d21}.strow.h{border-top:0;color:var(--mut);font-size:12px;padding-bottom:4px}.strow.h:hover{background:none}
+.strow .who{display:flex;align-items:center;gap:10px;font-weight:600}.strow .who img{width:32px;height:32px;border-radius:50%;object-fit:cover}
 table.dt{width:100%;border-collapse:collapse;font-size:14px}table.dt td,table.dt th{padding:10px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:middle}table.dt th{color:var(--mut);font-weight:500;font-size:12px;border-top:0}
-.drow{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.drow:first-of-type{border-top:0}
+.drow{display:grid;grid-template-columns:1fr auto auto;row-gap:10px;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.drow:first-of-type{border-top:0}
 .drow b{display:block}.drow small{color:var(--mut);font-size:13px}
 .ans{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}.ans h3{font:400 18px Newsreader,serif;margin:16px 0 6px;color:var(--acc)}
 .ans .qa{padding:8px 0;border-bottom:1px dashed #24252a}.ans .qa div{color:var(--mut);font-size:13px}.ans .qa p{margin:3px 0 0;white-space:pre-wrap}.ans .qa p.no{color:#55565a;font-style:italic}
@@ -746,7 +753,13 @@ function renderCalls() {
 
 // ---------- Client resources: templates Morgan sends, and each creator's Docs ----------
 const DSTEPS = [['sent', 'Sent'], ['opened', 'Opened'], ['received', 'Received']];
-const dstat = (d) => `<div class="dst">${DSTEPS.map(([k2, t]) => `<span class="${d && d[k2] ? 'on' : ''}" title="${d && d[k2] ? esc(when(d[k2])) : 'Not yet'}">${t}${d && d[k2] ? ' ' + esc(day(d[k2])) : ''}</span>`).join('')}</div>`;
+const dnow = (d) => { for (let i = DSTEPS.length - 1; i >= 0; i--) if (d && d[DSTEPS[i][0]]) return i; return -1; };
+const dlabel = (d) => { const i = dnow(d); return i < 0 ? 'Not sent' : `${DSTEPS[i][1]} ${day(d[DSTEPS[i][0]])}`; };
+// a 3-step tracker: Sent, Opened, Received. Filled dots up to the current step; the line between fills too.
+const dstat = (d, mini) => { const n = dnow(d);
+  return `<div class="trk ${mini ? 'mini' : ''} ${n === 2 ? 'done' : ''}" title="${DSTEPS.map(([k2, t]) => t + ': ' + (d && d[k2] ? when(d[k2]) : 'not yet')).join('\n')}">
+    ${DSTEPS.map(([k2, t], i) => `${i ? `<em class="${i <= n ? 'on' : ''}"></em>` : ''}<div class="ts ${i <= n ? 'on' : ''}"><i></i>${mini ? '' : `<b>${t}</b><small>${d && d[k2] ? esc(day(d[k2])) : '-'}</small>`}</div>`).join('')}
+    ${mini ? `<span class="tl">${esc(dlabel(d))}</span>` : ''}</div>`; };
 const fsize = (n) => n >= 1e9 ? (n / 1e9).toFixed(1) + ' GB' : n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round((n || 0) / 1e3)) + ' KB';
 function answersHtml(a) {
   const K = DATA.kickoff; if (!K) return '';
@@ -787,8 +800,8 @@ function renderResources() {
     <div class="rlib">${(DATA.resources || []).map((r) => `<div class="box"><div class="kd">${esc(r.kind)}</div><h2 style="margin:0">${esc(r.title)}</h2><p>${esc(r.desc)}</p>
       ${r.id === 'kickoff' ? `<p>${nq} questions in ${K.sections.length} parts. <a href="#" class="pq">See the questions</a></p><div class="pqs hid">${answersHtml({}).replace(/<p class="no">No answer<\/p>/g, '')}</div>` : `<p>${!DATA.drive_ready ? 'Needs GOOGLE_CLIENT_ID in Netlify.' : DATA.drive && DATA.drive.connected ? 'Google Drive connected' + (DATA.drive.email ? ' (' + esc(DATA.drive.email) + ')' : '') + '.' : 'Connect Google Drive in Settings first.'}</p>`}
       <div class="rsend"><select data-doc="${r.id}">${opts || '<option value="">No one in their founding month yet</option>'}</select><button class="p rs2" data-doc="${r.id}" ${opts ? '' : 'disabled'}>Send</button></div><div class="msg"></div></div>`).join('')}</div>
-    <div class="box" style="margin-top:14px"><h2>Status</h2>${fm.length ? `<table class="dt"><tr><th>Creator</th>${(DATA.resources || []).map((r) => `<th>${esc(r.title)}</th>`).join('')}</tr>
-      ${fm.map((s) => `<tr><td><a href="#c/${encodeURIComponent(s.slug)}">${esc(s.name)}</a></td>${(DATA.resources || []).map((r) => `<td>${dstat((s.docs || {})[r.id])}</td>`).join('')}</tr>`).join('')}</table>`
+    <div class="box" style="margin-top:14px"><h2>Status</h2>${fm.length ? `<div class="strow h"><span>Creator</span>${(DATA.resources || []).map((r) => `<span>${esc(r.title)}</span>`).join('')}</div>
+      ${fm.map((s) => `<a class="strow" href="#c/${encodeURIComponent(s.slug)}"><span class="who"><img src="${av(s)}" alt="">${esc(s.name)}</span>${(DATA.resources || []).map((r) => dstat((s.docs || {})[r.id], true)).join('')}</a>`).join('')}`
       : '<p class="empty" style="margin:0">Creators show up here once you move them to Founding month.</p>'}</div>`;
 }
 $('#v-resources').addEventListener('click', async (e) => {
