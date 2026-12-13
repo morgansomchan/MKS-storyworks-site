@@ -229,7 +229,9 @@ def render(d, view=None, base="", preview=False):
 
     # ---------- OVERVIEW ----------
     if cold:
-        ov_cards = idea_card + sent_small
+        ov_cards = idea_card + "".join(
+            f'<a class="c" {view_attrs(x["file"], x["title"])}><div class="im"><img src="img/{x["img"]}" alt=""></div><div class="t">{E(x["title"])}<span>{E(x["kind"])} · Open here</span></div></a>'
+            for x in d["sent"])
         rows = []
         hb = "".join(f"<li>{E(x)}</li>" for x in d.get("holding_back", []))
         diy = [t for t in d.get("targets", [])[1 if qw else 0:] if t[2].strip().upper() != "MKS"][:4]
@@ -308,15 +310,16 @@ def render(d, view=None, base="", preview=False):
         resources += (f'<div class="sec"><div class="lbl acc">New · {E(ide["date"])}</div><h2>{E(ide["title"])}</h2><p class="lead">{E(ide["lead"])}</p>'
                       f'<div class="cards" style="grid-template-columns:repeat(3,1fr);margin-top:20px">{ideas}</div></div>')
         sp = d.get("support")
-        if cold:
-            sp = None
-            resources += qlock("Your series kit", ["Thumbnail template, end cards and IG covers for every episode", d.get("support_gate_line", "how fans follow and support the journey")])
         if sp:
             items = "".join(f'<div class="st"><b>{E(a)}</b><p>{E(b)}</p></div>' for a, b in sp["items"])
             resources += f'<div class="sec"><div class="lbl">Fans and income</div><h2>{E(sp["title"])}</h2><div class="streams" style="margin-top:16px">{items}</div></div>'
+        if cold:
+            resources += qlock("Made for you", ["Your series kit: thumbnail template, end cards and IG covers", "your 90-day calendar and money tracker"])
     if d["sent"]:
-        resources += f'<div class="sec"><div class="lbl">{E(d.get("sent_label", "Sent to you"))}</div><h2>{E(d.get("sent_title", "Earlier work"))}</h2><div class="cards" style="margin-top:16px">{sent}</div></div>'
-    resources += files_sec
+        sent_sec = f'<div class="sec"><div class="lbl acc">{E(d.get("sent_label", "Sent to you"))}</div><h2>{E("Your audit and deck" if cold else d.get("sent_title", "Earlier work"))}</h2>' + ('<p class="lead">Everything from your report and deck, open here. Read it on the page or download it.</p>' if cold else '') + f'<div class="cards" style="margin-top:16px">{sent}</div></div>'
+        resources = (sent_sec + resources) if cold else (resources + sent_sec)
+    if not cold:
+        resources += files_sec
 
     # ---------- PERFORMANCE ----------
     perf = f'<div class="sec"><div class="lbl">Performance</div><h2>{d["performance"]["title_html"]}</h2><p class="lead">{E(d["performance"]["lead"])}</p></div>'
