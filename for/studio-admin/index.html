@@ -145,7 +145,7 @@ input[type=date],input[type=number]{background:#0f1012;border:1px solid var(--li
 .colempty{border:1px dashed var(--line);border-radius:12px;padding:22px 10px;text-align:center;color:var(--mut);font-size:13px}
 /* client resources + docs */
 .rlib{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rlib .box{margin:0;display:flex;flex-direction:column;gap:10px}
-.rlib .kd{font-size:12px;color:var(--acc);letter-spacing:.06em;text-transform:uppercase;font-weight:600}.rlib p{margin:0;color:var(--mut);font-size:14px}
+.rlib .kd,.tk .kd{font-size:12px;color:var(--acc);letter-spacing:.06em;text-transform:uppercase;font-weight:600}.rlib p{margin:0;color:var(--mut);font-size:14px}
 .rsend{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.rsend select{flex:1;min-width:160px;background:#111214;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:inherit;font-size:14px}
 .trk{display:flex;align-items:flex-start;gap:0;min-width:240px}.trk .ts{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;text-align:center}
 .trk .ts i{width:14px;height:14px;border-radius:50%;border:2px solid #3a3b41;background:var(--ink);box-sizing:border-box}.trk .ts.on i{background:var(--acc);border-color:var(--acc)}
@@ -186,6 +186,11 @@ button.lnk{background:none;border:0;padding:4px 2px;color:var(--mut);font-weight
 .vpw textarea.vpa{min-height:90px;border-color:rgba(120,183,149,.35)}
 #asgbox select,#asgbox input{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 11px;font:inherit;font-size:14px}
 @media (max-width:900px){.vpb{grid-template-columns:1fr}}
+.tkh{display:flex;gap:14px;align-items:center;margin:28px 0 12px}.tkh>span{width:30px;height:30px;border-radius:50%;border:1px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-size:14px;flex:none}
+.tkh h2{margin:0;font:400 24px Newsreader,serif}.tkh p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.tkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.tk{margin:0;display:flex;flex-direction:column}.tk h3{font:400 21px Newsreader,serif;margin:8px 0 6px}
+.tk p{margin:0 0 8px;font-size:14px;line-height:1.45}.tk .tw{font-size:13px;color:var(--mut)}.tk .tw b{color:var(--txt);font-weight:500;margin-right:4px}
+.tk .tcp,.tk .btn{margin-top:auto;align-self:flex-start}.tnew{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(214,170,90,.15);color:var(--gold)}
 textarea.notes{width:100%;min-height:150px;background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font:14px/1.5 inherit;font-family:inherit;resize:vertical;margin-bottom:8px}
 .vrow{display:grid;grid-template-columns:1fr;gap:2px;padding:8px 0;border-top:1px solid #24252a;font-size:13px}.vrow i.chip{font-style:normal;margin-right:4px}
 .asg{display:grid;grid-template-columns:96px 1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #24252a}
@@ -217,6 +222,7 @@ textarea.notes{width:100%;min-height:150px;background:#0f1012;border:1px solid v
       <a href="#creators" data-v="creators"><i>◉</i>Creators</a>
       <a href="#research" data-v="research"><i>✦</i>Research</a>
       <a href="#resources" data-v="resources"><i>❏</i>Client resources<span class="cnt hot" id="ndocs"></span></a>
+      <a href="#toolkit" data-v="toolkit"><i>✦</i>My toolkit</a>
       <a href="#ideas" data-v="ideas"><i>☰</i>Idea bank<span class="cnt" id="nideas"></span></a>
       <a href="#calls" data-v="calls"><i>◷</i>Calls<span class="cnt hot" id="ncalls"></span></a>
       <a href="#settings" data-v="settings"><i>⚙</i>Settings</a>
@@ -229,6 +235,7 @@ textarea.notes{width:100%;min-height:150px;background:#0f1012;border:1px solid v
     <main id="main" class="hid"></main>
     <section id="v-research" class="hid"></section>
     <section id="v-resources" class="hid"></section>
+    <section id="v-toolkit" class="hid"></section>
     <section id="v-ideas" class="hid"></section>
     <section id="v-calls" class="hid"></section>
     <section id="v-settings" class="hid"><div class="vh"><div><h1>Settings</h1><p class="sub">Connections the dashboard uses.</p></div></div>
@@ -292,7 +299,7 @@ async function load() {
   DATA.studios.sort((a, b) => String((b.stats || {}).last || '').localeCompare(String((a.stats || {}).last || '')) || a.name.localeCompare(b.name));
   calStatus(); route();
 }
-const VIEWS = ['portfolio', 'creators', 'research', 'resources', 'ideas', 'calls', 'settings'];
+const VIEWS = ['portfolio', 'creators', 'research', 'resources', 'toolkit', 'ideas', 'calls', 'settings'];
 function route() {
   let h = hv();
   if (h && !h.startsWith('c/') && !VIEWS.includes(h) && DATA.studios.find((x) => x.slug === h)) { location.replace('#c/' + h); return; } // old links
@@ -301,7 +308,7 @@ function route() {
   VIEWS.forEach((x) => $('#v-' + x).classList.toggle('hid', x !== v || !!detail));
   $('#main').classList.toggle('hid', !detail);
   document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
-  if (detail) select(slug); else ({ portfolio: renderPortfolio, creators: renderCreators, research: renderResearch, resources: renderResources, ideas: renderIdeas, calls: renderCalls, settings: renderSettings })[v]();
+  if (detail) select(slug); else ({ portfolio: renderPortfolio, creators: renderCreators, research: renderResearch, resources: renderResources, toolkit: renderToolkit, ideas: renderIdeas, calls: renderCalls, settings: renderSettings })[v]();
   counts(); window.scrollTo(0, 0);
 }
 function renderList() {
@@ -894,6 +901,47 @@ $('#drv').onclick = async () => {
   if (r.ok && r.body.url) location.href = r.body.url; else { $('#dmsg').textContent = r.body.error || 'Could not start.'; }
 };
 
+
+// ---------- My toolkit: everything Morgan has for each step of the journey (skills, templates, auto flows) ----------
+// how: 'skill' = type the command to Claude; 'send' = Client resources; 'here' = a button in this admin; 'auto' = runs on its own
+const TOOLKIT = [
+  ['Find and first touch', 'Cold outreach until they reply.', [
+    { t: 'Needs deck', how: 'skill', cmd: '/needs-deck', when: 'Cold email 1 for top-fit creators.', what: 'Short deck with their own images: who their fans are, what to make next, the money math. Plus 4 inline slides and a Gmail draft.', ex: 'Ron Chang' },
+    { t: 'Road to Full Time image', how: 'skill', cmd: 'Make a Road to Full Time image for', when: 'Nudge 1, or email 1 for lighter test sends.', what: 'One image: where they are today, the full-time goal and the gap.', ex: 'Upbeat Golfer, Mazelyn' },
+    { t: 'Instagram carousel', how: 'skill', cmd: '/carousel', when: 'Your own MKS golf posts.', what: 'Data-backed carousel with your swing photos. CTA "Comment AUDIT".' },
+    { t: 'Scored creator audit', how: 'auto', when: 'Someone fills in the /golf form or an ad form.', what: 'Graded audit PDF plus a Gmail draft, made on its own. Never as a cold attachment.' },
+  ]],
+  ['After they reply', 'Win the call.', [
+    { t: 'Studio page', how: 'skill', cmd: '/studio-page', when: 'They replied. Send the private link.', what: 'Their private page: audit, series idea, plan, money map, booking.', ex: 'Evan Thompson' },
+    { t: 'Brand report (audit)', how: 'skill', cmd: '/brand-audit', when: 'After the reply or booking, before the call.', what: 'What works and what to fix across every channel, plus 4 example looks to choose from.', ex: 'Luke Kwon' },
+  ]],
+  ['Founding month', 'The free 30 days.', [
+    { t: 'Kickoff questionnaire', how: 'send', when: 'Right after the call.', what: '16 questions in 6 parts, filled in on their page. Answers show on their creator page.' },
+    { t: 'Brand files upload', how: 'send', when: 'With the kickoff.', what: 'Logos, photos and clips go straight to their Drive folder.' },
+    { t: 'Brand guide', how: 'skill', cmd: '/brand-guide', when: 'Week 1, once they pick a look.', what: 'The new identity, not the flaws: who they are, logo, colors, fonts, voice, thumbnail and title rules, series badge.', isnew: true },
+    { t: 'Video plan', how: 'here', link: '#creators', when: 'Week 1 to 3.', what: 'Ideas per creator with a proven example and why it worked. On each creator page.' },
+    { t: 'Day 30 report', how: 'here', link: '#creators', when: 'Day 30 review call.', what: 'Day 0 vs today on every number, as a PDF. Creator page, Benchmarks.' },
+  ]],
+  ['Running the business', 'Clients, money and setup.', [
+    { t: 'Invoice', how: 'skill', cmd: '/invoice', when: 'Billing a client.', what: 'Branded MKS invoice, print-ready.' },
+    { t: 'Monthly client report', how: 'skill', cmd: '/monthly-client-report', when: 'End of month for business clients.', what: 'Impact report deck in Canva.', ex: 'Le Dalat' },
+    { t: 'Presence audit', how: 'skill', cmd: '/presence-audit', when: 'Business leads and monthly presence checks.', what: 'Scored website, Google, reviews and social audit PDF.', ex: 'Le Dalat' },
+    { t: 'Audit Lite', how: 'skill', cmd: '/mks-audit-lite', when: 'Winery, brewery and F&B leads.', what: 'Quick score in the lead workbook plus the opener.' },
+    { t: 'AI setup review', how: 'skill', cmd: '/ai-setup-review', when: 'Monthly.', what: 'Tightens your Claude preferences, skills and memory.' },
+  ]],
+];
+const HOW = { skill: 'Ask Claude', send: 'Send from Client resources', here: 'In this admin', auto: 'Runs on its own' };
+function renderToolkit() {
+  $('#v-toolkit').innerHTML = `<div class="vh"><div><h1>My toolkit</h1><p class="sub">Everything you have for each step, in order. Only you see this.</p></div></div>
+    ${TOOLKIT.map(([h, sub, L], gi) => `<div class="tkh"><span>${gi + 1}</span><div><h2>${esc(h)}</h2><p>${esc(sub)}</p></div></div>
+      <div class="tkg">${L.map((x) => `<div class="box tk"><div class="row" style="justify-content:space-between;gap:8px"><span class="kd">${HOW[x.how]}</span>${x.isnew ? '<span class="tnew">New</span>' : ''}</div>
+        <h3>${esc(x.t)}</h3><p>${esc(x.what)}</p><p class="tw"><b>When</b> ${esc(x.when)}</p>${x.ex ? `<p class="tw"><b>Example</b> ${esc(x.ex)}</p>` : ''}
+        ${x.how === 'skill' ? `<button class="btn sm tcp" data-c="${esc(x.cmd)}">${x.cmd.startsWith('/') ? 'Copy ' + esc(x.cmd) : 'Copy prompt'}</button>` : x.how === 'send' ? '<a class="btn sm" href="#resources">Open Client resources</a>' : x.how === 'here' ? `<a class="btn sm" href="${x.link}">Open</a>` : ''}</div>`).join('')}</div>`).join('')}`;
+}
+$('#v-toolkit').addEventListener('click', async (e) => {
+  const b = e.target.closest('.tcp'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.c + ' '); b.textContent = 'Copied'; } catch { b.textContent = b.dataset.c; }
+});
 
 // ---------- Income Morgan logs per creator (sponsor deals etc.), shown on their Money tab ----------
 const IKIND = { sponsors: 'Sponsor deal', merch: 'Merch', memberships: 'Memberships', products: 'Digital product', email: 'Email list', other: 'Other' };
