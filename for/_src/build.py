@@ -180,6 +180,8 @@ def money_flow(fl):
             low = max(ay, by) + H + 52
             d = f"M{sx},{sy} C{sx},{low} {ex},{low} {ex},{ey + 8}"
             col = "#78b795"
+        elif abs(ax - bx) < 1:  # same column: straight up or down
+            d = (f"M{ax + W/2},{ay} L{bx + W/2},{by + H + 8}" if ay > by else f"M{ax + W/2},{ay + H} L{bx + W/2},{by - 8}")
         elif abs(ay - by) < 1:
             d = f"M{ax + W},{ay + H/2} L{bx - 8},{by + H/2}"
         else:

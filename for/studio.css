@@ -669,3 +669,5 @@ body[data-tab=insights] .mini .chips[data-t=insights]{display:flex}
 @media(max-width:700px){.chart .axis{gap:4px}.chart .axis span{font-size:9px}}
 /* big panels: no backdrop blur (Chrome can drop whole sections while scrolling long pages) */
 .pane>.sec{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(22,23,26,.78)}
+.vt .vwhy{display:block;margin-top:6px;font-size:12px;color:var(--acc)}
+#vgrid .vwhy{display:none}

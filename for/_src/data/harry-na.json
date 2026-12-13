@@ -128,6 +128,27 @@
    "date": "Nov 30",
    "file": "Dimchae-Brand-Manager-Plan.pdf",
    "img": "plan.jpg"
+  },
+  {
+   "title": "Player card",
+   "kind": "Preview",
+   "date": "Dec 6",
+   "file": "Dimchae-player-card.mp4",
+   "img": "gfx-player-card.jpg"
+  },
+  {
+   "title": "Scoreboard",
+   "kind": "Preview",
+   "date": "Dec 6",
+   "file": "Dimchae-scoreboard.mp4",
+   "img": "gfx-scoreboard.jpg"
+  },
+  {
+   "title": "Hole intro",
+   "kind": "Preview",
+   "date": "Dec 6",
+   "file": "Dimchae-hole-intro.mp4",
+   "img": "gfx-hole-intro.jpg"
   }
  ],
  "locked_title": "Unlocks when you start your founding month",
@@ -150,7 +171,9 @@
   {
    "img": "lock-4.jpg",
    "title": "On-screen graphics",
-   "text": "Points table, hole intros and a running leaderboard"
+   "text": "Points table, hole intros and a running leaderboard",
+   "file": "Dimchae-scoreboard.mp4",
+   "open_now": true
   },
   {
    "img": "lock-5.jpg",
@@ -810,5 +833,102 @@
   "warm": "After booking",
   "full": "Founding month"
  },
- "has_series": true
+ "has_series": true,
+ "flow": {
+  "label": "Your money map",
+  "title_plain": "How fans and brands move through your channel",
+  "title_html": "Where your viewers <em>go next.</em>",
+  "lead": "Yours runs on the crew and the majors. Shorts bring people to the long videos. Fans buy We Hit Fairways drops, brands pay for videos like the Mileseey one, and a drop list brings everyone back for the next major.",
+  "nodes": {
+   "shorts": {
+    "col": 0,
+    "row": 1,
+    "t": "Shorts",
+    "s": "Clips from every major: the shot, the punishment, the result",
+    "state": "live"
+   },
+   "yt": {
+    "col": 1,
+    "row": 1,
+    "t": "Long-form YouTube",
+    "s": "The Dimchae Majors with the crew",
+    "state": "live",
+    "hub": true
+   },
+   "page": {
+    "col": 2,
+    "row": 0,
+    "t": "Sponsor page",
+    "s": "Your views, the crew and past brand videos on one page. We build it.",
+    "state": "locked",
+    "who": "brand"
+   },
+   "deal": {
+    "col": 3,
+    "row": 0,
+    "t": "Brand videos",
+    "s": "Like the Mileseey video, priced with your real numbers",
+    "state": "live",
+    "who": "brand"
+   },
+   "merch": {
+    "col": 2,
+    "row": 1,
+    "t": "Merch drops",
+    "s": "wehitfairways.com, a drop tied to each major",
+    "state": "live",
+    "who": "fan"
+   },
+   "list": {
+    "col": 2,
+    "row": 2,
+    "t": "Drop list",
+    "s": "Emails when a new major or drop goes up",
+    "state": "next",
+    "who": "fan",
+    "phone_note": "Loops back: each email sends fans to the newest major, and early access to drops."
+   }
+  },
+  "edges": [
+   [
+    "shorts",
+    "yt"
+   ],
+   [
+    "yt",
+    "page"
+   ],
+   [
+    "page",
+    "deal"
+   ],
+   [
+    "yt",
+    "merch"
+   ],
+   [
+    "yt",
+    "list"
+   ],
+   [
+    "list",
+    "merch",
+    "dash"
+   ],
+   [
+    "list",
+    "yt",
+    "loop",
+    "Every email sends fans to the next major"
+   ]
+  ],
+  "phone_order": [
+   "shorts",
+   "yt",
+   "merch",
+   "list",
+   "page",
+   "deal"
+  ]
+ }
 }
