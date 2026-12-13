@@ -39,6 +39,11 @@ def share_image(d, folder):
         px, py = [float(x.strip("%")) / 100 for x in (d.get("hero_pos") or "50% 50%").split()[:2]]
         x, y = round((im.width - W) * px), round((im.height - H) * py)
         im.crop((x, y, x + W, y + H)).save(os.path.join(folder, "img", "share.jpg"), quality=84)
+        hc = d.get("hero_crop_m")  # phone: [left, top, right, bottom] as fractions of hero.jpg, shown above the title
+        if hc:
+            im = Image.open(src).convert("RGB")
+            box = [round(hc[0] * im.width), round(hc[1] * im.height), round(hc[2] * im.width), round(hc[3] * im.height)]
+            im.crop(box).resize((900, round(900 * .78)), Image.LANCZOS).save(os.path.join(folder, "img", "hero-m.jpg"), quality=84)
     except Exception as e:
         print("share image skipped:", e)
 
@@ -741,7 +746,7 @@ def render(d, view=None, base="", preview=False):
   <a class="cta" href="{E(book)}" target="_blank" rel="noopener">{"Book a call" if view == "full" else "Claim free 30 days"}</a>
 </header>
 
-<div class="hero" style="background-image:url('img/hero.jpg'){';background-position:' + E(d['hero_pos']) if d.get('hero_pos') else ''}{';--hpm:' + E(d['hero_pos_m']) if d.get('hero_pos_m') else ''}">
+<div class="hero{' hm' if d.get('hero_crop_m') else ''}" style="background-image:url('img/hero.jpg'){';background-position:' + E(d['hero_pos']) if d.get('hero_pos') else ''}{(";--him:url('/for/" + sc + "/img/hero-m.jpg')") if d.get('hero_crop_m') else ''}">
   <div class="ht">
     <img class="av" src="img/avatar.jpg" alt="">
     <div>
