@@ -23,6 +23,8 @@ DATA = ROOT / "for" / "_src" / "data"
 FUNCS = ROOT / "netlify" / "functions"
 E = html.escape  # plain text fields are escaped; *_html fields are trusted markup we write
 VIEWS = ("cold", "warm", "full")
+# founding spots shown on the end card; set SPOTS_LEFT to a number only while it is true
+SPOTS_TOTAL, SPOTS_LEFT = 5, None
 CALENDLY = "https://calendly.com/morgan-mksstoryworks/20min"
 
 
@@ -268,10 +270,19 @@ def render(d, view=None, base="", preview=False):
                  + ("" if cold else f'<div class="sec{" two" if full else ""}"><div><div class="row"><div class="lbl">{"This month" if full else "Coming up"}</div><a href=#schedule>Full schedule</a></div><div class="list">{coming}</div></div>'
                  + (f'<div><div class="row"><div class="lbl">Money</div><a href="#earnings">Details</a></div><div class="n" style="color:var(--mute)" id="esum">{earn_small[0]}</div>'
                     f'<p class="s" style="margin-top:6px">{earn_small[1]}</p></div>' if full else "") + '</div>'))
+    spots = SPOTS_LEFT
+    spot_line = (f'{spots} of {SPOTS_TOTAL} founding spots left for 2027.' if spots is not None else f'{SPOTS_TOTAL} founding creator spots for 2027.')
+    ep1 = (se["episodes"][0][1] if se.get("episodes") else "your first episode")
     if cold:
-        overview += (f'<div class="sec endc"><div><div class="lbl acc">Free trial</div><h2>Want us to do this with you?</h2>'
-                     f'<p class="lead">Book a 20-minute call. Your first 30 days are free, and your series kit, 90-day plan and money tracker open as soon as you book.</p></div>'
+        overview += (f'<div class="sec endc"><div><div class="lbl acc">Free 20-minute call</div><h2>Map your series with me.</h2>'
+                     f'<p class="lead">In 20 minutes we map {E(d.get("series_name") or re.sub(r"<[^>]+>", "", se.get("title_html", "")).replace("The series: ", "") or "your first series")} together, and you leave with your Ep. 1 thumbnail for “{E(ep1)}”. '
+                     f'If you want to keep going, your first 30 days are free.</p><p class="spots">{E(spot_line)}</p></div>'
                      f'<a class="gbtn" href="{E(book)}" target="_blank" rel="noopener">Claim free 30 days</a></div>')
+    elif warm:
+        overview += (f'<div class="sec endc"><div><div class="lbl acc">Your founding month</div><h2>Ready when you are.</h2>'
+                     f'<p class="lead">Week 1: your brand deck and series kit. Weeks 2 and 3: two videos packaged and thumbnail-tested. Week 4: your money plan and sponsor one-pager. The first 30 days are on me.</p>'
+                     f'<p class="spots">{E(spot_line)}</p></div>'
+                     f'<a class="gbtn" href="{E(book)}" target="_blank" rel="noopener">Book your kickoff call</a></div>')
 
     # ---------- RESOURCES ----------
     if False:
@@ -287,8 +298,6 @@ def render(d, view=None, base="", preview=False):
                      + (f'<div class="pils">{pillars}</div>' if pillars else '') + (f'<div class="lbl" style="margin-top:26px">Episode map</div><div class="eps">{eps}</div>' if eps else '')
                      + (f'<p class="howto"><b>How:</b> {E(se["how"])}</p>' if se.get("how") else "") + '</div>')
         pk = d.get("packaging")
-        if cold:
-            pk = None
         if pk:
             resources += (f'<div class="sec"><div class="lbl">Packaging</div><h2>{E(pk["title"])}</h2><div class="nt">'
                           f'<div class="ntc"><div class="lbl">Now</div><div class="im"><img src="img/{pk["now_img"]}" alt="" loading="lazy"></div><p>{E(pk["now"])}</p></div>'
@@ -301,7 +310,7 @@ def render(d, view=None, base="", preview=False):
         sp = d.get("support")
         if cold:
             sp = None
-            resources += qlock("Your series kit", ["Ep. 1 thumbnail mock and the packaging fix", d.get("support_gate_line", "how fans follow and support the journey")])
+            resources += qlock("Your series kit", ["Thumbnail template, end cards and IG covers for every episode", d.get("support_gate_line", "how fans follow and support the journey")])
         if sp:
             items = "".join(f'<div class="st"><b>{E(a)}</b><p>{E(b)}</p></div>' for a, b in sp["items"])
             resources += f'<div class="sec"><div class="lbl">Fans and income</div><h2>{E(sp["title"])}</h2><div class="streams" style="margin-top:16px">{items}</div></div>'
