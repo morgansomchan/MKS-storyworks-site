@@ -406,6 +406,7 @@ def kickoff_tab(d):
              '<label class="kdrop" id="kdrop"><input type="file" id="kfile" multiple hidden><span class="kdi" aria-hidden="true"></span>'
              '<b>Drop files here or tap to choose</b><span>Photos, logos, PDFs, fonts, video clips. Up to 10 GB each.</span></label>'
              '<div class="kfiles" id="kfiles"></div><p class="koerr" id="kuperr" hidden></p>'
+             '<label class="knone"><input type="checkbox" id="knone"><span>I have nothing to upload right now</span></label>'
              f'<label class="koq" style="margin-top:18px"><span class="kol">{E(up["link_q"])}</span><div class="klink"><input class="koin" id="klink" placeholder="https://drive.google.com/..." autocomplete="off"><button type="button" class="kbtn2" id="klinkb">Save link</button></div></label></div>')
     return (f'<div class="sec kohd"><div class="lbl acc">Before our kickoff</div><h2>{E(K["title"])}</h2><p class="lead">{E(K["intro"])}</p>'
             f'<div class="kprog"><i><b id="kbar"></b></i><span id="kcount">0 of {n} answered</span><span id="kstate" class="kst"></span></div></div>'

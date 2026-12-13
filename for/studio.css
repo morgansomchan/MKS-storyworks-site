@@ -739,3 +739,6 @@ textarea.koin{min-height:86px}
 }
 .koin[hidden]{display:none}
 .kend .lead{margin-bottom:0}
+.knone{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;color:var(--dim);cursor:pointer}
+.knone input{width:18px;height:18px;accent-color:var(--acc)}
+.kdrop.off{opacity:.35;pointer-events:none}

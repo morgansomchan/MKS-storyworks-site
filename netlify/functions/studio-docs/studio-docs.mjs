@@ -8,6 +8,8 @@
 //   POST /api/studio-docs {s, action: "upload", name, type, size}   returns a Google Drive upload URL
 //   POST /api/studio-docs {s, action: "uploaded", id}      records a finished upload (status Received)
 //   POST /api/studio-docs {s, action: "link", url}         a Drive or Dropbox folder link instead of uploads
+//   POST /api/studio-docs {s, action: "none", on}          "I have nothing to upload" (status Received)
+//   GET  /api/studio-docs?s=<slug>&what=income             income Morgan logged in admin, summed by month, for the Money chart
 //   GET  /api/studio-docs/drive-callback                   Google sends Morgan back here after Connect Google Drive
 import { getStore } from '@netlify/blobs';
 import studios from './studios.mjs';
@@ -54,13 +56,19 @@ export default async (req) => {
   }
 
   let b = {};
-  if (req.method === 'GET') b = { s: url.searchParams.get('s'), action: 'get' };
+  if (req.method === 'GET') b = { s: url.searchParams.get('s'), action: url.searchParams.get('what') === 'income' ? 'income' : 'get' };
   else if (req.method === 'POST') b = await req.json().catch(() => ({}));
   else return json({ error: 'method not allowed' }, 405);
 
   const slug = b.s, studio = studios[slug];
   if (!studio) return json({ error: 'not found' }, 404);
   if ((await level(slug)) !== 'full') return json({ error: 'The kickoff form opens with your founding month.' }, 403);
+  if (b.action === 'income') {
+    const list = (await getStore('studio-income').get(slug, { type: 'json' }).catch(() => null)) || [];
+    const months = {};
+    for (const x of list) { const m = (months[x.month] = months[x.month] || {}); m[x.kind] = (m[x.kind] || 0) + x.amount; }
+    return json({ months });
+  }
   const docs = await getDocs(slug);
   const k = (docs.kickoff = docs.kickoff || {}), a = (docs.assets = docs.assets || {});
 
@@ -68,7 +76,7 @@ export default async (req) => {
     const d = await driveStatus();
     return json({
       kickoff: { answers: k.answers || {}, saved: k.saved || null, received: k.received || null },
-      assets: { files: (a.files || []).map((f) => ({ name: f.name, size: f.size, at: f.at })), link: a.link || '', received: a.received || null },
+      assets: { files: (a.files || []).map((f) => ({ name: f.name, size: f.size, at: f.at })), link: a.link || '', none: a.none || null, received: a.received || null },
       uploads: d.connected,
     });
   }
@@ -99,6 +107,13 @@ export default async (req) => {
     if (link) await alertMorgan(slug, studio, 'shared a folder link', [link]);
     return json({ ok: true, link });
   }
+  if (b.action === 'none') {
+    a.none = b.on ? now() : null; a.opened = a.opened || now();
+    if (b.on && !a.received) a.received = now();
+    await setDocs(slug, docs);
+    if (b.on) await alertMorgan(slug, studio, 'has nothing to upload', ['They pressed "I have nothing to upload".']);
+    return json({ ok: true, none: a.none });
+  }
   if (b.action === 'upload') {
     const size = Number(b.size), name = String(b.name || 'file').replace(/[\\/\u0000-\u001f]/g, ' ').slice(0, 200);
     if (!(size > 0 && size <= MAX_FILE)) return json({ error: 'Files up to 10 GB each.' }, 400);
@@ -117,7 +132,7 @@ export default async (req) => {
       if (!a.folder || !(f.parents || []).includes(a.folder.id)) return json({ error: 'unknown file' }, 400);
       a.files = a.files || [];
       if (!a.files.some((x) => x.id === f.id)) a.files.push({ id: f.id, name: f.name, size: Number(f.size) || 0, type: f.mimeType, link: f.webViewLink, at: now() });
-      a.opened = a.opened || now();
+      a.opened = a.opened || now(); a.none = null;
       const alertNow = !a.alerted || Date.now() - new Date(a.alerted) > 15 * 60 * 1000; // one alert per batch of uploads
       if (!a.received) a.received = now();
       if (alertNow) a.alerted = now();

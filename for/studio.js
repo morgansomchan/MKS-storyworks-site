@@ -244,6 +244,15 @@
       drawE();
     }).catch(function () {});
   }
+  /* income Morgan logs in admin (sponsor deals, merch, memberships) */
+  if ($('#ebars') && D.view === 'full' && !D.preview && !/[?&]preview\b/.test(location.search)) {
+    fetch('/api/studio-docs?what=income&s=' + encodeURIComponent(D.slug)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.months || !Object.keys(j.months).length) return;
+      for (var k in j.months) { EARN[k] = EARN[k] || {}; for (var g in j.months[k]) EARN[k][g] = (+EARN[k][g] || 0) + j.months[k][g]; }
+      keys = Object.keys(EARN).sort(); year = +keys[keys.length - 1].slice(0, 4);
+      drawE();
+    }).catch(function () {});
+  }
   if (keys.length && $('#esum')) { var last = EARN[keys[keys.length - 1]]; $('#esum').textContent = money(sum(last)) + ' last month'; $('#esum').style.color = ''; }
 
   /* ---------- How you compare: crew, top of golf YouTube, similar size ---------- */
@@ -571,6 +580,12 @@
       post({ action: 'link', url: v }).then(function () { b.textContent = 'Saved'; }).catch(function (e) { err.hidden = false; err.textContent = (e && e.error) || 'Could not save the link.'; });
     });
 
+    $('#knone').addEventListener('change', function () {
+      var on = this.checked; drop.classList.toggle('off', on);
+      if (on) { $('#kfc').textContent = 'Nothing to upload'; $('#kfc').classList.add('done'); } else count();
+      if (LIVE) post({ action: 'none', on: on }).catch(function () {});
+    });
+
     /* load what they already saved; mark Opened when they reach the form */
     var opened = false;
     function seen() { if (!opened && LIVE && document.body.dataset.tab === 'kickoff') { opened = true; post({ action: 'open', doc: /doc=assets/.test(location.search) ? 'assets' : 'kickoff' }).catch(function () {}); } }
@@ -583,6 +598,7 @@
         (j.assets.files || []).forEach(function (f) { row(f.name, f.size, true); nfiles++; });
         if (j.assets.link) $('#klink').value = j.assets.link;
         count();
+        if (j.assets.none && !nfiles) { $('#knone').checked = true; drop.classList.add('off'); $('#kfc').textContent = 'Nothing to upload'; $('#kfc').classList.add('done'); }
         if (received) sentLabel(); else if (savedAt) state('Saved ' + MON(savedAt));
       }
       progress(); seen();

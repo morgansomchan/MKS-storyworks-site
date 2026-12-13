@@ -16,6 +16,7 @@
 //   POST /api/studio-access {action: "calls"}  upcoming Calendly calls (needs CALENDLY_TOKEN)
 //   POST /api/studio-access {action: "research", research: {...}}  replaces the Research outliers feed (Blobs "studio-research")
 //   POST /api/studio-access {action: "send-doc", slug, doc}  emails a Client resource (kickoff | assets) to the creator, status Sent
+//   POST /api/studio-access {action: "income", slug, items: [...]}  income Morgan logs per creator (Blobs "studio-income"), shown on their Money tab
 //   POST /api/studio-access {action: "drive-connect"}  returns the Google sign-in link that connects Morgan's Drive for uploads
 import { getStore } from '@netlify/blobs';
 import RESEARCH from './research.mjs';
@@ -120,6 +121,7 @@ export default async (req) => {
         handle: s.handle || '',
         tier: (await getStore('studio-tier').get(slug)) || '',
         docs: await getDocs(slug).catch(() => ({})),
+        income: (await getStore('studio-income').get(slug, { type: 'json' }).catch(() => null)) || [],
       });
     }
     const research = (await getStore('studio-research').get('feed', { type: 'json' }).catch(() => null)) || RESEARCH;
@@ -203,6 +205,17 @@ export default async (req) => {
     docs[b.doc] = docs[b.doc] || {};
     if (mail.sent) { docs[b.doc].sent = new Date().toISOString(); await setDocs(b.slug, docs); }
     return json(mail.sent ? 200 : 400, { slug: b.slug, doc: b.doc, mail, status: docs[b.doc], error: mail.sent ? undefined : `Not sent: ${mail.reason}` });
+  }
+  if (b.action === 'income') {
+    if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
+    if (!Array.isArray(b.items)) return json(400, { error: 'items must be a list' });
+    const KINDS = ['sponsors', 'merch', 'memberships', 'products', 'email', 'other'];
+    const items = b.items.slice(0, 1000).map((x) => ({
+      id: String(x.id || '').slice(0, 20), month: String(x.month || '').slice(0, 7), kind: KINDS.includes(x.kind) ? x.kind : 'other',
+      amount: Math.round((Number(x.amount) || 0) * 100) / 100, note: String(x.note || '').slice(0, 120),
+    })).filter((x) => x.id && /^\d{4}-\d{2}$/.test(x.month) && x.amount > 0);
+    await getStore('studio-income').setJSON(b.slug, items);
+    return json(200, { slug: b.slug, income: items });
   }
   if (b.action === 'drive-connect') {
     if (!process.env.GOOGLE_CLIENT_ID) return json(400, { error: 'GOOGLE_CLIENT_ID is missing in Netlify.' });

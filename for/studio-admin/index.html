@@ -163,6 +163,7 @@ table.dt{width:100%;border-collapse:collapse;font-size:14px}table.dt td,table.dt
 .ans{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}.ans h3{font:400 18px Newsreader,serif;margin:16px 0 6px;color:var(--acc)}
 .ans .qa{padding:8px 0;border-bottom:1px dashed #24252a}.ans .qa div{color:var(--mut);font-size:13px}.ans .qa p{margin:3px 0 0;white-space:pre-wrap}.ans .qa p.no{color:#55565a;font-style:italic}
 .flist a{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #24252a;text-decoration:none;color:var(--txt);font-size:14px}.flist a span{color:var(--mut);font-size:12px}
+#incbox input,#incbox select{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 11px;font:inherit;font-size:14px;color-scheme:dark}
 .set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.set:first-of-type{border-top:0}.set span{color:var(--mut);font-size:13px}
 .tiersel{background:#111214;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:inherit;font-size:13px}
 @media (max-width:900px){.shell{flex-direction:column}.view{padding:18px 14px 60px;width:100%}.side{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:14px}.nav{display:flex;flex-wrap:wrap;gap:4px}.sidefoot{display:none}.brand{padding-bottom:10px}
@@ -425,6 +426,7 @@ function select(slug) {
     ${benchBox(s)}
     <div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">YouTube revenue</h2><span class="trial ${s.youtube ? '' : 'soon'}">${s.youtube ? 'Connected' : 'Not connected'}</span></div><p style="margin:8px 0 0;color:var(--mut)">${s.youtube ? `Signed in as ${esc(s.youtube.title)} on ${esc(new Date(s.youtube.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}. Revenue, RPM, views and watch time show on their Money tab.` : (s.level === 'full' ? 'They can press Connect YouTube on their Money tab.' : 'The Connect YouTube button opens when their page moves to Founding month.')}</p></div>
     ${docsBox(s)}
+    ${incomeBox(s)}
     ${(() => { const t = trialInfo(s.trial); return `<div class="box" id="trialbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Free trial</h2>${t ? `<span class="trial ${t.cls}">${esc(t.label)}</span>` : ''}</div>
       ${t ? `<div class="tbig" style="margin-top:14px">
           <div><div class="k">Days left</div><div class="n ${t.cls === 'over' ? 'dn' : ''}">${Math.max(0, t.left)}</div></div>
@@ -774,8 +776,9 @@ function docsBox(s) {
       const n = Object.keys(d.answers).length, tot = DATA.kickoff.sections.reduce((a, x) => a + x.qs.length, 0);
       extra = `<div style="grid-column:1/-1"><button class="sa" data-doc="kickoff">${n} of ${tot} answered · show answers</button><div class="answ hid">${answersHtml(d.answers)}</div></div>`;
     }
-    if (r.id === 'assets' && ((d.files || []).length || d.link || d.folder)) {
+    if (r.id === 'assets' && ((d.files || []).length || d.link || d.folder || d.none)) {
       extra = `<div class="flist" style="grid-column:1/-1">${(d.files || []).map((f) => `<a href="${esc(f.link || '')}" target="_blank" rel="noopener">${esc(f.name)}<span>${fsize(f.size)} · ${esc(day(f.at))}</span></a>`).join('')}
+        ${d.none && !(d.files || []).length ? `<a>Nothing to upload<span>They said so ${esc(day(d.none))}</span></a>` : ''}
         ${d.link ? `<a href="${esc(d.link)}" target="_blank" rel="noopener">Their folder link<span>${esc(d.link.slice(0, 60))}</span></a>` : ''}
         ${d.folder ? `<a href="${esc(d.folder.link)}" target="_blank" rel="noopener"><b>Open their Drive folder</b><span>MKS Creator Uploads</span></a>` : ''}</div>`;
     }
@@ -821,6 +824,35 @@ $('#drv').onclick = async () => {
   const r = await api({ method: 'POST', body: JSON.stringify({ action: 'drive-connect' }) });
   if (r.ok && r.body.url) location.href = r.body.url; else { $('#dmsg').textContent = r.body.error || 'Could not start.'; }
 };
+
+
+// ---------- Income Morgan logs per creator (sponsor deals etc.), shown on their Money tab ----------
+const IKIND = { sponsors: 'Sponsor deal', merch: 'Merch', memberships: 'Memberships', products: 'Digital product', email: 'Email list', other: 'Other' };
+const usd = (n) => '$' + (+n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+function incomeBox(s) {
+  const L = (s.income || []).slice().sort((a, b) => b.month.localeCompare(a.month));
+  const tot = L.reduce((a, x) => a + x.amount, 0), m0 = ymd(new Date()).slice(0, 7);
+  return `<div class="box" id="incbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Income you log</h2><span class="pipel">${L.length ? usd(tot) + ' total' : ''}</span></div>
+    <p class="msg" style="margin:4px 0 12px">Sponsor deals, merch, memberships. It shows on their Money chart in their founding month. Real numbers only.</p>
+    <div class="row inc-f" style="gap:8px"><input type="month" class="im" value="${m0}"><select class="ik">${Object.entries(IKIND).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>
+      <input type="number" class="ia" min="0" step="0.01" placeholder="Amount $" style="width:120px"><input class="in" placeholder="Brand or note (only you see this)" style="flex:1;min-width:180px"><button class="p iadd">Add</button></div>
+    ${L.length ? `<table class="dt" style="margin-top:12px"><tr><th>Month</th><th>Type</th><th>Note</th><th style="text-align:right">Amount</th><th></th></tr>${L.map((x) => `<tr><td>${esc(new Date(x.month + '-15').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }))}</td><td>${esc(IKIND[x.kind] || x.kind)}</td><td class="m">${esc(x.note)}</td><td style="text-align:right">${usd(x.amount)}</td><td style="text-align:right"><button class="idel" data-id="${esc(x.id)}" style="padding:4px 10px">Remove</button></td></tr>`).join('')}</table>` : ''}
+    <div class="msg" id="imsg"></div></div>`;
+}
+async function saveIncome(s, items) {
+  const r = await api({ method: 'POST', body: JSON.stringify({ action: 'income', slug: s.slug, items }) });
+  if (r.ok) { s.income = r.body.income; $('#incbox').outerHTML = incomeBox(s); $('#imsg').className = 'msg good'; $('#imsg').textContent = 'Saved. It shows on their Money tab.'; }
+  else { $('#imsg').className = 'msg bad'; $('#imsg').textContent = r.body.error || 'Could not save.'; }
+}
+$('#main').addEventListener('click', (e) => {
+  const s = DATA.studios.find((x) => x.slug === cur()); if (!s) return;
+  if (e.target.closest('.iadd')) {
+    const f = $('#incbox'), amount = +f.querySelector('.ia').value, month = f.querySelector('.im').value;
+    if (!(amount > 0) || !month) { $('#imsg').className = 'msg bad'; $('#imsg').textContent = 'Add a month and an amount.'; return; }
+    saveIncome(s, [...(s.income || []), { id: Date.now().toString(36), month, kind: f.querySelector('.ik').value, amount, note: f.querySelector('.in').value.trim() }]);
+  }
+  const d = e.target.closest('.idel'); if (d) saveIncome(s, (s.income || []).filter((x) => x.id !== d.dataset.id));
+});
 
 // ---------- Settings ----------
 function renderSettings() {
