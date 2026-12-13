@@ -118,6 +118,24 @@ input[type=date],input[type=number]{background:#0f1012;border:1px solid var(--li
 .prev{position:fixed;right:16px;bottom:16px;background:var(--gold);color:var(--ink);font-size:12px;font-weight:700;border-radius:999px;padding:5px 12px;z-index:9}
 @media (max-width:900px){.shell{flex-direction:column}.view{padding:18px 14px 60px;width:100%}.side{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:14px}.nav{display:flex;flex-wrap:wrap;gap:4px}.sidefoot{display:none}.brand{padding-bottom:10px}
   .kp4{grid-template-columns:repeat(2,1fr)}.cols,.kan{grid-template-columns:1fr}.pipe5{grid-template-columns:repeat(2,1fr)}.lb th:nth-child(n+5),.lb td:nth-child(n+5){display:none}}
+/* ---------- mobile creator switcher ---------- */
+.cpick,.csheet{display:none}
+@media (max-width:900px){
+  .view{padding-bottom:96px}
+  .cpick{display:flex;align-items:center;gap:9px;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;max-width:calc(100% - 28px);background:var(--acc);border-color:var(--acc);color:var(--ink);padding:9px 16px 9px 9px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  .cpick img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;background:#0f1012}
+  .cpick span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cpick b{font-weight:400;opacity:.7}
+  .csheet{display:block;position:fixed;inset:0;z-index:30}.csheet.hid{display:none!important}
+  .csheet .bg{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+  .csheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:78vh;display:flex;flex-direction:column;background:var(--card);border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:10px 12px calc(14px + env(safe-area-inset-bottom))}
+  .csheet .gr{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+  .csheet .ht{display:flex;justify-content:space-between;align-items:center;padding:0 6px 8px}.csheet .ht h2{margin:0}.csheet .ht button{padding:6px 12px;font-size:13px}
+  .csheet .ls{overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .csheet .ls a{display:flex;gap:12px;align-items:center;padding:10px 8px;border-radius:12px;text-decoration:none;color:var(--txt)}
+  .csheet .ls a.on{background:#222328}.csheet .ls a img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;background:#0f1012}
+  .csheet .ls a div{flex:1;min-width:0}.csheet .ls a small{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .csheet .ls .all{color:var(--mut);font-weight:500;justify-content:center;border-top:1px solid var(--line);border-radius:0;margin-top:4px}
+}
 </style>
 </head>
 <body>
@@ -158,6 +176,9 @@ input[type=date],input[type=number]{background:#0f1012;border:1px solid var(--li
       <div class="set"><div><b>Research feed</b><br><span id="rsrc"></span></div><span>Refreshed by the weekly scan</span></div></div>
     </section>
   </div>
+  <button class="cpick" id="cpick" type="button" aria-haspopup="dialog" aria-controls="csheet"><img id="cpav" alt="" class="hid"><span id="cpnm">Creators</span></button>
+  <div class="csheet hid" id="csheet" role="dialog" aria-modal="true" aria-label="Switch creator"><div class="bg"></div>
+    <div class="pn"><div class="gr"></div><div class="ht"><h2>Switch creator</h2><button type="button" id="cclose">Close</button></div><div class="ls" id="clist"></div></div></div>
 </div>
 
 <script>
@@ -210,7 +231,7 @@ async function load() {
     `<span><span class="dot ${DATA.studios.some((s) => Object.keys((s.bench || {}).history || {}).length) ? 'ok' : ''}"></span>Daily YouTube numbers</span>`;
   // most recently active first
   DATA.studios.sort((a, b) => String((b.stats || {}).last || '').localeCompare(String((a.stats || {}).last || '')) || a.name.localeCompare(b.name));
-  calStatus(); route();
+  calStatus(); route(); pickBar();
 }
 const VIEWS = ['portfolio', 'creators', 'research', 'ideas', 'actions', 'settings'];
 function route() {
@@ -691,6 +712,30 @@ function renderSettings() {
   $('#rsrc').textContent = `${(RES.items || []).length} outliers from ${(RES.channels || []).length} channels, updated ${day(RES.updated + 'T12:00:00')}.`;
 }
 $('#rpm').addEventListener('change', (e) => { localStorage.setItem('rpm', String(Number(e.target.value) || 7)); });
+
+// ---------- Mobile creator switcher (phones and small screens only) ----------
+function pickBar() {
+  const s = DATA && DATA.studios.find((x) => x.slug === cur());
+  $('#cpnm').innerHTML = s ? `${esc(s.name)} <b>&#9662;</b>` : `Switch creator <b>&#9662;</b>`;
+  $('#cpav').classList.toggle('hid', !s); if (s) $('#cpav').src = av(s);
+}
+function openPick() {
+  const now = cur();
+  $('#clist').innerHTML = DATA.studios.map((s) => { const st = fixOpens(s.stats); return `
+    <a href="#c/${encodeURIComponent(s.slug)}" class="${s.slug === now ? 'on' : ''}"><img src="${av(s)}" alt="" loading="lazy">
+      <div><b>${esc(s.name)}</b><small>${esc(s.handle || '')}${s.handle ? ' · ' : ''}${st.last ? 'opened ' + esc(ago(st.last)) : 'not opened yet'}</small></div>
+      <span class="lvp ${esc(s.level)}">${esc(LVN[s.level] || s.level)}</span></a>`; }).join('') +
+    `<a href="#creators" class="all">All creators</a>`;
+  $('#csheet').classList.remove('hid'); document.body.style.overflow = 'hidden';
+  const on = $('#clist a.on'); if (on) on.scrollIntoView({ block: 'center' });
+}
+function closePick() { $('#csheet').classList.add('hid'); document.body.style.overflow = ''; }
+$('#cpick').onclick = openPick;
+$('#cclose').onclick = closePick;
+$('#csheet .bg').onclick = closePick;
+$('#clist').addEventListener('click', (e) => { if (e.target.closest('a')) closePick(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePick(); });
+window.addEventListener('hashchange', () => { if (DATA) pickBar(); });
 
 $('#go').onclick = () => { KEY = $('#key').value.trim(); load(); };
 $('#key').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#go').click(); });
