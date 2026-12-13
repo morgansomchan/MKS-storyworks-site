@@ -216,7 +216,7 @@ def render(d, view=None, base="", preview=False):
         for x in d["sent"])
     ic_img = ide["items"][0]["img"] if ide.get("card_title") else ((d.get("packaging") or {}).get("try_img") or se["img"])
     idea_card = (f'<a class="c" href="#resources"><div class="im"><img src="img/{ic_img}" alt=""></div>'
-                 f'<div class="t">{E(ide.get("card_title") or "Your first series")}<span>{E(d.get("series_name", ""))}</span><span class="new">New · {E(ide["date"])}</span></div></a>')
+                 f'<div class="t">{E(ide.get("card_title") or ("Your series plan" if d.get("has_series") else "Your first series"))}<span>{E(d.get("series_name", ""))}</span><span class="new">New · {E(ide["date"])}</span></div></a>')
     if full:
         files = "".join(card_open(x, "", "Open here" if x.get("file") else "Being made · lands here") for x in d["locked"])
         files_title, files_lbl = d.get("full_locked_title", "Your founding month files"), "Your files"
@@ -279,7 +279,7 @@ def render(d, view=None, base="", preview=False):
     ep1 = (se["episodes"][0][1] if se.get("episodes") else "your first episode")
     if cold:
         overview += (f'<div class="sec endc"><div><div class="lbl acc">Free 20-minute call</div><h2>Map your series with me.</h2>'
-                     f'<p class="lead">In 20 minutes we map {E(d.get("series_name") or re.sub(r"<[^>]+>", "", se.get("title_html", "")).replace("The series: ", "") or "your first series")} together, and you leave with your Ep. 1 thumbnail for “{E(ep1)}”. '
+                     f'<p class="lead">In 20 minutes we map {E(d.get("series_name") or re.sub(r"<[^>]+>", "", se.get("title_html", "")).replace("The series: ", "") or ("your series" if d.get("has_series") else "your first series"))} together, and you leave with your Ep. 1 thumbnail for “{E(ep1)}”. '
                      f'If you want to keep going, your first 30 days are free.</p><p class="spots">{E(spot_line)}</p></div>'
                      f'<a class="gbtn" href="{E(book)}" target="_blank" rel="noopener">Claim free 30 days</a></div>')
     elif warm:
@@ -506,7 +506,7 @@ def render(d, view=None, base="", preview=False):
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MKS Storyworks">
 <meta property="og:title" content="{E(d["name"])} · Studio">
-<meta property="og:description" content="Your free audit, your channel numbers and your first series, in one place.">
+<meta property="og:description" content="Your free audit, your channel numbers and {"your series plan" if d.get("has_series") else "your first series"}, in one place.">
 <meta property="og:image" content="https://mksstoryworks.com/for/{sc}/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">

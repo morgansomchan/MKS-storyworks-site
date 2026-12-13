@@ -541,7 +541,7 @@
   "not_checked": "Memberships, channel trailer and playlists, retention and click-through rate (private YouTube Analytics), Instagram and TikTok performance."
  },
  "quick_win": {
-  "title": "Map out your first series",
+  "title": "Map out your Dimchae Majors season",
   "text": "The Dimchae Majors, Ep. 1 to 4 on one page: one line each for who plays, what's on the line and the punishment. It turns your next four uploads into a season people follow.",
   "effort": "30 min",
   "when": "This week"
@@ -809,5 +809,6 @@
   "cold": "Before booking",
   "warm": "After booking",
   "full": "Founding month"
- }
+ },
+ "has_series": true
 }

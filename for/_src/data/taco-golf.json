@@ -529,7 +529,7 @@
   "not_checked": "Memberships, retention and click-through rate (private YouTube Analytics), Instagram and TikTok performance."
  },
  "quick_win": {
-  "title": "Map out your first series",
+  "title": "Map out the next season of 9 Holes 9 Rules",
   "text": "9 Holes 9 Rules, Season 2, Ep. 1 to 4 on one page: one line each for the guest, the headline rule and what's on the line. It turns your next four uploads into a season people follow.",
   "effort": "30 min",
   "when": "This week"
@@ -813,5 +813,6 @@
   "cold": "Before booking",
   "warm": "After booking",
   "full": "Founding month"
- }
+ },
+ "has_series": true
 }
