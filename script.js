@@ -18,6 +18,59 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  /* ------------------------------------------------- phone menu -- */
+  /* Under 900px the header hides its page links. This adds a Menu button
+     that opens the same links (plus Home), so Golf, Creators and the rest
+     are one tap away on a phone. Built from the links already in the
+     header, so each page keeps one list. */
+  var navRight = nav && nav.querySelector('.nav-right');
+  var navLinks = navRight ? navRight.querySelectorAll('.nav-link') : [];
+  if (navLinks.length) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nav-menu-btn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'nav-menu');
+    btn.innerHTML = '<span class="nav-menu-ico" aria-hidden="true"><i></i><i></i></span><span class="nav-menu-lbl">Menu</span>';
+
+    var panel = document.createElement('div');
+    panel.className = 'nav-menu';
+    panel.id = 'nav-menu';
+    panel.hidden = true;
+    var list = '<nav class="wrap nav-menu-in" aria-label="Pages">' +
+      '<a class="nav-menu-link" href="/"' + (/^\/(index\.html)?$/.test(location.pathname) ? ' aria-current="page"' : '') + '>Home</a>';
+    for (var n = 0; n < navLinks.length; n++) {
+      var a = navLinks[n];
+      list += '<a class="nav-menu-link" href="' + a.getAttribute('href') + '"' +
+        (a.getAttribute('aria-current') ? ' aria-current="page"' : '') + '>' + a.textContent + '</a>';
+    }
+    var cta = navRight.querySelector('.nav-cta');
+    if (cta) list += '<a class="nav-menu-cta" href="' + cta.getAttribute('href') + '">' +
+      (cta.querySelector('.nav-cta-full') || cta).textContent + '</a>';
+    panel.innerHTML = list + '</nav>';
+
+    navRight.appendChild(btn);
+    nav.appendChild(panel);
+
+    var setOpen = function (open) {
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.querySelector('.nav-menu-lbl').textContent = open ? 'Close' : 'Menu';
+      nav.classList.toggle('menu-open', open);
+    };
+    btn.addEventListener('click', function () { setOpen(panel.hidden); });
+    panel.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!panel.hidden && !nav.contains(e.target)) setOpen(false);
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 900 && !panel.hidden) setOpen(false);
+    });
+  }
+
   /* ---------------------------------------------------------- reveal -- */
   var reveals = document.querySelectorAll('.reveal');
 
