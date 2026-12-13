@@ -472,7 +472,7 @@ def render(d, view=None, base="", preview=False):
     earn_small = ("Not set up yet", "Memberships, an email list and sponsors show up here once they're live.") if full else \
                  ("Locked", "Opens when you book a call." if cold else "Opens in your founding month.")
     if warm:  # a key number: shown high on the Overview, locked with a placeholder teaser
-        overview += G("Money", ["Memberships, sponsors and merch, tracked month by month", "Your fan funnel, from viewer to paying fan",
+        overview += G("Money", ["Memberships, sponsors and merch, tracked month by month", ("Your money map: where fans and brands go next" if d.get("flow") else "Your fan funnel, from viewer to paying fan"),
                                    "Which income stream to launch first"], tz_chart()).replace('class="sec gate"', 'class="sec gate ov-earn"', 1)
     overview += (("" if full else f'<div class="sec"><div class="row"><div class="lbl">Resources</div><a href="#resources">See all</a></div><div class="cards">{ov_cards}</div></div>')
                  + ("" if cold else f'<div class="sec{" two" if full else ""}"><div><div class="row"><div class="lbl">{"This month" if full else "Coming up"}</div><a href=#schedule>Full schedule</a></div><div class="list">{coming}</div></div>'
