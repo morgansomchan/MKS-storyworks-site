@@ -741,7 +741,7 @@ def render(d, view=None, base="", preview=False):
   <a class="cta" href="{E(book)}" target="_blank" rel="noopener">{"Book a call" if view == "full" else "Claim free 30 days"}</a>
 </header>
 
-<div class="hero" style="background-image:url('img/hero.jpg'){';background-position:' + E(d['hero_pos']) if d.get('hero_pos') else ''}">
+<div class="hero" style="background-image:url('img/hero.jpg'){';background-position:' + E(d['hero_pos']) if d.get('hero_pos') else ''}{';--hpm:' + E(d['hero_pos_m']) if d.get('hero_pos_m') else ''}">
   <div class="ht">
     <img class="av" src="img/avatar.jpg" alt="">
     <div>
