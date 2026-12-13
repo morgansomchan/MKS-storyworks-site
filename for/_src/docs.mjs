@@ -112,7 +112,7 @@ export async function sendDocEmail(to, slug, studio, doc) {
 
 // A short note to Morgan when a creator sends the form or uploads files.
 export async function alertMorgan(slug, studio, what, lines = []) {
-  const to = process.env.MAIL_ALERT_TO || process.env.MAIL_REPLY_TO || process.env.MAIL_BCC;
+  const to = process.env.MAIL_ALERT_TO || process.env.MAILER_ALERT_TO || process.env.MAIL_REPLY_TO || process.env.MAIL_BCC;
   if (!to) return { sent: false, reason: 'no MAIL_ALERT_TO' };
   const admin = `${SITE}/for/studio-admin/#c/${slug}`;
   const text = `${studio.name} ${what}.\n\n${lines.join('\n')}\n\nOpen in admin: ${admin}`;
