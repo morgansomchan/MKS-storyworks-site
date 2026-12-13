@@ -17,6 +17,8 @@
 //   POST /api/studio-access {action: "research", research: {...}}  replaces the Research outliers feed (Blobs "studio-research")
 //   POST /api/studio-access {action: "send-doc", slug, doc}  emails a Client resource (kickoff | assets) to the creator, status Sent
 //   POST /api/studio-access {action: "income", slug, items: [...]}  income Morgan logs per creator (Blobs "studio-income"), shown on their Money tab
+//   POST /api/studio-access {action: "baseline", slug, today: true}  saves Day 0 = today's numbers (before a trial starts)
+//   POST /api/studio-access {action: "profile", slug, instagram?, email?, notes?}  creator links + Morgan's private notes (Blobs "studio-notes")
 //   POST /api/studio-access {action: "drive-connect"}  returns the Google sign-in link that connects Morgan's Drive for uploads
 import { getStore } from '@netlify/blobs';
 import RESEARCH from './research.mjs';
@@ -121,6 +123,7 @@ export default async (req) => {
         handle: s.handle || '',
         tier: (await getStore('studio-tier').get(slug)) || '',
         docs: await getDocs(slug).catch(() => ({})),
+        notes: (await getStore('studio-notes').get(slug).catch(() => '')) || '',
         income: (await getStore('studio-income').get(slug, { type: 'json' }).catch(() => null)) || [],
       });
     }
@@ -153,10 +156,20 @@ export default async (req) => {
   }
   if (b.action === 'baseline') {
     if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
-    const trial = await getStore('studio-trial').get(b.slug, { type: 'json' });
+    // with a trial: Day 0 = the trial's start; without one ("today"): Day 0 = today's numbers, kept when the trial starts later
+    const trial = (await getStore('studio-trial').get(b.slug, { type: 'json' })) || (b.today ? { start: new Date().toISOString() } : null);
     if (!trial) return json(400, { error: 'start a free trial first' });
-    await freezeBaseline(b.slug, trial, true);
+    await freezeBaseline(b.slug, b.today ? { start: new Date().toISOString() } : trial, true);
     return json(200, { slug: b.slug, baseline: await getStore('studio-baseline').get(b.slug, { type: 'json' }) });
+  }
+  if (b.action === 'profile') {
+    if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
+    const c = (await contacts.get(b.slug, { type: 'json' })) || {};
+    if (typeof b.instagram === 'string') c.instagram = b.instagram.trim().replace(/^@/, '').replace(/[^A-Za-z0-9._]/g, '').slice(0, 40);
+    if (typeof b.email === 'string') c.email = b.email.trim().slice(0, 120);
+    await contacts.setJSON(b.slug, c);
+    if (typeof b.notes === 'string') await getStore('studio-notes').set(b.slug, b.notes.slice(0, 20000));
+    return json(200, { slug: b.slug, contact: c, notes: (await getStore('studio-notes').get(b.slug)) || '' });
   }
   if (b.action === 'ideas') {
     if (!Array.isArray(b.ideas)) return json(400, { error: 'ideas must be a list' });
