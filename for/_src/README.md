@@ -66,3 +66,10 @@ Redeploy, open `/for/studio-admin/`, press Connect Calendly.
 ## Page activity
 
 `netlify/functions/studio-ping` keeps, per studio, anonymous counts and a log of the last 60 visits (start time, phone or desktop, time on page while visible, tabs opened, clicks on videos, files and Book a call). A visit id is random and lives only in the visitor's sessionStorage. No cookies, names, IPs or locations. Visits with `?preview` and the preview copies are never counted. The admin page shows it under each creator.
+
+## Kickoff form, uploads and Client resources
+
+- Founding month pages (`full`) get a **Kickoff** tab: the questionnaire from `for/_src/kickoff.json` (edit questions there, then rebuild) and a file upload box. Answers autosave; "Send to Morgan" marks it Received and emails `MAIL_ALERT_TO` (or `MAIL_REPLY_TO`, then `MAIL_BCC`).
+- Uploads go from the creator's browser straight to Google Drive (resumable, no 6 MB function limit) into `MKS Creator Uploads/<Name>` in Morgan's Drive. Connect once from admin Settings, "Connect Google Drive" (scope drive.file, uses the same `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` as Connect YouTube). In Google Cloud: enable the Google Drive API and add `https://mksstoryworks.com/api/studio-docs/drive-callback` as an authorized redirect URI.
+- Admin **Client resources**: the template library (`RESOURCES` in `for/_src/docs.mjs`), Send to a creator (Resend email), and status Sent / Opened / Received per creator. Each creator's page in admin has a **Docs** box with their answers and files.
+- Function: `netlify/functions/studio-docs`. Data: Blobs `studio-docs` (per creator) and `studio-drive` (Drive sign-in, root folder).

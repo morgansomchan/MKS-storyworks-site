@@ -6,7 +6,7 @@
 import { getStore } from '@netlify/blobs';
 import studios from './studios.mjs';
 
-const TABS = ['overview', 'resources', 'performance', 'schedule', 'earnings'];
+const TABS = ['overview', 'kickoff', 'resources', 'performance', 'schedule', 'earnings'];
 const CLICKS = ['book', 'video', 'file'];
 const KEEP = 60; // visits kept per studio
 const ok = () => new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });

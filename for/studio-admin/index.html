@@ -143,6 +143,19 @@ input[type=date],input[type=number]{background:#0f1012;border:1px solid var(--li
 .ic .ctl{display:flex;gap:4px;align-items:center;margin-top:10px}.ic .ctl select{flex:1;min-width:0;background:#0f1012;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:4px 8px;font:inherit;font-size:12px}.ic .ctl button{padding:4px 9px;font-size:12px;font-weight:500}
 .newi{display:flex;gap:8px;margin:0 0 16px}.newi input{flex:1;background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:11px 14px;font:inherit}
 .colempty{border:1px dashed var(--line);border-radius:12px;padding:22px 10px;text-align:center;color:var(--mut);font-size:13px}
+/* client resources + docs */
+.rlib{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rlib .box{margin:0;display:flex;flex-direction:column;gap:10px}
+.rlib .kd{font-size:12px;color:var(--acc);letter-spacing:.06em;text-transform:uppercase;font-weight:600}.rlib p{margin:0;color:var(--mut);font-size:14px}
+.rsend{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.rsend select{flex:1;min-width:160px;background:#111214;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:inherit;font-size:14px}
+.dst{display:flex;gap:0;align-items:center}.dst span{font-size:12px;padding:3px 10px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.dst span:first-child{border-radius:999px 0 0 999px}.dst span:last-child{border-radius:0 999px 999px 0}.dst span+span{border-left:0}
+.dst span.on{background:rgba(120,183,149,.14);border-color:rgba(120,183,149,.5);color:var(--acc)}
+table.dt{width:100%;border-collapse:collapse;font-size:14px}table.dt td,table.dt th{padding:10px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:middle}table.dt th{color:var(--mut);font-weight:500;font-size:12px;border-top:0}
+.drow{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.drow:first-of-type{border-top:0}
+.drow b{display:block}.drow small{color:var(--mut);font-size:13px}
+.ans{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}.ans h3{font:400 18px Newsreader,serif;margin:16px 0 6px;color:var(--acc)}
+.ans .qa{padding:8px 0;border-bottom:1px dashed #24252a}.ans .qa div{color:var(--mut);font-size:13px}.ans .qa p{margin:3px 0 0;white-space:pre-wrap}.ans .qa p.no{color:#55565a;font-style:italic}
+.flist a{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #24252a;text-decoration:none;color:var(--txt);font-size:14px}.flist a span{color:var(--mut);font-size:12px}
 .set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.set:first-of-type{border-top:0}.set span{color:var(--mut);font-size:13px}
 .tiersel{background:#111214;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:inherit;font-size:13px}
 @media (max-width:900px){.shell{flex-direction:column}.view{padding:18px 14px 60px;width:100%}.side{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:14px}.nav{display:flex;flex-wrap:wrap;gap:4px}.sidefoot{display:none}.brand{padding-bottom:10px}
@@ -167,6 +180,7 @@ input[type=date],input[type=number]{background:#0f1012;border:1px solid var(--li
       <a href="#portfolio" data-v="portfolio"><i>▦</i>Portfolio</a>
       <a href="#creators" data-v="creators"><i>◉</i>Creators</a>
       <a href="#research" data-v="research"><i>✦</i>Research</a>
+      <a href="#resources" data-v="resources"><i>❏</i>Client resources<span class="cnt hot" id="ndocs"></span></a>
       <a href="#ideas" data-v="ideas"><i>☰</i>Idea bank<span class="cnt" id="nideas"></span></a>
       <a href="#calls" data-v="calls"><i>◷</i>Calls<span class="cnt hot" id="ncalls"></span></a>
       <a href="#settings" data-v="settings"><i>⚙</i>Settings</a>
@@ -178,11 +192,13 @@ input[type=date],input[type=number]{background:#0f1012;border:1px solid var(--li
     <section id="v-creators" class="hid"><div class="vh"><div><h1>Creators</h1><p class="sub">Everyone with a studio page.</p></div><div class="seg" id="cmode"></div></div><div class="cl3" id="clients"></div></section>
     <main id="main" class="hid"></main>
     <section id="v-research" class="hid"></section>
+    <section id="v-resources" class="hid"></section>
     <section id="v-ideas" class="hid"></section>
     <section id="v-calls" class="hid"></section>
     <section id="v-settings" class="hid"><div class="vh"><div><h1>Settings</h1><p class="sub">Connections the dashboard uses.</p></div></div>
       <div class="box"><div class="set"><div><b>Calendly</b><br><span>Booking a call moves a page to "After booking".</span></div><div class="row"><span id="cmsg"></span><button id="cal" class="hid">Connect Calendly</button></div></div>
       <div class="set"><div><b>Unlock emails</b><br><span>Sent when you open more of a page.</span></div><span id="semail"></span></div>
+      <div class="set"><div><b>Google Drive</b><br><span>Where creators' uploads land: "MKS Creator Uploads" in your Drive.</span></div><div class="row"><span id="dmsg"></span><button id="drv">Connect Google Drive</button></div></div>
       <div class="set"><div><b>Research feed</b><br><span id="rsrc"></span></div><span>Refreshed by the weekly scan</span></div></div>
     </section>
   </div>
@@ -240,7 +256,7 @@ async function load() {
   DATA.studios.sort((a, b) => String((b.stats || {}).last || '').localeCompare(String((a.stats || {}).last || '')) || a.name.localeCompare(b.name));
   calStatus(); route();
 }
-const VIEWS = ['portfolio', 'creators', 'research', 'ideas', 'calls', 'settings'];
+const VIEWS = ['portfolio', 'creators', 'research', 'resources', 'ideas', 'calls', 'settings'];
 function route() {
   let h = hv();
   if (h && !h.startsWith('c/') && !VIEWS.includes(h) && DATA.studios.find((x) => x.slug === h)) { location.replace('#c/' + h); return; } // old links
@@ -249,7 +265,7 @@ function route() {
   VIEWS.forEach((x) => $('#v-' + x).classList.toggle('hid', x !== v || !!detail));
   $('#main').classList.toggle('hid', !detail);
   document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
-  if (detail) select(slug); else ({ portfolio: renderPortfolio, creators: renderCreators, research: renderResearch, ideas: renderIdeas, calls: renderCalls, settings: renderSettings })[v]();
+  if (detail) select(slug); else ({ portfolio: renderPortfolio, creators: renderCreators, research: renderResearch, resources: renderResources, ideas: renderIdeas, calls: renderCalls, settings: renderSettings })[v]();
   counts(); window.scrollTo(0, 0);
 }
 function renderList() {
@@ -401,6 +417,7 @@ function select(slug) {
 
     ${benchBox(s)}
     <div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">YouTube revenue</h2><span class="trial ${s.youtube ? '' : 'soon'}">${s.youtube ? 'Connected' : 'Not connected'}</span></div><p style="margin:8px 0 0;color:var(--mut)">${s.youtube ? `Signed in as ${esc(s.youtube.title)} on ${esc(new Date(s.youtube.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}. Revenue, RPM, views and watch time show on their Money tab.` : (s.level === 'full' ? 'They can press Connect YouTube on their Money tab.' : 'The Connect YouTube button opens when their page moves to Founding month.')}</p></div>
+    ${docsBox(s)}
     ${(() => { const t = trialInfo(s.trial); return `<div class="box" id="trialbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Free trial</h2>${t ? `<span class="trial ${t.cls}">${esc(t.label)}</span>` : ''}</div>
       ${t ? `<div class="tbig" style="margin-top:14px">
           <div><div class="k">Days left</div><div class="n ${t.cls === 'over' ? 'dn' : ''}">${Math.max(0, t.left)}</div></div>
@@ -573,6 +590,7 @@ function stageTag(s) {
   return `<span class="tag">${st.opens ? 'Opened ' + st.opens + 'x' : 'Not opened'}</span>`;
 }
 function counts() {
+  const nd = DATA.studios.filter((s) => Object.values(s.docs || {}).some((d) => d && d.received && Date.now() - new Date(d.received) < 7 * 864e5)).length; if ($('#ndocs')) $('#ndocs').textContent = nd || '';
   const up = (CALLS || []).filter((c) => new Date(c.start) > Date.now() - 36e5 && new Date(c.start) - Date.now() < 7 * 864e5).length;
   $('#ncalls').textContent = up || ''; $('#ncalls').classList.toggle('hid', !up);
   const m = IDEAS.filter((i) => i.status !== 'published').length; $('#nideas').textContent = m || ''; $('#nideas').classList.toggle('hid', !m);
@@ -725,9 +743,78 @@ function renderCalls() {
     ${CALLS == null ? `<div class="box"><p class="empty" style="margin:0">${esc(CALLERR || 'Loading...')}</p></div>` : up.length ? Object.entries(by).map(([d, l]) => `<div class="dayh">${esc(new Date(d).toDateString() === new Date().toDateString() ? 'Today' : new Date(d).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }))}</div><div class="calls">${l.map(callRow).join('')}</div>`).join('') : '<div class="box"><p class="empty" style="margin:0">No calls booked yet.</p></div>'}`;
 }
 
+
+// ---------- Client resources: templates Morgan sends, and each creator's Docs ----------
+const DSTEPS = [['sent', 'Sent'], ['opened', 'Opened'], ['received', 'Received']];
+const dstat = (d) => `<div class="dst">${DSTEPS.map(([k2, t]) => `<span class="${d && d[k2] ? 'on' : ''}" title="${d && d[k2] ? esc(when(d[k2])) : 'Not yet'}">${t}${d && d[k2] ? ' ' + esc(day(d[k2])) : ''}</span>`).join('')}</div>`;
+const fsize = (n) => n >= 1e9 ? (n / 1e9).toFixed(1) + ' GB' : n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round((n || 0) / 1e3)) + ' KB';
+function answersHtml(a) {
+  const K = DATA.kickoff; if (!K) return '';
+  return '<div class="ans">' + K.sections.map((x) => `<h3>${esc(x.title)}</h3>` + x.qs.map((q) => { const v = a[q.id];
+    return `<div class="qa"><div>${esc(q.q)}</div>${v == null ? '<p class="no">No answer</p>' : `<p>${esc([].concat(v).join(', '))}</p>`}</div>`; }).join('')).join('') + '</div>';
+}
+function docsBox(s) {
+  const docs = s.docs || {}, full = s.level === 'full', email = (s.contact || {}).email;
+  const rows = (DATA.resources || []).map((r) => { const d = docs[r.id] || {};
+    let extra = '';
+    if (r.id === 'kickoff' && d.answers && Object.keys(d.answers).length) {
+      const n = Object.keys(d.answers).length, tot = DATA.kickoff.sections.reduce((a, x) => a + x.qs.length, 0);
+      extra = `<div style="grid-column:1/-1"><button class="sa" data-doc="kickoff">${n} of ${tot} answered · show answers</button><div class="answ hid">${answersHtml(d.answers)}</div></div>`;
+    }
+    if (r.id === 'assets' && ((d.files || []).length || d.link || d.folder)) {
+      extra = `<div class="flist" style="grid-column:1/-1">${(d.files || []).map((f) => `<a href="${esc(f.link || '')}" target="_blank" rel="noopener">${esc(f.name)}<span>${fsize(f.size)} · ${esc(day(f.at))}</span></a>`).join('')}
+        ${d.link ? `<a href="${esc(d.link)}" target="_blank" rel="noopener">Their folder link<span>${esc(d.link.slice(0, 60))}</span></a>` : ''}
+        ${d.folder ? `<a href="${esc(d.folder.link)}" target="_blank" rel="noopener"><b>Open their Drive folder</b><span>MKS Creator Uploads</span></a>` : ''}</div>`;
+    }
+    return `<div class="drow"><div><b>${esc(r.title)}</b><small>${esc(r.kind)}</small></div>${dstat(d)}
+      <button class="sd ${d.sent ? '' : 'p'}" data-doc="${r.id}" ${full && email && DATA.email_ready ? '' : 'disabled'}>${d.sent ? 'Send again' : 'Send to ' + esc(s.name.split(' ')[0])}</button>${extra}</div>`; }).join('');
+  const why = !full ? 'Sending opens when they are in their founding month (the form lives on that page).' : !email ? 'Add their email above to send.' : !DATA.email_ready ? 'Emails are off until RESEND_API_KEY is set.' : '';
+  return `<div class="box" id="docsbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Docs</h2><a class="btn sm" href="#resources">Client resources</a></div>
+    ${rows}${why ? `<div class="msg">${esc(why)}</div>` : ''}<div class="msg" id="dmsg2"></div></div>`;
+}
+async function sendDoc(slug, doc, msgEl) {
+  const s = DATA.studios.find((x) => x.slug === slug);
+  msgEl.className = 'msg'; msgEl.textContent = 'Sending...';
+  const r = await api({ method: 'POST', body: JSON.stringify({ action: 'send-doc', slug, doc }) });
+  if (r.ok) { s.docs = s.docs || {}; s.docs[doc] = r.body.status; msgEl.className = 'msg good'; msgEl.textContent = `Sent to ${(s.contact || {}).email}.`; return true; }
+  msgEl.className = 'msg bad'; msgEl.textContent = r.body.error || 'Could not send.'; return false;
+}
+function renderResources() {
+  const fm = DATA.studios.filter((s) => s.level === 'full');
+  const opts = fm.map((s) => `<option value="${esc(s.slug)}">${esc(s.name)}${(s.contact || {}).email ? '' : ' (no email yet)'}</option>`).join('');
+  const K = DATA.kickoff, nq = K ? K.sections.reduce((a, x) => a + x.qs.length, 0) : 0;
+  $('#v-resources').innerHTML = `<div class="vh"><div><h1>Client resources</h1><p class="sub">Templates you send to founding creators. They fill them in on their studio page; answers and files land here and in your Drive.</p></div></div>
+    <div class="rlib">${(DATA.resources || []).map((r) => `<div class="box"><div class="kd">${esc(r.kind)}</div><h2 style="margin:0">${esc(r.title)}</h2><p>${esc(r.desc)}</p>
+      ${r.id === 'kickoff' ? `<p>${nq} questions in ${K.sections.length} parts. <a href="#" class="pq">See the questions</a></p><div class="pqs hid">${answersHtml({}).replace(/<p class="no">No answer<\/p>/g, '')}</div>` : `<p>${!DATA.drive_ready ? 'Needs GOOGLE_CLIENT_ID in Netlify.' : DATA.drive && DATA.drive.connected ? 'Google Drive connected' + (DATA.drive.email ? ' (' + esc(DATA.drive.email) + ')' : '') + '.' : 'Connect Google Drive in Settings first.'}</p>`}
+      <div class="rsend"><select data-doc="${r.id}">${opts || '<option value="">No one in their founding month yet</option>'}</select><button class="p rs2" data-doc="${r.id}" ${opts ? '' : 'disabled'}>Send</button></div><div class="msg"></div></div>`).join('')}</div>
+    <div class="box" style="margin-top:14px"><h2>Status</h2>${fm.length ? `<table class="dt"><tr><th>Creator</th>${(DATA.resources || []).map((r) => `<th>${esc(r.title)}</th>`).join('')}</tr>
+      ${fm.map((s) => `<tr><td><a href="#c/${encodeURIComponent(s.slug)}">${esc(s.name)}</a></td>${(DATA.resources || []).map((r) => `<td>${dstat((s.docs || {})[r.id])}</td>`).join('')}</tr>`).join('')}</table>`
+      : '<p class="empty" style="margin:0">Creators show up here once you move them to Founding month.</p>'}</div>`;
+}
+$('#v-resources').addEventListener('click', async (e) => {
+  if (e.target.closest('.pq')) { e.preventDefault(); e.target.closest('.box').querySelector('.pqs').classList.toggle('hid'); return; }
+  const b = e.target.closest('.rs2'); if (!b) return;
+  const box = b.closest('.box'), slug = box.querySelector('select').value; if (!slug) return;
+  b.disabled = true; const ok = await sendDoc(slug, b.dataset.doc, box.querySelector('.msg')); b.disabled = false;
+  if (ok) setTimeout(renderResources, 1200);
+});
+$('#main').addEventListener('click', async (e) => {
+  const sa = e.target.closest('.sa'); if (sa) { sa.nextElementSibling.classList.toggle('hid'); return; }
+  const sd = e.target.closest('.sd'); if (!sd) return;
+  sd.disabled = true; const ok = await sendDoc(cur(), sd.dataset.doc, $('#dmsg2')); sd.disabled = false;
+  if (ok) { const m = $('#dmsg2').textContent; $('#docsbox').outerHTML = docsBox(DATA.studios.find((x) => x.slug === cur())); $('#dmsg2').className = 'msg good'; $('#dmsg2').textContent = m; }
+});
+$('#drv').onclick = async () => {
+  const r = await api({ method: 'POST', body: JSON.stringify({ action: 'drive-connect' }) });
+  if (r.ok && r.body.url) location.href = r.body.url; else { $('#dmsg').textContent = r.body.error || 'Could not start.'; }
+};
+
 // ---------- Settings ----------
 function renderSettings() {
   $('#semail').innerHTML = `<span class="dot ${DATA.email_ready ? 'ok' : ''}"></span>${DATA.email_ready ? 'Ready' : 'Off (RESEND_API_KEY missing)'}`;
+  const dv = DATA.drive || {};
+  $('#dmsg').innerHTML = `<span class="dot ${dv.connected ? 'ok' : ''}"></span>${dv.connected ? 'Connected' + (dv.email ? ' as ' + esc(dv.email) : '') + (dv.root ? ` · <a href="${esc(dv.root)}" target="_blank" rel="noopener">Open folder</a>` : '') : DATA.drive_ready ? 'Not connected' : 'Off (GOOGLE_CLIENT_ID missing)'}`;
+  $('#drv').textContent = dv.connected ? 'Reconnect' : 'Connect Google Drive';
   $('#rsrc').textContent = `${(RES.items || []).length} outliers from ${(RES.channels || []).length} channels, updated ${day(RES.updated + 'T12:00:00')}.`;
 }
 

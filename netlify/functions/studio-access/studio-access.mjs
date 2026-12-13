@@ -15,11 +15,15 @@
 //   POST /api/studio-access {action: "tier", slug, tier}  service type: dfy | dwy | coach | '' (Blobs "studio-tier")
 //   POST /api/studio-access {action: "calls"}  upcoming Calendly calls (needs CALENDLY_TOKEN)
 //   POST /api/studio-access {action: "research", research: {...}}  replaces the Research outliers feed (Blobs "studio-research")
+//   POST /api/studio-access {action: "send-doc", slug, doc}  emails a Client resource (kickoff | assets) to the creator, status Sent
+//   POST /api/studio-access {action: "drive-connect"}  returns the Google sign-in link that connects Morgan's Drive for uploads
 import { getStore } from '@netlify/blobs';
 import RESEARCH from './research.mjs';
 import studios from './studios.mjs';
 import { sendUnlockEmail } from './mail.mjs';
 import { channelMetrics } from './metrics.mjs';
+import KICKOFF from './kickoff.mjs';
+import { RESOURCES, getDocs, setDocs, sendDocEmail, driveAuthUrl, driveStatus } from './docs.mjs';
 
 // Day 0: the creator's public numbers on the day the free trial starts, frozen for before/after.
 // Uses the daily history for the trial's start date when there is one, otherwise today's live numbers.
@@ -115,11 +119,13 @@ export default async (req) => {
         previews: s.preview ? Object.fromEntries(LEVELS.map((l) => [l, `https://mksstoryworks.com/for/${slug}/views/${l}-${s.preview}/`])) : null,
         handle: s.handle || '',
         tier: (await getStore('studio-tier').get(slug)) || '',
+        docs: await getDocs(slug).catch(() => ({})),
       });
     }
     const research = (await getStore('studio-research').get('feed', { type: 'json' }).catch(() => null)) || RESEARCH;
     const ideas = (await getStore('studio-ideas').get('all', { type: 'json' }).catch(() => null)) || [];
-    return json(200, { studios: out, research, ideas, email_ready: Boolean(process.env.RESEND_API_KEY), calendly_token: Boolean(process.env.CALENDLY_TOKEN) });
+    const resources = RESOURCES.map((r) => ({ id: r.id, title: r.title, kind: r.kind, desc: r.desc }));
+    return json(200, { studios: out, research, ideas, resources, kickoff: KICKOFF, drive: await driveStatus().catch(() => ({ connected: false })), drive_ready: Boolean(process.env.GOOGLE_CLIENT_ID), email_ready: Boolean(process.env.RESEND_API_KEY), calendly_token: Boolean(process.env.CALENDLY_TOKEN) });
   }
   if (req.method !== 'POST') return json(405, { error: 'method not allowed' });
 
@@ -186,6 +192,21 @@ export default async (req) => {
     if (!b.research || !Array.isArray(b.research.items)) return json(400, { error: 'research.items must be a list' });
     await getStore('studio-research').setJSON('feed', b.research);
     return json(200, { ok: true, count: b.research.items.length });
+  }
+  if (b.action === 'send-doc') {
+    if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
+    if (!RESOURCES.some((r) => r.id === b.doc)) return json(400, { error: 'unknown document' });
+    if (((await levels.get(b.slug)) || studios[b.slug].default) !== 'full') return json(400, { error: 'Move them to Founding month first. The form opens on their page then.' });
+    const contact = (await contacts.get(b.slug, { type: 'json' })) || {};
+    const mail = await sendDocEmail(contact.email, b.slug, studios[b.slug], b.doc);
+    const docs = await getDocs(b.slug);
+    docs[b.doc] = docs[b.doc] || {};
+    if (mail.sent) { docs[b.doc].sent = new Date().toISOString(); await setDocs(b.slug, docs); }
+    return json(mail.sent ? 200 : 400, { slug: b.slug, doc: b.doc, mail, status: docs[b.doc], error: mail.sent ? undefined : `Not sent: ${mail.reason}` });
+  }
+  if (b.action === 'drive-connect') {
+    if (!process.env.GOOGLE_CLIENT_ID) return json(400, { error: 'GOOGLE_CLIENT_ID is missing in Netlify.' });
+    return json(200, { url: driveAuthUrl(new URL(req.url).origin), drive: await driveStatus() });
   }
   if (b.action === 'reset-stats') {
     if (!studios[b.slug]) return json(404, { error: 'unknown studio' });

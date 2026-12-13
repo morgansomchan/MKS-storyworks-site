@@ -21,6 +21,7 @@ import html, json, os, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DATA = ROOT / "for" / "_src" / "data"
 FUNCS = ROOT / "netlify" / "functions"
+KICKOFF = json.loads((ROOT / "for" / "_src" / "kickoff.json").read_text())
 E = html.escape  # plain text fields are escaped; *_html fields are trusted markup we write
 VIEWS = ("cold", "warm", "full")
 # founding spots shown on the end card; set SPOTS_LEFT to a number only while it is true
@@ -379,6 +380,39 @@ def insights_tab(d):
             + hand)
 
 
+def kickoff_tab(d):
+    """Founding month: the kickoff questionnaire and the file upload box (for/_src/kickoff.json)."""
+    K, n = KICKOFF, sum(len(x["qs"]) for x in KICKOFF["sections"])
+    def field(q):
+        qid, t = q["id"], q["type"]
+        hint = f'<span class="koh">{E(q["hint"])}</span>' if q.get("hint") else ""
+        if t in ("choice", "multi"):
+            typ = "radio" if t == "choice" else "checkbox"
+            opts = "".join(f'<label class="kopt"><input type="{typ}" name="{qid}" value="{E(o)}"><span>{E(o)}</span></label>' for o in q["opts"])
+            if q.get("other"):
+                opts += f'<label class="kopt koth"><input type="{typ}" name="{qid}" value="__other"><span>Other</span></label><input class="koin kother" data-for="{qid}" placeholder="Describe it" hidden>'
+            return (f'<fieldset class="koq" data-q="{qid}" data-type="{t}"' + (f' data-max="{q["max"]}"' if q.get("max") else "") +
+                    f'><legend>{E(q["q"])}</legend>{hint}<div class="kopts">{opts}</div></fieldset>')
+        inp = (f'<textarea class="koin" name="{qid}" rows="3"></textarea>' if t == "long" else f'<input class="koin" name="{qid}" autocomplete="off">')
+        return f'<label class="koq" data-q="{qid}" data-type="{t}"><span class="kol">{E(q["q"])}</span>{hint}{inp}</label>'
+    secs = "".join(
+        f'<div class="sec kos" id="ks-{x["id"]}"><div class="kosh"><span class="kon">{i + 1}</span><div><h3>{E(x["title"])}</h3>'
+        + (f'<p>{E(x["sub"])}</p>' if x.get("sub") else "") + f'</div><span class="kosc" data-sec="{x["id"]}"></span></div>'
+        + "".join(field(q) for q in x["qs"]) + '</div>'
+        for i, x in enumerate(K["sections"]))
+    up = K["uploads"]
+    files = (f'<div class="sec kos kup" id="kickoff-files"><div class="kosh"><span class="kon">{len(K["sections"]) + 1}</span><div><h3>{E(up["title"])}</h3><p>{E(up["lead"])}</p></div><span class="kosc" id="kfc"></span></div>'
+             '<div class="kchk">' + "".join(f'<span>{E(c)}</span>' for c in up["checklist"]) + '</div>'
+             '<label class="kdrop" id="kdrop"><input type="file" id="kfile" multiple hidden><span class="kdi" aria-hidden="true"></span>'
+             '<b>Drop files here or tap to choose</b><span>Photos, logos, PDFs, fonts, video clips. Up to 10 GB each.</span></label>'
+             '<div class="kfiles" id="kfiles"></div><p class="koerr" id="kuperr" hidden></p>'
+             f'<label class="koq" style="margin-top:18px"><span class="kol">{E(up["link_q"])}</span><div class="klink"><input class="koin" id="klink" placeholder="https://drive.google.com/..." autocomplete="off"><button type="button" class="kbtn2" id="klinkb">Save link</button></div></label></div>')
+    return (f'<div class="sec kohd"><div class="lbl acc">Before our kickoff</div><h2>{E(K["title"])}</h2><p class="lead">{E(K["intro"])}</p>'
+            f'<div class="kprog"><i><b id="kbar"></b></i><span id="kcount">0 of {n} answered</span><span id="kstate" class="kst"></span></div></div>'
+            f'<form id="kform" data-total="{n}" novalidate>{secs}</form>{files}'
+            f'<div class="sec kend"><p class="lead">{E(K["outro"])}</p><div class="kbar"><span id="kstate2" class="kst"></span><button type="button" class="kbtn" id="ksend">Send to Morgan</button></div></div>')
+
+
 def render(d, view=None, base="", preview=False):
     global VIEW_DIR
     VIEW_DIR = str(ROOT / "for" / f"{d['slug']}-{d['code']}")
@@ -460,7 +494,10 @@ def render(d, view=None, base="", preview=False):
                                                     ("subs", "Subscribers", k_(s.get("subscribers")), "Day 0"),
                                                     ("mrr", "Monthly revenue", "-", "Shows once you connect YouTube")))
                  + '</div><p class="src" id="since-src">Day 0 is the day your free trial started. Updated daily.</p></div>') if full else ""
-        overview = since + welcome + ("" if full else f'<div class="sec"><div class="row"><div class="lbl acc">{E(ft.get("header", "New this week"))}</div></div><a class="feat" href="{E(ft.get("link", "#resources"))}">'
+        kcard = ('<a class="sec kcard" href="#kickoff"><div><div class="lbl acc">Before our kickoff</div><h3>Your kickoff form and files</h3>'
+                 '<p>About 20 minutes. Tell me about you, your viewers and your look, and drop in your logo, photos and clips.</p></div>'
+                 '<div class="kcr"><span class="kcn" id="kcn">Not started</span><span class="go">Open the form</span></div></a>') if full else ""
+        overview = kcard + since + welcome + ("" if full else f'<div class="sec"><div class="row"><div class="lbl acc">{E(ft.get("header", "New this week"))}</div></div><a class="feat" href="{E(ft.get("link", "#resources"))}">'
                               f'{feat_im}'
                               f'<div class="tx"><div class="lbl">{E(d["featured"]["label"])}</div><h3>{E(d["featured"]["title"])}</h3><p>{E(d["featured"]["text"])}</p><div class="go">{E(ft.get("cta", "Open in Resources"))}</div></div></a></div>')
     def cu(r):
@@ -694,7 +731,9 @@ def render(d, view=None, base="", preview=False):
     }
     if not d["sent"]:
         chips["resources"] = [c for c in chips["resources"] if "sent to you" not in c and d.get("sent_chip", "sent to you") not in c]
-    titles = {"resources": "Resources", "performance": "Performance", "insights": "Insights", "schedule": "Schedule", "earnings": "Money"}
+    if full:
+        chips["kickoff"] = ["About 20 minutes", "Saves as you type", "Files go to Morgan's Drive"]
+    titles = ({"kickoff": "Kickoff"} if full else {}) | {"resources": "Resources", "performance": "Performance", "insights": "Insights", "schedule": "Schedule", "earnings": "Money"}
     mini = ('<div class="mini"><img class="av" src="img/avatar.jpg" alt=""><div class="mt"><div class="lbl acc">' + E(d["name"]) + ' · Studio</div>'
             + "".join(f'<h1 data-t="{t}">{v}</h1>' for t, v in titles.items()) + '</div>'
             + "".join(f'<div class="chips" data-t="{t}">' + "".join(chip(c) for c in v) + '</div>' for t, v in chips.items()) + '</div>')
@@ -738,7 +777,7 @@ def render(d, view=None, base="", preview=False):
   <button class="mtog" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Menu"><span id="mcur">Overview</span></button>
   <nav class="tabs" id="tabs" aria-label="Studio">
     <a href="#overview" data-t="overview">Overview</a>
-    <a href="#resources" data-t="resources">Resources</a>
+{'    <a href="#kickoff" data-t="kickoff">Kickoff</a>' + chr(10) if full else ''}    <a href="#resources" data-t="resources">Resources</a>
     <a href="#performance" data-t="performance">Performance</a>
     <a href="#insights" data-t="insights">Insights</a>
     <a href="#schedule" data-t="schedule">Schedule</a>
@@ -769,7 +808,7 @@ def render(d, view=None, base="", preview=False):
 
 <main id="main">
 <section class="pane" id="p-overview">{overview}</section>
-<section class="pane" id="p-resources">{resources}</section>
+{f'<section class="pane" id="p-kickoff">{kickoff_tab(d)}</section>' + chr(10) if full else ''}<section class="pane" id="p-resources">{resources}</section>
 <section class="pane" id="p-performance">{perf}</section>
 <section class="pane" id="p-insights">{insights_tab(d)}</section>
 <section class="pane" id="p-schedule">{schedule}</section>
@@ -820,7 +859,7 @@ def main(args):
                 pv.write_text(render(json.loads(f.read_text()), v, "../../", True))
                 print("wrote", pv.relative_to(ROOT), f"({v} preview)")
     head = "// Written by for/_src/build.py. Do not edit by hand.\n"
-    for fn in ("yt-stats", "calendly-webhook", "studio-access", "studio-page", "studio-ping", "yt-connect", "studio-daily", "studio-data"):
+    for fn in ("yt-stats", "calendly-webhook", "studio-access", "studio-page", "studio-ping", "yt-connect", "studio-daily", "studio-data", "studio-docs"):
         (FUNCS / fn).mkdir(parents=True, exist_ok=True)
         (FUNCS / fn / "studios.mjs").write_text(head + "export default " + json.dumps(allow, indent=1) + ";\n")
     mail = (ROOT / "for" / "_src" / "mail.mjs").read_text()
@@ -829,6 +868,10 @@ def main(args):
         (FUNCS / fn / "metrics.mjs").write_text("// Copied from for/_src/metrics.mjs by for/_src/build.py. Edit it there.\n" + metrics)
     for fn in ("calendly-webhook", "studio-access"):
         (FUNCS / fn / "mail.mjs").write_text("// Copied from for/_src/mail.mjs by for/_src/build.py. Edit it there.\n" + mail)
+    docs_src = (ROOT / "for" / "_src" / "docs.mjs").read_text()
+    for fn in ("studio-access", "studio-docs"):
+        (FUNCS / fn / "docs.mjs").write_text("// Copied from for/_src/docs.mjs by for/_src/build.py. Edit it there.\n" + docs_src)
+        (FUNCS / fn / "kickoff.mjs").write_text("// Written from for/_src/kickoff.json by for/_src/build.py. Edit it there.\nexport default " + json.dumps(KICKOFF, indent=1, ensure_ascii=False) + ";\n")
     (FUNCS / "studio-page" / "pages.mjs").write_text(head + "export default " + json.dumps(pages, ensure_ascii=False) + ";\n")
     # the studio-page function answers at each real studio URL; its config must be a literal
     paths = sorted(p for sc in allow for p in (f"/for/{sc}/", f"/for/{sc}"))
