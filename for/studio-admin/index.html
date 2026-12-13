@@ -85,39 +85,68 @@ input[type=date],input[type=number]{background:#0f1012;border:1px solid var(--li
 .m{color:var(--mut)}
 
 /* ---------- shell (sidebar layout) ---------- */
-.shell{display:flex;min-height:100vh}
-.side{width:224px;flex:none;border-right:1px solid var(--line);padding:22px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
-.brand{font:400 21px Newsreader,Georgia,serif;padding:0 12px 20px}.brand span{color:var(--mut)}
-.nav a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;margin:2px 0;color:var(--mut);text-decoration:none;font-weight:500}
-.nav a:hover{color:var(--txt)}.nav a.on{background:#1b1c20;color:var(--txt)}.nav a i{font-style:normal;width:16px;text-align:center;opacity:.8}
-.nav a .cnt{margin-left:auto;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 7px;color:var(--mut)}.nav a .cnt.hot{border-color:rgba(239,95,95,.5);color:var(--red)}
+.shell{display:flex;min-height:100vh;background:radial-gradient(1200px 600px at 85% -10%,rgba(120,183,149,.08),transparent 60%),var(--ink)}
+.side{width:224px;flex:none;border-right:1px solid var(--line);padding:22px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:rgba(12,12,13,.6)}
+.brand{font:400 22px Newsreader,Georgia,serif;padding:0 12px 22px}.brand span{color:var(--acc)}
+.nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;margin:2px 0;color:var(--mut);text-decoration:none;font-weight:500}
+.nav a:hover{color:var(--txt)}.nav a.on{background:linear-gradient(90deg,rgba(120,183,149,.16),rgba(120,183,149,.03));color:var(--txt);box-shadow:inset 2px 0 0 var(--acc)}.nav a i{font-style:normal;width:16px;text-align:center;opacity:.8}
+.nav a .cnt{margin-left:auto;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 7px;color:var(--mut)}.nav a .cnt.hot{border-color:rgba(120,183,149,.5);color:var(--acc)}
 .sidefoot{margin-top:auto;padding:0 12px;font-size:12px;color:var(--mut)}.sidefoot>span{display:flex;flex-direction:column;gap:6px}.sidefoot>span>span{display:block}
-.view{flex:1;min-width:0;padding:26px clamp(18px,3vw,36px) 80px;max-width:1280px}
-.vh{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:0 0 18px}.vh .sub{color:var(--mut);margin:4px 0 0;font-size:14px}
-.seg{display:inline-flex;background:#111214;border:1px solid var(--line);border-radius:999px;padding:3px}.seg button{border:0;background:none;color:var(--mut);padding:6px 14px;font-size:13px}.seg button.on{background:var(--acc);color:var(--ink)}
-.kp4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 14px}
-.cols{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;align-items:start}.cols>*{min-width:0;overflow-x:auto}.view>section,.view>main{min-width:0}
-.lb{width:100%;border-collapse:collapse;font-size:14px}.lb td,.lb th{padding:9px 8px;border-top:1px solid var(--line);text-align:left;white-space:nowrap}.lb th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:500;border-top:0}
-.lb .r{text-align:right;font-variant-numeric:tabular-nums}.lb tr.cl{cursor:pointer}.lb tr.cl:hover td{background:#18191c}
-.who{display:flex;gap:10px;align-items:center}.who img{width:30px;height:30px;border-radius:50%;object-fit:cover}.who small{display:block;color:var(--mut);font-size:12px}
-.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--mut)}.tag.a{color:var(--acc);border-color:rgba(120,183,149,.45)}.tag.g{color:var(--gold);border-color:rgba(201,178,124,.4)}.tag.r{color:var(--red);border-color:rgba(239,95,95,.45)}
-.act{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}.act:first-of-type{border-top:0}.act>i{width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none}.act b{display:block;font-weight:600}.act span{color:var(--mut);font-size:13px}.act .go{margin-left:auto;flex:none}
-.pipe5{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pipe5 div{background:var(--card2);border-radius:10px;padding:10px 12px}.pipe5 b{display:block;font:400 26px Newsreader,Georgia,serif}.pipe5 span{font-size:12px;color:var(--mut)}
-.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.chips button{font-size:13px;padding:5px 12px;color:var(--mut);background:none}.chips button.on{border-color:var(--acc);color:var(--acc)}
-.chips select{background:#111214;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font:inherit;font-size:13px}
-.og{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:14px}
-.oc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.oc .th{position:relative;display:block}.oc img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.oc .x{position:absolute;top:8px;left:8px;background:var(--acc);color:var(--ink);font-weight:700;font-size:13px;border-radius:8px;padding:2px 8px}.oc .bd{padding:12px 14px;flex:1;display:flex;flex-direction:column;gap:7px}
-.oc .t{font-weight:600;line-height:1.3}.oc .ch{font-size:12px;color:var(--mut)}.rec{background:var(--card2);border-radius:10px;padding:9px 11px;font-size:13px;margin-top:auto}.rec b{color:var(--acc);font-weight:600}
-.oc .row button{padding:6px 12px;font-size:13px}
-.kan{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.col{background:#111214;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:320px}.col h3{font-size:13px;margin:2px 2px 10px;display:flex;justify-content:space-between}
-.ic{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}.ic b{display:block;line-height:1.3}.ic .src{font-size:12px;color:var(--mut);margin-top:3px}.ic .note{font-size:13px;color:var(--mut);margin-top:6px}
-.ic .ctl{display:flex;gap:4px;align-items:center;margin-top:8px}.ic .ctl select{flex:1;min-width:0}.ic .ctl button{padding:3px 9px;font-size:12px;font-weight:500}.ic select{background:#0f1012;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:3px 8px;font:inherit;font-size:12px}
-.newi{display:flex;gap:8px;margin:0 0 14px}.newi input{flex:1;background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 12px;font:inherit}
+.view{flex:1;min-width:0;padding:28px clamp(18px,3vw,40px) 80px;max-width:1320px}
+.vh{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:0 0 20px}.vh h1{font-size:34px}.vh .sub{color:var(--mut);margin:6px 0 0;font-size:14px}
+.seg{display:inline-flex;background:#111214;border:1px solid var(--line);border-radius:999px;padding:3px}.seg button{border:0;background:none;color:var(--mut);padding:7px 15px;font-size:13px}.seg button.on{background:var(--acc);color:var(--ink)}
+/* portfolio */
+.hero2{position:relative;border:1px solid rgba(120,183,149,.25);border-radius:22px;padding:26px 28px;background:linear-gradient(135deg,rgba(120,183,149,.14),rgba(23,24,27,.9) 55%);overflow:hidden;margin:0 0 16px}
+.hero2 .lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.hero2 .big{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:14px}
+.hero2 .big div b{display:block;font:400 46px/1 Newsreader,Georgia,serif;letter-spacing:-.01em}.hero2 .big div span{display:block;color:var(--mut);font-size:13px;margin-top:6px}
+.hero2 .big div b.up{color:var(--acc)}
+.cl3{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.pc{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);text-decoration:none;color:var(--txt);display:block;transition:transform .15s,border-color .15s}.pc:hover{transform:translateY(-2px);border-color:#3a3c42}
+.pc .ban{height:96px;background:#222 center/cover no-repeat;position:relative}.pc .ban:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,13,0),var(--card))}
+.pc .av{position:absolute;left:16px;top:64px;width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid var(--card);z-index:1}
+.pc .tierb{position:absolute;right:12px;top:12px;z-index:1}
+.pc .bd{padding:28px 16px 16px}.pc .nm{font:400 21px Newsreader,Georgia,serif}.pc .hd2{font-size:12px;color:var(--mut)}
+.pc .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.pc .g3 b{display:block;font:400 20px Newsreader,Georgia,serif}.pc .g3 span{font-size:11px;color:var(--mut)}
+.tbar2{height:4px;border-radius:3px;background:#26272c;margin-top:12px;overflow:hidden}.tbar2 i{display:block;height:100%;background:var(--acc)}
+.funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.funnel div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+.funnel b{display:block;font:400 40px/1 Newsreader,Georgia,serif}.funnel span{display:block;color:var(--mut);font-size:13px;margin-top:6px}.funnel em{position:absolute;right:14px;top:14px;font-style:normal;font-size:12px;color:var(--acc)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px}.sec h2{margin:0}.sec a{font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mut);background:rgba(12,12,13,.7)}.tag.a{color:var(--acc);border-color:rgba(120,183,149,.45)}.tag.g{color:var(--gold);border-color:rgba(201,178,124,.4)}.tag.r{color:var(--red);border-color:rgba(239,95,95,.45)}
+.tag.t-dfy{color:#0c0c0d;background:var(--acc);border-color:var(--acc)}.tag.t-dwy{color:#0c0c0d;background:var(--gold);border-color:var(--gold)}.tag.t-coach{color:#0c0c0d;background:#9fb4ff;border-color:#9fb4ff}
+.est{font-size:11px;color:var(--mut);font-family:"Inter Tight";margin-left:3px}
+/* calls */
+.calls{display:flex;flex-direction:column;gap:10px}.call{display:grid;grid-template-columns:86px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.call .when{text-align:center;border-right:1px solid var(--line);padding-right:12px}.call .when b{display:block;font:400 24px/1 Newsreader,Georgia,serif}.call .when span{font-size:12px;color:var(--mut)}
+.call .who{display:flex;gap:10px;align-items:center}.call .who img{width:38px;height:38px;border-radius:50%;object-fit:cover}.call .who .ph{width:38px;height:38px;border-radius:50%;background:#26272c;display:grid;place-items:center;color:var(--mut);font-weight:600}
+.call small{display:block;color:var(--mut);font-size:12px}.call.today{border-color:rgba(120,183,149,.5)}
+.dayh{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:16px 0 2px}
+/* research */
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.chips button{font-size:13px;padding:6px 13px;color:var(--mut);background:none}.chips button.on{border-color:var(--acc);color:var(--acc)}
+.chips select{background:#111214;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:7px 10px;font:inherit;font-size:13px}
+.og{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:16px}
+.oc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative}.oc .th{display:block}.oc img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.oc .bd{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column;gap:7px}
+.oc .t{font-weight:600;line-height:1.3;font-size:14px}.oc .ch{font-size:12px;color:var(--mut)}.rec{background:var(--card2);border-radius:10px;padding:9px 11px;font-size:13px}.rec b{color:var(--acc);font-weight:600}
+.oc .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:auto;padding-top:6px}
+.oc .pct{font:500 34px/1 Newsreader,Georgia,serif;color:var(--acc);text-align:right;white-space:nowrap}.oc .pct small{display:block;font:500 10px "Inter Tight";letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:4px}
+.oc .pct.hot{color:#a6f0c3;text-shadow:0 0 24px rgba(120,183,149,.45)}
+.oc .row button{padding:6px 12px;font-size:12px}.oc select{background:#111214;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:5px 8px;font:inherit;font-size:12px;max-width:130px}
+.more{display:block;margin:20px auto 0}
+/* idea bank */
+.kan{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.col{border-radius:18px;padding:12px;min-height:360px;background:#111214;border:1px solid var(--line);border-top:3px solid var(--c)}
+.col h3{font-size:14px;margin:4px 4px 12px;display:flex;justify-content:space-between;align-items:center}.col h3 span{font-size:12px;background:#1d1e22;border-radius:999px;padding:1px 9px;color:var(--mut)}
+.ic{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:10px}.ic .im{position:relative;aspect-ratio:16/7;background:#1d1e22 center/cover no-repeat}
+.ic .im .x{position:absolute;right:8px;bottom:8px;background:rgba(12,12,13,.85);color:var(--acc);font-weight:700;font-size:12px;border-radius:999px;padding:2px 8px}
+.ic .im img.cav{position:absolute;left:10px;bottom:-14px;width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--card)}
+.ic .ib{padding:12px 12px 10px}.ic.hasav .ib{padding-top:20px}.ic b{display:block;line-height:1.3;font-size:14px}.ic .src{font-size:12px;color:var(--mut);margin-top:3px}
+.ic .ctl{display:flex;gap:4px;align-items:center;margin-top:10px}.ic .ctl select{flex:1;min-width:0;background:#0f1012;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:4px 8px;font:inherit;font-size:12px}.ic .ctl button{padding:4px 9px;font-size:12px;font-weight:500}
+.newi{display:flex;gap:8px;margin:0 0 16px}.newi input{flex:1;background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:11px 14px;font:inherit}
+.colempty{border:1px dashed var(--line);border-radius:12px;padding:22px 10px;text-align:center;color:var(--mut);font-size:13px}
 .set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.set:first-of-type{border-top:0}.set span{color:var(--mut);font-size:13px}
-.prev{position:fixed;right:16px;bottom:16px;background:var(--gold);color:var(--ink);font-size:12px;font-weight:700;border-radius:999px;padding:5px 12px;z-index:9}
+.tiersel{background:#111214;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:inherit;font-size:13px}
 @media (max-width:900px){.shell{flex-direction:column}.view{padding:18px 14px 60px;width:100%}.side{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:14px}.nav{display:flex;flex-wrap:wrap;gap:4px}.sidefoot{display:none}.brand{padding-bottom:10px}
-  .kp4{grid-template-columns:repeat(2,1fr)}.cols,.kan{grid-template-columns:1fr}.pipe5{grid-template-columns:repeat(2,1fr)}.lb th:nth-child(n+5),.lb td:nth-child(n+5){display:none}}
+  .hero2 .big{grid-template-columns:repeat(2,1fr)}.hero2 .big div b{font-size:34px}.kan{grid-template-columns:1fr}.funnel{grid-template-columns:repeat(2,1fr)}.call{grid-template-columns:70px 1fr}.call .go{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -139,22 +168,21 @@ input[type=date],input[type=number]{background:#0f1012;border:1px solid var(--li
       <a href="#creators" data-v="creators"><i>◉</i>Creators</a>
       <a href="#research" data-v="research"><i>✦</i>Research</a>
       <a href="#ideas" data-v="ideas"><i>☰</i>Idea bank<span class="cnt" id="nideas"></span></a>
-      <a href="#actions" data-v="actions"><i>●</i>Actions<span class="cnt hot" id="nact"></span></a>
+      <a href="#calls" data-v="calls"><i>◷</i>Calls<span class="cnt hot" id="ncalls"></span></a>
       <a href="#settings" data-v="settings"><i>⚙</i>Settings</a>
     </nav>
     <div class="sidefoot"><span id="setup"></span></div>
   </aside>
   <div class="view">
     <section id="v-portfolio" class="hid"></section>
-    <section id="v-creators" class="hid"><div class="vh"><div><h1>Creators</h1><p class="sub">Everyone with a studio page, most recently active first.</p></div></div><div class="grid" id="clients"></div></section>
+    <section id="v-creators" class="hid"><div class="vh"><div><h1>Creators</h1><p class="sub">Everyone with a studio page.</p></div><div class="seg" id="cmode"></div></div><div class="cl3" id="clients"></div></section>
     <main id="main" class="hid"></main>
     <section id="v-research" class="hid"></section>
     <section id="v-ideas" class="hid"></section>
-    <section id="v-actions" class="hid"></section>
+    <section id="v-calls" class="hid"></section>
     <section id="v-settings" class="hid"><div class="vh"><div><h1>Settings</h1><p class="sub">Connections the dashboard uses.</p></div></div>
       <div class="box"><div class="set"><div><b>Calendly</b><br><span>Booking a call moves a page to "After booking".</span></div><div class="row"><span id="cmsg"></span><button id="cal" class="hid">Connect Calendly</button></div></div>
       <div class="set"><div><b>Unlock emails</b><br><span>Sent when you open more of a page.</span></div><span id="semail"></span></div>
-      <div class="set"><div><b>Estimated earnings</b><br><span>Used only when YouTube revenue is not connected. Admin only, never on creator pages.</span></div><div class="row"><span>$</span><input type="number" id="rpm" min="1" max="40" step="0.5" style="width:80px;background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:7px 10px;font:inherit"><span>per 1,000 views</span></div></div>
       <div class="set"><div><b>Research feed</b><br><span id="rsrc"></span></div><span>Refreshed by the weekly scan</span></div></div>
     </section>
   </div>
@@ -203,7 +231,7 @@ async function load() {
   if (!r.ok) { $('#lmsg').textContent = r.status === 401 ? 'That key did not work.' : 'Could not reach the admin API.'; $('#lmsg').className = 'msg bad'; return; }
   sessionStorage.setItem('sk', KEY);
   $('#login').classList.add('hid'); $('#app').classList.remove('hid');
-  DATA = r.body; IDEAS = DATA.ideas || []; RES = DATA.research || { items: [] };
+  DATA = r.body; IDEAS = DATA.ideas || []; RES = DATA.research || { items: [] }; loadCalls();
   $('#setup').innerHTML =
     `<span><span class="dot ${DATA.email_ready ? 'ok' : ''}"></span>Unlock emails ${DATA.email_ready ? 'ready' : 'off'}</span>` +
     (DATA.calendly_token ? '' : ` <span><span class="dot"></span>Calendly token missing</span>`) +
@@ -212,7 +240,7 @@ async function load() {
   DATA.studios.sort((a, b) => String((b.stats || {}).last || '').localeCompare(String((a.stats || {}).last || '')) || a.name.localeCompare(b.name));
   calStatus(); route();
 }
-const VIEWS = ['portfolio', 'creators', 'research', 'ideas', 'actions', 'settings'];
+const VIEWS = ['portfolio', 'creators', 'research', 'ideas', 'calls', 'settings'];
 function route() {
   let h = hv();
   if (h && !h.startsWith('c/') && !VIEWS.includes(h) && DATA.studios.find((x) => x.slug === h)) { location.replace('#c/' + h); return; } // old links
@@ -221,7 +249,7 @@ function route() {
   VIEWS.forEach((x) => $('#v-' + x).classList.toggle('hid', x !== v || !!detail));
   $('#main').classList.toggle('hid', !detail);
   document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
-  if (detail) select(slug); else ({ portfolio: renderPortfolio, creators: renderList, research: renderResearch, ideas: renderIdeas, actions: renderActions, settings: renderSettings })[v]();
+  if (detail) select(slug); else ({ portfolio: renderPortfolio, creators: renderCreators, research: renderResearch, ideas: renderIdeas, calls: renderCalls, settings: renderSettings })[v]();
   counts(); window.scrollTo(0, 0);
 }
 function renderList() {
@@ -350,7 +378,7 @@ function select(slug) {
       <h1>${esc(s.name)}</h1>
       <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><a class="btn" href="${esc(s.link)}?preview" target="_blank" rel="noopener">Open their page</a>
       ${s.handle ? `<a class="btn" href="https://www.youtube.com/${esc(s.handle)}" target="_blank" rel="noopener">YouTube ${esc(s.handle)}</a>` : ''}</div></div>
-      <button class="cp">Copy link</button> <button class="cp rs">Reset visits</button></div>
+      <select class="tiersel" title="How hands-on you are"><option value="">Creator type...</option>${Object.entries(TIER).map(([v, t]) => `<option value="${v}" ${s.tier === v ? 'selected' : ''}>${t}</option>`).join('')}</select> <button class="cp">Copy link</button> <button class="cp rs">Reset visits</button></div>
 
     <div class="kpis">
       <div class="kpi"><div class="k">Page opens</div><div class="n">${st.opens || 0}</div><div class="s">${last7} in the last 7 days</div></div>
@@ -516,23 +544,27 @@ $('#cal').onclick = async () => {
   if (!r.ok) { $('#cmsg').textContent = r.body.error || 'Could not connect.'; $('#cmsg').className = 'msg bad'; return; }
   calStatus();
 };
-// ================= Sidebar views: Portfolio, Research, Idea bank, Actions, Settings =================
-let IDEAS = [], RES = { items: [] };
-const RPM = () => Number(localStorage.getItem('rpm')) || 7;
+// ================= Sidebar views: Portfolio, Creators toggle, Research, Idea bank, Calls, Settings =================
+let IDEAS = [], RES = { items: [] }, CALLS = null, CALLERR = '';
+const RPM = 7; // estimate only, used when a creator's YouTube revenue isn't connected
 const money = (n) => n == null ? '-' : n >= 1e4 ? '$' + Math.round(n / 1e3) + 'K' : n >= 1e3 ? '$' + (n / 1e3).toFixed(1) + 'K' : '$' + Math.round(n);
-const lastH = (s) => { const h = (s.bench || {}).history || {}, d = Object.keys(h).sort(); return d.length ? h[d[d.length - 1]] : null; };
-function views30(s) {
-  const yt = ((s.bench || {}).yt || {}).last28; if (yt && yt.views != null) return { v: yt.views, src: 'YouTube' };
-  const h = (s.bench || {}).history || {}, d = Object.keys(h).sort(); if (d.length < 2) return { v: null };
-  const cut = ymd(new Date(Date.now() - 30 * 864e5)), from = d.find((x) => x >= cut) || d[0], a = h[from], z = h[d[d.length - 1]];
-  return a && z && a.total_views != null && z.total_views != null ? { v: Math.max(0, z.total_views - a.total_views), days: Math.round((new Date(d[d.length - 1]) - new Date(from)) / 864e5) } : { v: null };
-}
-function earn(s) {
-  const yt = ((s.bench || {}).yt || {}).last28; if (yt && yt.revenue != null) return { v: yt.revenue, real: true };
-  const v = views30(s).v; return { v: v == null ? null : v * RPM() / 1000, real: false };
-}
+const sgn = (n, f = k) => n == null ? '-' : (n >= 0 ? '+' : '-') + f(Math.abs(n));
 const isActive = (s) => s.level === 'full' || !!(s.trial && s.trial.start);
+const nameOf = (slug) => (DATA.studios.find((x) => x.slug === slug) || {}).name || slug;
+const first = (slug) => nameOf(slug).split(' ')[0];
+const TIER = { dfy: 'Done for you', dwy: 'Done with you', coach: 'Weekly coaching' };
+const tierTag = (s) => s.tier ? `<span class="tag t-${s.tier}">${TIER[s.tier]}</span>` : '';
 const opens7 = (s) => Object.entries((fixOpens(s.stats)).days || {}).filter(([d]) => Date.now() - new Date(d) < 7 * 864e5).reduce((a, [, n]) => a + n, 0);
+// What changed since the creator's Day 0 (trial start). Only counts what happened while working with you.
+function gains(s) {
+  const b = s.bench || {}, h = b.history || {}, d = Object.keys(h).sort(), base = b.baseline;
+  if (!base || !base.metrics || !d.length) return null;
+  const a = base.metrics, z = h[d[d.length - 1]];
+  const views = a.total_views != null && z.total_views != null ? Math.max(0, z.total_views - a.total_views) : null;
+  const yt = b.yt || {}, rev = yt.since != null ? yt.since : null;
+  return { subs: z.subs != null && a.subs != null ? z.subs - a.subs : null, views, typ: a.typical && z.typical ? (z.typical - a.typical) / a.typical * 100 : null,
+    usd: rev != null ? rev : views != null ? views * RPM / 1000 : null, real: rev != null, days: Math.max(1, Math.round((Date.now() - new Date(base.day0)) / 864e5)) };
+}
 function stageTag(s) {
   const t = trialInfo(s.trial), st = fixOpens(s.stats);
   if (t) return `<span class="tag ${t.cls === 'over' ? 'r' : t.cls === 'soon' ? 'g' : 'a'}">Trial · ${esc(t.label)}</span>`;
@@ -540,102 +572,119 @@ function stageTag(s) {
   if (s.level === 'warm') return '<span class="tag g">Booked a call</span>';
   return `<span class="tag">${st.opens ? 'Opened ' + st.opens + 'x' : 'Not opened'}</span>`;
 }
-const nameOf = (slug) => (DATA.studios.find((x) => x.slug === slug) || {}).name || slug;
-const first = (slug) => nameOf(slug).split(' ')[0];
-
-// ---------- Actions: worked out from what the dashboard already knows ----------
-function actionList() {
-  const out = [], dis = JSON.parse(localStorage.getItem('dismissed') || '{}');
-  for (const s of DATA.studios) {
-    const t = trialInfo(s.trial), st = fixOpens(s.stats), o7 = opens7(s), go = '#c/' + encodeURIComponent(s.slug);
-    if (t && t.left <= 0) out.push({ c: 'red', k: 'trial-over-' + s.slug, t: `${s.name}'s free trial has ended`, d: 'Time for the review call and the paid plan decision.', go });
-    else if (t && t.left <= 7) out.push({ c: 'gold', k: 'trial-soon-' + s.slug, t: `${s.name}'s trial ends in ${t.left} day${t.left === 1 ? '' : 's'}`, d: `Book the Day 30 review call and send the Day 30 report (${day(t.end.toISOString())}).`, go });
-    if (s.level === 'warm' && !t) out.push({ c: 'gold', k: 'start-' + s.slug, t: `${s.name} booked a call`, d: 'Next: start their founding month. The 30-day trial starts with it.', go });
-    if (s.level === 'cold' && o7 >= 2 && !(s.contact || {}).booked) out.push({ c: 'acc', k: 'hot-' + s.slug + '-' + ymd(new Date()), t: `${s.name} opened their page ${o7} times this week`, d: `Last visit ${ago(st.last)}. A good moment to follow up.`, go });
-    if (s.level === 'cold' && (st.book || 0) > 0) out.push({ c: 'acc', k: 'bookclick-' + s.slug, t: `${s.name} clicked Book a call but hasn't booked`, d: `Last click ${ago(st.last_book)}. Send them a time directly.`, go });
-    if (s.level === 'full' && !s.youtube) out.push({ c: 'mut', k: 'yt-' + s.slug, t: `${s.name} hasn't connected YouTube`, d: 'Revenue and RPM stay empty until they press Connect YouTube on their Money tab.', go });
-    if (s.level === 'cold' && !st.opens) out.push({ c: 'mut', k: 'unopened-' + s.slug, t: `${s.name} hasn't opened their page`, d: 'Check the link was sent, or nudge them.', go });
-  }
-  for (const i of IDEAS) if (i.status === 'assigned' && Date.now() - new Date(i.created) > 7 * 864e5)
-    out.push({ c: 'gold', k: 'idea-' + i.id, t: `Idea waiting for ${first(i.creator)}: ${i.title}`, d: 'Assigned over a week ago and not on their schedule yet.', go: '#ideas' });
-  const rank = { red: 0, gold: 1, acc: 2, mut: 3 };
-  return out.filter((a) => !dis[a.k] || Date.now() - dis[a.k] > 7 * 864e5).sort((a, b) => rank[a.c] - rank[b.c]);
-}
-const actRow = (a, dismiss) => `<div class="act"><i style="background:var(--${a.c === 'mut' ? 'mut' : a.c})"></i><div><b>${esc(a.t)}</b><span>${esc(a.d)}</span></div>
-  <div class="go row" style="gap:6px"><a class="btn sm" href="${a.go}">Open</a>${dismiss ? `<button class="dis" data-k="${esc(a.k)}" style="padding:6px 10px;font-size:12px">Hide 7 days</button>` : ''}</div></div>`;
 function counts() {
-  const n = actionList().filter((a) => a.c !== 'mut').length;
-  $('#nact').textContent = n || ''; $('#nact').classList.toggle('hid', !n);
+  const up = (CALLS || []).filter((c) => new Date(c.start) > Date.now() - 36e5 && new Date(c.start) - Date.now() < 7 * 864e5).length;
+  $('#ncalls').textContent = up || ''; $('#ncalls').classList.toggle('hid', !up);
   const m = IDEAS.filter((i) => i.status !== 'published').length; $('#nideas').textContent = m || ''; $('#nideas').classList.toggle('hid', !m);
+}
+async function loadCalls() {
+  const r = await api({ method: 'POST', body: JSON.stringify({ action: 'calls' }) });
+  CALLS = r.ok ? r.body.calls : null; CALLERR = r.ok ? (r.body.error || '') : 'Could not load calls.';
+  counts(); const v = hv(); if (v === 'calls') renderCalls(); if (v === 'portfolio' || !v) renderPortfolio();
 }
 
 // ---------- Portfolio ----------
+function clientCard(s) {
+  const g = gains(s), t = trialInfo(s.trial);
+  return `<a class="pc" href="#c/${encodeURIComponent(s.slug)}"><div class="ban" style="background-image:url('${hero(s)}')"></div><img class="av" src="${av(s)}" alt="">
+    <span class="tierb">${tierTag(s)}</span><div class="bd"><div class="nm">${esc(s.name)}</div><div class="hd2">${esc(s.handle || '')} · ${stageTag(s)}</div>
+    <div class="g3"><div><b class="${g && g.subs > 0 ? 'up' : ''}">${g ? sgn(g.subs) : '-'}</b><span>subs</span></div><div><b>${g ? k(g.views) : '-'}</b><span>views since start</span></div><div><b>${g ? money(g.usd) : '-'}${g && !g.real && g.usd != null ? '<span class="est">est</span>' : ''}</b><span>generated</span></div></div>
+    ${t ? `<div class="tbar2"><i style="width:${t.pct}%"></i></div>` : ''}</div></a>`;
+}
+function leadCard(s) {
+  const st = fixOpens(s.stats);
+  return `<a class="pc" href="#c/${encodeURIComponent(s.slug)}"><div class="ban" style="background-image:url('${hero(s)}')"></div><img class="av" src="${av(s)}" alt="">
+    <span class="tierb">${stageTag(s)}</span><div class="bd"><div class="nm">${esc(s.name)}</div><div class="hd2">${esc(s.handle || '')}</div>
+    <div class="g3"><div><b>${st.opens || 0}</b><span>page opens</span></div><div><b>${st.last ? esc(ago(st.last).replace(' ago', '')) : '-'}</b><span>last opened</span></div><div><b>${st.book || 0}</b><span>book clicks</span></div></div></div></a>`;
+}
+function callRow(c) {
+  const s = c.slug && DATA.studios.find((x) => x.slug === c.slug), d = new Date(c.start), today = d.toDateString() === new Date().toDateString();
+  return `<div class="call ${today ? 'today' : ''}"><div class="when"><b>${esc(d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(' ', '').toLowerCase())}</b><span>${today ? 'Today' : esc(d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }))}</span></div>
+    <div class="who">${s ? `<img src="${av(s)}" alt="">` : `<div class="ph">${esc((c.who || '?')[0])}</div>`}<div><b>${esc(c.who || 'Guest')}</b><small>${esc(c.title)}${s ? ' · ' + esc(s.name) + "'s studio" : ''}${(c.answers || [])[0] ? ' · ' + esc(String(c.answers[0].a).slice(0, 60)) : ''}</small></div></div>
+    <div class="go row" style="gap:6px">${s ? `<a class="btn sm" href="#c/${encodeURIComponent(s.slug)}">Studio</a>` : ''}${/^https?:/.test(c.join) ? `<a class="btn sm" href="${esc(c.join)}" target="_blank" rel="noopener">Join</a>` : ''}</div></div>`;
+}
 function renderPortfolio() {
   const mode = localStorage.getItem('pmode') || 'active';
-  const list = DATA.studios.filter((s) => mode === 'all' || (mode === 'active') === isActive(s));
-  const sum = (f) => { const v = list.map(f).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
-  const subs = sum((s) => (lastH(s) || {}).subs), v30 = sum((s) => views30(s).v), e30 = sum((s) => earn(s).v), o7 = sum(opens7);
-  const anyReal = list.some((s) => earn(s).real), anyNums = list.some((s) => lastH(s));
-  const b0 = sum((s) => { const b = (s.bench || {}).baseline; return b && b.metrics && lastH(s) ? lastH(s).subs - b.metrics.subs : null; });
-  const rows = list.slice().sort((a, b) => (views30(b).v || 0) - (views30(a).v || 0) || ((lastH(b) || {}).subs || 0) - ((lastH(a) || {}).subs || 0)).map((s) => {
-    const h = lastH(s) || {}, best = h.best_recent && h.typical ? h.best_recent / h.typical : null, e = earn(s), st = fixOpens(s.stats);
-    return `<tr class="cl" data-go="${esc(s.slug)}"><td><div class="who"><img src="${av(s)}" alt=""><div>${esc(s.name)}<small>${esc(s.handle || '')}</small></div></div></td>
-      <td>${stageTag(s)}</td><td class="r">${k(h.subs)}</td><td class="r">${k(views30(s).v)}</td><td class="r">${k(h.typical)}</td>
-      <td class="r ${best >= 1.5 ? 'up' : ''}">${best ? best.toFixed(1) + 'x' : '-'}</td><td class="r">${e.v == null ? '-' : money(e.v) + (e.real ? '' : '<span class="m" style="font-size:11px"> est</span>')}</td>
-      <td class="r m">${st.last ? esc(ago(st.last)) : '-'}</td></tr>`; }).join('');
-  const lv = (l) => DATA.studios.filter((s) => s.level === l && !(s.trial && s.trial.start)).length, tr = DATA.studios.filter((s) => s.trial && s.trial.start && s.level !== 'full').length;
-  const acts = actionList();
-  $('#v-portfolio').innerHTML = `
-    <div class="vh"><div><h1>Portfolio</h1><p class="sub">${list.length} ${mode === 'active' ? 'active client' : mode === 'lead' ? 'lead' : 'creator'}${list.length === 1 ? '' : 's'}${anyNums ? '' : ' · channel numbers fill in once the daily YouTube check runs'}</p></div>
-      <div class="seg" id="pmode">${[['active', 'Active clients'], ['lead', 'Leads'], ['all', 'All']].map(([v, t]) => `<button data-m="${v}" class="${v === mode ? 'on' : ''}">${t}</button>`).join('')}</div></div>
-    <div class="kp4">
-      <div class="kpi"><div class="k">Subscribers</div><div class="n">${k(subs)}</div><div class="s">${b0 != null ? `<span class="${b0 >= 0 ? 'up' : 'dn'}">${b0 >= 0 ? '+' : '-'}${k(Math.abs(b0))}</span> since each Day 0` : 'combined'}</div></div>
-      <div class="kpi"><div class="k">Views, last 30 days</div><div class="n">${k(v30)}</div><div class="s">all their channels combined</div></div>
-      <div class="kpi"><div class="k">Earnings, 30 days</div><div class="n">${money(e30)}</div><div class="s">${anyReal ? 'YouTube revenue where connected, ' : ''}est. at $${RPM()} RPM otherwise</div></div>
-      <div class="kpi"><div class="k">Page opens, 7 days</div><div class="n">${o7 ?? 0}</div><div class="s">their studio pages</div></div>
-    </div>
-    <div class="cols">
-      <div class="box" style="margin:0"><h2>Leaderboard</h2>${rows ? `<table class="lb"><tr><th>Creator</th><th>Stage</th><th class="r">Subs</th><th class="r">Views 30d</th><th class="r">Typical</th><th class="r">Best</th><th class="r">Earnings</th><th class="r">Opened</th></tr>${rows}</table>`
-        : `<p class="empty">${mode === 'active' ? 'No active clients yet. A creator becomes active when their free trial or founding month starts.' : 'Nobody here yet.'}</p>`}</div>
-      <div class="box" style="margin:0"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Do next</h2><a href="#actions" style="font-size:13px">All ${acts.length}</a></div>
-        <div style="margin-top:6px">${acts.slice(0, 5).map((a) => actRow(a, false)).join('') || '<p class="empty">Nothing waiting on you.</p>'}</div></div>
-    </div>
-    <div class="box" style="margin-top:14px"><h2>Pipeline</h2><div class="pipe5">
-      <div><b>${lv('cold')}</b><span>Before booking</span></div><div><b>${lv('warm')}</b><span>Booked a call</span></div>
-      <div><b>${tr}</b><span>Free trial</span></div><div><b>${DATA.studios.filter((s) => s.level === 'full').length}</b><span>Founding month</span></div></div></div>`;
+  const act = DATA.studios.filter(isActive), leads = DATA.studios.filter((s) => !isActive(s));
+  const toggle = `<div class="seg" id="pmode">${[['active', 'Active clients'], ['lead', 'Not signed']].map(([v, t]) => `<button data-m="${v}" class="${v === mode ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+  const next = (CALLS || []).filter((c) => new Date(c.end || c.start) > Date.now()).slice(0, 3);
+  const callsBlock = `<div class="sec"><h2>Next calls</h2><a href="#calls">Full schedule</a></div>${next.length ? `<div class="calls">${next.map(callRow).join('')}</div>` : `<p class="empty">${CALLS ? 'No calls booked yet.' : esc(CALLERR || 'Loading calls...')}</p>`}`;
+  let body;
+  if (mode === 'active') {
+    const G = act.map(gains).filter(Boolean), sum = (f) => G.length ? G.reduce((a, g) => a + (f(g) || 0), 0) : null;
+    const typ = G.filter((g) => g.typ != null); const avgTyp = typ.length ? typ.reduce((a, g) => a + g.typ, 0) / typ.length : null;
+    body = `<div class="hero2"><div class="lbl">What you've added since each client started</div><div class="big">
+      <div><b class="up">${G.length ? sgn(sum((g) => g.subs)) : '-'}</b><span>subscribers gained</span></div>
+      <div><b>${G.length ? k(sum((g) => g.views)) : '-'}</b><span>views since start</span></div>
+      <div><b class="${avgTyp > 0 ? 'up' : ''}">${avgTyp == null ? '-' : (avgTyp >= 0 ? '+' : '') + avgTyp.toFixed(0) + '%'}</b><span>typical views per video</span></div>
+      <div><b>${G.length ? money(sum((g) => g.usd)) : '-'}</b><span>generated for creators${G.some((g) => !g.real) ? ' (est.)' : ''}</span></div></div>
+      ${G.length ? '' : '<div class="m" style="font-size:13px;margin-top:14px">Starts counting the day a client\'s free trial starts.</div>'}</div>
+      ${callsBlock}
+      <div class="sec"><h2>Clients</h2><span class="m" style="font-size:13px">${act.length} active</span></div>
+      ${act.length ? `<div class="cl3">${act.map(clientCard).join('')}</div>` : '<p class="empty">No active clients yet. A creator becomes active when their free trial or founding month starts.</p>'}`;
+  } else {
+    const opened = leads.filter((s) => fixOpens(s.stats).opens).length, booked = leads.filter((s) => s.level === 'warm' || (s.contact || {}).booked).length;
+    const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '';
+    const hot = leads.slice().sort((a, b) => String(fixOpens(b.stats).last || '').localeCompare(String(fixOpens(a.stats).last || '')));
+    body = `<div class="funnel">
+      <div><b>${leads.length}</b><span>Pages sent</span></div><div><b>${opened}</b><span>Opened</span><em>${pct(opened, leads.length)}</em></div>
+      <div><b>${booked}</b><span>Booked a call</span><em>${pct(booked, opened)}</em></div><div><b>${DATA.studios.filter((s) => s.trial && s.trial.start).length}</b><span>Free trial</span></div>
+      <div><b>${DATA.studios.filter((s) => s.level === 'full').length}</b><span>Signed</span></div></div>
+      ${callsBlock}
+      <div class="sec"><h2>Leads, most recently active first</h2></div><div class="cl3">${hot.map(leadCard).join('')}</div>`;
+  }
+  $('#v-portfolio').innerHTML = `<div class="vh"><div><h1>Portfolio</h1><p class="sub">${mode === 'active' ? 'Only what happened while working with you.' : 'Everyone with a studio page who hasn\'t started yet.'}</p></div>${toggle}</div>${body}`;
 }
+$('#v-portfolio').addEventListener('click', (e) => { const m = e.target.closest('[data-m]'); if (m) { localStorage.setItem('pmode', m.dataset.m); renderPortfolio(); } });
+
+// ---------- Creators (toggle) ----------
+function renderCreators() {
+  const mode = localStorage.getItem('cmode') || 'active';
+  $('#cmode').innerHTML = [['active', 'Active'], ['lead', 'Not signed'], ['all', 'All']].map(([v, t]) => `<button data-c="${v}" class="${v === mode ? 'on' : ''}">${t}</button>`).join('');
+  const list = DATA.studios.filter((s) => mode === 'all' || (mode === 'active') === isActive(s));
+  $('#clients').innerHTML = list.map((s) => isActive(s) ? clientCard(s) : leadCard(s)).join('') || `<p class="empty">${mode === 'active' ? 'No active clients yet.' : 'Nobody here.'}</p>`;
+}
+$('#cmode').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) { localStorage.setItem('cmode', b.dataset.c); renderCreators(); } });
 
 // ---------- Research outliers ----------
 const NICHE = { golf: 'Golf', mrbeast: 'MrBeast-style', business: 'Business', sports: 'Other sports' };
-let RF = { niche: '', who: '', min: 1.5 };
+let RF = { niche: '', who: '', min: 1.3, n: 24 };
+const pct = (x) => '+' + Math.round((x - 1) * 100) + '%';
 function renderResearch() {
-  const items = (RES.items || []).filter((o) => (!RF.niche || o.niche === RF.niche) && (!RF.who || o.for === RF.who) && o.x >= RF.min).sort((a, b) => b.x - a.x);
-  const saved = new Set(IDEAS.map((i) => i.source && i.source.id));
+  const all = (RES.items || []).filter((o) => (!RF.niche || o.niche === RF.niche) && (!RF.who || o.for === RF.who) && o.x >= RF.min).sort((a, b) => (b.angle ? 1 : 0) - (a.angle ? 1 : 0) || b.x - a.x);
+  const items = all.slice(0, RF.n), saved = new Set(IDEAS.map((i) => i.source && i.source.id));
   const who = [...new Set((RES.items || []).map((o) => o.for).filter(Boolean))];
+  const opts = '<option value="">Assign to...</option>' + DATA.studios.map((s) => `<option value="${esc(s.slug)}">${esc(s.name)}</option>`).join('');
   $('#v-research').innerHTML = `
-    <div class="vh"><div><h1>Research outliers</h1><p class="sub">Videos beating their channel's typical views, and how each creator could make their own version. Updated ${esc(day(RES.updated + 'T12:00:00'))} · ${(RES.channels || []).length} channels.</p></div></div>
+    <div class="vh"><div><h1>Research outliers</h1><p class="sub">${all.length} videos beating their channel's normal views · ${(RES.channels || []).length} channels · updated ${esc(day(RES.updated + 'T12:00:00'))}</p></div></div>
     <div class="chips" id="rf"><button data-n="" class="${RF.niche ? '' : 'on'}">All</button>${Object.entries(NICHE).map(([v, t]) => `<button data-n="${v}" class="${RF.niche === v ? 'on' : ''}">${t}</button>`).join('')}
       <span style="margin-left:auto"></span>
-      <select id="rwho"><option value="">For any creator</option>${who.map((w) => `<option value="${esc(w)}" ${RF.who === w ? 'selected' : ''}>For ${esc(nameOf(w))}</option>`).join('')}</select>
-      <select id="rmin">${[1.3, 1.5, 2, 3].map((x) => `<option value="${x}" ${RF.min === x ? 'selected' : ''}>${x}x and up</option>`).join('')}</select></div>
-    <div class="og">${items.map((o) => `<div class="oc"><a class="th" href="https://www.youtube.com/watch?v=${esc(o.id)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${esc(o.id)}/hqdefault.jpg" alt="" loading="lazy"><span class="x">${o.x}x</span></a>
-      <div class="bd"><div class="ch">${esc(o.channel)} · ${k(o.views)} views · ${esc(day(o.date + 'T12:00:00'))} <span class="tag">${esc(o.format)}</span></div><div class="t">${esc(o.title)}</div>
-      ${o.angle ? `<div class="rec">Recreate for <b>${esc(first(o.for))}</b>: ${esc(o.angle)}</div>` : ''}
-      <div class="row" style="gap:6px">${saved.has(o.id) ? '<span class="tag a">In Idea bank</span>' : `${o.for ? `<button class="p rsave" data-id="${esc(o.id)}" data-a="1">Assign to ${esc(first(o.for))}</button>` : ''}<button class="rsave" data-id="${esc(o.id)}">Save for later</button>`}</div></div></div>`).join('') || '<p class="empty">Nothing at this level. Try a lower cutoff.</p>'}</div>
-    <p class="m" style="font-size:13px;margin-top:16px">${esc(RES.note || '')}</p>`;
+      <select id="rwho"><option value="">Ideas for any creator</option>${who.map((w) => `<option value="${esc(w)}" ${RF.who === w ? 'selected' : ''}>Ideas for ${esc(nameOf(w))}</option>`).join('')}</select>
+      <select id="rmin">${[1.3, 1.5, 2, 3].map((x) => `<option value="${x}" ${RF.min === x ? 'selected' : ''}>${pct(x)} and up</option>`).join('')}</select></div>
+    <div class="og">${items.map((o) => `<div class="oc"><a class="th" href="https://www.youtube.com/watch?v=${esc(o.id)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${esc(o.id)}/hqdefault.jpg" alt="" loading="lazy"></a>
+      <div class="bd"><div class="ch">${esc(o.channel)} · ${k(o.views)} views${o.format ? ` · <span class="tag">${esc(o.format)}</span>` : ''}</div><div class="t">${esc(o.title)}</div>
+      ${o.angle ? `<div class="rec">For <b>${esc(first(o.for))}</b>: ${esc(o.angle)}</div>` : ''}
+      <div class="foot"><div class="row" style="gap:6px">${saved.has(o.id) ? '<span class="tag a">In Idea bank</span>' : o.for ? `<button class="p rsave" data-id="${esc(o.id)}" data-a="${esc(o.for)}">Give to ${esc(first(o.for))}</button><button class="rsave" data-id="${esc(o.id)}">Save</button>` : `<select class="rassign" data-id="${esc(o.id)}">${opts}</select><button class="rsave" data-id="${esc(o.id)}">Save</button>`}</div>
+        <div class="pct ${o.x >= 3 ? 'hot' : ''}">${pct(o.x)}<small>vs normal</small></div></div></div></div>`).join('') || '<p class="empty">Nothing at this level. Try a lower cutoff.</p>'}</div>
+    ${all.length > RF.n ? `<button class="more" id="rmore">Show more (${all.length - RF.n} left)</button>` : ''}`;
 }
-$('#v-research').addEventListener('click', (e) => {
-  const n = e.target.closest('[data-n]'); if (n) { RF.niche = n.dataset.n; renderResearch(); return; }
-  const b = e.target.closest('.rsave'); if (!b) return;
-  const o = RES.items.find((x) => x.id === b.dataset.id), asg = !!b.dataset.a;
-  IDEAS.push({ id: 'i' + Date.now().toString(36), title: o.angle ? o.angle.split(/[.:]/)[0].replace(/^"|"$/g, '') : o.title, note: o.angle || '', creator: asg ? o.for : '', status: asg ? 'assigned' : 'saved',
+function addIdea(o, slug) {
+  IDEAS.push({ id: 'i' + Date.now().toString(36), title: o.angle ? o.angle.split(/[.:]/)[0].replace(/^"|"$/g, '') : o.title, note: o.angle || '', creator: slug || '', status: slug ? 'assigned' : 'saved',
     source: { id: o.id, channel: o.channel, x: o.x }, created: new Date().toISOString() });
   saveIdeas(); renderResearch();
+}
+$('#v-research').addEventListener('click', (e) => {
+  const n = e.target.closest('[data-n]'); if (n) { RF.niche = n.dataset.n; RF.n = 24; renderResearch(); return; }
+  if (e.target.id === 'rmore') { RF.n += 24; renderResearch(); return; }
+  const b = e.target.closest('.rsave'); if (b) addIdea(RES.items.find((x) => x.id === b.dataset.id), b.dataset.a || '');
 });
-$('#v-research').addEventListener('change', (e) => { if (e.target.id === 'rwho') RF.who = e.target.value; if (e.target.id === 'rmin') RF.min = Number(e.target.value); renderResearch(); });
+$('#v-research').addEventListener('change', (e) => {
+  if (e.target.classList.contains('rassign')) { if (e.target.value) addIdea(RES.items.find((x) => x.id === e.target.dataset.id), e.target.value); return; }
+  if (e.target.id === 'rwho') RF.who = e.target.value; if (e.target.id === 'rmin') RF.min = Number(e.target.value); RF.n = 24; renderResearch();
+});
 
 // ---------- Idea bank ----------
-const COLS = [['saved', 'Saved'], ['assigned', 'Assigned'], ['scheduled', 'On their schedule'], ['published', 'Published']];
+const COLS = [['saved', 'Saved', '#8d8e8a'], ['assigned', 'Assigned', '#c9b27c'], ['scheduled', 'On their schedule', '#9fb4ff'], ['published', 'Published', '#78b795']];
 async function saveIdeas() {
   counts();
   const r = await api({ method: 'POST', body: JSON.stringify({ action: 'ideas', ideas: IDEAS }) });
@@ -644,21 +693,20 @@ async function saveIdeas() {
 function renderIdeas() {
   const opts = (sel) => `<option value="">No creator</option>` + DATA.studios.map((s) => `<option value="${esc(s.slug)}" ${sel === s.slug ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
   $('#v-ideas').innerHTML = `
-    <div class="vh"><div><h1>Idea bank</h1><p class="sub">Save ideas from Research or add your own, then move them along as they get made.</p></div></div>
-    <div class="newi"><input id="ni" placeholder="New idea, e.g. Fans pick the rules for the next 9 holes"><button class="p" id="nib">Add</button></div>
-    <div class="kan">${COLS.map(([c, t], ci) => { const l = IDEAS.filter((i) => i.status === c); return `<div class="col"><h3>${t}<span class="m">${l.length}</span></h3>
-      ${l.map((i) => `<div class="ic" data-id="${esc(i.id)}"><b>${esc(i.title)}</b>
-        ${i.source ? `<div class="src">From ${esc(i.source.channel)}${i.source.x ? ' · ' + i.source.x + 'x' : ''} · <a href="https://www.youtube.com/watch?v=${esc(i.source.id)}" target="_blank" rel="noopener">watch</a></div>` : ''}
-        ${i.note && i.note !== i.title ? `<div class="note">${esc(i.note)}</div>` : ''}
-        <div class="ctl"><select class="iwho">${opts(i.creator)}</select>
-          ${ci > 0 ? '<button class="imv" data-d="-1">←</button>' : ''}${ci < COLS.length - 1 ? '<button class="imv" data-d="1">→</button>' : ''}<button class="idel" title="Delete">✕</button></div></div>`).join('') || '<p class="empty" style="font-size:13px">Empty</p>'}</div>`; }).join('')}</div>`;
+    <div class="vh"><div><h1>Idea bank</h1><p class="sub">${IDEAS.length} ideas · save them from Research or add your own, then move them along.</p></div></div>
+    <div class="newi"><input id="ni" placeholder="New idea, e.g. Fans pick the rules for the next 9 holes"><button class="p" id="nib">Add idea</button></div>
+    <div class="kan">${COLS.map(([c, t, col], ci) => { const l = IDEAS.filter((i) => i.status === c); return `<div class="col" style="--c:${col}"><h3>${t}<span>${l.length}</span></h3>
+      ${l.map((i) => { const s = i.creator && DATA.studios.find((x) => x.slug === i.creator); return `<div class="ic ${s ? 'hasav' : ''}" data-id="${esc(i.id)}">
+        <div class="im" style="${i.source ? `background-image:url('https://i.ytimg.com/vi/${esc(i.source.id)}/mqdefault.jpg')` : 'background:linear-gradient(135deg,#1d2a23,#17181b)'}">${i.source && i.source.x ? `<span class="x">${pct(i.source.x)}</span>` : ''}${s ? `<img class="cav" src="${av(s)}" alt="">` : ''}</div>
+        <div class="ib"><b>${esc(i.title)}</b>${i.source ? `<div class="src">From ${esc(i.source.channel)} · <a href="https://www.youtube.com/watch?v=${esc(i.source.id)}" target="_blank" rel="noopener">watch</a></div>` : ''}
+        <div class="ctl"><select class="iwho">${opts(i.creator)}</select>${ci > 0 ? '<button class="imv" data-d="-1" title="Move back">←</button>' : ''}${ci < COLS.length - 1 ? '<button class="imv" data-d="1" title="Move forward">→</button>' : ''}<button class="idel" title="Delete">✕</button></div></div></div>`; }).join('') || `<div class="colempty">${c === 'saved' ? 'Save ideas from Research' : 'Nothing here yet'}</div>`}</div>`; }).join('')}</div>`;
 }
 $('#v-ideas').addEventListener('click', (e) => {
   if (e.target.id === 'nib') { const t = $('#ni').value.trim(); if (!t) return; IDEAS.push({ id: 'i' + Date.now().toString(36), title: t, note: '', creator: '', status: 'saved', source: null, created: new Date().toISOString() }); saveIdeas(); renderIdeas(); return; }
   const card = e.target.closest('.ic'); if (!card) return; const i = IDEAS.find((x) => x.id === card.dataset.id);
   if (e.target.classList.contains('idel')) { if (!confirm('Delete this idea?')) return; IDEAS = IDEAS.filter((x) => x !== i); saveIdeas(); renderIdeas(); return; }
   if (e.target.classList.contains('imv')) {
-    const ix = COLS.findIndex(([c]) => c === i.status) + Number(e.target.dataset.d), to = COLS[ix][0];
+    const to = COLS[COLS.findIndex(([c]) => c === i.status) + Number(e.target.dataset.d)][0];
     if (to !== 'saved' && !i.creator) { alert('Pick a creator for this idea first.'); return; }
     i.status = to; saveIdeas(); renderIdeas();
   }
@@ -669,29 +717,26 @@ $('#v-ideas').addEventListener('change', (e) => {
 });
 $('#v-ideas').addEventListener('keydown', (e) => { if (e.target.id === 'ni' && e.key === 'Enter') $('#nib').click(); });
 
-// ---------- Actions ----------
-function renderActions() {
-  const a = actionList();
-  $('#v-actions').innerHTML = `<div class="vh"><div><h1>Actions</h1><p class="sub">Worked out from page visits, bookings, trials and the Idea bank. Hide one and it comes back in 7 days if it still applies.</p></div></div>
-    <div class="box">${a.map((x) => actRow(x, true)).join('') || '<p class="empty">Nothing waiting on you.</p>'}</div>`;
+// ---------- Calls ----------
+function renderCalls() {
+  const up = (CALLS || []).filter((c) => new Date(c.end || c.start) > Date.now() - 36e5);
+  const by = {}; up.forEach((c) => { const d = new Date(c.start).toDateString(); (by[d] = by[d] || []).push(c); });
+  $('#v-calls').innerHTML = `<div class="vh"><div><h1>Calls</h1><p class="sub">Your upcoming Calendly bookings. Studio-page bookings link to that creator.</p></div><a class="btn" href="https://calendly.com/app/scheduled_events/user/me" target="_blank" rel="noopener">Open Calendly</a></div>
+    ${CALLS == null ? `<div class="box"><p class="empty" style="margin:0">${esc(CALLERR || 'Loading...')}</p></div>` : up.length ? Object.entries(by).map(([d, l]) => `<div class="dayh">${esc(new Date(d).toDateString() === new Date().toDateString() ? 'Today' : new Date(d).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }))}</div><div class="calls">${l.map(callRow).join('')}</div>`).join('') : '<div class="box"><p class="empty" style="margin:0">No calls booked yet.</p></div>'}`;
 }
-$('#v-actions').addEventListener('click', (e) => {
-  if (!e.target.classList.contains('dis')) return; const d = JSON.parse(localStorage.getItem('dismissed') || '{}'); d[e.target.dataset.k] = Date.now();
-  localStorage.setItem('dismissed', JSON.stringify(d)); renderActions(); counts();
-});
-$('#v-portfolio').addEventListener('click', (e) => {
-  const m = e.target.closest('[data-m]'); if (m) { localStorage.setItem('pmode', m.dataset.m); renderPortfolio(); return; }
-  const r = e.target.closest('[data-go]'); if (r) location.hash = 'c/' + encodeURIComponent(r.dataset.go);
-});
 
 // ---------- Settings ----------
 function renderSettings() {
   $('#semail').innerHTML = `<span class="dot ${DATA.email_ready ? 'ok' : ''}"></span>${DATA.email_ready ? 'Ready' : 'Off (RESEND_API_KEY missing)'}`;
-  $('#rpm').value = RPM();
   $('#rsrc').textContent = `${(RES.items || []).length} outliers from ${(RES.channels || []).length} channels, updated ${day(RES.updated + 'T12:00:00')}.`;
 }
-$('#rpm').addEventListener('change', (e) => { localStorage.setItem('rpm', String(Number(e.target.value) || 7)); });
 
+$('#main').addEventListener('change', async (e) => {
+  if (!e.target.classList.contains('tiersel')) return;
+  const s = DATA.studios.find((x) => x.slug === cur());
+  const r = await api({ method: 'POST', body: JSON.stringify({ action: 'tier', slug: s.slug, tier: e.target.value }) });
+  if (r.ok) s.tier = r.body.tier; else alert(r.body.error || 'Could not save.');
+});
 $('#go').onclick = () => { KEY = $('#key').value.trim(); load(); };
 $('#key').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#go').click(); });
 if (KEY) load();

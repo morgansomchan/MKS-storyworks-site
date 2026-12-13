@@ -12,6 +12,8 @@
 //   POST /api/studio-access {action: "calendly-connect"}  creates the booking webhook (needs CALENDLY_TOKEN)
 //   POST /api/studio-access {action: "reset-stats", slug}  clears that studio's opens, tabs and visit log
 //   POST /api/studio-access {action: "ideas", ideas: [...]}  saves the admin Idea bank (Blobs "studio-ideas")
+//   POST /api/studio-access {action: "tier", slug, tier}  service type: dfy | dwy | coach | '' (Blobs "studio-tier")
+//   POST /api/studio-access {action: "calls"}  upcoming Calendly calls (needs CALENDLY_TOKEN)
 //   POST /api/studio-access {action: "research", research: {...}}  replaces the Research outliers feed (Blobs "studio-research")
 import { getStore } from '@netlify/blobs';
 import RESEARCH from './research.mjs';
@@ -112,6 +114,7 @@ export default async (req) => {
         link: `https://mksstoryworks.com/for/${slug}/`,
         previews: s.preview ? Object.fromEntries(LEVELS.map((l) => [l, `https://mksstoryworks.com/for/${slug}/views/${l}-${s.preview}/`])) : null,
         handle: s.handle || '',
+        tier: (await getStore('studio-tier').get(slug)) || '',
       });
     }
     const research = (await getStore('studio-research').get('feed', { type: 'json' }).catch(() => null)) || RESEARCH;
@@ -157,6 +160,27 @@ export default async (req) => {
     })).filter((i) => i.id && i.title);
     await getStore('studio-ideas').setJSON('all', clean);
     return json(200, { ideas: clean });
+  }
+  if (b.action === 'tier') {
+    if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
+    const t = ['dfy', 'dwy', 'coach'].includes(b.tier) ? b.tier : '';
+    if (t) await getStore('studio-tier').set(b.slug, t); else await getStore('studio-tier').delete(b.slug);
+    return json(200, { slug: b.slug, tier: t });
+  }
+  if (b.action === 'calls') {
+    if (!process.env.CALENDLY_TOKEN) return json(200, { calls: null, error: 'Add CALENDLY_TOKEN in Netlify to see your calls here.' });
+    try {
+      const me = (await calendly('/users/me')).resource;
+      const q = `user=${encodeURIComponent(me.uri)}&status=active&sort=start_time:asc&count=40&min_start_time=${encodeURIComponent(new Date(Date.now() - 864e5).toISOString())}`;
+      const events = (await calendly(`/scheduled_events?${q}`)).collection || [];
+      const calls = await Promise.all(events.slice(0, 40).map(async (e) => {
+        const inv = ((await calendly(`/scheduled_events/${e.uri.split('/').pop()}/invitees?count=5`).catch(() => ({}))).collection || [])[0] || {};
+        const slug = inv.tracking && studios[inv.tracking.utm_content] ? inv.tracking.utm_content : '';
+        return { start: e.start_time, end: e.end_time, title: e.name, who: inv.name || '', email: inv.email || '', slug,
+          join: (e.location && (e.location.join_url || e.location.location)) || '', answers: (inv.questions_and_answers || []).map((x) => ({ q: x.question, a: x.answer })) };
+      }));
+      return json(200, { calls });
+    } catch (e) { return json(200, { calls: null, error: String(e.message || e) }); }
   }
   if (b.action === 'research') {
     if (!b.research || !Array.isArray(b.research.items)) return json(400, { error: 'research.items must be a list' });

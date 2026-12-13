@@ -1908,3 +1908,53 @@ img,svg{ display:block; max-width:100%; }
 .gh-thanks{ max-width:560px; text-align:left!important; padding:20px 22px!important; border:1px solid var(--card-line); border-radius:14px; background:var(--card); }
 .gh-form{ margin-top:4px; } .gh-pills--after{ margin:26px 0 0; }
 @media (max-width:760px){ .gh-fields{ grid-template-columns:1fr; } .gh .gh-form, .gh .gh-thanks{ order:1; margin:6px 0 30px; } .gh-form .btn{ justify-self:stretch; justify-content:center; } .gh .gh-pills--after{ margin:0 0 20px; } }
+
+/* Phone menu: the header hides its page links under 900px (see "Header
+   fit"), so a Menu button opens them in a panel under the header.
+   script.js builds both from the header's own links. */
+.nav-menu-btn, .nav-menu{ display:none; }
+@media (max-width:900px){
+  .nav-menu-btn{
+    display:inline-flex; align-items:center; gap:.55em;
+    background:none; border:1px solid var(--line); color:var(--paper);
+    font:inherit; font-size:.76rem; letter-spacing:.15em; text-transform:uppercase;
+    padding:.72em 1em; cursor:pointer; white-space:nowrap;
+  }
+  .nav-menu-ico{ display:inline-flex; flex-direction:column; gap:4px; width:14px; }
+  .nav-menu-ico i{ display:block; height:1.5px; background:currentColor; transition:transform .25s ease; }
+  .nav.menu-open .nav-menu-ico i:first-child{ transform:translateY(2.75px) rotate(45deg); }
+  .nav.menu-open .nav-menu-ico i:last-child{ transform:translateY(-2.75px) rotate(-45deg); }
+  .nav-right{ gap:10px; }
+  .nav.menu-open{ background:var(--ink); border-bottom-color:var(--line-2); }
+  .nav-menu{ display:block; position:absolute; left:0; right:0; top:100%; background:var(--ink); border-bottom:1px solid var(--line-2); }
+  .nav-menu[hidden]{ display:none; }
+  .nav-menu-in{ display:flex; flex-direction:column; padding-block:6px 18px; }
+  .nav-menu-link{
+    color:var(--dim); text-decoration:none; padding:15px 0;
+    font-family:var(--f-display); font-weight:300; font-size:1.5rem; line-height:1.2;
+    border-top:1px solid var(--line-2);
+  }
+  .nav-menu-link:first-child{ border-top:0; }
+  .nav-menu-link:hover, .nav-menu-link[aria-current="page"]{ color:var(--paper); }
+  .nav-menu-link[aria-current="page"]::after{ content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--accent); margin-left:.5em; vertical-align:middle; }
+  .nav-menu-cta{
+    margin-top:14px; text-align:center; text-decoration:none;
+    color:var(--ink); background:var(--paper); border:1px solid var(--paper);
+    font-size:.8rem; letter-spacing:.15em; text-transform:uppercase; padding:1.05em 1.2em;
+  }
+}
+/* On a phone the wordmark, the button and Menu don't fit on one line, so the
+   button moves into the menu. The hero keeps its own button on screen. */
+@media (max-width:600px){
+  .nav-right > .nav-cta{ display:none; }
+}
+/* home page track cards: thumbnails */
+.track-thumb{
+  display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; flex:none;
+  border-radius:10px; margin-bottom:4px; background:var(--ink);
+  transition:transform .35s ease;
+}
+.track{ overflow:hidden; }
+.track:hover .track-thumb{ transform:scale(1.02); }
+@media (max-width:820px){ .track-thumb{ height:150px; aspect-ratio:auto; } }
+@media (prefers-reduced-motion: reduce){ .track-thumb{ transition:none; } .track:hover .track-thumb{ transform:none; } }

@@ -39,6 +39,11 @@ def share_image(d, folder):
         px, py = [float(x.strip("%")) / 100 for x in (d.get("hero_pos") or "50% 50%").split()[:2]]
         x, y = round((im.width - W) * px), round((im.height - H) * py)
         im.crop((x, y, x + W, y + H)).save(os.path.join(folder, "img", "share.jpg"), quality=84)
+        hc = d.get("hero_crop_m")  # phone: [left, top, right, bottom] as fractions of hero.jpg, shown above the title
+        if hc:
+            im = Image.open(src).convert("RGB")
+            box = [round(hc[0] * im.width), round(hc[1] * im.height), round(hc[2] * im.width), round(hc[3] * im.height)]
+            im.crop(box).resize((900, round(900 * .78)), Image.LANCZOS).save(os.path.join(folder, "img", "hero-m.jpg"), quality=84)
     except Exception as e:
         print("share image skipped:", e)
 
@@ -117,6 +122,109 @@ def tz_calendar():
     return f'<div class="tz tz-cal"><div class="tzh">January</div><div class="tzw">{days}</div><div class="tzg">{cells}</div></div>'
 
 
+def phase_calendar(pl, ph):
+    """Phase 1 as a real month: each week's tags placed on days (long video Tue, Shorts Thu, the rest Mon/Wed/Sat)."""
+    import calendar as _c
+    from datetime import date
+    months = {m: i for i, m in enumerate(_c.month_name) if m}
+    mo = months.get(str(ph.get("when", "")).split()[0], 1)
+    yr = int((re.search(r"20\d\d", pl.get("label", "")) or re.search(r"20\d\d", "2027")).group())
+    first = date(yr, mo, 1)
+    lead = first.weekday()  # Monday = 0
+    ndays = _c.monthrange(yr, mo)[1]
+    mon1 = 1 + (7 - lead) % 7  # first Monday
+    pills = {}
+    for wi, w in enumerate(ph.get("weeks", [])[:5]):
+        base = mon1 + 7 * wi
+        other = iter([0, 2, 5, 1, 3])
+        for t in w[3] if len(w) > 3 else []:
+            tl = t.lower()
+            if "long video" in tl:
+                off, cls = 1, ""
+            elif "short" in tl:
+                off, cls = 3, "s"
+            elif "film" in tl:
+                off, cls = 5, "e"
+            else:
+                off, cls = next(other, 0), "e"
+            day = base + off
+            while day in pills:
+                day += 1
+            if day <= ndays:
+                pills[day] = (t, cls)
+        if base <= ndays and base not in pills:
+            pills[base] = (f"Week {wi + 1}", "w")
+    cells = "".join('<div class="tzd o"></div>' for _ in range(lead))
+    cells += "".join(f'<div class="tzd"><span>{n}</span>' + (f'<i class="{pills[n][1]}">{E(pills[n][0])}</i>' if n in pills else "") + "</div>" for n in range(1, ndays + 1))
+    cells += "".join('<div class="tzd o"></div>' for _ in range((-(lead + ndays)) % 7))
+    days = "".join(f"<b>{x}</b>" for x in ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])
+    return (f'<div class="sec"><div class="lbl acc">Your content calendar · Phase 1</div><h2>{_c.month_name[mo]} {yr}, <em>day by day.</em></h2>'
+            f'<p class="lead">Phase 1 on a calendar. February and March fill in as we go.</p>'
+            f'<div class="tz tz-cal tz-open" style="margin-top:18px"><div class="tzw">{days}</div><div class="tzg">{cells}</div></div>'
+            '<div class="flegend"><span><i style="background:rgba(120,183,149,.6)"></i>Long video</span><span><i style="background:rgba(201,178,124,.7)"></i>Shorts</span><span><i style="background:rgba(138,164,200,.7)"></i>Brand, email, filming</span></div></div>')
+
+
+def money_flow(fl):
+    """A creator's own money map: nodes on a grid (col, row), arrows between them, loops drawn as curves.
+    Desktop = SVG; phone = the same nodes as a numbered list with the loop called out."""
+    import textwrap
+    N = fl["nodes"]
+    W, H, GX, GY, X0, Y0 = 196, 96, 250, 128, 22, 6
+    pos = {k: (X0 + v["col"] * GX, Y0 + v["row"] * GY) for k, v in N.items()}
+    maxc = max(v["col"] for v in N.values()); maxr = max(v["row"] for v in N.values())
+    vw, vh = X0 * 2 + maxc * GX + W, Y0 + maxr * GY + H + 64
+    st = {"live": ("#78b795", "none", "1"), "next": ("#78b795", "6 5", ".85"), "locked": ("rgba(255,255,255,.28)", "4 5", ".6")}
+    g = []
+    for i, e in enumerate(fl["edges"]):
+        a, b = e[0], e[1]
+        kind = e[2] if len(e) > 2 else ""
+        (ax, ay), (bx, by) = pos[a], pos[b]
+        col = "rgba(201,178,124,.85)" if N[b].get("who") == "brand" else "rgba(255,255,255,.55)"
+        if kind == "loop":  # back to an earlier node: swing under the row
+            sx, sy, ex, ey = ax + W / 2, ay + H, bx + W / 2, by + H
+            low = max(ay, by) + H + 52
+            d = f"M{sx},{sy} C{sx},{low} {ex},{low} {ex},{ey + 8}"
+            col = "#78b795"
+        elif abs(ax - bx) < 1:  # same column: straight up or down
+            d = (f"M{ax + W/2},{ay} L{bx + W/2},{by + H + 8}" if ay > by else f"M{ax + W/2},{ay + H} L{bx + W/2},{by - 8}")
+        elif abs(ay - by) < 1:
+            d = f"M{ax + W},{ay + H/2} L{bx - 8},{by + H/2}"
+        else:
+            sx, sy, ex, ey = ax + W, ay + H / 2, bx - 8, by + H / 2
+            mx = (sx + ex) / 2
+            d = f"M{sx},{sy} C{mx},{sy} {mx},{ey} {ex},{ey}"
+        dash = ' stroke-dasharray="5 6"' if kind == "dash" else ""
+        g.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="2"{dash} marker-end="url(#mfa{"g" if kind == "loop" else ("b" if col.startswith("rgba(201") else "w")})"/>')
+        if len(e) > 3:
+            if kind == "loop":
+                lx, ly = (ax + bx + W) / 2, max(ay, by) + H + 50
+            else:
+                lx, ly = (ax + W + bx) / 2, (ay + by) / 2 + H / 2 - 10
+            g.append(f'<text x="{lx}" y="{ly}" text-anchor="middle" class="mfl">{E(e[3])}</text>')
+    for k, v in N.items():
+        x, y = pos[k]
+        stroke, dash, op = st.get(v.get("state", "live"))
+        if v.get("who") == "brand" and v.get("state") != "locked":
+            stroke = "#c9b27c"
+        fill = "rgba(120,183,149,.12)" if v.get("hub") else "rgba(255,255,255,.04)"
+        lines = textwrap.wrap(v.get("s", ""), 27)[:3]
+        sub = "".join(f'<tspan x="{x + 16}" dy="{17 if j else 0}">{E(t)}</tspan>' for j, t in enumerate(lines))
+        tag = {"brand": "Brands", "fan": "Fans"}.get(v.get("who"), "")
+        g.append(f'<g opacity="{op}"><rect x="{x}" y="{y}" width="{W}" height="{H}" rx="16" fill="{fill}" stroke="{stroke}" stroke-width="{2 if v.get("hub") else 1.3}"'
+                 + (f' stroke-dasharray="{dash}"' if dash != "none" else "") + '/>'
+                 + (f'<text x="{x + W - 14}" y="{y + 22}" text-anchor="end" class="mft {"b" if tag == "Brands" else "f"}">{tag}</text>' if tag else "")
+                 + f'<text x="{x + 16}" y="{y + 30}" class="mfh">{E(v["t"])}</text><text x="{x + 16}" y="{y + 54}" class="mfs">{sub}</text></g>')
+    defs = "".join(f'<marker id="mfa{n}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{c}"/></marker>'
+                   for n, c in (("w", "rgba(255,255,255,.7)"), ("b", "#c9b27c"), ("g", "#78b795")))
+    svg = f'<svg class="mf" viewBox="0 0 {vw:.0f} {vh:.0f}" role="img" aria-label="{E(fl["title_plain"])}"><defs>{defs}</defs>{"".join(g)}</svg>'
+    order = fl.get("phone_order", list(N))
+    lis = "".join(f'<li class="f-{E(N[k].get("state", "live"))}{" br" if N[k].get("who") == "brand" else ""}"><b>{E(N[k]["t"])}</b><span>{E(N[k].get("s", ""))}</span>'
+                  + (f'<em>{E(N[k]["phone_note"])}</em>' if N[k].get("phone_note") else "") + '</li>' for k in order)
+    return (f'<div class="sec"><div class="lbl acc">{E(fl["label"])}</div><h2>{fl["title_html"]}</h2><p class="lead">{E(fl["lead"])}</p>'
+            f'<div class="mfw">{svg}</div><ol class="mfp">{lis}</ol>'
+            '<div class="flegend"><span><i class="f-live"></i>Working now</span><span><i class="f-next"></i>Next up</span><span><i class="f-locked"></i>We build it together</span></div></div>')
+
+
 def tz_chart():
     hs = [18, 26, 22, 34, 41, 38, 52, 47, 61, 58, 72, 80]
     bars = "".join(f'<div class="tzb"><i style="height:{h * .45:.0f}%;background:#d96c5f"></i><i style="height:{h * .35:.0f}%;background:#c9b27c"></i><i style="height:{h * .2:.0f}%;background:#8aa4c8"></i></div>' for h in hs)
@@ -175,6 +283,102 @@ def k(n):
     return f"{n / 1000:.1f}K".replace(".0K", "K") if n < 100000 else f"{round(n / 1000)}K"
 
 
+
+def insights_tab(d):
+    """Insights: what the channel's own public data says, in plain words, each with a next step."""
+    import statistics as st
+    from datetime import date
+    vids = [v for v in d["videos"] if v.get("views")]
+    if len(vids) < 4:
+        return '<div class="sec"><div class="lbl">Insights</div><h2>Not enough videos yet.</h2></div>'
+    med = st.median(v["views"] for v in vids)
+    has_c = sum(1 for v in vids if v.get("comments")) >= len(vids) // 2
+    lr = lambda v: (v.get("likes") or 0) / v["views"] * 100
+    cr = lambda v: (v.get("comments") or 0) / v["views"] * 1000
+    pats = [
+        ("A rival or guest in the title", r"\bvs\.?\b|\bft\.?\b|\bfeat|\bw/|\bwith (?!me\b)|\bagainst\b|\bme and\b"),
+        ("A match or the crew", r"\bwe\b|\bour\b|match|major|championship|crew|lads|boys|team|\d+ ?man\b|\bvs\.?\b"),
+        ("Stakes or a challenge", r"can (i|we)|\bbeat\b|\bwin\b|\blose\b|break \d+|challenge|\$|money|punish|bet\b|decides|settle"),
+        ("A question in the title", r"\?"),
+        ("A number in the title", r"\d"),
+    ]
+    rows, best = [], None
+    for name, rx in pats:
+        yes = [v["views"] for v in vids if re.search(rx, v["title"], re.I)]
+        no = [v["views"] for v in vids if not re.search(rx, v["title"], re.I)]
+        if len(yes) >= 3 and len(no) >= 3:
+            a, b = st.median(yes), st.median(no)
+            lift = a / b - 1 if b else 0
+            rows.append((name, a, b, len(yes), len(no), lift))
+            if lift >= .2 and (best is None or lift > best[5]):
+                best = rows[-1]
+    out = sorted([v for v in vids if v["views"] >= 1.5 * med], key=lambda v: -v["views"])[:3]
+
+    def why(v):
+        tags = [n for n, rx in pats[:3] if re.search(rx, v["title"], re.I)]
+        if lr(v) >= 1.2 * st.median(lr(x) for x in vids):
+            tags.append("More likes per view than usual")
+        if has_c and cr(v) >= 1.5 * st.median(cr(x) for x in vids):
+            tags.append("People talked about it")
+        return tags
+    ds = sorted(date.fromisoformat(v["published"]) for v in vids if v.get("published"))
+    gaps = [(b - a).days for a, b in zip(ds, ds[1:])]
+    longest = max(gaps) if gaps else 0
+    lg_i = gaps.index(longest) if gaps else 0
+    after_gap = None
+    if gaps and longest >= 45:
+        nxt = sorted([v for v in vids if v.get("published")], key=lambda v: v["published"])[lg_i + 1]
+        after_gap = nxt["views"] / med
+    recent = [x for x in ds if (ds[-1] - x).days <= 90]
+    per_month = len(recent) / 3
+    k = lambda n: f"{n/1e6:.1f}M" if n >= 1e6 else (f"{n/1e3:.1f}K".replace(".0K", "K") if n >= 1e3 else str(int(n)))
+
+    # three takeaways, each with a next step
+    tk = []
+    if out:
+        o = out[0]
+        tk.append((f"{o['views']/med:.1f}x", "Your best recent video", f"“{o['title']}” got {k(o['views'])} views, {o['views']/med:.1f} times your typical video.",
+                   d.get("insights_best_tip") or "Make a follow-up to it: same setup, new stakes, and say it's a part 2 in the title."))
+    if best:
+        tk.append((f"+{best[5]*100:.0f}%", best[0], f"Videos with {best[0].lower()} get {k(best[1])} views. The rest get {k(best[2])}.",
+                   f"Put {best[0].lower()} in every title for the next 4 uploads, then compare."))
+    if longest >= 45:
+        tk.append((f"{longest} days", "Your longest break", f"Your longest gap between long videos was {longest} days. Every break makes YouTube and your fans start over.",
+                   "Film 3 videos before the next one goes up, so there's always one ready."))
+    elif per_month:
+        tk.append((f"{per_month:.1f}", "Long videos a month", f"You posted {len(recent)} long videos in the last 90 days.",
+                   "Pick one day a week and keep it. A steady day trains fans to come back."))
+    while len(tk) < 3:
+        m = st.median(lr(v) for v in vids)
+        tk.append((f"{m:.1f}%", "Like rate", f"About {m:.1f} of every 100 viewers press like on a typical video.",
+                   "Ask for the like at the moment the video pays off, not at the start."))
+        break
+    tk_html = "".join(f'<div class="ik"><div class="n acc">{E(a)}</div><b>{E(b)}</b><p>{E(c)}</p><div class="do"><span>Try this</span>{E(t)}</div></div>' for a, b, c, t in tk[:3])
+
+    oc = "".join(f'<a class="oc" href="https://www.youtube.com/watch?v={E(v["id"])}" target="_blank" rel="noopener"><div class="im"><img src="img/v/{E(v["id"])}.jpg" alt="" loading="lazy"><span class="x">{v["views"]/med:.1f}x</span></div>'
+                 f'<div class="t"><b>{E(v["title"])}</b><span>{k(v["views"])} views · {lr(v):.1f}% likes{f" · {int(v.get('comments') or 0)} comments" if has_c else ""}</span>'
+                 f'<div class="tags">' + "".join(f'<i>{E(t)}</i>' for t in why(v)) + '</div></div></a>' for v in out)
+    mx = max([max(r[1], r[2]) for r in rows] or [1])
+    pr = "".join(f'<div class="ip"><b>{E(n)}</b><div class="ipb"><div><span>With</span><i><em style="width:{a/mx*100:.0f}%"></em></i><u>{k(a)}</u></div>'
+                 f'<div class="no"><span>Without</span><i><em style="width:{b/mx*100:.0f}%"></em></i><u>{k(b)}</u></div></div>'
+                 f'<p>{"Worth doing more" if l >= .2 else ("Doesn’t move views much" if l > -.2 else "Views drop with it")} · {ny} vs {nn} videos</p></div>' for n, a, b, ny, nn, l in rows)
+    gap_line = (f"Your longest break was {longest} days. The video after it got {after_gap:.1f}x your typical views." if after_gap is not None
+                else f"Your longest break between long videos was {longest} days.")
+    ml, mc = st.median(lr(v) for v in vids), st.median(cr(v) for v in vids)
+    bl = max(vids, key=lr)
+    hand = ""
+    if d.get("insights"):
+        hand = "".join(f'<div class="ins"><div class="n acc">{E(x["n"])}</div><b>{E(x["title"])}</b><p>{E(x["text"])}</p></div>' for x in d["insights"])
+        hand = f'<div class="sec"><div class="lbl">From your audit</div><h2>{E(d.get("insights_title", "What the data shows"))}</h2><div class="inss">{hand}</div></div>'
+    return (f'<div class="sec"><div class="lbl acc">Insights · your last {len(vids)} long videos</div><h2>What the data <em>tells us.</em></h2>'
+            f'<p class="lead">Everything here comes from your public YouTube numbers. Each one ends with something to try on your next upload.</p><div class="iks">{tk_html}</div></div>'
+            + (f'<div class="sec"><div class="lbl">Your outliers</div><h2>The videos that beat your typical {k(med)}</h2><p class="lead">What they have in common is the recipe for the next one.</p><div class="ocs">{oc}</div></div>' if oc else "")
+            + (f'<div class="sec"><div class="lbl">What your titles tell us</div><h2>Typical views, with and without</h2><div class="ips">{pr}</div><p class="src">Middle (median) views of your last {len(vids)} long videos, grouped by what’s in the title.</p></div>' if pr else "")
+            + f'<div class="sec two2"><div><div class="lbl">Posting rhythm</div><h3 class="h3">{per_month:.1f} long videos a month</h3><p class="s">{E(gap_line)} In the last 90 days you posted {len(recent)}.</p></div>'
+            f'<div><div class="lbl">How fans react</div><h3 class="h3">{ml:.1f}% like rate{f" · {mc:.1f} comments per 1,000 views" if has_c else ""}</h3><p class="s">Your most-liked video by rate: “{E(bl["title"])}” at {lr(bl):.1f}%.</p></div></div>'
+            + hand)
+
+
 def render(d, view=None, base="", preview=False):
     global VIEW_DIR
     VIEW_DIR = str(ROOT / "for" / f"{d['slug']}-{d['code']}")
@@ -216,7 +420,7 @@ def render(d, view=None, base="", preview=False):
         for x in d["sent"])
     ic_img = ide["items"][0]["img"] if ide.get("card_title") else ((d.get("packaging") or {}).get("try_img") or se["img"])
     idea_card = (f'<a class="c" href="#resources"><div class="im"><img src="img/{ic_img}" alt=""></div>'
-                 f'<div class="t">{E(ide.get("card_title") or "Your first series")}<span>{E(d.get("series_name", ""))}</span><span class="new">New · {E(ide["date"])}</span></div></a>')
+                 f'<div class="t">{E(ide.get("card_title") or ("Your series plan" if d.get("has_series") else "Your first series"))}<span>{E(d.get("series_name", ""))}</span><span class="new">New · {E(ide["date"])}</span></div></a>')
     if full:
         files = "".join(card_open(x, "", "Open here" if x.get("file") else "Being made · lands here") for x in d["locked"])
         files_title, files_lbl = d.get("full_locked_title", "Your founding month files"), "Your files"
@@ -229,12 +433,16 @@ def render(d, view=None, base="", preview=False):
 
     # ---------- OVERVIEW ----------
     if cold:
-        ov_cards = idea_card + sent_small
+        ov_cards = idea_card + "".join(
+            f'<a class="c" {view_attrs(x["file"], x["title"])}><div class="im"><img src="img/{x["img"]}" alt=""></div><div class="t">{E(x["title"])}<span>{E(x["kind"])} · Open here</span></div></a>'
+            for x in d["sent"])
         rows = []
         hb = "".join(f"<li>{E(x)}</li>" for x in d.get("holding_back", []))
         diy = [t for t in d.get("targets", [])[1 if qw else 0:] if t[2].strip().upper() != "MKS"][:4]
         dl = "".join(f'<div class="mv"><span class="mvn">{i + 1}</span><div class="mvt"><b>{E(a)}</b><span>{E(b)}</span></div><span class="due">{E(dd)}</span></div>' for i, (a, b, c, dd) in enumerate(diy))
-        gaps = (f'<div class="sec two"><div><div class="lbl">What\'s holding you back</div><ol class="hb">{hb}</ol><a class="more" href="#performance">See the full audit</a></div>'
+        arep = next((x for x in d["sent"] if "audit" in (x["title"] + x["kind"]).lower() or x["kind"].lower().startswith("report")), None)
+        arep_card = (f'<a class="arep" {view_attrs(arep["file"], arep["title"])}><img src="img/{arep["img"]}" alt=""><div><div class="lbl acc">Your audit report</div><b>{E(arep["title"])}</b><span>{E(arep["kind"])} · Open here</span></div></a>') if arep else ""
+        gaps = (f'<div class="sec two gaps"><div><div class="lbl">What\'s holding you back</div><ol class="hb hbn">{hb}</ol>{arep_card}<a class="more" href="#performance">See every check</a></div>'
                 f'<div><div class="lbl acc">What you can do right now</div><div class="mvs">{dl}</div><a class="more" href="#schedule">All first moves</a></div></div>') if hb or dl else ""
         overview = welcome + note + audit_card + gaps
     else:
@@ -264,7 +472,7 @@ def render(d, view=None, base="", preview=False):
     earn_small = ("Not set up yet", "Memberships, an email list and sponsors show up here once they're live.") if full else \
                  ("Locked", "Opens when you book a call." if cold else "Opens in your founding month.")
     if warm:  # a key number: shown high on the Overview, locked with a placeholder teaser
-        overview += G("Money", ["Memberships, sponsors and merch, tracked month by month", "Your fan funnel, from viewer to paying fan",
+        overview += G("Money", ["Memberships, sponsors and merch, tracked month by month", ("Your money map: where fans and brands go next" if d.get("flow") else "Your fan funnel, from viewer to paying fan"),
                                    "Which income stream to launch first"], tz_chart()).replace('class="sec gate"', 'class="sec gate ov-earn"', 1)
     overview += (("" if full else f'<div class="sec"><div class="row"><div class="lbl">Resources</div><a href="#resources">See all</a></div><div class="cards">{ov_cards}</div></div>')
                  + ("" if cold else f'<div class="sec{" two" if full else ""}"><div><div class="row"><div class="lbl">{"This month" if full else "Coming up"}</div><a href=#schedule>Full schedule</a></div><div class="list">{coming}</div></div>'
@@ -275,7 +483,7 @@ def render(d, view=None, base="", preview=False):
     ep1 = (se["episodes"][0][1] if se.get("episodes") else "your first episode")
     if cold:
         overview += (f'<div class="sec endc"><div><div class="lbl acc">Free 20-minute call</div><h2>Map your series with me.</h2>'
-                     f'<p class="lead">In 20 minutes we map {E(d.get("series_name") or re.sub(r"<[^>]+>", "", se.get("title_html", "")).replace("The series: ", "") or "your first series")} together, and you leave with your Ep. 1 thumbnail for “{E(ep1)}”. '
+                     f'<p class="lead">In 20 minutes we map {E(d.get("series_name") or re.sub(r"<[^>]+>", "", se.get("title_html", "")).replace("The series: ", "") or ("your series" if d.get("has_series") else "your first series"))} together, and you leave with your Ep. 1 thumbnail for “{E(ep1)}”. '
                      f'If you want to keep going, your first 30 days are free.</p><p class="spots">{E(spot_line)}</p></div>'
                      f'<a class="gbtn" href="{E(book)}" target="_blank" rel="noopener">Claim free 30 days</a></div>')
     elif warm:
@@ -306,17 +514,19 @@ def render(d, view=None, base="", preview=False):
             f'<div class="c"><div class="im" style="position:relative"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async">{tm(x["badge"], x["thumb_html"])}</div>'
             f'<div class="t">{E(x["title"])}<span>{E(x["text"])}</span><span class="why">{E(x["why"])}</span></div></div>' for x in ide["items"])
         resources += (f'<div class="sec"><div class="lbl acc">New · {E(ide["date"])}</div><h2>{E(ide["title"])}</h2><p class="lead">{E(ide["lead"])}</p>'
-                      f'<div class="cards" style="grid-template-columns:repeat(3,1fr);margin-top:20px">{ideas}</div></div>')
+                      f'<div class="icw"><div class="cards icar" style="grid-template-columns:repeat(3,1fr);margin-top:20px">{ideas}</div>'
+                      '<button class="ica prev" type="button" aria-label="Previous idea"></button><button class="ica next" type="button" aria-label="Next idea"></button><div class="icn"></div></div></div>')
         sp = d.get("support")
-        if cold:
-            sp = None
-            resources += qlock("Your series kit", ["Thumbnail template, end cards and IG covers for every episode", d.get("support_gate_line", "how fans follow and support the journey")])
         if sp:
             items = "".join(f'<div class="st"><b>{E(a)}</b><p>{E(b)}</p></div>' for a, b in sp["items"])
             resources += f'<div class="sec"><div class="lbl">Fans and income</div><h2>{E(sp["title"])}</h2><div class="streams" style="margin-top:16px">{items}</div></div>'
+        if cold:
+            resources += qlock("Made for you", ["Your series kit: thumbnail template, end cards and IG covers", "your 90-day calendar and money tracker"])
     if d["sent"]:
-        resources += f'<div class="sec"><div class="lbl">{E(d.get("sent_label", "Sent to you"))}</div><h2>{E(d.get("sent_title", "Earlier work"))}</h2><div class="cards" style="margin-top:16px">{sent}</div></div>'
-    resources += files_sec
+        sent_sec = f'<div class="sec"><div class="lbl acc">{E(d.get("sent_label", "Sent to you"))}</div><h2>{E("Your audit and deck" if cold else d.get("sent_title", "Earlier work"))}</h2>' + ('<p class="lead">Everything from your report and deck, open here. Read it on the page or download it.</p>' if cold else '') + f'<div class="cards" style="margin-top:16px">{sent}</div></div>'
+        resources = (sent_sec + resources) if cold else (resources + sent_sec)
+    if not cold:
+        resources += files_sec
 
     # ---------- PERFORMANCE ----------
     perf = f'<div class="sec"><div class="lbl">Performance</div><h2>{d["performance"]["title_html"]}</h2><p class="lead">{E(d["performance"]["lead"])}</p></div>'
@@ -330,7 +540,7 @@ def render(d, view=None, base="", preview=False):
                  f'<p class="src" id="pgsrc">Normal views = the middle of your last 12 long videos (3 minutes or longer). Public YouTube numbers from {E(pg["date"])}, refreshed daily. The line in each bar is you.</p></div>')
     perf += ('<div class="sec chart"><div class="row" style="margin:0"><div class="lbl">Views per long video, oldest to newest</div><div class="lbl"><span class="acc">■</span> 30%+ above typical</div></div>'
             '<div class="bars" id="bars"></div><div class="axis"><span id="ax0"></span><span id="ax1"></span></div></div>')
-    if d.get("insights"):
+    if False:
         ins = "".join(f'<div class="ins"><div class="n acc">{E(x["n"])}</div><b>{E(x["title"])}</b><p>{E(x["text"])}</p></div>' for x in d["insights"])
         perf += f'<div class="sec"><div class="lbl">What the data shows</div><h2>{E(d.get("insights_title", "People came for you, then had to wait."))}</h2><div class="inss">{ins}</div></div>'
     fm, pe = d.get("formats"), d.get("peers")
@@ -387,10 +597,8 @@ def render(d, view=None, base="", preview=False):
         tg = "".join(f'<div class="mv"><span class="mvn">{i + 1}</span><div class="mvt"><b>{E(a)}</b><span>{E(c)} · {E(b)}</span></div><span class="due">{"Due " if dd[:3] in ("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec") else ""}{E(dd)}</span></div>'
                      for i, (a, b, c, dd) in enumerate(d.get("targets", [])))
         return f'<div class="sec"><div class="lbl acc">Your first moves</div><h2>One step at a time.</h2><div class="mvs">{tg}</div></div>' if tg else ""
-    if warm and d.get("targets") and isinstance(d["targets"][0][3], str):
+    if (cold or warm) and not pl.get("phases"):
         schedule = moves() + G("Your content calendar", ["Every upload, Short and launch, day by day"], tz_calendar())
-    elif cold:
-        schedule = moves() + G("Your 90-day plan", [d.get("plan_gate_line", "3 phases, built around your tournaments"), "Week-by-week uploads, tests and launches", "Your first moves, in order, with who does what"], tz_calendar())
     else:
         phases = [dict(p, open=True) for p in pl["phases"]] if full else pl["phases"]
         btns, panes = "", ""
@@ -411,16 +619,23 @@ def render(d, view=None, base="", preview=False):
         goals = "".join(f'<div class="goal"><div class="lbl">{E(g["label"])}</div><div class="n">{E(g["value"])} <span class="s">{E(g["of"])}</span></div>'
                         f'<div class="track"><i style="width:{int(g["pct"])}%"></i></div><div class="s">{E(g["note"])}</div></div>' for g in pl["goals"])
         tg = "".join(f'<div class="tg"><span class="tn">{i + 1}</span><b>{E(a)}</b><span>{E(b)}</span><span>{E(c)}</span><span class="acc">{E(dd)}</span></div>' for i, (a, b, c, dd) in enumerate(d.get("targets", [])))
-        schedule = (f'<div class="sec"><div class="lbl acc">{E(pl["label"])}</div><h2>{pl["title_html"]}</h2>'
+        cal = phase_calendar(pl, phases[0])
+        if cold or warm:  # before the founding month: first moves, the 3 phase cards, then phase 1 as a calendar
+            schedule = (moves() + f'<div class="sec"><div class="lbl acc">{E(pl["label"])}</div><h2>{pl["title_html"]}</h2><p class="lead">{E(pl["lead"])}</p>'
+                        f'<div class="phs" style="margin-top:20px">{btns}</div><div class="phwrap">{panes}</div></div>' + cal)
+        else:
+          schedule = (f'<div class="sec"><div class="lbl acc">{E(pl["label"])}</div><h2>{pl["title_html"]}</h2>'
                     f'<p class="lead">{E(pl.get("lead_full", pl["lead"]) if full else pl["lead"])}</p>'
                     f'<div class="upn"><span class="lbl">Up next</span><b>{E(pl.get("up_next_booked", pl["up_next"]) if warm else pl["up_next"])}</b><span class="s">{E(pl["done"])}</span></div></div>'
                     + (f'<div class="sec"><div class="lbl">Your first moves, in order</div><div class="tgs"><div class="tg th"><span></span><span>Move</span><span>Effort</span><span>Who</span><span>When</span></div>{tg}</div></div>' if tg else "")
-                    + f'<div class="sec goals">{goals}</div><div class="sec"><div class="phs">{btns}</div><div class="phwrap">{panes}</div></div>')
+                    + f'<div class="sec goals">{goals}</div><div class="sec"><div class="phs">{btns}</div><div class="phwrap">{panes}</div></div>' + cal)
 
     # ---------- EARNINGS ----------
     fn = d.get("funnel")
     funnel = ""
-    if fn:
+    if d.get("flow"):
+        funnel = money_flow(d["flow"])
+    elif fn:
         def fstat(st):
             if st.startswith("live:"):
                 return f'<div class="n" data-live="{E(st[5:])}"></div>'
@@ -442,7 +657,8 @@ def render(d, view=None, base="", preview=False):
     if cold:
         earnings = funnel + G("Money", ["Your money plan: which income stream to launch first", "An earnings tracker for YouTube, sponsors and other income", "Connect YouTube for live revenue"], "")
     elif warm:
-        earnings = G("Money", ["Your Money plan: merch, memberships, sponsor one-pager", "Earnings tracker: YouTube, sponsors and other, monthly and annual", "The welcome emails and support steps of your funnel"], tz_chart()) + ytc_locked + funnel
+        earnings = ((funnel if d.get("flow") else "") + G("Money", ["Your Money plan: merch, memberships, sponsor one-pager", "Earnings tracker: YouTube, sponsors and other, monthly and annual", "The welcome emails and support steps of your funnel"], tz_chart())
+                    + ytc_locked + ("" if d.get("flow") else funnel))
     else:
         streams = "".join(f'<div class="st"><div class="lbl">{E(a)}</div><b>{E(b)}</b><p>{E(c)}</p></div>' for a, b, c in d["streams"])
         earnings = ('<div class="sec"><div class="lbl">Money</div><h2>Every income stream, in one place</h2></div>' + ytc_open +
@@ -468,8 +684,9 @@ def render(d, view=None, base="", preview=False):
                       [f'<b>{len(ide["items"]) + 1}</b> new · {E(ide["date"])}', f'<b>{len(d["sent"])}</b> {E(d.get("sent_chip", "sent to you"))}',
                        f'<b>{len(d["locked"])}</b> files ready' if full else f'<b>{len(d["locked"])}</b> unlock in your founding month']),
         "performance": [f'<b>{len(d["videos"])}</b> long videos tracked', "Public YouTube data, refreshed hourly"],
+        "insights": ["What your numbers say", "Each with a next step"],
         "schedule": ([f'<b>{len(d.get("targets", []))}</b> first moves'] if cold else
-                     ([f'<b>{len(d.get("targets", []))}</b> first moves', f'Next due · <b>{E(d["targets"][0][3])}</b>', "Calendar opens in your founding month"] if warm and d.get("targets") else
+                     ([f'<b>{len(d.get("targets", []))}</b> first moves', f'Next due · <b>{E(d["targets"][0][3])}</b>', ("Phase 1 · <b>open</b>" if pl.get("phases") else "Calendar opens in your founding month")] if warm and d.get("targets") else
                       [f'Next · <b>{E(s.get("next_date_booked", s["next_date"]) if warm else s["next_date"])}</b> {E(s["next_label"])}', "All 3 phases · <b>open</b>" if full else "Phase 1 · <b>open</b>"])
                      + ([f'{E(goal0["label"])} · <b>{E(goal0["value"])}</b> {E(goal0["of"])}'] if goal0 else [])),
         "earnings": ([f'<b>{n_live} of {len(d["streams"])}</b> streams live', "Real numbers only, never estimates"] if full else
@@ -477,7 +694,7 @@ def render(d, view=None, base="", preview=False):
     }
     if not d["sent"]:
         chips["resources"] = [c for c in chips["resources"] if "sent to you" not in c and d.get("sent_chip", "sent to you") not in c]
-    titles = {"resources": "Resources", "performance": "Performance", "schedule": "Schedule", "earnings": "Money"}
+    titles = {"resources": "Resources", "performance": "Performance", "insights": "Insights", "schedule": "Schedule", "earnings": "Money"}
     mini = ('<div class="mini"><img class="av" src="img/avatar.jpg" alt=""><div class="mt"><div class="lbl acc">' + E(d["name"]) + ' · Studio</div>'
             + "".join(f'<h1 data-t="{t}">{v}</h1>' for t, v in titles.items()) + '</div>'
             + "".join(f'<div class="chips" data-t="{t}">' + "".join(chip(c) for c in v) + '</div>' for t, v in chips.items()) + '</div>')
@@ -501,7 +718,7 @@ def render(d, view=None, base="", preview=False):
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MKS Storyworks">
 <meta property="og:title" content="{E(d["name"])} · Studio">
-<meta property="og:description" content="Your free audit, your channel numbers and your first series, in one place.">
+<meta property="og:description" content="Your free audit, your channel numbers and {"your series plan" if d.get("has_series") else "your first series"}, in one place.">
 <meta property="og:image" content="https://mksstoryworks.com/for/{sc}/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -523,13 +740,14 @@ def render(d, view=None, base="", preview=False):
     <a href="#overview" data-t="overview">Overview</a>
     <a href="#resources" data-t="resources">Resources</a>
     <a href="#performance" data-t="performance">Performance</a>
+    <a href="#insights" data-t="insights">Insights</a>
     <a href="#schedule" data-t="schedule">Schedule</a>
     <a href="#earnings" data-t="earnings">Money</a>
   </nav>
   <a class="cta" href="{E(book)}" target="_blank" rel="noopener">{"Book a call" if view == "full" else "Claim free 30 days"}</a>
 </header>
 
-<div class="hero" style="background-image:url('img/hero.jpg'){';background-position:' + E(d['hero_pos']) if d.get('hero_pos') else ''}">
+<div class="hero{' hm' if d.get('hero_crop_m') else ''}" style="background-image:url('img/hero.jpg'){';background-position:' + E(d['hero_pos']) if d.get('hero_pos') else ''}{(";--him:url('/for/" + sc + "/img/hero-m.jpg')") if d.get('hero_crop_m') else ''}">
   <div class="ht">
     <img class="av" src="img/avatar.jpg" alt="">
     <div>
@@ -553,6 +771,7 @@ def render(d, view=None, base="", preview=False):
 <section class="pane" id="p-overview">{overview}</section>
 <section class="pane" id="p-resources">{resources}</section>
 <section class="pane" id="p-performance">{perf}</section>
+<section class="pane" id="p-insights">{insights_tab(d)}</section>
 <section class="pane" id="p-schedule">{schedule}</section>
 <section class="pane" id="p-earnings">{earnings}</section>
 </main>

@@ -876,5 +876,110 @@
    ]
   ],
   "note": "Public YouTube channel pages, Dec 12, 2026. Typical = median views of recent long videos over 3 weeks old (YouTube rounds them). Videos a month = long uploads in the last 90 days. Biggest hit = most viewed of those recent long videos."
- }
+ },
+ "insights_best_tip": "Make the next chapter of the Q School story and title it like a follow-up. Use a new thumbnail, not the same smiling selfie: show you stressed or gutted, because the title promises something went wrong.",
+ "flow": {
+  "label": "Your money map",
+  "title_plain": "How viewers and brands move through your channel",
+  "title_html": "Where your viewers <em>go next.</em>",
+  "lead": "Everyone's map is different. Yours is built around sponsors: Shorts bring people to your long videos, brands find a clear way to work with you, and your newsletter keeps fans coming back for the next episode.",
+  "nodes": {
+   "shorts": {
+    "col": 0,
+    "row": 1,
+    "t": "Shorts",
+    "s": "TikTok, Reels and YouTube Shorts cut from each episode",
+    "state": "live"
+   },
+   "yt": {
+    "col": 1,
+    "row": 1,
+    "t": "Long-form YouTube",
+    "s": "Road to the LPGA, a new episode every other week",
+    "state": "live",
+    "hub": true
+   },
+   "page": {
+    "col": 2,
+    "row": 0,
+    "t": "Sponsor page",
+    "s": "Your story, numbers and past partners on one page. We build it.",
+    "state": "locked",
+    "who": "brand"
+   },
+   "mail": {
+    "col": 2,
+    "row": 1,
+    "t": "Email you",
+    "s": "A business email in your About tab and video descriptions",
+    "state": "next",
+    "who": "brand"
+   },
+   "deal": {
+    "col": 3,
+    "row": 0.5,
+    "t": "Sponsor deal",
+    "s": "Brands back the season: gear, travel and entry fees",
+    "state": "locked",
+    "who": "brand",
+    "phone_note": "Your newsletter numbers help sell it."
+   },
+   "news": {
+    "col": 2,
+    "row": 2,
+    "t": "Newsletter",
+    "s": "Tournament updates, sponsor shout-outs, and who opens and clicks",
+    "state": "next",
+    "who": "fan",
+    "phone_note": "Loops back: each email sends fans to the newest episode."
+   }
+  },
+  "edges": [
+   [
+    "shorts",
+    "yt"
+   ],
+   [
+    "yt",
+    "page"
+   ],
+   [
+    "yt",
+    "mail"
+   ],
+   [
+    "page",
+    "deal"
+   ],
+   [
+    "mail",
+    "deal"
+   ],
+   [
+    "yt",
+    "news"
+   ],
+   [
+    "news",
+    "yt",
+    "loop",
+    "New episode emails bring fans back"
+   ]
+  ],
+  "phone_order": [
+   "shorts",
+   "yt",
+   "mail",
+   "page",
+   "deal",
+   "news"
+  ]
+ },
+ "hero_pos": "78% 4%",
+ "hero_crop_m": [
+  0.4,
+  0,
+  1,
+  0.833
+ ]
 }
