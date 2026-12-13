@@ -660,3 +660,12 @@ body[data-tab=insights] .mini .chips[data-t=insights]{display:flex}
 .tz-open .tzd.o{background:none;border-color:transparent}
 .tz-open .tzd i.w{background:rgba(255,255,255,.08);color:var(--mute)}
 @media(max-width:700px){.tz-open .tzw,.tz-open .tzg{gap:4px}.tz-open .tzd{min-height:58px;padding:5px;font-size:11px}.tz-open .tzd i{display:block;font-size:8.5px;padding:2px 3px;margin-top:4px;line-height:1.2;word-break:break-word}}
+
+/* chart: a date under every bar, year when it changes */
+.chart .axis{justify-content:stretch;gap:10px}
+.chart .axis span{flex:1;text-align:center;line-height:1.25;min-width:0}
+.chart .axis b{display:block;font-weight:400;color:var(--dim);white-space:nowrap}
+.chart .axis i{display:block;font-style:normal;color:var(--acc);font-size:10px}
+@media(max-width:700px){.chart .axis{gap:4px}.chart .axis span{font-size:9px}}
+/* big panels: no backdrop blur (Chrome can drop whole sections while scrolling long pages) */
+.pane>.sec{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(22,23,26,.78)}

@@ -88,7 +88,13 @@
       return '<a class="b" href="' + url(v) + '" target="_blank" rel="noopener" title="' + esc(v.title) + '"><div class="bv' + (v.views > med * 1.3 ? ' hi' : '') +
         '" style="height:' + Math.round(v.views / mx * 100) + '%"><span>' + k(v.views) + '</span></div></a>';
     }).join('');
-    $('#ax0').textContent = monthYear(V[V.length - 1].published); $('#ax1').textContent = monthYear(V[0].published);
+    var py = '';
+    $('.axis', $('#bars').parentNode).innerHTML = V.slice().reverse().map(function (v) {
+      var dt = new Date(v.published + 'T12:00:00Z'), y = String(dt.getUTCFullYear());
+      var md = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+      var yl = y !== py ? y : ''; py = y;
+      return '<span><b>' + md + '</b>' + (yl ? '<i>' + yl + '</i>' : '') + '</span>';
+    }).join('');
 
     score(V, med);
     var G = V.map(function (v, i) { v._i = i; return v; });
