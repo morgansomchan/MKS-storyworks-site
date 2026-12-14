@@ -162,6 +162,7 @@ input[type=date],input[type=number]{background:#0f1012;border:1px solid var(--li
 table.dt{width:100%;border-collapse:collapse;font-size:14px}table.dt td,table.dt th{padding:10px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:middle}table.dt th{color:var(--mut);font-weight:500;font-size:12px;border-top:0}
 .drow{display:grid;grid-template-columns:1fr auto auto;row-gap:10px;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.drow:first-of-type{border-top:0}
 .drow b{display:block}.drow small{color:var(--mut);font-size:13px}
+.dbt{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.mk{background:none;border:0;color:var(--mut);font:inherit;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}.mk:hover{color:inherit}.mk:disabled{opacity:.5}
 .ans{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}.ans h3{font:400 18px Newsreader,serif;margin:16px 0 6px;color:var(--acc)}
 .ans .qa{padding:8px 0;border-bottom:1px dashed #24252a}.ans .qa div{color:var(--mut);font-size:13px}.ans .qa p{margin:3px 0 0;white-space:pre-wrap}.ans .qa p.no{color:#55565a;font-style:italic}
 .flist a{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #24252a;text-decoration:none;color:var(--txt);font-size:14px}.flist a span{color:var(--mut);font-size:12px}
@@ -189,7 +190,7 @@ button.lnk{background:none;border:0;padding:4px 2px;color:var(--mut);font-weight
 #asgbox select,#asgbox input{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 11px;font:inherit;font-size:14px}
 @media (max-width:900px){.vpb{grid-template-columns:1fr}}
 .ysk{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:14px 0 18px}.ysk>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.ysk b{display:block;font:400 24px Newsreader,serif;margin-top:2px}.ysk small{font-size:11px;color:var(--mut)}
-.ysg{display:grid;grid-template-columns:1fr 1fr;gap:26px}.yt{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.yt th{text-align:left;font-weight:500;color:var(--mut);font-size:12px;padding:6px 6px;border-bottom:1px solid var(--line)}.yt td{padding:7px 6px;border-bottom:1px solid var(--line)}
+.ysg{display:grid;grid-template-columns:1fr 1fr;gap:26px}table.yt{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.yt th{text-align:left;font-weight:500;color:var(--mut);font-size:12px;padding:6px 6px;border-bottom:1px solid var(--line)}.yt td{padding:7px 6px;border-bottom:1px solid var(--line)}
 .ytin .ysk{margin-top:10px}.rtd svg{display:block}.ytv img{width:96px;border-radius:6px;display:block}.ytv td:nth-child(2){max-width:300px}.yss{margin:6px 0 0;padding-left:20px;font-size:13px}.yss li{padding:4px 0;border-bottom:1px solid var(--line)}.yss li em{float:right;color:var(--mut);font-style:normal}
 @media (max-width:900px){.ysk{grid-template-columns:repeat(2,1fr)}.ysg{grid-template-columns:1fr}.ytv{display:block;overflow-x:auto}}
 .tkh{display:flex;gap:14px;align-items:center;margin:28px 0 12px}.tkh>span{width:30px;height:30px;border-radius:50%;border:1px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-size:14px;flex:none}
@@ -956,7 +957,8 @@ function docsBox(s) {
         ${d.folder ? `<a href="${esc(d.folder.link)}" target="_blank" rel="noopener"><b>Open their Drive folder</b><span>MKS Creator Uploads</span></a>` : ''}</div>`;
     }
     return `<div class="drow"><div><b>${esc(r.title)}</b><small>${esc(r.kind)}</small></div>${dstat(d)}
-      <button class="sd ${d.sent ? '' : 'p'}" data-doc="${r.id}" ${full && email && DATA.email_ready ? '' : 'disabled'}>${d.sent ? 'Send again' : 'Send to ' + esc(s.name.split(' ')[0])}</button>${extra}</div>`; }).join('');
+      <div class="dbt"><button class="sd ${d.sent ? '' : 'p'}" data-doc="${r.id}" ${full && email && DATA.email_ready ? '' : 'disabled'}>${d.sent ? 'Send again' : 'Send to ' + esc(s.name.split(' ')[0])}</button>
+      <button class="mk" data-doc="${r.id}" data-on="${d.sent ? '0' : '1'}" title="${d.sent ? 'Clear the Sent date' : 'Sent it another way (WhatsApp, text). No email goes out.'}">${d.sent ? (d.sent_by === 'marked' ? 'Marked sent · undo' : 'Clear sent') : 'Mark as sent'}</button></div>${extra}</div>`; }).join('');
   const why = !full ? 'Sending opens when they are in their founding month (the form lives on that page).' : !email ? 'Add their email above to send.' : !DATA.email_ready ? 'Emails are off until RESEND_API_KEY is set.' : '';
   return `<div class="box" id="docsbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Docs</h2><a class="btn sm" href="#resources">Client resources</a></div>
     ${rows}${why ? `<div class="msg">${esc(why)}</div>` : ''}<div class="msg" id="dmsg2"></div></div>`;
@@ -989,6 +991,13 @@ $('#v-resources').addEventListener('click', async (e) => {
 });
 $('#main').addEventListener('click', async (e) => {
   const sa = e.target.closest('.sa'); if (sa) { sa.nextElementSibling.classList.toggle('hid'); return; }
+  const mk = e.target.closest('.mk');
+  if (mk) { mk.disabled = true; const slug = cur(), on = mk.dataset.on === '1';
+    const r = await api({ method: 'POST', body: JSON.stringify({ action: 'mark-doc', slug, doc: mk.dataset.doc, on }) });
+    const s = DATA.studios.find((x) => x.slug === slug);
+    if (r.ok) { s.docs = s.docs || {}; s.docs[mk.dataset.doc] = r.body.status; $('#docsbox').outerHTML = docsBox(s); $('#dmsg2').className = 'msg good'; $('#dmsg2').textContent = on ? 'Marked as sent. No email went out.' : 'Sent date cleared.'; }
+    else { mk.disabled = false; $('#dmsg2').className = 'msg bad'; $('#dmsg2').textContent = r.body.error || 'Could not save.'; }
+    return; }
   const sd = e.target.closest('.sd'); if (!sd) return;
   sd.disabled = true; const ok = await sendDoc(cur(), sd.dataset.doc, $('#dmsg2')); sd.disabled = false;
   if (ok) { const m = $('#dmsg2').textContent; $('#docsbox').outerHTML = docsBox(DATA.studios.find((x) => x.slug === cur())); $('#dmsg2').className = 'msg good'; $('#dmsg2').textContent = m; }
