@@ -8,14 +8,14 @@
  "handle": "@NotAScratchGolfer",
  "channel_id": "UC3hrq3HFzlLv4z_Y_kQqmrw",
  "updated": "Dec 14",
- "updated_note": "New: your free audit, your channel numbers and a quick win.",
+ "updated_note": "New: your series plan, video ideas and phase 1, ahead of our call.",
  "title_html": "Honest golf, <em>every shot.</em>",
  "stats": {
   "subscribers": 71800,
   "subscribers_note": "Goal: 100K",
-  "next_date": "When you're ready",
-  "next_label": "20-minute call with Morgan",
-  "next_date_booked": "Booked"
+  "next_date": "Dec 16",
+  "next_label": "20-minute call with Morgan, 1 PM ET",
+  "next_date_booked": "Wed, Dec 16"
  },
  "note": {
   "title": "Why I'm reaching out",
@@ -166,12 +166,12 @@
  "coming_up": [
   [
    "20-minute call with Morgan",
-   "When you're ready",
+   "Wed, Dec 16 · 1 PM ET",
    "",
    true
   ],
   [
-   "Your 90-day plan: phase 1 opens after the call",
+   "Your 90-day plan: phase 1 is open",
    "Preview",
    "#schedule",
    false
@@ -284,8 +284,8 @@
   "title_html": "Three phases, <em>one season.</em>",
   "lead": "Built around Honest Handicap. Phase 1 is open now. Phases 2 and 3 unlock when we start.",
   "lead_full": "Built around Honest Handicap. All three phases are open, week by week.",
-  "up_next": "When you're ready · 20-minute call with Morgan",
-  "done": "Done so far: free audit (Dec 11), studio opened (Dec 12)",
+  "up_next": "Wed, Dec 16 · 20-minute call with Morgan",
+  "done": "Done so far: free audit (Dec 10), road to full time (Dec 14), call booked for Dec 16",
   "goals": [
    {
     "label": "Subscribers",
@@ -417,7 +417,7 @@
     ]
    }
   ],
-  "up_next_booked": "Booked · 20-minute call with Morgan"
+  "up_next_booked": "Wed, Dec 16 · 20-minute call with Morgan"
  },
  "streams": [
   [
@@ -480,7 +480,7 @@
    }
   ]
  },
- "access": "cold",
+ "access": "warm",
  "preview_code": "tqzk",
  "hero_note": {
   "cold": "Your free audit and channel numbers, in one place.",

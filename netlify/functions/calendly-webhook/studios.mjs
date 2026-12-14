@@ -247,7 +247,7 @@ export default {
    "VjD59pMmZ34",
    "9Gv0sO-thtw"
   ],
-  "default": "cold",
+  "default": "warm",
   "name": "Not A Scratch Golfer",
   "first": "Adam",
   "preview": "tqzk",
