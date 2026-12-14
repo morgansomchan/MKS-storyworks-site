@@ -776,7 +776,7 @@ def render(d, view=None, base="", preview=False):
 <!-- access level: {E(level)} -->
 <div class="amb" style="background-image:url('img/hero.jpg')"></div>
 <header class="nav" id="nav">
-  <a class="mark" href="#overview">MKS Storyworks</a>
+  <a class="mark" href="#overview"><img src="/assets/img/brand/mks-logo-horizontal-white.svg" alt="MKS Storyworks" width="132" height="34"></a>
   <button class="mtog" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Menu"><span id="mcur">Overview</span></button>
   <nav class="tabs" id="tabs" aria-label="Studio">
     <a href="#overview" data-t="overview">Overview</a>

@@ -1958,3 +1958,9 @@ img,svg{ display:block; max-width:100%; }
 .track:hover .track-thumb{ transform:scale(1.02); }
 @media (max-width:820px){ .track-thumb{ height:150px; aspect-ratio:auto; } }
 @media (prefers-reduced-motion: reduce){ .track-thumb{ transition:none; } .track:hover .track-thumb{ transform:none; } }
+
+/* logo image in the header and footer (Dec 14 rebrand) */
+.mark img{ display:block; height:34px; width:auto; }
+.foot .mark img{ height:30px; }
+@media (max-width:600px){ .mark img{ height:28px; } }
+@media (max-width:360px){ .mark img{ height:24px; } }
