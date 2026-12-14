@@ -244,6 +244,15 @@
       drawE();
     }).catch(function () {});
   }
+  /* income Morgan logs in admin (sponsor deals, merch, memberships) */
+  if ($('#ebars') && D.view === 'full' && !D.preview && !/[?&]preview\b/.test(location.search)) {
+    fetch('/api/studio-docs?what=income&s=' + encodeURIComponent(D.slug)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.months || !Object.keys(j.months).length) return;
+      for (var k in j.months) { EARN[k] = EARN[k] || {}; for (var g in j.months[k]) EARN[k][g] = (+EARN[k][g] || 0) + j.months[k][g]; }
+      keys = Object.keys(EARN).sort(); year = +keys[keys.length - 1].slice(0, 4);
+      drawE();
+    }).catch(function () {});
+  }
   if (keys.length && $('#esum')) { var last = EARN[keys[keys.length - 1]]; $('#esum').textContent = money(sum(last)) + ' last month'; $('#esum').style.color = ''; }
 
   /* ---------- How you compare: crew, top of golf YouTube, similar size ---------- */
@@ -462,4 +471,137 @@
     c.addEventListener('scroll', function () { clearTimeout(c._t); c._t = setTimeout(upd, 60); });
     upd();
   });
+  /* ---------- kickoff form + file uploads (founding month) ---------- */
+  (function () {
+    var D = JSON.parse(document.getElementById('studio-data').textContent);
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+    var form = $('#kform');
+    if (!form) return;
+    var LIVE = !D.preview && !/[?&]preview\b/.test(location.search);
+    var API = '/api/studio-docs', total = +form.dataset.total, saveT = null, received = null, savedAt = null;
+    var MON = function (iso) { return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
+    function post(o) {
+      o.s = D.slug;
+      return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); });
+    }
+    function read() {
+      var out = {};
+      $$('.koq', form).forEach(function (q) {
+        var id = q.dataset.q, t = q.dataset.type;
+        if (t === 'multi' || t === 'choice') {
+          var v = $$('input:checked', q).map(function (i) { return i.value === '__other' ? 'Other: ' + ($('.kother', q).value || '').trim() : i.value; });
+          if (v.length) out[id] = t === 'multi' ? v : v[0];
+        } else { var x = $('.koin', q).value; if (x.trim()) out[id] = x; }
+      });
+      return out;
+    }
+    function fill(a) {
+      $$('.koq', form).forEach(function (q) {
+        var v = a[q.dataset.q]; if (v == null) return;
+        if (q.dataset.type === 'multi' || q.dataset.type === 'choice') {
+          [].concat(v).forEach(function (x) {
+            var m = /^Other: /.test(x), i = $('input[value="' + (m ? '__other' : x.replace(/"/g, '\\"')) + '"]', q);
+            if (i) i.checked = true;
+            if (m) { $('.kother', q).value = x.slice(7); $('.kother', q).hidden = false; }
+          });
+        } else $('.koin', q).value = v;
+      });
+    }
+    function progress() {
+      var a = read(), n = Object.keys(a).length;
+      $('#kbar').style.width = Math.round(n / total * 100) + '%';
+      $('#kcount').textContent = n + ' of ' + total + ' answered';
+      $$('.kos', form).forEach(function (s) {
+        var qs = $$('.koq', s), d = qs.filter(function (q) { return a[q.dataset.q] != null; }).length;
+        $('.kosc', s).textContent = d + ' / ' + qs.length; $('.kosc', s).classList.toggle('done', d === qs.length);
+      });
+      if ($('#kcn')) $('#kcn').textContent = received ? 'Sent ' + MON(received) : n ? n + ' of ' + total + ' answered' : 'Not started';
+      return a;
+    }
+    function state(t, cls) { ['#kstate', '#kstate2'].forEach(function (id) { var el = $(id); el.textContent = t; el.className = 'kst ' + (cls || ''); }); }
+    function sentLabel() { if (received) { state('Sent to Morgan ' + MON(received) + '. You can still edit and send again.', 'ok'); $('#ksend').textContent = 'Send updates'; } }
+    function save() {
+      var a = progress();
+      if (!LIVE) { state('Preview: answers are not saved'); return; }
+      state('Saving...');
+      post({ action: 'save', answers: a }).then(function () { received ? sentLabel() : state('Saved'); }).catch(function () { state('Not saved. Check your connection.', 'bad'); });
+    }
+    form.addEventListener('input', function (e) {
+      if (e.target.type === 'checkbox' || e.target.type === 'radio') {
+        var q = e.target.closest('.koq'), max = +q.dataset.max;
+        if (max && $$('input:checked', q).length > max) e.target.checked = false;
+        var o = $('.kother', q); if (o) o.hidden = !$('input[value=__other]:checked', q);
+      }
+      progress(); clearTimeout(saveT); saveT = setTimeout(save, 1200); state('Editing...');
+    });
+    $('#ksend').addEventListener('click', function () {
+      var a = progress(), b = this;
+      if (!LIVE) { state('Preview: this would send your answers to Morgan', 'ok'); return; }
+      b.disabled = true; state('Sending...');
+      post({ action: 'submit', answers: a }).then(function (j) { received = j.received; sentLabel(); b.disabled = false; })
+        .catch(function () { state('Not sent. Check your connection and try again.', 'bad'); b.disabled = false; });
+    });
+
+    /* uploads: the file goes from this browser straight to Morgan's Google Drive */
+    var list = $('#kfiles'), err = $('#kuperr'), nfiles = 0;
+    var size = function (n) { return n >= 1e9 ? (n / 1e9).toFixed(1) + ' GB' : n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1e3)) + ' KB'; };
+    function row(name, n, done) {
+      var r = document.createElement('div'); r.className = 'kf' + (done ? ' done' : '');
+      r.innerHTML = '<span class="kfn"></span><span class="kfs">' + size(n) + '</span><i><b></b></i><span class="kfst">' + (done ? 'Sent' : 'Waiting') + '</span>';
+      $('.kfn', r).textContent = name; list.appendChild(r); return r;
+    }
+    function count() { $('#kfc').textContent = nfiles ? nfiles + ' file' + (nfiles > 1 ? 's' : '') : ''; $('#kfc').classList.toggle('done', nfiles > 0); }
+    function upload(f) {
+      var r = row(f.name, f.size);
+      if (!LIVE) { $('.kfst', r).textContent = 'Preview only'; return Promise.resolve(); }
+      return post({ action: 'upload', name: f.name, type: f.type, size: f.size }).then(function (j) {
+        return new Promise(function (res, rej) {
+          var x = new XMLHttpRequest(); x.open('PUT', j.upload);
+          x.upload.onprogress = function (e) { if (e.lengthComputable) { $('i b', r).style.width = Math.round(e.loaded / e.total * 100) + '%'; $('.kfst', r).textContent = Math.round(e.loaded / e.total * 100) + '%'; } };
+          x.onload = function () { if (x.status >= 200 && x.status < 300) res(JSON.parse(x.responseText)); else rej({ error: 'Upload stopped (' + x.status + ')' }); };
+          x.onerror = function () { rej({ error: 'Upload stopped. Check your connection and try again.' }); };
+          x.send(f);
+        });
+      }).then(function (d) { return post({ action: 'uploaded', id: d.id }); })
+        .then(function () { r.classList.add('done'); $('.kfst', r).textContent = 'Sent'; nfiles++; count(); })
+        .catch(function (e) { r.classList.add('bad'); $('.kfst', r).textContent = 'Not sent'; err.hidden = false; err.textContent = (e && e.error) || 'Upload failed.'; });
+    }
+    function take(files) { err.hidden = true; [].reduce.call(files, function (p, f) { return p.then(function () { return upload(f); }); }, Promise.resolve()); }
+    var drop = $('#kdrop');
+    $('#kfile').addEventListener('change', function () { take(this.files); this.value = ''; });
+    ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+    ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+    drop.addEventListener('drop', function (e) { take(e.dataTransfer.files); });
+    $('#klinkb').addEventListener('click', function () {
+      var v = $('#klink').value.trim(), b = this;
+      if (!LIVE) { b.textContent = 'Saved (preview)'; return; }
+      post({ action: 'link', url: v }).then(function () { b.textContent = 'Saved'; }).catch(function (e) { err.hidden = false; err.textContent = (e && e.error) || 'Could not save the link.'; });
+    });
+
+    $('#knone').addEventListener('change', function () {
+      var on = this.checked; drop.classList.toggle('off', on);
+      if (on) { $('#kfc').textContent = 'Nothing to upload'; $('#kfc').classList.add('done'); } else count();
+      if (LIVE) post({ action: 'none', on: on }).catch(function () {});
+    });
+
+    /* load what they already saved; mark Opened when they reach the form */
+    var opened = false;
+    function seen() { if (!opened && LIVE && document.body.dataset.tab === 'kickoff') { opened = true; post({ action: 'open', doc: /doc=assets/.test(location.search) ? 'assets' : 'kickoff' }).catch(function () {}); } }
+    window.addEventListener('hashchange', seen);
+    if (/doc=assets/.test(location.search)) setTimeout(function () { $('#kickoff-files').scrollIntoView({ behavior: 'smooth' }); }, 300);
+    if (!LIVE) { progress(); state('Preview: answers are not saved'); return; }
+    fetch(API + '?s=' + encodeURIComponent(D.slug)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j) {
+        fill(j.kickoff.answers || {}); received = j.kickoff.received; savedAt = j.kickoff.saved;
+        (j.assets.files || []).forEach(function (f) { row(f.name, f.size, true); nfiles++; });
+        if (j.assets.link) $('#klink').value = j.assets.link;
+        count();
+        if (j.assets.none && !nfiles) { $('#knone').checked = true; drop.classList.add('off'); $('#kfc').textContent = 'Nothing to upload'; $('#kfc').classList.add('done'); }
+        if (received) sentLabel(); else if (savedAt) state('Saved ' + MON(savedAt));
+      }
+      progress(); seen();
+    }).catch(function () { progress(); });
+  })();
 })();

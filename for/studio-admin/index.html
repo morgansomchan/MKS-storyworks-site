@@ -143,6 +143,61 @@ input[type=date],input[type=number]{background:#0f1012;border:1px solid var(--li
 .ic .ctl{display:flex;gap:4px;align-items:center;margin-top:10px}.ic .ctl select{flex:1;min-width:0;background:#0f1012;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:4px 8px;font:inherit;font-size:12px}.ic .ctl button{padding:4px 9px;font-size:12px;font-weight:500}
 .newi{display:flex;gap:8px;margin:0 0 16px}.newi input{flex:1;background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:11px 14px;font:inherit}
 .colempty{border:1px dashed var(--line);border-radius:12px;padding:22px 10px;text-align:center;color:var(--mut);font-size:13px}
+/* client resources + docs */
+.rlib{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rlib .box{margin:0;display:flex;flex-direction:column;gap:10px}
+.rlib .kd,.tk .kd{font-size:12px;color:var(--acc);letter-spacing:.06em;text-transform:uppercase;font-weight:600}.rlib p{margin:0;color:var(--mut);font-size:14px}
+.rsend{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.rsend select{flex:1;min-width:160px;background:#111214;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:inherit;font-size:14px}
+.trk{display:flex;align-items:flex-start;gap:0;min-width:240px}.trk .ts{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;text-align:center}
+.trk .ts i{width:14px;height:14px;border-radius:50%;border:2px solid #3a3b41;background:var(--ink);box-sizing:border-box}.trk .ts.on i{background:var(--acc);border-color:var(--acc)}
+.trk.done .ts:last-of-type i{box-shadow:0 0 0 4px rgba(120,183,149,.2)}
+.trk .ts b{font-size:12px;font-weight:600;color:var(--mut)}.trk .ts.on b{color:var(--txt)}.trk .ts small{font-size:11px;color:var(--mut)}
+.trk em{flex:1;height:2px;background:#3a3b41;margin-top:6px;min-width:18px;margin-left:-25px;margin-right:-25px}.trk em.on{background:var(--acc)}
+.trk.mini{align-items:center;min-width:0}.trk.mini .ts{width:auto}.trk.mini .ts i{width:10px;height:10px}.trk.mini em{flex:0 0 22px;margin:0 4px;min-width:0}
+.trk.mini .tl{margin-left:12px;font-size:13px;color:var(--mut);white-space:nowrap}.trk.mini.done .tl{color:var(--acc)}
+.strow{display:grid;grid-template-columns:minmax(180px,1.2fr) 1fr 1fr;gap:16px;align-items:center;padding:12px 10px;border-top:1px solid var(--line);text-decoration:none;color:var(--txt);border-radius:10px}
+.strow:hover{background:#1c1d21}.strow.h{border-top:0;color:var(--mut);font-size:12px;padding-bottom:4px}.strow.h:hover{background:none}
+.strow .who{display:flex;align-items:center;gap:10px;font-weight:600}.strow .who img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+table.dt{width:100%;border-collapse:collapse;font-size:14px}table.dt td,table.dt th{padding:10px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:middle}table.dt th{color:var(--mut);font-weight:500;font-size:12px;border-top:0}
+.drow{display:grid;grid-template-columns:1fr auto auto;row-gap:10px;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.drow:first-of-type{border-top:0}
+.drow b{display:block}.drow small{color:var(--mut);font-size:13px}
+.ans{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}.ans h3{font:400 18px Newsreader,serif;margin:16px 0 6px;color:var(--acc)}
+.ans .qa{padding:8px 0;border-bottom:1px dashed #24252a}.ans .qa div{color:var(--mut);font-size:13px}.ans .qa p{margin:3px 0 0;white-space:pre-wrap}.ans .qa p.no{color:#55565a;font-style:italic}
+.flist a{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #24252a;text-decoration:none;color:var(--txt);font-size:14px}.flist a span{color:var(--mut);font-size:12px}
+#incbox input,#incbox select{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 11px;font:inherit;font-size:14px;color-scheme:dark}
+.phd{position:relative;border-radius:18px;overflow:hidden;margin:0 0 14px;background:linear-gradient(180deg,rgba(12,12,13,.25),var(--card) 78%),var(--ban) center/cover;border:1px solid var(--line)}
+.phi{display:flex;gap:18px;align-items:flex-end;padding:90px 22px 20px}.phi .av{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--card)}
+.pnm{flex:1}.pnm h1{font-size:36px}.plinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pl{display:inline-flex;align-items:center;gap:6px;font:600 13px "Inter Tight",sans-serif;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(17,18,20,.7);color:var(--txt);text-decoration:none;cursor:pointer}
+.pl:hover{border-color:var(--acc)}.pl.yt:before,.pl.ig:before{content:"";width:8px;height:8px;border-radius:50%;background:#e2554a}.pl.ig:before{background:linear-gradient(45deg,#f9a43a,#d6336c,#7b4bd6)}
+.pedit{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pedit input{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 11px;font:inherit;font-size:14px;width:220px}
+.stage .msg:empty{display:none}
+.stage{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:center}
+.trk.big .ts{width:110px}.trk.big .ts i{width:18px;height:18px}.trk.big em{margin-top:8px;margin-left:-45px;margin-right:-45px}.trk.big .ts b{font-size:13px}
+.stg-r{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.nlab{display:flex;gap:6px;align-items:center;color:var(--mut);font-size:13px}
+.tchip{border:1px solid rgba(120,183,149,.4);border-radius:12px;padding:6px 12px;font-size:13px;color:var(--mut)}.tchip b{font:400 22px Newsreader,serif;color:var(--acc);margin-right:4px}.tchip span{display:block;font-size:11px}
+.tchip.soon b{color:var(--gold)}.tchip.over b{color:var(--red)}
+button.lnk{background:none;border:0;padding:4px 2px;color:var(--mut);font-weight:500;font-size:13px}button.lnk:hover{color:var(--txt)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:stretch}.pgrid .box,.two>.box{margin:0}.two{margin:14px 0}
+.vp{border-top:1px solid var(--line);padding:20px 0 6px}.vph{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.vph h3{font:400 22px Newsreader,serif;margin:8px 0 0}
+.vpt{display:flex;gap:6px;flex-wrap:wrap}.tg{font-size:12px;padding:4px 10px;background:none;color:var(--mut)}.tg.on{border-color:var(--acc);color:var(--acc);background:rgba(120,183,149,.1)}
+.vpb{display:grid;grid-template-columns:300px 1fr;gap:22px;margin-top:14px}.vpex img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;background:#222328}
+.vpex b{display:block;font-size:14px;line-height:1.35}.vpex span{display:block;font-size:12px;color:var(--mut);margin-top:3px}.vpno{aspect-ratio:16/9;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--mut);font-size:13px;text-align:center;padding:10px}
+.vpw label{display:block;font-size:12px;color:var(--mut);margin-top:8px}.vpw textarea{display:block;width:100%;min-height:54px;margin-top:4px;background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 11px;font:14px/1.45 "Inter Tight",sans-serif;resize:vertical}
+.vpw textarea.vpa{min-height:90px;border-color:rgba(120,183,149,.35)}
+#asgbox select,#asgbox input{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 11px;font:inherit;font-size:14px}
+@media (max-width:900px){.vpb{grid-template-columns:1fr}}
+.tkh{display:flex;gap:14px;align-items:center;margin:28px 0 12px}.tkh>span{width:30px;height:30px;border-radius:50%;border:1px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-size:14px;flex:none}
+.tkh h2{margin:0;font:400 24px Newsreader,serif}.tkh p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.tkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.tk{margin:0;display:flex;flex-direction:column}.tk h3{font:400 21px Newsreader,serif;margin:8px 0 6px}
+.tk p{margin:0 0 8px;font-size:14px;line-height:1.45}.tk .tw{font-size:13px;color:var(--mut)}.tk .tw b{color:var(--txt);font-weight:500;margin-right:4px}
+.tki{width:calc(100% + 40px);margin:-20px -20px 14px;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:15px 15px 0 0;display:block;border-bottom:1px solid var(--line)}
+.tk .tcp,.tk .btn{margin-top:auto;align-self:flex-start}.tnew{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(214,170,90,.15);color:var(--gold)}
+textarea.notes{width:100%;min-height:150px;background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font:14px/1.5 inherit;font-family:inherit;resize:vertical;margin-bottom:8px}
+.vrow{display:grid;grid-template-columns:1fr;gap:2px;padding:8px 0;border-top:1px solid #24252a;font-size:13px}.vrow i.chip{font-style:normal;margin-right:4px}
+.asg{display:grid;grid-template-columns:96px 1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #24252a}
+.asg img,.asgph{width:96px;height:54px;border-radius:8px;object-fit:cover;background:#222328}.asg b{display:block;font-size:14px}.asg span{display:block;font-size:12px;color:var(--mut)}
+.asg select,#asgbox input{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:7px 10px;font:inherit;font-size:13px}
+@media (max-width:900px){.pgrid{grid-template-columns:1fr}.stage{grid-template-columns:1fr}.stg-r{justify-content:flex-start}.asg{grid-template-columns:72px 1fr}.asg img,.asgph{width:72px;height:40px}}
 .set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.set:first-of-type{border-top:0}.set span{color:var(--mut);font-size:13px}
 .tiersel{background:#111214;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:inherit;font-size:13px}
 @media (max-width:900px){.shell{flex-direction:column}.view{padding:18px 14px 60px;width:100%}.side{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:14px}.nav{display:flex;flex-wrap:wrap;gap:4px}.sidefoot{display:none}.brand{padding-bottom:10px}
@@ -167,6 +222,8 @@ input[type=date],input[type=number]{background:#0f1012;border:1px solid var(--li
       <a href="#portfolio" data-v="portfolio"><i>▦</i>Portfolio</a>
       <a href="#creators" data-v="creators"><i>◉</i>Creators</a>
       <a href="#research" data-v="research"><i>✦</i>Research</a>
+      <a href="#resources" data-v="resources"><i>❏</i>Client resources<span class="cnt hot" id="ndocs"></span></a>
+      <a href="#toolkit" data-v="toolkit"><i>✦</i>My toolkit</a>
       <a href="#ideas" data-v="ideas"><i>☰</i>Idea bank<span class="cnt" id="nideas"></span></a>
       <a href="#calls" data-v="calls"><i>◷</i>Calls<span class="cnt hot" id="ncalls"></span></a>
       <a href="#settings" data-v="settings"><i>⚙</i>Settings</a>
@@ -178,11 +235,14 @@ input[type=date],input[type=number]{background:#0f1012;border:1px solid var(--li
     <section id="v-creators" class="hid"><div class="vh"><div><h1>Creators</h1><p class="sub">Everyone with a studio page.</p></div><div class="seg" id="cmode"></div></div><div class="cl3" id="clients"></div></section>
     <main id="main" class="hid"></main>
     <section id="v-research" class="hid"></section>
+    <section id="v-resources" class="hid"></section>
+    <section id="v-toolkit" class="hid"></section>
     <section id="v-ideas" class="hid"></section>
     <section id="v-calls" class="hid"></section>
     <section id="v-settings" class="hid"><div class="vh"><div><h1>Settings</h1><p class="sub">Connections the dashboard uses.</p></div></div>
       <div class="box"><div class="set"><div><b>Calendly</b><br><span>Booking a call moves a page to "After booking".</span></div><div class="row"><span id="cmsg"></span><button id="cal" class="hid">Connect Calendly</button></div></div>
       <div class="set"><div><b>Unlock emails</b><br><span>Sent when you open more of a page.</span></div><span id="semail"></span></div>
+      <div class="set"><div><b>Google Drive</b><br><span>Where creators' uploads land: "MKS Creator Uploads" in your Drive.</span></div><div class="row"><span id="dmsg"></span><button id="drv">Connect Google Drive</button></div></div>
       <div class="set"><div><b>Research feed</b><br><span id="rsrc"></span></div><span>Refreshed by the weekly scan</span></div></div>
     </section>
   </div>
@@ -240,7 +300,7 @@ async function load() {
   DATA.studios.sort((a, b) => String((b.stats || {}).last || '').localeCompare(String((a.stats || {}).last || '')) || a.name.localeCompare(b.name));
   calStatus(); route();
 }
-const VIEWS = ['portfolio', 'creators', 'research', 'ideas', 'calls', 'settings'];
+const VIEWS = ['portfolio', 'creators', 'research', 'resources', 'toolkit', 'ideas', 'calls', 'settings'];
 function route() {
   let h = hv();
   if (h && !h.startsWith('c/') && !VIEWS.includes(h) && DATA.studios.find((x) => x.slug === h)) { location.replace('#c/' + h); return; } // old links
@@ -249,7 +309,7 @@ function route() {
   VIEWS.forEach((x) => $('#v-' + x).classList.toggle('hid', x !== v || !!detail));
   $('#main').classList.toggle('hid', !detail);
   document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
-  if (detail) select(slug); else ({ portfolio: renderPortfolio, creators: renderCreators, research: renderResearch, ideas: renderIdeas, calls: renderCalls, settings: renderSettings })[v]();
+  if (detail) select(slug); else ({ portfolio: renderPortfolio, creators: renderCreators, research: renderResearch, resources: renderResources, toolkit: renderToolkit, ideas: renderIdeas, calls: renderCalls, settings: renderSettings })[v]();
   counts(); window.scrollTo(0, 0);
 }
 function renderList() {
@@ -311,10 +371,10 @@ function benchBox(s) {
   }).join('');
   const peers = Object.values(b.peers || {});
   const peerRows = peers.sort((x, y) => (y.typical || 0) - (x.typical || 0)).map((p) => `<tr><td>${esc(p.name)}</td><td class="t">${bfmt('n', p.subs)}</td><td class="t">${bfmt('n', p.typical)}</td><td class="t">${bfmt('x', p.per_sub)}</td><td class="t">${p.uploads_30d ?? '-'}</td></tr>`).join('');
-  const d0 = base ? `Day 0 = ${esc(new Date(base.day0 + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}` : 'Day 0 is saved on its own when the free trial starts';
+  const d0 = base ? `Day 0 = ${esc(new Date(base.day0 + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}` : 'No Day 0 yet';
   return `<div class="box" id="benchbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Benchmarks</h2><span class="m">${d0}${yt.baseline ? ' · YouTube baseline = 28 days before the trial' : ''}</span></div>
     ${rows ? `<table class="bt"><thead><tr><th>Metric</th><th>Day 0</th><th>Today</th><th>Change</th><th>Trend</th><th>On their page</th></tr></thead><tbody>${rows}</tbody></table>
-      <div class="row" style="gap:10px;margin-top:10px"><button class="bshare">Save sharing</button><button class="breport">Day 30 report (PDF)</button>${s.trial ? '<button class="breset">Reset Day 0 to the trial start</button>' : ''}<span class="msg" id="bmsg"></span></div>
+      <div class="row" style="gap:10px;margin-top:10px"><button class="bshare">Save sharing</button>${base ? '' : '<button class="p bday0">Save Day 0 = today</button>'}<button class="breport" title="Opens a printable one-pager: Day 0 vs today, ready to save as PDF and send at the day-30 review">Day 30 report (PDF)</button>${s.trial ? '<button class="breset">Reset Day 0 to the trial start</button>' : ''}<span class="msg" id="bmsg"></span></div>
       <p class="m" style="margin:8px 0 0;font-size:13px">Their founding-month Overview opens on "Since we started": typical views, subscribers and monthly revenue always show there. Tick Share to add more. Revenue rows appear after they connect YouTube. Everything else here is only for you.</p>`
       : '<p class="m" style="margin:10px 0 0">No numbers yet. The daily check saves their public numbers every day, starting the day this goes live.</p>'}
     ${peerRows ? `<div class="k" style="margin-top:18px">Their comparison channels (public, daily)</div><table class="bt"><thead><tr><th>Channel</th><th>Subs</th><th>Normal views</th><th>Per sub</th><th>Videos, 30 days</th></tr></thead><tbody>${peerRows}</tbody></table>` : ''}
@@ -364,97 +424,140 @@ function select(slug) {
   const s = DATA.studios.find((x) => x.slug === slug), st = fixOpens(s.stats), c = s.contact || {};
   const days = st.days || {}, last7 = Object.entries(days).filter(([d]) => (Date.now() - new Date(d)) < 7 * 864e5).reduce((a, [, n]) => a + n, 0);
   const tabs = st.tabs || {}, tmax = Math.max(1, ...TABS.map((t) => tabs[t] || 0));
-  const t0 = s.trial && s.trial.start ? String(s.trial.start).slice(0, 10) : null;  // growth counts only from the official start
-  const hist = t0 ? Object.entries(s.channel || {}).filter(([d]) => d >= t0).sort(([a], [b]) => a.localeCompare(b)) : [];
-  const n = STAGE[s.level] ?? 0;
+  const n = STAGE[s.level] ?? 0, t = trialInfo(s.trial);
   const vis = (st.visits || []).slice().reverse(), tsec = vis.reduce((a, x) => a + (x.sec || 0), 0);
-  const TN = { overview: 'Overview', resources: 'Resources', performance: 'Performance', schedule: 'Schedule', earnings: 'Money' };
-  const clk = (c) => [c.video ? `<span class="chip">${c.video} video${c.video > 1 ? 's' : ''}</span>` : '', c.file ? `<span class="chip">${c.file} file${c.file > 1 ? 's' : ''}</span>` : '', c.book ? '<span class="chip b">Book a call</span>' : ''].join('');
-  const visRows = vis.map((x, i) => `<tr class="${i >= 12 ? 'more hid' : ''}"><td class="t">${esc(when(x.start))}</td><td class="t">${esc(dur(x.sec))}</td><td class="m">${esc(x.dev ? (x.dev === 'phone' ? 'Phone' : 'Desktop') : '')}</td>
-    <td>${(x.tabs || []).map((t) => `<span class="chip">${esc(TN[t] || t)}</span>`).join('') || '<span class="m">Overview only</span>'}</td><td>${clk(x.clicks || {}) || '<span class="m">None</span>'}</td></tr>`).join('');
+  const TN = { overview: 'Overview', kickoff: 'Kickoff', resources: 'Resources', performance: 'Performance', schedule: 'Schedule', earnings: 'Money' };
+  const visRows = vis.slice(0, 8).map((x) => `<div class="vrow"><span>${esc(when(x.start))}</span><span class="m">${esc(dur(x.sec))} · ${x.dev === 'phone' ? 'Phone' : 'Desktop'}</span><span>${(x.tabs || []).map((t2) => `<i class="chip">${esc(TN[t2] || t2)}</i>`).join('') || '<i class="m">Overview</i>'}</span></div>`).join('');
+  const next = LV[n + 1];
+  const ig = c.instagram;
   $('#main').innerHTML = `
     <button class="back" onclick="history.length > 1 ? history.back() : (location.hash='creators')">&larr; Back</button>
-    <div class="hd"><img class="av" src="${av(s)}" alt=""><div style="flex:1">
-      <h1>${esc(s.name)}</h1>
-      <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><a class="btn" href="${esc(s.link)}?preview" target="_blank" rel="noopener">Open their page</a>
-      ${s.handle ? `<a class="btn" href="https://www.youtube.com/${esc(s.handle)}" target="_blank" rel="noopener">YouTube ${esc(s.handle)}</a>` : ''}</div></div>
-      <select class="tiersel" title="How hands-on you are"><option value="">Creator type...</option>${Object.entries(TIER).map(([v, t]) => `<option value="${v}" ${s.tier === v ? 'selected' : ''}>${t}</option>`).join('')}</select> <button class="cp">Copy link</button> <button class="cp rs">Reset visits</button></div>
+    <div class="phd" style="--ban:url('${hero(s)}')"><div class="phi">
+      <img class="av" src="${av(s)}" alt="">
+      <div class="pnm"><h1>${esc(s.name)}</h1>
+        <div class="plinks">
+          ${s.handle ? `<a href="https://www.youtube.com/${esc(s.handle)}" target="_blank" rel="noopener" class="pl yt">YouTube</a>` : ''}
+          ${ig ? `<a href="https://www.instagram.com/${esc(ig)}/" target="_blank" rel="noopener" class="pl ig">Instagram</a>` : ''}
+          <button class="pl edl">${ig ? 'Edit links' : '+ Instagram'}</button>
+          <a href="${esc(s.link)}?preview" target="_blank" rel="noopener" class="pl">Open their page</a>
+          <button class="pl cp">Copy link</button>
+        </div>
+        <div class="pedit hid"><input class="eig" placeholder="Instagram handle" value="${esc(ig || '')}"><input type="email" class="em" placeholder="Their email (for sending)" value="${esc(c.email || '')}"><button class="p esave">Save</button></div>
+      </div>
+      <select class="tiersel" title="How hands-on you are"><option value="">Creator type...</option>${Object.entries(TIER).map(([v, tt]) => `<option value="${v}" ${s.tier === v ? 'selected' : ''}>${tt}</option>`).join('')}</select>
+    </div></div>
+
+    <div class="box stage">
+      <div class="trk big ${n === 2 ? 'done' : ''}">${LV.map(([v, tt], i) => `${i ? `<em class="${i <= n ? 'on' : ''}"></em>` : ''}<div class="ts ${i <= n ? 'on' : ''}"><i></i><b>${tt}</b><small>${i === n ? 'Now' : i < n ? 'Done' : ''}</small></div>`).join('')}</div>
+      <div class="stg-r">
+        ${(() => { const nc = (CALLS || []).find((c2) => c2.slug === s.slug && new Date(c2.end || c2.start) > Date.now()); return nc ? `<div class="tchip"><b style="font-size:16px">${esc(new Date(nc.start).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }))}</b>Next call<span>${esc(new Date(nc.start).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))}</span></div>` : ''; })()}
+        ${t ? `<div class="tchip ${t.cls}"><b>${Math.max(0, t.left)}</b> days left<span>ends ${esc(day(t.end.toISOString()))}</span></div>` : ''}
+        ${next ? `<button class="p" data-lv="${next[0]}">Move to ${next[1]}</button><label class="nlab"><input type="checkbox" class="nt" checked> Email them</label>` : ''}
+        ${n > 0 ? `<button class="lnk" data-lv="${LV[n - 1][0]}">Move back</button>` : ''}
+      </div>
+      <div class="msg" id="lvmsg" style="grid-column:1/-1"></div>
+    </div>
 
     <div class="kpis">
       <div class="kpi"><div class="k">Page opens</div><div class="n">${st.opens || 0}</div><div class="s">${last7} in the last 7 days</div></div>
-      <div class="kpi"><div class="k">Last opened</div><div class="n" style="font-size:24px">${st.last ? esc(ago(st.last)) : 'Not yet'}</div><div class="s">${st.first ? 'First opened ' + esc(day(st.first)) : 'Tracking started Dec 11'}</div></div>
-      <div class="kpi"><div class="k">Time on page</div><div class="n">${vis.length ? esc(dur(Math.round(tsec / vis.length)).replace(/ \d+ s$/, '')) : '-'}</div><div class="s">${vis.length ? 'average visit · ' + esc(dur(tsec).replace(/ \d+ s$/, '')) + ' total' : 'Shows after the first visit'}</div></div>
-      <div class="kpi"><div class="k">Book a call clicks</div><div class="n">${st.book || 0}</div><div class="s">${c.booked ? 'Booked ' + esc(day(c.booked)) : (st.last_book ? 'Last click ' + esc(ago(st.last_book)) : 'No booking yet')}</div></div>
+      <div class="kpi"><div class="k">Last opened</div><div class="n" style="font-size:24px">${st.last ? esc(ago(st.last)) : 'Not yet'}</div><div class="s">${st.first ? 'First opened ' + esc(day(st.first)) : ''}</div></div>
+      <div class="kpi"><div class="k">Time on page</div><div class="n">${vis.length ? esc(dur(Math.round(tsec / vis.length)).replace(/ \d+ s$/, '')) : '-'}</div><div class="s">${vis.length ? 'average visit' : 'After the first visit'}</div></div>
       <div class="kpi"><div class="k">Subscribers</div><div class="n" id="subs">-</div><div class="s" id="subsd">Live from YouTube</div></div>
+      <div class="kpi"><div class="k">Book clicks</div><div class="n">${st.book || 0}</div><div class="s">${c.booked ? 'Booked ' + esc(day(c.booked)) : 'No booking yet'}</div></div>
     </div>
 
-    <div class="box">
-      <div class="row" style="justify-content:space-between"><div class="k" style="margin:0">Pipeline stage</div><div class="pipel">${esc(NEXT[s.level] || '')}</div></div>
-      <div class="steps">${LV.map(([v, t], i) => `<div class="step ${i < n ? 'done' : i === n ? 'now' : ''}"><b>${i + 1}. ${t}</b>${i === n ? 'Current stage' : i < n ? 'Done' : 'Not yet'}
-        <div class="row" style="gap:6px">${i === n ? '' : `<button data-lv="${v}">${i < n ? 'Move back here' : 'Move to this stage'}</button>`}${s.previews ? `<a class="btn sm" href="${esc(s.previews[v])}?preview" target="_blank" rel="noopener" style="margin-top:8px">Preview</a>` : ''}</div></div>`).join('')}</div>
-      <div class="two" style="margin-top:16px">
-        <div><div class="k">Their email</div><input type="email" class="em" value="${esc(c.email)}" placeholder="Filled in automatically when they book">${c.name ? `<div class="msg">Booked as ${esc(c.name)}</div>` : ''}</div>
-        <div><div class="k">Unlock email</div><label class="row" style="color:var(--mut);font-size:14px;gap:8px"><input type="checkbox" class="nt" checked> Email them when I open more</label></div>
-      </div>
-      <div class="msg" id="lvmsg"></div>
-    </div>
-
-    ${benchBox(s)}
-    <div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">YouTube revenue</h2><span class="trial ${s.youtube ? '' : 'soon'}">${s.youtube ? 'Connected' : 'Not connected'}</span></div><p style="margin:8px 0 0;color:var(--mut)">${s.youtube ? `Signed in as ${esc(s.youtube.title)} on ${esc(new Date(s.youtube.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}. Revenue, RPM, views and watch time show on their Money tab.` : (s.level === 'full' ? 'They can press Connect YouTube on their Money tab.' : 'The Connect YouTube button opens when their page moves to Founding month.')}</p></div>
-    ${(() => { const t = trialInfo(s.trial); return `<div class="box" id="trialbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Free trial</h2>${t ? `<span class="trial ${t.cls}">${esc(t.label)}</span>` : ''}</div>
-      ${t ? `<div class="tbig" style="margin-top:14px">
-          <div><div class="k">Days left</div><div class="n ${t.cls === 'over' ? 'dn' : ''}">${Math.max(0, t.left)}</div></div>
-          <div><div class="k">Deadline</div><div style="font:400 24px Newsreader,serif">${esc(t.end.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }))}</div></div>
-          <div><div class="k">Started</div><div style="font:400 24px Newsreader,serif">${esc(day(t.start.toISOString()))}</div></div></div>
-        <div class="tbar ${t.cls}"><b style="width:${t.pct}%"></b></div>
-        <div class="msg" style="margin:0">Day ${Math.min(s.trial.days, t.used + 1)} of ${s.trial.days}. ${t.left <= 0 ? 'Time for the review call and the paid plan decision.' : t.left <= 7 ? 'Book the day-30 review call this week.' : ''}</div>
-        <div class="row" style="margin-top:14px;gap:8px"><span class="k" style="margin:0">Start</span><input type="date" class="tstart" value="${ymd(t.start)}">
-          <span class="k" style="margin:0 0 0 6px">Length</span><input type="number" class="tdays" min="1" max="365" value="${s.trial.days}" style="width:80px"><span class="pipel">days</span>
-          <button class="tsave">Save dates</button><button class="tclear">Remove trial</button></div>`
-      : `<p class="empty" style="margin:10px 0 0">Starts by itself when you move them to Founding month: 30 days, with a countdown here and on their card.</p>
-        <div class="row" style="margin-top:12px"><button class="p tstartnow">Start 30-day trial now</button></div>`}
-      <div class="msg" id="tmsg"></div></div>`; })()}
-
-    <div class="two">
+    <div class="pgrid">
+      <div class="box"><h2>Notes</h2><textarea class="notes" placeholder="Only you see this. Call notes, what they care about, next steps.">${esc(s.notes || '')}</textarea><div class="row" style="justify-content:space-between"><span class="msg" id="nmsg"></span><button class="nsave">Save notes</button></div></div>
       <div class="box"><h2>What they look at</h2>
-        ${st.opens ? TABS.map((t) => `<div class="bar"><span>${t[0].toUpperCase() + t.slice(1)}</span><i><b style="width:${Math.round((tabs[t] || 0) / tmax * 100)}%"></b></i><em>${tabs[t] || 0}</em></div>`).join('')
-          + '<div class="msg">Visits that opened each tab. Your own visits with ?preview are not counted.</div>'
-          : '<p class="empty">Nothing yet. Tabs show up here once they open the page.</p>'}
-      </div>
-      <div class="box"><h2>Channel since we started</h2>
-        <div id="growth">${hist.length ? '' : t0 ? '<p class="empty">Counting from the trial start. The first reading lands today.</p>' : '<p class="empty">Growth counts from the official start date. It begins when their free trial starts.</p>'}</div>
-        ${hist.length > 1 ? `<div class="spark" title="Subscribers, one reading a day">${(() => { const v = hist.map(([, h]) => h.subs), lo = Math.min(...v), hi = Math.max(...v); return hist.map(([d, h]) => `<i title="${esc(d)}: ${k(h.subs)}" style="height:${hi === lo ? 60 : Math.round(15 + (h.subs - lo) / (hi - lo) * 85)}%"></i>`).join(''); })()}</div>` : ''}
+        ${st.opens ? ['overview', 'kickoff', 'resources', 'performance', 'schedule', 'earnings'].filter((t2) => tabs[t2] || t2 !== 'kickoff').map((t2) => `<div class="bar"><span>${TN[t2]}</span><i><b style="width:${Math.round((tabs[t2] || 0) / tmax * 100)}%"></b></i><em>${tabs[t2] || 0}</em></div>`).join('') : '<p class="empty">Nothing yet.</p>'}
+        ${visRows ? `<div class="k" style="margin-top:16px">Recent visits</div>${visRows}` : ''}
+        <button class="lnk rs" style="margin-top:10px">Reset visits</button>
       </div>
     </div>
-
-    ${s.previews ? `<div class="box"><div class="vbar"><h2 style="margin:0">See their page</h2>
-      <div class="vseg">${LV.map(([v, t]) => `<button data-view="${v}" class="${v === s.level ? 'on' : ''}">${t}${v === s.level ? ' (now)' : ''}</button>`).join('')}
-      <button data-view="phone">Phone size</button></div></div>
-      <div class="viewer" id="viewer"><iframe id="vframe" src="${esc(s.previews[s.level])}?preview" title="${esc(s.name)}'s studio page" loading="lazy"></iframe></div>
-      <div class="msg">Exactly what they see at each stage. Your visits here are never counted.</div><a class="btn sm" href="${esc(s.previews[s.level])}?preview" id="vopen" target="_blank" rel="noopener" style="margin-top:8px">Open full screen</a></div>` : ''}
-
-    <div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Every visit</h2><span class="msg" style="margin:0">Newest first. Time counts only while the page is on screen.</span></div>
-      ${vis.length ? `<table class="vis" style="margin-top:10px"><tr><th>When</th><th>Time</th><th>Device</th><th>Tabs opened</th><th>Clicked</th></tr>${visRows}</table>
-        ${vis.length > 12 ? '<button class="allv" style="margin-top:10px">Show all ' + vis.length + ' visits</button>' : ''}` : '<p class="empty">No visits yet. Each visit shows up here with its time, tabs and clicks.</p>'}
-    </div>
-
-    <div class="box"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Top outliers right now</h2><span class="msg" style="margin:0">Views, likes and comments vs their typical video</span></div>
-      <div class="vids" id="vids" style="margin-top:14px"><p class="empty">Loading live numbers...</p></div>
-    </div>`;
-
-  if (hist.length) {
-    const [d0, h0] = hist[0], [, h1] = hist[hist.length - 1], dv = h1.subs - h0.subs;
-    $('#growth').innerHTML = `<div class="row" style="gap:28px"><div><div class="k">Subscribers</div><div style="font:400 26px Newsreader,serif" class="${dv > 0 ? 'up' : dv < 0 ? 'dn' : ''}">${dv >= 0 ? '+' : '-'}${k(Math.abs(dv))}</div><div class="msg" style="margin:0">since ${esc(day(d0))}</div></div>
-      <div><div class="k">Channel views</div><div style="font:400 26px Newsreader,serif">+${k(Math.max(0, h1.views - h0.views))}</div><div class="msg" style="margin:0">since ${esc(day(d0))}</div></div>
-      <div><div class="k">New uploads</div><div style="font:400 26px Newsreader,serif">${Math.max(0, h1.videos - h0.videos)}</div><div class="msg" style="margin:0">public videos</div></div></div>
-      <div class="msg">YouTube rounds public subscriber counts, so small changes may not show.</div>`;
-  }
+    ${benchBox(s)}
+    <div class="two">${docsBox(s)}${incomeBox(s)}</div>
+    ${assignedBox(s)}`;
   live(s);
 }
 
+// ---------- Video plan: private ideas for this creator, each with a type, an example video and a breakdown ----------
+const AST = [['assigned', 'Assigned'], ['scheduled', 'Scheduled'], ['published', 'Published']];
+const VTYPES = [
+  ['challenge', 'Challenge', /challenge|until|can i |can you|try to|attempt|record|impossible|\$\d|win |prize|survive|last to|eliminat/i, 'Clear stakes in the title. The payoff or the struggle is the thumbnail.'],
+  ['versus', 'Versus', /\bvs\.?\b|1v1|versus|against|battle|duel|scramble|match/i, 'Two sides you can picture. The thumbnail shows both faces and the stakes.'],
+  ['travel', 'Travel', /train|countr|world|travel|island|trip|every state|hotel|stayed/i, 'A place people want to see. The landmark carries the thumbnail.'],
+  ['howto', 'How-to', /how to|ways|tips|mistake|wrong|fix|guide|explain|secret|steps|change|know about|concept/i, 'Promises a fix to a problem the viewer already has.'],
+  ['progress', 'Progress', /\d+ days?|weeks?|road to|journey|break \d+|from \d|transform|learn|progress|season/i, 'A before and after with a deadline. Viewers come back to see if it worked.'],
+  ['collab', 'Collab', /\bft\.?\b|feat|with (a |an )?(pro|tour|legend|celebrity)/i, 'A recognizable guest. Their face sells the click.'],
+  ['solo', 'Solo', /./, 'One person, one bold claim. The thumbnail is a face reacting to it.'],
+];
+const VTN = Object.fromEntries(VTYPES.map(([k2, t]) => [k2, t]));
+const FMT = { 'Epic journey': 'travel', 'How many in X days': 'challenge', 'Pro vs creator 1v1': 'versus', 'Record attempt': 'challenge', 'Impossible task + prize': 'challenge' };
+const guessType = (title, fmt) => FMT[fmt] || (VTYPES.find(([, , re]) => re.test(title || '')) || ['solo'])[0];
+// the most similar proven video: same type, highest outlier score in the Research feed
+const exampleFor = (type) => (RES.items || []).filter((r) => guessType(r.title, r.format) === type).sort((x, y) => (y.x || 0) - (x.x || 0))[0];
+function ideaEx(i) {
+  if (i.ex && i.ex.id) return i.ex;
+  if (i.source && i.source.id) { const r = (RES.items || []).find((x) => x.id === i.source.id); return { id: i.source.id, channel: i.source.channel, x: i.source.x, title: r ? r.title : '' }; }
+  const r = exampleFor(i.type || guessType(i.title)); return r ? { id: r.id, channel: r.channel, x: r.x, title: r.title, auto: true } : null;
+}
+function assignedBox(s) {
+  const L = IDEAS.filter((i) => i.creator === s.slug);
+  const card = (i) => { const t = i.type || guessType(i.title), ex = ideaEx(i), hint = (VTYPES.find((v) => v[0] === t) || [])[3] || '';
+    return `<div class="vp" data-id="${esc(i.id)}">
+      <div class="vph"><div><div class="vpt">${VTYPES.map(([v, tt]) => `<button class="tg ${v === t ? 'on' : ''}" data-t="${v}">${tt}</button>`).join('')}</div><h3>${esc(i.title)}</h3></div>
+        <div class="row" style="gap:6px"><select class="ast">${AST.map(([v, tt]) => `<option value="${v}" ${i.status === v ? 'selected' : ''}>${tt}</option>`).join('')}</select><button class="lnk adel">Remove</button></div></div>
+      <div class="vpb">
+        <div class="vpex">${ex ? `<a href="https://www.youtube.com/watch?v=${esc(ex.id)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${esc(ex.id)}/hqdefault.jpg" alt="" loading="lazy"></a>
+          <div class="k" style="margin:8px 0 2px">${ex.auto ? 'Most similar proven video' : 'Example'}</div><b>${esc(ex.title || '')}</b><span>${esc(ex.channel || '')}${ex.x ? ` · ${(+ex.x).toFixed(1)}x their normal views` : ''}</span>`
+          : '<div class="vpno">No example yet. Pick one in Research.</div>'}</div>
+        <div class="vpw">
+          <div class="k">Why it worked</div>
+          <label>Concept<textarea data-f="why_concept" placeholder="${esc(hint)}">${esc(i.why_concept || '')}</textarea></label>
+          <label>Title<textarea data-f="why_title" placeholder="What the title promises, in how few words">${esc(i.why_title || '')}</textarea></label>
+          <label>Thumbnail<textarea data-f="why_thumb" placeholder="Face, emotion, one object, 3 words max">${esc(i.why_thumb || '')}</textarea></label>
+          <div class="k" style="margin-top:12px">How we make it golf, for ${esc(s.name.split(' ')[0])}</div>
+          <textarea data-f="apply" class="vpa" placeholder="The golf version: setup, stakes, title and thumbnail">${esc(i.apply || i.note || '')}</textarea>
+          <div class="row" style="justify-content:flex-end;gap:8px"><span class="msg vmsg"></span><button class="vsave">Save</button></div>
+        </div></div></div>`; };
+  return `<div class="box" id="asgbox"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Video plan</h2><p class="msg" style="margin:4px 0 0">Only you see this. Tag the type and the closest proven video shows up. Break down why it worked, then the golf version.</p></div><a class="btn sm" href="#research">Find in Research</a></div>
+    <div class="row" style="gap:8px;margin:14px 0 4px"><input class="atit" placeholder="New video idea title" style="flex:1;min-width:220px"><select class="atyp"><option value="">Type: auto</option>${VTYPES.map(([v, tt]) => `<option value="${v}">${tt}</option>`).join('')}</select><button class="p aadd">Add idea</button></div>
+    ${L.map(card).join('') || '<p class="empty" style="margin:10px 0 0">No videos planned yet.</p>'}</div>`;
+}
+$('#main').addEventListener('click', async (e) => {
+  const s = DATA.studios.find((x) => x.slug === cur()); if (!s) return;
+  if (e.target.closest('.aadd')) { const v = $('.atit').value.trim(); if (!v) return;
+    IDEAS.push({ id: 'i' + Date.now().toString(36), title: v, note: '', creator: s.slug, status: 'assigned', type: $('.atyp').value || guessType(v), source: null, created: new Date().toISOString() });
+    await saveIdeas(); $('#asgbox').outerHTML = assignedBox(s); return; }
+  const vp = e.target.closest('.vp'), idea = vp && IDEAS.find((i) => i.id === vp.dataset.id);
+  if (idea && e.target.closest('.adel')) { if (!confirm('Remove this idea?')) return; IDEAS = IDEAS.filter((i) => i !== idea); await saveIdeas(); $('#asgbox').outerHTML = assignedBox(s); return; }
+  if (idea && e.target.closest('.tg')) { idea.type = e.target.closest('.tg').dataset.t; if (!(idea.source && idea.source.id)) idea.ex = null; await saveIdeas(); $('#asgbox').outerHTML = assignedBox(s); return; }
+  if (idea && e.target.closest('.vsave')) { vp.querySelectorAll('textarea[data-f]').forEach((t) => { idea[t.dataset.f] = t.value; }); const ex = ideaEx(idea); if (ex && ex.auto) idea.ex = { id: ex.id, channel: ex.channel, title: ex.title, x: ex.x };
+    await saveIdeas(); const m = vp.querySelector('.vmsg'); m.className = 'msg good vmsg'; m.textContent = 'Saved.'; return; }
+  if (e.target.closest('.edl')) { $('.pedit').classList.toggle('hid'); return; }
+  if (e.target.closest('.esave') || e.target.closest('.nsave')) {
+    const body = e.target.closest('.nsave') ? { action: 'profile', slug: s.slug, notes: $('.notes').value } : { action: 'profile', slug: s.slug, instagram: $('.eig').value, email: $('.em').value };
+    const r = await api({ method: 'POST', body: JSON.stringify(body) });
+    if (!r.ok) { alert(r.body.error || 'Could not save.'); return; }
+    s.contact = r.body.contact; s.notes = r.body.notes;
+    if (body.notes != null) { $('#nmsg').className = 'msg good'; $('#nmsg').textContent = 'Saved.'; } else select(s.slug);
+    return;
+  }
+  if (e.target.closest('.bday0')) {
+    const r = await api({ method: 'POST', body: JSON.stringify({ action: 'baseline', slug: s.slug, today: true }) });
+    if (r.ok) { s.bench = s.bench || {}; s.bench.baseline = r.body.baseline; select(s.slug); } else alert(r.body.error || 'Could not save Day 0.');
+  }
+});
+$('#main').addEventListener('change', async (e) => {
+  const a = e.target.closest('.ast'); if (!a) return;
+  const i = IDEAS.find((x) => x.id === a.closest('.vp').dataset.id); if (i) { i.status = a.value; await saveIdeas(); }
+});
+
 async function live(s) {
   const r = await fetch('/.netlify/functions/yt-stats?s=' + encodeURIComponent(s.slug)).then((x) => x.ok ? x.json() : null).catch(() => null);
-  if (!document.getElementById('vids') || cur() !== s.slug) return;
+  if (cur() !== s.slug || !document.getElementById('subs')) return;
+  if (r && r.subscribers) $('#subs').textContent = k(r.subscribers);
+  if (!document.getElementById('vids')) return;
   if (!r) { $('#vids').innerHTML = '<p class="empty">Live numbers are unavailable right now.</p>'; return; }
   if (r.subscribers) { $('#subs').textContent = k(r.subscribers); }
   const ids = Object.keys(r.views || {});
@@ -511,7 +614,7 @@ $('#main').addEventListener('click', async (e) => {
   }
   if (e.target.classList.contains('cp')) { await navigator.clipboard.writeText(s.link); e.target.textContent = 'Copied'; setTimeout(() => (e.target.textContent = 'Copy link'), 1600); return; }
   const lv = e.target.dataset.lv; if (!lv) return;
-  const notify = $('.nt').checked && lv !== 'cold', email = $('.em').value;
+  const nt = $('.nt'), notify = !!(nt && nt.checked) && STAGE[lv] > STAGE[s.level], email = (s.contact || {}).email || '';
   if (!confirm(`Set ${s.name}'s page to "${LVN[lv]}"?` + (notify ? ' An email will go to ' + (email || 'nobody (no email yet)') + '.' : ''))) return;
   document.querySelectorAll('[data-lv]').forEach((b) => (b.disabled = true));
   const r = await api({ method: 'POST', body: JSON.stringify({ slug, level: lv, email, notify }) });
@@ -573,6 +676,7 @@ function stageTag(s) {
   return `<span class="tag">${st.opens ? 'Opened ' + st.opens + 'x' : 'Not opened'}</span>`;
 }
 function counts() {
+  const nd = DATA.studios.filter((s) => Object.values(s.docs || {}).some((d) => d && d.received && Date.now() - new Date(d.received) < 7 * 864e5)).length; if ($('#ndocs')) $('#ndocs').textContent = nd || '';
   const up = (CALLS || []).filter((c) => new Date(c.start) > Date.now() - 36e5 && new Date(c.start) - Date.now() < 7 * 864e5).length;
   $('#ncalls').textContent = up || ''; $('#ncalls').classList.toggle('hid', !up);
   const m = IDEAS.filter((i) => i.status !== 'published').length; $('#nideas').textContent = m || ''; $('#nideas').classList.toggle('hid', !m);
@@ -580,7 +684,7 @@ function counts() {
 async function loadCalls() {
   const r = await api({ method: 'POST', body: JSON.stringify({ action: 'calls' }) });
   CALLS = r.ok ? r.body.calls : null; CALLERR = r.ok ? (r.body.error || '') : 'Could not load calls.';
-  counts(); const v = hv(); if (v === 'calls') renderCalls(); if (v === 'portfolio' || !v) renderPortfolio();
+  counts(); const v = hv(); if (v === 'calls') renderCalls(); if (v === 'portfolio' || !v) renderPortfolio(); if (cur() && !document.querySelector('#main textarea:focus')) select(cur());
 }
 
 // ---------- Portfolio ----------
@@ -725,9 +829,155 @@ function renderCalls() {
     ${CALLS == null ? `<div class="box"><p class="empty" style="margin:0">${esc(CALLERR || 'Loading...')}</p></div>` : up.length ? Object.entries(by).map(([d, l]) => `<div class="dayh">${esc(new Date(d).toDateString() === new Date().toDateString() ? 'Today' : new Date(d).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }))}</div><div class="calls">${l.map(callRow).join('')}</div>`).join('') : '<div class="box"><p class="empty" style="margin:0">No calls booked yet.</p></div>'}`;
 }
 
+
+// ---------- Client resources: templates Morgan sends, and each creator's Docs ----------
+const DSTEPS = [['sent', 'Sent'], ['opened', 'Opened'], ['received', 'Received']];
+const dnow = (d) => { for (let i = DSTEPS.length - 1; i >= 0; i--) if (d && d[DSTEPS[i][0]]) return i; return -1; };
+const dlabel = (d) => { const i = dnow(d); return i < 0 ? 'Not sent' : `${DSTEPS[i][1]} ${day(d[DSTEPS[i][0]])}`; };
+// a 3-step tracker: Sent, Opened, Received. Filled dots up to the current step; the line between fills too.
+const dstat = (d, mini) => { const n = dnow(d);
+  return `<div class="trk ${mini ? 'mini' : ''} ${n === 2 ? 'done' : ''}" title="${DSTEPS.map(([k2, t]) => t + ': ' + (d && d[k2] ? when(d[k2]) : 'not yet')).join('\n')}">
+    ${DSTEPS.map(([k2, t], i) => `${i ? `<em class="${i <= n ? 'on' : ''}"></em>` : ''}<div class="ts ${i <= n ? 'on' : ''}"><i></i>${mini ? '' : `<b>${t}</b><small>${d && d[k2] ? esc(day(d[k2])) : '-'}</small>`}</div>`).join('')}
+    ${mini ? `<span class="tl">${esc(dlabel(d))}</span>` : ''}</div>`; };
+const fsize = (n) => n >= 1e9 ? (n / 1e9).toFixed(1) + ' GB' : n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round((n || 0) / 1e3)) + ' KB';
+function answersHtml(a) {
+  const K = DATA.kickoff; if (!K) return '';
+  return '<div class="ans">' + K.sections.map((x) => `<h3>${esc(x.title)}</h3>` + x.qs.map((q) => { const v = a[q.id];
+    return `<div class="qa"><div>${esc(q.q)}</div>${v == null ? '<p class="no">No answer</p>' : `<p>${esc([].concat(v).join(', '))}</p>`}</div>`; }).join('')).join('') + '</div>';
+}
+function docsBox(s) {
+  const docs = s.docs || {}, full = s.level === 'full', email = (s.contact || {}).email;
+  const rows = (DATA.resources || []).map((r) => { const d = docs[r.id] || {};
+    let extra = '';
+    if (r.id === 'kickoff' && d.answers && Object.keys(d.answers).length) {
+      const n = Object.keys(d.answers).length, tot = DATA.kickoff.sections.reduce((a, x) => a + x.qs.length, 0);
+      extra = `<div style="grid-column:1/-1"><button class="sa" data-doc="kickoff">${n} of ${tot} answered · show answers</button><div class="answ hid">${answersHtml(d.answers)}</div></div>`;
+    }
+    if (r.id === 'assets' && ((d.files || []).length || d.link || d.folder || d.none)) {
+      extra = `<div class="flist" style="grid-column:1/-1">${(d.files || []).map((f) => `<a href="${esc(f.link || '')}" target="_blank" rel="noopener">${esc(f.name)}<span>${fsize(f.size)} · ${esc(day(f.at))}</span></a>`).join('')}
+        ${d.none && !(d.files || []).length ? `<a>Nothing to upload<span>They said so ${esc(day(d.none))}</span></a>` : ''}
+        ${d.link ? `<a href="${esc(d.link)}" target="_blank" rel="noopener">Their folder link<span>${esc(d.link.slice(0, 60))}</span></a>` : ''}
+        ${d.folder ? `<a href="${esc(d.folder.link)}" target="_blank" rel="noopener"><b>Open their Drive folder</b><span>MKS Creator Uploads</span></a>` : ''}</div>`;
+    }
+    return `<div class="drow"><div><b>${esc(r.title)}</b><small>${esc(r.kind)}</small></div>${dstat(d)}
+      <button class="sd ${d.sent ? '' : 'p'}" data-doc="${r.id}" ${full && email && DATA.email_ready ? '' : 'disabled'}>${d.sent ? 'Send again' : 'Send to ' + esc(s.name.split(' ')[0])}</button>${extra}</div>`; }).join('');
+  const why = !full ? 'Sending opens when they are in their founding month (the form lives on that page).' : !email ? 'Add their email above to send.' : !DATA.email_ready ? 'Emails are off until RESEND_API_KEY is set.' : '';
+  return `<div class="box" id="docsbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Docs</h2><a class="btn sm" href="#resources">Client resources</a></div>
+    ${rows}${why ? `<div class="msg">${esc(why)}</div>` : ''}<div class="msg" id="dmsg2"></div></div>`;
+}
+async function sendDoc(slug, doc, msgEl) {
+  const s = DATA.studios.find((x) => x.slug === slug);
+  msgEl.className = 'msg'; msgEl.textContent = 'Sending...';
+  const r = await api({ method: 'POST', body: JSON.stringify({ action: 'send-doc', slug, doc }) });
+  if (r.ok) { s.docs = s.docs || {}; s.docs[doc] = r.body.status; msgEl.className = 'msg good'; msgEl.textContent = `Sent to ${(s.contact || {}).email}.`; return true; }
+  msgEl.className = 'msg bad'; msgEl.textContent = r.body.error || 'Could not send.'; return false;
+}
+function renderResources() {
+  const fm = DATA.studios.filter((s) => s.level === 'full');
+  const opts = fm.map((s) => `<option value="${esc(s.slug)}">${esc(s.name)}${(s.contact || {}).email ? '' : ' (no email yet)'}</option>`).join('');
+  const K = DATA.kickoff, nq = K ? K.sections.reduce((a, x) => a + x.qs.length, 0) : 0;
+  $('#v-resources').innerHTML = `<div class="vh"><div><h1>Client resources</h1><p class="sub">Templates you send to founding creators. They fill them in on their studio page; answers and files land here and in your Drive.</p></div></div>
+    <div class="rlib">${(DATA.resources || []).map((r) => `<div class="box"><div class="kd">${esc(r.kind)}</div><h2 style="margin:0">${esc(r.title)}</h2><p>${esc(r.desc)}</p>
+      ${r.id === 'kickoff' ? `<p>${nq} questions in ${K.sections.length} parts. <a href="#" class="pq">See the questions</a></p><div class="pqs hid">${answersHtml({}).replace(/<p class="no">No answer<\/p>/g, '')}</div>` : `<p>${!DATA.drive_ready ? 'Needs GOOGLE_CLIENT_ID in Netlify.' : DATA.drive && DATA.drive.connected ? 'Google Drive connected' + (DATA.drive.email ? ' (' + esc(DATA.drive.email) + ')' : '') + '.' : 'Connect Google Drive in Settings first.'}</p>`}
+      <div class="rsend"><select data-doc="${r.id}">${opts || '<option value="">No one in their founding month yet</option>'}</select><button class="p rs2" data-doc="${r.id}" ${opts ? '' : 'disabled'}>Send</button></div><div class="msg"></div></div>`).join('')}</div>
+    <div class="box" style="margin-top:14px"><h2>Status</h2>${fm.length ? `<div class="strow h"><span>Creator</span>${(DATA.resources || []).map((r) => `<span>${esc(r.title)}</span>`).join('')}</div>
+      ${fm.map((s) => `<a class="strow" href="#c/${encodeURIComponent(s.slug)}"><span class="who"><img src="${av(s)}" alt="">${esc(s.name)}</span>${(DATA.resources || []).map((r) => dstat((s.docs || {})[r.id], true)).join('')}</a>`).join('')}`
+      : '<p class="empty" style="margin:0">Creators show up here once you move them to Founding month.</p>'}</div>`;
+}
+$('#v-resources').addEventListener('click', async (e) => {
+  if (e.target.closest('.pq')) { e.preventDefault(); e.target.closest('.box').querySelector('.pqs').classList.toggle('hid'); return; }
+  const b = e.target.closest('.rs2'); if (!b) return;
+  const box = b.closest('.box'), slug = box.querySelector('select').value; if (!slug) return;
+  b.disabled = true; const ok = await sendDoc(slug, b.dataset.doc, box.querySelector('.msg')); b.disabled = false;
+  if (ok) setTimeout(renderResources, 1200);
+});
+$('#main').addEventListener('click', async (e) => {
+  const sa = e.target.closest('.sa'); if (sa) { sa.nextElementSibling.classList.toggle('hid'); return; }
+  const sd = e.target.closest('.sd'); if (!sd) return;
+  sd.disabled = true; const ok = await sendDoc(cur(), sd.dataset.doc, $('#dmsg2')); sd.disabled = false;
+  if (ok) { const m = $('#dmsg2').textContent; $('#docsbox').outerHTML = docsBox(DATA.studios.find((x) => x.slug === cur())); $('#dmsg2').className = 'msg good'; $('#dmsg2').textContent = m; }
+});
+$('#drv').onclick = async () => {
+  const r = await api({ method: 'POST', body: JSON.stringify({ action: 'drive-connect' }) });
+  if (r.ok && r.body.url) location.href = r.body.url; else { $('#dmsg').textContent = r.body.error || 'Could not start.'; }
+};
+
+
+// ---------- My toolkit: everything Morgan has for each step of the journey (skills, templates, auto flows) ----------
+// how: 'skill' = type the command to Claude; 'send' = Client resources; 'here' = a button in this admin; 'auto' = runs on its own
+const TOOLKIT = [
+  ['Find and first touch', 'Cold outreach until they reply.', [
+    { img: 'needs', t: 'Needs deck', how: 'skill', cmd: '/needs-deck', when: 'Cold email 1 for top-fit creators.', what: 'Short deck with their own images: who their fans are, what to make next, the money math. Plus 4 inline slides and a Gmail draft.', ex: 'Ron Chang' },
+    { img: 'rtf', t: 'Road to Full Time image', how: 'skill', cmd: 'Make a Road to Full Time image for', when: 'Nudge 1, or email 1 for lighter test sends.', what: 'One image: where they are today, the full-time goal and the gap.', ex: 'Upbeat Golfer, Mazelyn' },
+    { img: 'carousel', t: 'Instagram carousel', how: 'skill', cmd: '/carousel', when: 'Your own MKS golf posts.', what: 'Data-backed carousel with your swing photos. CTA "Comment AUDIT".' },
+    { img: 'scored', t: 'Scored creator audit', how: 'skill', cmd: '/creator-audit', when: 'Runs on its own for /golf form leads. Use the command for anyone else.', what: 'Graded audit PDF plus a Gmail draft, made on its own. Never as a cold attachment.' },
+  ]],
+  ['After they reply', 'Win the call.', [
+    { img: 'studio', t: 'Studio page', how: 'skill', cmd: '/studio-page', when: 'They replied. Send the private link.', what: 'Their private page: audit, series idea, plan, money map, booking.', ex: 'Evan Thompson' },
+    { img: 'brand', t: 'Brand report (audit)', how: 'skill', cmd: '/brand-audit', when: 'After the reply or booking, before the call.', what: 'What works and what to fix across every channel, plus 4 example looks to choose from.', ex: 'Luke Kwon' },
+  ]],
+  ['Founding month', 'The free 30 days.', [
+    { img: 'kickoff', t: 'Kickoff questionnaire', how: 'send', when: 'Right after the call.', what: '16 questions in 6 parts, filled in on their page. Answers show on their creator page.' },
+    { img: 'upload', t: 'Brand files upload', how: 'send', when: 'With the kickoff.', what: 'Logos, photos and clips go straight to their Drive folder.' },
+    { t: 'Brand guide', how: 'skill', cmd: '/brand-guide', when: 'Week 1, once they pick a look.', what: 'The new identity, not the flaws: who they are, logo, colors, fonts, voice, thumbnail and title rules, series badge.', isnew: true },
+    { img: 'plan', t: 'Video plan', how: 'here', link: '#creators', when: 'Week 1 to 3.', what: 'Ideas per creator with a proven example and why it worked. On each creator page.' },
+    { img: 'day30', t: 'Day 30 report', how: 'here', link: '#creators', when: 'Day 30 review call.', what: 'Day 0 vs today on every number, as a PDF. Creator page, Benchmarks.' },
+  ]],
+  ['Running the business', 'Clients, money and setup.', [
+    { t: 'Invoice', how: 'skill', cmd: '/invoice', when: 'Billing a client.', what: 'Branded MKS invoice, print-ready.' },
+    { t: 'Monthly client report', how: 'skill', cmd: '/monthly-client-report', when: 'End of month for business clients.', what: 'Impact report deck in Canva.', ex: 'Le Dalat' },
+    { img: 'presence', t: 'Presence audit', how: 'skill', cmd: '/presence-audit', when: 'Business leads and monthly presence checks.', what: 'Scored website, Google, reviews and social audit PDF.', ex: 'Le Dalat' },
+    { t: 'Audit Lite', how: 'skill', cmd: '/mks-audit-lite', when: 'Winery, brewery and F&B leads.', what: 'Quick score in the lead workbook plus the opener.' },
+    { t: 'AI setup review', how: 'skill', cmd: '/ai-setup-review', when: 'Monthly.', what: 'Tightens your Claude preferences, skills and memory.' },
+  ]],
+];
+const HOW = { skill: 'Ask Claude', send: 'Send from Client resources', here: 'In this admin', auto: 'Runs on its own' };
+function renderToolkit() {
+  $('#v-toolkit').innerHTML = `<div class="vh"><div><h1>My toolkit</h1><p class="sub">Everything you have for each step, in order. Only you see this.</p></div></div>
+    ${TOOLKIT.map(([h, sub, L], gi) => `<div class="tkh"><span>${gi + 1}</span><div><h2>${esc(h)}</h2><p>${esc(sub)}</p></div></div>
+      <div class="tkg">${L.map((x) => `<div class="box tk">${x.img ? `<img class="tki" src="/for/studio-admin/tk/${x.img}.jpg" alt="" loading="lazy">` : ''}<div class="row" style="justify-content:space-between;gap:8px"><span class="kd">${HOW[x.how]}</span>${x.isnew ? '<span class="tnew">New</span>' : ''}</div>
+        <h3>${esc(x.t)}</h3><p>${esc(x.what)}</p><p class="tw"><b>When</b> ${esc(x.when)}</p>${x.ex ? `<p class="tw"><b>Example</b> ${esc(x.ex)}</p>` : ''}
+        ${x.how === 'skill' ? `<button class="btn sm tcp" data-c="${esc(x.cmd)}">${x.cmd.startsWith('/') ? 'Copy ' + esc(x.cmd) : 'Copy prompt'}</button>` : x.how === 'send' ? '<a class="btn sm" href="#resources">Open Client resources</a>' : x.how === 'here' ? `<a class="btn sm" href="${x.link}">Open</a>` : ''}</div>`).join('')}</div>`).join('')}`;
+}
+$('#v-toolkit').addEventListener('click', async (e) => {
+  const b = e.target.closest('.tcp'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.c + ' '); b.textContent = 'Copied'; } catch { b.textContent = b.dataset.c; }
+});
+
+// ---------- Income Morgan logs per creator (sponsor deals etc.), shown on their Money tab ----------
+const IKIND = { sponsors: 'Sponsor deal', merch: 'Merch', memberships: 'Memberships', products: 'Digital product', email: 'Email list', other: 'Other' };
+const usd = (n) => '$' + (+n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+function incomeBox(s) {
+  const L = (s.income || []).slice().sort((a, b) => b.month.localeCompare(a.month));
+  const tot = L.reduce((a, x) => a + x.amount, 0), m0 = ymd(new Date()).slice(0, 7);
+  return `<div class="box" id="incbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Income you log</h2><span class="pipel">${L.length ? usd(tot) + ' total' : ''}</span></div>
+    <p class="msg" style="margin:4px 0 12px">Sponsor deals, merch, memberships. It shows on their Money chart in their founding month. Real numbers only.</p>
+    <div class="row inc-f" style="gap:8px"><input type="month" class="im" value="${m0}"><select class="ik">${Object.entries(IKIND).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>
+      <input type="number" class="ia" min="0" step="0.01" placeholder="Amount $" style="width:120px"><input class="in" placeholder="Brand or note (only you see this)" style="flex:1;min-width:180px"><button class="p iadd">Add</button></div>
+    ${L.length ? `<table class="dt" style="margin-top:12px"><tr><th>Month</th><th>Type</th><th>Note</th><th style="text-align:right">Amount</th><th></th></tr>${L.map((x) => `<tr><td>${esc(new Date(x.month + '-15').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }))}</td><td>${esc(IKIND[x.kind] || x.kind)}</td><td class="m">${esc(x.note)}</td><td style="text-align:right">${usd(x.amount)}</td><td style="text-align:right"><button class="idel" data-id="${esc(x.id)}" style="padding:4px 10px">Remove</button></td></tr>`).join('')}</table>` : ''}
+    <div class="msg" id="imsg"></div></div>`;
+}
+async function saveIncome(s, items) {
+  const r = await api({ method: 'POST', body: JSON.stringify({ action: 'income', slug: s.slug, items }) });
+  if (r.ok) { s.income = r.body.income; $('#incbox').outerHTML = incomeBox(s); $('#imsg').className = 'msg good'; $('#imsg').textContent = 'Saved. It shows on their Money tab.'; }
+  else { $('#imsg').className = 'msg bad'; $('#imsg').textContent = r.body.error || 'Could not save.'; }
+}
+$('#main').addEventListener('click', (e) => {
+  const s = DATA.studios.find((x) => x.slug === cur()); if (!s) return;
+  if (e.target.closest('.iadd')) {
+    const f = $('#incbox'), amount = +f.querySelector('.ia').value, month = f.querySelector('.im').value;
+    if (!(amount > 0) || !month) { $('#imsg').className = 'msg bad'; $('#imsg').textContent = 'Add a month and an amount.'; return; }
+    saveIncome(s, [...(s.income || []), { id: Date.now().toString(36), month, kind: f.querySelector('.ik').value, amount, note: f.querySelector('.in').value.trim() }]);
+  }
+  const d = e.target.closest('.idel'); if (d) saveIncome(s, (s.income || []).filter((x) => x.id !== d.dataset.id));
+});
+
 // ---------- Settings ----------
 function renderSettings() {
   $('#semail').innerHTML = `<span class="dot ${DATA.email_ready ? 'ok' : ''}"></span>${DATA.email_ready ? 'Ready' : 'Off (RESEND_API_KEY missing)'}`;
+  const dv = DATA.drive || {};
+  $('#dmsg').innerHTML = `<span class="dot ${dv.connected ? 'ok' : ''}"></span>${dv.connected ? 'Connected' + (dv.email ? ' as ' + esc(dv.email) : '') + (dv.root ? ` · <a href="${esc(dv.root)}" target="_blank" rel="noopener">Open folder</a>` : '') : DATA.drive_ready ? 'Not connected' : 'Off (GOOGLE_CLIENT_ID missing)'}`;
+  $('#drv').textContent = dv.connected ? 'Reconnect' : 'Connect Google Drive';
   $('#rsrc').textContent = `${(RES.items || []).length} outliers from ${(RES.channels || []).length} channels, updated ${day(RES.updated + 'T12:00:00')}.`;
 }
 
