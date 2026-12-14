@@ -94,43 +94,53 @@ export default async (req) => {
   const contacts = getStore('studio-contacts');
 
   if (req.method === 'GET') {
-    const out = [];
-    for (const [slug, s] of Object.entries(studios)) {
-      out.push({
+    // Every read runs at once (all studios, all stores) instead of one after another:
+    // about 250 Blobs reads that used to take 10+ seconds in a row now finish together.
+    const opt = (p) => p.catch(() => null);
+    const js = (store, key) => opt(getStore(store).get(key, { type: 'json' }));
+    const txt = (store, key) => opt(getStore(store).get(key));
+    const allPeers = js('studio-peerstats', 'all');
+    const one = async (slug, s) => {
+      const [level, contact, trial, stats, channel, hist, yt, baseline, share, auth, tier, docs, notes, income, all] = await Promise.all([
+        txt('studio-access', slug), js('studio-contacts', slug), js('studio-trial', slug), js('studio-stats', slug),
+        js('studio-channel', slug), js('studio-history', slug), js('studio-yt-revenue', slug), js('studio-baseline', slug),
+        js('studio-share', slug), js('studio-yt-auth', slug), txt('studio-tier', slug), opt(getDocs(slug)),
+        txt('studio-notes', slug), js('studio-income', slug), allPeers,
+      ]);
+      const h = hist || {}, days = Object.keys(h).sort().slice(-180), peers = all || {};
+      return {
         slug,
         name: s.name,
-        level: (await levels.get(slug)) || s.default,
-        contact: (await contacts.get(slug, { type: 'json' })) || null,
-        trial: (await getStore('studio-trial').get(slug, { type: 'json' })) || null,
-        stats: (await getStore('studio-stats').get(slug, { type: 'json' })) || null,
-        channel: (await getStore('studio-channel').get(slug, { type: 'json' })) || null,
-        bench: await (async () => {
-          const hist = (await getStore('studio-history').get(slug, { type: 'json' })) || {};
-          const days = Object.keys(hist).sort().slice(-180);
-          const yt = await getStore('studio-yt-revenue').get(slug, { type: 'json' }).catch(() => null);
-          const all = (await getStore('studio-peerstats').get('all', { type: 'json' }).catch(() => null)) || {};
-          return {
-            baseline: (await getStore('studio-baseline').get(slug, { type: 'json' })) || null,
-            history: Object.fromEntries(days.map((d) => [d, hist[d]])),
-            share: (await getStore('studio-share').get(slug, { type: 'json' })) || [],
-            yt: yt ? { last28: yt.last28, baseline: yt.baseline || null, months: yt.months, updated: yt.updated } : null,
-            peers: Object.fromEntries((s.peers || []).filter((id) => all[id]).map((id) => [id, all[id]])),
-          };
-        })(),
-        youtube: await getStore('studio-yt-auth').get(slug, { type: 'json' }).then((a) => (a ? { title: a.title, at: a.at } : null)).catch(() => null),
+        level: level || s.default,
+        contact: contact || null,
+        trial: trial || null,
+        stats: stats || null,
+        channel: channel || null,
+        bench: {
+          baseline: baseline || null,
+          history: Object.fromEntries(days.map((d) => [d, h[d]])),
+          share: share || [],
+          yt: yt ? { last28: yt.last28, baseline: yt.baseline || null, months: yt.months, updated: yt.updated } : null,
+          peers: Object.fromEntries((s.peers || []).filter((id) => peers[id]).map((id) => [id, peers[id]])),
+        },
+        youtube: auth ? { title: auth.title, at: auth.at } : null,
         link: `https://mksstoryworks.com/for/${slug}/`,
         previews: s.preview ? Object.fromEntries(LEVELS.map((l) => [l, `https://mksstoryworks.com/for/${slug}/views/${l}-${s.preview}/`])) : null,
         handle: s.handle || '',
-        tier: (await getStore('studio-tier').get(slug)) || '',
-        docs: await getDocs(slug).catch(() => ({})),
-        notes: (await getStore('studio-notes').get(slug).catch(() => '')) || '',
-        income: (await getStore('studio-income').get(slug, { type: 'json' }).catch(() => null)) || [],
-      });
-    }
-    const research = (await getStore('studio-research').get('feed', { type: 'json' }).catch(() => null)) || RESEARCH;
-    const ideas = (await getStore('studio-ideas').get('all', { type: 'json' }).catch(() => null)) || [];
+        tier: tier || '',
+        docs: docs || {},
+        notes: notes || '',
+        income: income || [],
+      };
+    };
+    const [out, research, ideas, drive] = await Promise.all([
+      Promise.all(Object.entries(studios).map(([slug, s]) => one(slug, s))),
+      js('studio-research', 'feed'),
+      js('studio-ideas', 'all'),
+      driveStatus().catch(() => ({ connected: false })),
+    ]);
     const resources = RESOURCES.map((r) => ({ id: r.id, title: r.title, kind: r.kind, desc: r.desc }));
-    return json(200, { studios: out, research, ideas, resources, kickoff: KICKOFF, drive: await driveStatus().catch(() => ({ connected: false })), drive_ready: Boolean(process.env.GOOGLE_CLIENT_ID), email_ready: Boolean(process.env.RESEND_API_KEY), calendly_token: Boolean(process.env.CALENDLY_TOKEN) });
+    return json(200, { studios: out, research: research || RESEARCH, ideas: ideas || [], resources, kickoff: KICKOFF, drive, drive_ready: Boolean(process.env.GOOGLE_CLIENT_ID), email_ready: Boolean(process.env.RESEND_API_KEY), calendly_token: Boolean(process.env.CALENDLY_TOKEN) });
   }
   if (req.method !== 'POST') return json(405, { error: 'method not allowed' });
 

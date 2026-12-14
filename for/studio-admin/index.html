@@ -20,6 +20,8 @@ button{font:inherit;font-weight:600;border:1px solid var(--line);background:#222
 a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:#222328;color:var(--txt);border-radius:999px;padding:8px 15px;font-size:14px}a.btn:hover{border-color:var(--acc)}a.btn.sm{padding:6px 12px;font-size:13px}
 button.on,button.p{background:var(--acc);border-color:var(--acc);color:var(--ink)}button:disabled{opacity:.5;cursor:default}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:8px}@keyframes spin{to{transform:rotate(360deg)}}
+.keep input{accent-color:var(--acc)}.keep{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);margin-top:12px;cursor:pointer}.fresh{display:block;margin-top:8px;font-size:12px;color:var(--mut)}.fresh button{padding:2px 8px;font-size:12px;font-weight:500;margin-left:6px}
 .msg{font-size:13px;color:var(--mut);min-height:1.2em;margin-top:8px}.msg.bad{color:var(--red)}.msg.good{color:var(--acc)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px}.dot.ok{background:var(--acc)}
 .hid{display:none!important}
@@ -211,6 +213,7 @@ textarea.notes{width:100%;min-height:150px;background:#0f1012;border:1px solid v
   <div class="box">
     <div class="k">Admin key</div>
     <div class="row"><input type="password" id="key" placeholder="Your STUDIO_ADMIN_KEY from Netlify" autocomplete="current-password" style="flex:1;min-width:220px"><button class="p" id="go">Open</button></div>
+    <label class="keep"><input type="checkbox" id="keep" checked> Keep me signed in on this device</label>
     <div class="msg" id="lmsg"></div>
   </div>
 </div>
@@ -228,7 +231,7 @@ textarea.notes{width:100%;min-height:150px;background:#0f1012;border:1px solid v
       <a href="#calls" data-v="calls"><i>◷</i>Calls<span class="cnt hot" id="ncalls"></span></a>
       <a href="#settings" data-v="settings"><i>⚙</i>Settings</a>
     </nav>
-    <div class="sidefoot"><span id="setup"></span></div>
+    <div class="sidefoot"><span id="setup"></span><span class="fresh"><span id="fresh"></span><button id="refresh" title="Get the latest opens and numbers">Refresh</button><button id="signout">Sign out</button></span></div>
   </aside>
   <div class="view">
     <section id="v-portfolio" class="hid"></section>
@@ -255,7 +258,7 @@ const LVN = Object.fromEntries(LV);
 const STAGE = { cold: 0, warm: 1, full: 2 };
 const NEXT = { cold: 'Waiting for them to book a call', warm: 'Next: start their founding month', full: 'Founding month is live' };
 const TABS = ['overview', 'resources', 'performance', 'schedule', 'earnings'];
-let KEY = sessionStorage.getItem('sk') || '', DATA = null;
+let KEY = localStorage.getItem('sk') || sessionStorage.getItem('sk') || '', DATA = null, FETCHED = 0;
 const api = (opts = {}) => fetch('/api/studio-access', { ...opts, headers: { Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' } })
   .then(async (r) => ({ ok: r.ok, status: r.status, body: await r.json().catch(() => ({})) }));
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -286,20 +289,51 @@ function trialInfo(t) {
 }
 const ymd = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 
+function busy(on) {
+  const b = $('#go'); b.disabled = on; $('#key').disabled = on;
+  b.innerHTML = on ? '<span class="spin"></span>Opening...' : 'Open';
+  if (on) { $('#lmsg').className = 'msg'; $('#lmsg').textContent = ''; }
+}
 async function load() {
-  const r = await api();
-  if (!r.ok) { $('#lmsg').textContent = r.status === 401 ? 'That key did not work.' : 'Could not reach the admin API.'; $('#lmsg').className = 'msg bad'; return; }
-  sessionStorage.setItem('sk', KEY);
+  busy(true);
+  const r = await api().catch(() => ({ ok: false, status: 0 }));
+  busy(false);
+  if (!r.ok) {
+    if (r.status === 401) { localStorage.removeItem('sk'); sessionStorage.removeItem('sk'); }
+    $('#lmsg').textContent = r.status === 401 ? 'That key did not work.' : 'Could not reach the admin API.'; $('#lmsg').className = 'msg bad'; return;
+  }
+  // "Keep me signed in" keeps the key in this browser only, so the next visit opens straight away
+  if ($('#keep').checked) localStorage.setItem('sk', KEY); else { localStorage.removeItem('sk'); sessionStorage.setItem('sk', KEY); }
   $('#login').classList.add('hid'); $('#app').classList.remove('hid');
-  DATA = r.body; IDEAS = DATA.ideas || []; RES = DATA.research || { items: [] }; loadCalls();
+  apply(r.body); loadCalls(); route();
+}
+// The page used to fetch only once, so a tab left open showed old opens. Now it refetches when you
+// come back to the tab (after a minute away), every 3 minutes while it is open, or on Refresh.
+function apply(body) {
+  DATA = body; FETCHED = Date.now(); IDEAS = DATA.ideas || []; RES = DATA.research || { items: [] }; freshLabel();
   $('#setup').innerHTML =
     `<span><span class="dot ${DATA.email_ready ? 'ok' : ''}"></span>Unlock emails ${DATA.email_ready ? 'ready' : 'off'}</span>` +
     (DATA.calendly_token ? '' : ` <span><span class="dot"></span>Calendly token missing</span>`) +
     `<span><span class="dot ${DATA.studios.some((s) => Object.keys((s.bench || {}).history || {}).length) ? 'ok' : ''}"></span>Daily YouTube numbers</span>`;
   // most recently active first
   DATA.studios.sort((a, b) => String((b.stats || {}).last || '').localeCompare(String((a.stats || {}).last || '')) || a.name.localeCompare(b.name));
-  calStatus(); route();
+  calStatus();
 }
+function freshLabel() { $('#fresh').textContent = FETCHED ? 'Updated ' + ago(new Date(FETCHED).toISOString()) : ''; }
+let REFRESHING = false;
+async function refresh(force) {
+  if (!DATA || REFRESHING) return;
+  // don't redraw under someone typing or picking
+  const ae = document.activeElement;
+  if (!force && ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
+  REFRESHING = true; const b = $('#refresh'); b.disabled = true; b.innerHTML = '<span class="spin"></span>Refreshing';
+  const r = await api().catch(() => ({ ok: false }));
+  REFRESHING = false; b.disabled = false; b.textContent = 'Refresh';
+  if (!r.ok) { $('#fresh').textContent = 'Could not refresh'; return; }
+  const y = window.scrollY; apply(r.body); route(); window.scrollTo(0, y);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - FETCHED > 60e3) refresh(); });
+setInterval(() => { freshLabel(); if (document.visibilityState === 'visible' && Date.now() - FETCHED > 180e3) refresh(); }, 30e3);
 const VIEWS = ['portfolio', 'creators', 'research', 'resources', 'toolkit', 'ideas', 'calls', 'settings'];
 function route() {
   let h = hv();
@@ -989,6 +1023,9 @@ $('#main').addEventListener('change', async (e) => {
 });
 $('#go').onclick = () => { KEY = $('#key').value.trim(); load(); };
 $('#key').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#go').click(); });
+if (sessionStorage.getItem('sk') && !localStorage.getItem('sk')) $('#keep').checked = false;
+$('#refresh').onclick = () => refresh(true);
+$('#signout').onclick = () => { localStorage.removeItem('sk'); sessionStorage.removeItem('sk'); location.reload(); };
 if (KEY) load();
 </script>
 </body>
