@@ -222,6 +222,38 @@
   });
   drawE('m');
 
+
+  /* ---------- YouTube Studio numbers on the Performance tab (founding month, after Connect YouTube) ---------- */
+  function retSvg(c, w, h) {
+    if (!c || !c.length) return '';
+    var mx = Math.max(1, Math.max.apply(null, c)), pts = c.map(function (v, i) { return [i / (c.length - 1) * w, h - Math.min(v, mx) / mx * h]; });
+    var line = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+    var half = h - 0.5 / mx * h;
+    return '<svg viewBox="0 0 ' + w + ' ' + (h + 2) + '" preserveAspectRatio="none" class="rsv"><path d="' + line + ' L' + w + ' ' + h + ' L0 ' + h + 'Z" fill="rgba(120,183,149,.16)"/><path d="' + line + '" fill="none" stroke="#78b795" stroke-width="2" vector-effect="non-scaling-stroke"/>' +
+      '<line x1="0" x2="' + w + '" y1="' + half + '" y2="' + half + '" stroke="rgba(255,255,255,.25)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/></svg>';
+  }
+  function studioPerf(y) {
+    var el = $('#yst'); if (!el || !y) return;
+    var n = function (v) { v = +v || 0; return v >= 1e4 ? Math.round(v / 1e3) + 'K' : Math.round(v).toLocaleString('en-US'); };
+    var T = y.totals || {}, C = y.ctr || {}, V = (y.videos || []).filter(function (v) { return v.curve; }).slice(0, 3), F = y.formats || [];
+    var tiles = [['Click-through', C.videoThumbnailImpressionsClickRate != null ? (+C.videoThumbnailImpressionsClickRate).toFixed(1) + '%' : '-', 'of people who saw a thumbnail clicked'],
+      ['Watched, on average', T.averageViewPercentage != null ? Math.round(T.averageViewPercentage) + '%' : '-', 'of each video'],
+      ['Views', n(T.views), 'last 28 days'], ['New subscribers', n((T.subscribersGained || 0) - (T.subscribersLost || 0)), 'last 28 days']];
+    var tr = (y.traffic || []).slice(0, 6), tmax = Math.max.apply(null, [1].concat(tr.map(function (r) { return r.views; })));
+    var fm = function (k) { return F.filter(function (x) { return (x.creatorContentType || '').toUpperCase() === k; })[0] || {}; };
+    var lg = fm('VIDEO_ON_DEMAND'), sh = fm('SHORTS');
+    el.innerHTML = '<div class="lbl acc">Straight from your YouTube Studio</div><h2>What your viewers actually do</h2><p class="lead">Last 28 days, from your own YouTube numbers. Only you and Morgan see this.</p>' +
+      '<div class="ystt">' + tiles.map(function (t) { return '<div><div class="lbl">' + t[0] + '</div><div class="n">' + t[1] + '</div><small>' + t[2] + '</small></div>'; }).join('') + '</div>' +
+      (V.length ? '<div class="lbl" style="margin-top:28px">How long people watch · your top videos</div><div class="yrc">' + V.map(function (v) {
+        return '<div class="yr"><img src="https://i.ytimg.com/vi/' + esc(v.video) + '/mqdefault.jpg" alt=""><b>' + esc(v.title || '') + '</b>' + retSvg(v.curve, 300, 90) +
+          '<div class="yrl"><span>Start</span><span>' + (v.half != null && v.half < 100 ? 'Half gone at ' + v.half + '%' : 'Most stay to the end') + '</span><span>End</span></div></div>';
+      }).join('') + '</div><p class="src">The line is the share of viewers still watching. The dashed line is half.</p>' : '') +
+      '<div class="yst2"><div><div class="lbl">Where your views come from</div>' + tr.map(function (r) { return '<div class="ysb"><span>' + esc(r.label) + '</span><i><b style="width:' + Math.round(r.views / tmax * 100) + '%"></b></i><em>' + n(r.views) + '</em></div>'; }).join('') +
+      ((lg.views || sh.views) ? '<div class="lbl" style="margin-top:22px">Long videos vs Shorts</div><div class="ysb"><span>Long: ' + n(lg.views) + ' views</span><em>+' + n(lg.subscribersGained) + ' subs</em></div><div class="ysb"><span>Shorts: ' + n(sh.views) + ' views</span><em>+' + n(sh.subscribersGained) + ' subs</em></div>' : '') + '</div>' +
+      '<div><div class="lbl">What people searched to find you</div>' + ((y.search || []).length ? '<ol class="yss">' + y.search.slice(0, 8).map(function (r) { return '<li><span>' + esc(r.insightTrafficSourceDetail) + '</span><em>' + n(r.views) + '</em></li>'; }).join('') + '</ol>' : '<p class="src">No search views yet.</p>') + '</div></div>';
+    el.hidden = false;
+  }
+
   /* ---------- Connect YouTube (partners): revenue, RPM, views, watch time from YouTube Analytics ---------- */
   var ytc = $('#ytc');
   if (ytc && !D.preview && !/[?&]preview\b/.test(location.search)) {
@@ -239,6 +271,7 @@
       if (l.ctr != null) tiles.push(['Click-through', l.ctr + '%']);
       var st = $('#ytc-s'); st.hidden = false;
       st.innerHTML = tiles.map(function (t) { return '<div><div class="lbl">' + t[0] + '</div><div class="n">' + t[1] + '</div></div>'; }).join('');
+      if (y.studio) studioPerf(y.studio);
       for (var k in y.months) { EARN[k] = EARN[k] || {}; EARN[k].youtube = y.months[k].youtube; }
       keys = Object.keys(EARN).sort(); year = +keys[keys.length - 1].slice(0, 4);
       drawE();
