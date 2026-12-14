@@ -1,0 +1,864 @@
+{
+ "slug": "not-a-scratch-golfer",
+ "code": "hcpw",
+ "name": "Not A Scratch Golfer",
+ "first": "Adam",
+ "peer_name": "Not A Scratch Golfer",
+ "series_name": "Honest Handicap",
+ "handle": "@NotAScratchGolfer",
+ "channel_id": "UC3hrq3HFzlLv4z_Y_kQqmrw",
+ "updated": "Dec 14",
+ "updated_note": "New: your free audit, your channel numbers and a quick win.",
+ "title_html": "Honest golf, <em>every shot.</em>",
+ "stats": {
+  "subscribers": 71800,
+  "subscribers_note": "Goal: 100K",
+  "next_date": "When you're ready",
+  "next_label": "20-minute call with Morgan",
+  "next_date_booked": "Booked"
+ },
+ "note": {
+  "title": "Why I'm reaching out",
+  "text": "277K people watched you play an honest round as a 7 handicap. That's the show. I'd love to help you turn it into a weekly series golfers follow."
+ },
+ "featured": {
+  "label": "Series plan · Dec 14",
+  "title": "Honest Handicap, every week.",
+  "text": "Your handicap on every thumbnail, a numbered episode and one lesson per round. Episode map and thumbnail look inside."
+ },
+ "series": {
+  "date": "Dec 14",
+  "title_html": "The series: <em>Honest Handicap.</em>",
+  "lead": "Your rounds already make a promise: honest golf, every shot. Give it one name, a number on every episode and your handicap on the thumbnail, so viewers follow your journey, not just one round.",
+  "img": "series.jpg",
+  "badge": "Honest Handicap · Ep. 1",
+  "thumb_html": "",
+  "thumb_label": "Series look",
+  "thumb_title": "One name, one number, one look.",
+  "thumb_text": "A series badge and an episode number tell a new viewer there's an Ep. 1 to start from.",
+  "episodes": [
+   [
+    "Ep. 1",
+    "The 6 handicap, honestly",
+    "Every shot of a full round, the score on screen and one lesson to take away."
+   ],
+   [
+    "Ep. 2",
+    "A 6 vs a 16",
+    "You play with a viewer who shoots in the 90s. Where do the 10 shots go?"
+   ],
+   [
+    "Ep. 3",
+    "The hardest course I can find",
+    "A 140+ slope, same honest scoring. Does your game plan hold up?"
+   ],
+   [
+    "Ep. 4",
+    "Can I get to a 5?",
+    "A handicap check-in and the round that could get you there."
+   ]
+  ],
+  "pillars": [
+   [
+    "01",
+    "A clear goal",
+    "Get to a 5. Viewers know what you're chasing."
+   ],
+   [
+    "02",
+    "Progression",
+    "Your handicap on screen and on every thumbnail, episode after episode."
+   ],
+   [
+    "03",
+    "Stakes",
+    "Every round counts toward your index. No mulligans."
+   ],
+   [
+    "04",
+    "Payoff",
+    "A finale round with your lowest handicap on the line."
+   ]
+  ],
+  "how": "The series name and episode number in every title and thumbnail, a pinned playlist linked on every end screen, and one look so fans spot it in their feed."
+ },
+ "ideas": {
+  "date": "Dec 14",
+  "title": "Three videos worth making next",
+  "lead": "New videos, each one built on something that already works on your channel.",
+  "items": [
+   {
+    "img": "idea-1.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Golf Saved My Life: The Story Behind Not A Scratch Golfer",
+    "text": "How you beat a life-threatening illness and fell for golf, told on camera. It's the reason to root for you, and no video tells it yet.",
+    "why": "How This Round Broke Reddit: 53K"
+   },
+   {
+    "img": "idea-2.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Can I Get a Subscriber to Break 80 in 30 Days?",
+    "text": "Pick one viewer stuck in the 80s, coach them with only your course management, then film the round where they try.",
+    "why": "A Crappy Golfer's Guide to Breaking 80: 75K"
+   },
+   {
+    "img": "idea-3.jpg",
+    "badge": "",
+    "thumb_html": "",
+    "title": "Beat Nash: The Season",
+    "text": "Five matches with Nash, a running scoreboard, a new handicap rule each time and a finale.",
+    "why": "Can I Break 50 With Golf Sidekick?: 68K"
+   }
+  ]
+ },
+ "sent": [
+  {
+   "title": "Not A Scratch Golfer Audit",
+   "kind": "Audit",
+   "date": "Dec 10",
+   "date_label": "Made for you",
+   "file": "Not-A-Scratch-Golfer-Brand-Audit.pdf",
+   "img": "deck.jpg"
+  },
+  {
+   "title": "Your road to full time",
+   "kind": "Plan",
+   "date": "Dec 14",
+   "date_label": "Made for you",
+   "file": "Not-A-Scratch-Golfer-Road-to-Full-Time.jpg",
+   "img": "rtf.jpg"
+  }
+ ],
+ "locked": [
+  {
+   "img": "lock-1.jpg",
+   "title": "Brand deck",
+   "text": "One mark, one color and one thumbnail frame"
+  },
+  {
+   "img": "lock-2.jpg",
+   "title": "Performance report",
+   "text": "What's working on your channel and why"
+  },
+  {
+   "img": "lock-3.jpg",
+   "title": "Series kit",
+   "text": "Honest Handicap: badge, thumbnail frame and IG covers"
+  },
+  {
+   "img": "lock-4.jpg",
+   "title": "Shorts kit",
+   "text": "Clips and an end card that points to the full video"
+  },
+  {
+   "img": "lock-5.jpg",
+   "title": "Money plan",
+   "text": "Sponsors, memberships and more: one home, which first"
+  },
+  {
+   "img": "lock-6.jpg",
+   "title": "90-day calendar",
+   "text": "Episodes, collabs and launches mapped out"
+  }
+ ],
+ "coming_up": [
+  [
+   "20-minute call with Morgan",
+   "When you're ready",
+   "",
+   true
+  ],
+  [
+   "Your 90-day plan: phase 1 opens after the call",
+   "Preview",
+   "#schedule",
+   false
+  ],
+  [
+   "Next drop: Honest Handicap thumbnail frame",
+   "Coming soon",
+   "",
+   false
+  ],
+  [
+   "Honest Handicap, Ep. 1",
+   "January",
+   "",
+   false
+  ]
+ ],
+ "performance": {
+  "title_html": "People are <em>watching.</em>",
+  "lead": "Your honest rounds and breaking 80 guides already pull 40K to 277K. The next step is one name and one look, every week."
+ },
+ "videos": [
+  {
+   "id": "2M-7JNli-og",
+   "title": "Stop Wasting Shots Around the Green",
+   "published": "2026-12-11",
+   "views": 19746,
+   "likes": 348
+  },
+  {
+   "id": "zxsFDeUQmtI",
+   "title": "What 6 Handicap Golf HONESTLY Looks Like",
+   "published": "2026-12-08",
+   "views": 45800,
+   "likes": 634
+  },
+  {
+   "id": "s5q14fIUSSk",
+   "title": "6 Handicap Golf Doesn't Require a Good Swing",
+   "published": "2026-11-30",
+   "views": 40239,
+   "likes": 615
+  },
+  {
+   "id": "ikIsWPd4oyk",
+   "title": "A Crappy Golfer's Guide to Breaking 80",
+   "published": "2026-11-23",
+   "views": 75369,
+   "likes": 1076
+  },
+  {
+   "id": "4-TAuckhzik",
+   "title": "I Get a Mulligan on EVERY Hole...Can I Finally Beat Nash?",
+   "published": "2026-11-20",
+   "views": 24319,
+   "likes": 513
+  },
+  {
+   "id": "2GAJ7Gq5w48",
+   "title": "The Gap Between Good Golf and Scratch Golf",
+   "published": "2026-06-01",
+   "views": 66157,
+   "likes": 2358
+  },
+  {
+   "id": "cQV13aeVIqA",
+   "title": "The ONE Key To Better Scores",
+   "published": "2025-09-25",
+   "views": 53050,
+   "likes": 1116
+  },
+  {
+   "id": "rO6UdWeu7_8",
+   "title": "7 Handicap Golf Isn't What You Think It Is",
+   "published": "2025-09-18",
+   "views": 277404,
+   "likes": 2954
+  },
+  {
+   "id": "fGG1i-wq3L4",
+   "title": "What They Don’t Want You To Know About Golf",
+   "published": "2025-09-10",
+   "views": 45723,
+   "likes": 948
+  },
+  {
+   "id": "h7DsF_jewd8",
+   "title": "Is This THE MOST UNDERRATED Golf Course in America?",
+   "published": "2025-07-31",
+   "views": 43554,
+   "likes": 908
+  },
+  {
+   "id": "VjD59pMmZ34",
+   "title": "Why You're Closer To Breaking 80 Than You Think",
+   "published": "2025-07-27",
+   "views": 176634,
+   "likes": 2302
+  },
+  {
+   "id": "9Gv0sO-thtw",
+   "title": "Can I Break 50 With Golf Sidekick?",
+   "published": "2025-07-14",
+   "views": 68041,
+   "likes": 2184
+  }
+ ],
+ "plan": {
+  "label": "Your 90-day plan · January to March 2027",
+  "title_html": "Three phases, <em>one season.</em>",
+  "lead": "Built around Honest Handicap. Phase 1 is open now. Phases 2 and 3 unlock when we start.",
+  "lead_full": "Built around Honest Handicap. All three phases are open, week by week.",
+  "up_next": "When you're ready · 20-minute call with Morgan",
+  "done": "Done so far: free audit (Dec 11), studio opened (Dec 12)",
+  "goals": [
+   {
+    "label": "Subscribers",
+    "value": "72K",
+    "of": "of 100K",
+    "pct": 72,
+    "note": "By the end of the season"
+   },
+   {
+    "label": "Honest Handicap",
+    "value": "0",
+    "of": "of 4",
+    "pct": 0,
+    "note": "Episodes"
+   },
+   {
+    "label": "Email list",
+    "value": "0",
+    "of": "of 1,000",
+    "pct": 0,
+    "note": "Fans you own, by summer"
+   }
+  ],
+  "phases": [
+   {
+    "days": "Days 1 to 30",
+    "title": "Fix the front door",
+    "when": "January",
+    "open": true,
+    "weeks": [
+     [
+      "Week 1",
+      "Links and description",
+      "Who you are, when you post, your links and a sign-up.",
+      [
+       "Channel page",
+       "Links"
+      ]
+     ],
+     [
+      "Week 2",
+      "One playlist",
+      "Honest Handicap named, numbered and pinned on your home page.",
+      [
+       "Playlist",
+       "Packaging"
+      ]
+     ],
+     [
+      "Week 3",
+      "Series look",
+      "Badge and thumbnail frame for Honest Handicap.",
+      [
+       "Brand system"
+      ]
+     ],
+     [
+      "Week 4",
+      "Thumbnail test",
+      "Three thumbnails in YouTube's Test and Compare.",
+      [
+       "Testing"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 31 to 60",
+    "title": "Launch the series",
+    "when": "February",
+    "open": false,
+    "weeks": [
+     [
+      "Week 5",
+      "Honest Handicap, Ep. 1",
+      "The 6 handicap, honestly.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 6",
+      "Golf Saved My Life: The Story Behind Not A Scratch Golfer",
+      "A new video built on what already works.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 7",
+      "Media kit",
+      "Your reach, for brands.",
+      [
+       "Sponsors"
+      ]
+     ]
+    ]
+   },
+   {
+    "days": "Days 61 to 90",
+    "title": "Grow and get paid",
+    "when": "March",
+    "open": false,
+    "weeks": [
+     [
+      "Week 9",
+      "Honest Handicap, Ep. 2",
+      "A 6 vs a 16.",
+      [
+       "Long video"
+      ]
+     ],
+     [
+      "Week 10",
+      "Email list live",
+      "Series updates straight to fans.",
+      [
+       "Email"
+      ]
+     ],
+     [
+      "Week 12",
+      "90-day review",
+      "What worked, what's next.",
+      [
+       "Report"
+      ]
+     ]
+    ]
+   }
+  ],
+  "up_next_booked": "Booked · 20-minute call with Morgan"
+ },
+ "streams": [
+  [
+   "Not set up",
+   "Sponsors",
+   "A partnership email in the bio, but no media kit."
+  ],
+  [
+   "Not set up",
+   "Break 80 playbook",
+   "Your breaking 80 math as a simple guide."
+  ],
+  [
+   "Not set up",
+   "Email list",
+   "One tip a week for golfers chasing 80."
+  ]
+ ],
+ "locked_note": "Everything opens right here on this page, to view or download, in files your editor can use from day one.",
+ "memberships_give": "Easy perks you already have: full uncut rounds, your course notes and a vote on the next course.",
+ "funnel": {
+  "label": "Your fan funnel",
+  "title_html": "From viewer to <em>paying fan.</em>",
+  "lead": "How a viewer becomes someone who supports you every month. The first two steps already work. The rest gets built in your Money plan and switched on in phase 1.",
+  "steps": [
+   {
+    "label": "Watch",
+    "title": "Long videos and Shorts",
+    "stat": "live:typ",
+    "note": "typical views per video",
+    "state": "live"
+   },
+   {
+    "label": "Subscribe",
+    "title": "Honest Handicap, every week",
+    "stat": "live:subs",
+    "note": "subscribers",
+    "state": "live"
+   },
+   {
+    "label": "Join the list",
+    "title": "Pinned comment, link in bio, one sign-up page",
+    "stat": "0",
+    "note": "of 1,000 by summer",
+    "state": "next"
+   },
+   {
+    "label": "Welcome emails",
+    "title": "3 emails: who you are, the series, what's next",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   },
+   {
+    "label": "Support",
+    "title": "Memberships, drops and sponsors",
+    "stat": "",
+    "note": "Built in the Money plan",
+    "state": "locked"
+   }
+  ]
+ },
+ "access": "cold",
+ "preview_code": "tqzk",
+ "hero_note": {
+  "cold": "Your free audit and channel numbers, in one place.",
+  "full": "Your founding month is live. Everything is open."
+ },
+ "audit": {
+  "score": 45,
+  "date": "Dec 10",
+  "line": "What's holding the channel back is the year-long gap, a story that's only in the bio and no links for the golfers you help.",
+  "areas": [
+   [
+    "Packaging",
+    100
+   ],
+   [
+    "Brand consistency",
+    100
+   ],
+   [
+    "Reach and influence",
+    67
+   ],
+   [
+    "Income and partnerships",
+    50
+   ],
+   [
+    "Story and personality",
+    25
+   ],
+   [
+    "Owned audience",
+    17
+   ],
+   [
+    "Content engine",
+    0
+   ]
+  ],
+  "not_checked": "Thumbnails, likes and comments, retention and click-through rate (private YouTube Analytics), channel memberships, Instagram and TikTok performance."
+ },
+ "quick_win": {
+  "title": "Pin the 277K round as Ep. 1",
+  "text": "Start an Honest Handicap playlist with your 277K round and give every round the same title format.",
+  "effort": "15 min",
+  "when": "This week"
+ },
+ "insights_title": "Your honest rounds work. Now make them a show.",
+ "insights": [
+  {
+   "n": "277K",
+   "title": "7 Handicap Golf Isn't What You Think It Is",
+   "text": "About 6x your typical video. People want to see what a real handicap looks like."
+  },
+  {
+   "n": "4",
+   "title": "Breaking 80 videos over 75K",
+   "text": "176K, 166K, 97K and 75K. Your best topic, with no series name or playlist."
+  },
+  {
+   "n": "0",
+   "title": "Links on the channel",
+   "text": "The golfers you help have no email list, guide or store to go to."
+  }
+ ],
+ "formats": {
+  "title": "Your honest rounds work. Now make them a show.",
+  "rows": [
+   [
+    "Honest handicap rounds",
+    "7 videos",
+    45723,
+    "Full rounds, every shot. 277K for the 7 handicap round."
+   ],
+   [
+    "Breaking 80 guides",
+    "4 videos",
+    121915,
+    "176K, 166K and 75K. Your strongest theme."
+   ],
+   [
+    "Scratch vs handicap",
+    "3 videos",
+    66157,
+    "260K for the side by side with a plus handicap."
+   ],
+   [
+    "Matches",
+    "2 videos",
+    46180,
+    "Golf Sidekick at 68K and the Nash mulligan match."
+   ]
+  ]
+ },
+ "packaging": {
+  "title": "Your series is hiding in plain sight.",
+  "now": "\"What They Don't Want You To Know About Golf\" A great honest round, but nothing in the title or thumbnail says it's part of a show, so new viewers can't tell there's more.",
+  "try": "One series name, one badge and an episode number on every Honest Handicap video.",
+  "now_img": "v/fGG1i-wq3L4.jpg",
+  "try_img": "try.jpg"
+ },
+ "support": {
+  "title": "Turn viewers into fans who come back",
+  "items": [
+   [
+    "A new front door",
+    "A description, links and a sign-up, so new fans can follow you."
+   ],
+   [
+    "One series",
+    "Honest Handicap named, numbered and pinned."
+   ],
+   [
+    "Shorts",
+    "Clips that end on the full video, where YouTube shows them to new people."
+   ],
+   [
+    "One home",
+    "A sign-up and a place to support you, so the fans you win stay yours."
+   ]
+  ]
+ },
+ "holding_back": [
+  "A year off reset your momentum. Your biggest videos are about a year old, and uploads only picked back up in the last two weeks.",
+  "Your story is only in the bio. Beating a life-threatening illness and then falling for golf is the reason to root for you, and no video tells it.",
+  "Your best topic isn't a series. Breaking 80 videos (165K to 175K) are your strongest theme, with no series name or playlist.",
+  "Fans have nowhere to go. No links on the channel, so there's no email list, course or store for the golfers you help."
+ ],
+ "targets": [
+  [
+   "Add a free Break 80 email list as the first channel link",
+   "20 min",
+   "Adam",
+   "This week"
+  ],
+  [
+   "Make one video telling your story",
+   "1 video",
+   "Adam",
+   "This month"
+  ],
+  [
+   "Name the break 80 videos as a series with a playlist",
+   "1 hr",
+   "Adam or MKS",
+   "Next upload"
+  ],
+  [
+   "Build a simple break 80 course or membership",
+   "2-3 weeks",
+   "MKS",
+   "Next quarter"
+  ]
+ ],
+ "checks": [
+  [
+   "Reach and influence",
+   [
+    [
+     "Views per subscriber",
+     "partial",
+     "Recent long videos about 30K to 70K on 71.8K subscribers."
+    ],
+    [
+     "Breakout ceiling",
+     "pass",
+     "276K and 260K."
+    ],
+    [
+     "Collab network",
+     "partial",
+     "Golf Sidekick; few collabs."
+    ]
+   ]
+  ],
+  [
+   "Content engine",
+   [
+    [
+     "Upload consistency",
+     "fail",
+     "Almost no long videos for about a year before the last two weeks."
+    ],
+    [
+     "Series that binge",
+     "fail",
+     "Break 80 theme isn't a named series."
+    ]
+   ]
+  ],
+  [
+   "Packaging",
+   [
+    [
+     "Titles make a clear promise",
+     "pass",
+     "\"A Crappy Golfer's Guide to Breaking 80\"."
+    ]
+   ]
+  ],
+  [
+   "Story and personality",
+   [
+    [
+     "Clear story arc",
+     "partial",
+     "Everyday golfer improving, without a stated goal on screen."
+    ],
+    [
+     "Personal story on camera",
+     "fail",
+     "The illness story is only in the bio."
+    ]
+   ]
+  ],
+  [
+   "Brand consistency",
+   [
+    [
+     "Channel bio says who you are",
+     "pass",
+     "Clear promise: every shot, under ten minutes, no gimmicks."
+    ]
+   ]
+  ],
+  [
+   "Owned audience",
+   [
+    [
+     "Email list",
+     "fail",
+     "No email sign-up."
+    ],
+    [
+     "Website or home base",
+     "partial",
+     "notascratchgolfer.com email domain, but no link on the channel."
+    ],
+    [
+     "Store or merch",
+     "fail",
+     "No store linked."
+    ]
+   ]
+  ],
+  [
+   "Income and partnerships",
+   [
+    [
+     "Sponsor-ready",
+     "pass",
+     "Partnership email in the bio."
+    ],
+    [
+     "Recurring income",
+     "fail",
+     "No course, membership or store."
+    ]
+   ]
+  ]
+ ],
+ "support_gate_line": "How viewers become fans who come back",
+ "plan_gate_line": "3 phases, built around Honest Handicap",
+ "welcome": {
+  "youtube_id": "",
+  "duration": "0:30",
+  "title": "Welcome to your studio, Adam.",
+  "text": "Thirty seconds on what's here, what's new, and how this page grows with you."
+ },
+ "earnings": {},
+ "locked_title": "Unlocks when you start your founding month",
+ "full_locked_title": "Your founding month files",
+ "access_labels": {
+  "cold": "Before booking",
+  "warm": "After booking",
+  "full": "Founding month"
+ },
+ "hero_pos": "50% 78%",
+ "peer_groups": {
+  "title": "How you compare",
+  "h2": "Your crew, the top, and channels your size",
+  "lead": "A normal video of yours gets about 49K views. A series fans come back for is how that number grows every week.",
+  "me": {
+   "name": "You",
+   "channel": "UC3hrq3HFzlLv4z_Y_kQqmrw",
+   "subs": 71800.0,
+   "typical": 49000.0,
+   "per_sub": 0.68,
+   "uploads_30d": 4
+  },
+  "date": "Dec 14",
+  "groups": [
+   {
+    "key": "crew",
+    "label": "Your crew",
+    "lead": "Golfers you've played on camera",
+    "rows": [
+     {
+      "name": "Golf Sidekick",
+      "channel": "UCaeGjmOiTxekbGUDPKhoU-A",
+      "subs": 425000.0,
+      "typical": 64000.0,
+      "per_sub": 0.15,
+      "uploads_30d": 6
+     }
+    ]
+   },
+   {
+    "key": "top",
+    "label": "Top of golf YouTube",
+    "lead": "Where the biggest channels sit",
+    "rows": [
+     {
+      "name": "Grant Horvat Golf",
+      "channel": "UCgUueMmSpcl-aCTt5CuCKQw",
+      "subs": 1860000.0,
+      "typical": 2750000.0,
+      "per_sub": 1.48,
+      "uploads_30d": 5
+     },
+     {
+      "name": "Good Good",
+      "channel": "UCfi-mPMOmche6WI-jkvnGXw",
+      "subs": 2180000.0,
+      "typical": 550500.0,
+      "per_sub": 0.25,
+      "uploads_30d": 30
+     },
+     {
+      "name": "Bryan Bros Golf",
+      "channel": "UCdCxaD8rWfAj12rloIYS6jQ",
+      "subs": 992000.0,
+      "typical": 1050000.0,
+      "per_sub": 1.06,
+      "uploads_30d": 6
+     }
+    ]
+   },
+   {
+    "key": "similar",
+    "label": "Similar size",
+    "lead": "Channels with a similar following",
+    "rows": [
+     {
+      "name": "HL GOLF",
+      "channel": "UC9XiKaySD5x9uZXe99cfGUA",
+      "subs": 37600.0,
+      "typical": 11000.0,
+      "per_sub": 0.29,
+      "uploads_30d": 0
+     },
+     {
+      "name": "kevinhwangjr",
+      "channel": "UCuf68rfOJk0uWB3UmUuxQFw",
+      "subs": 62600.0,
+      "typical": 21000.0,
+      "per_sub": 0.34,
+      "uploads_30d": 10
+     },
+     {
+      "name": "Lily golf 김효은프로",
+      "channel": "UC-OGZ8lT76D7D0Jnp8B8xtA",
+      "subs": 32400.0,
+      "typical": 14500.0,
+      "per_sub": 0.45,
+      "uploads_30d": 11
+     }
+    ]
+   }
+  ]
+ },
+ "sent_label": "Made for you",
+ "sent_title": "Made for you",
+ "sent_chip": "made for you",
+ "hero_crop_m": [
+  0.04,
+  0.3,
+  0.6,
+  1.0
+ ]
+}

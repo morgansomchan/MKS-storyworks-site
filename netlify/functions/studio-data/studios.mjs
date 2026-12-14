@@ -231,6 +231,37 @@ export default {
    "UCfNb2RIOaadJu0UF8pfSUCw"
   ]
  },
+ "not-a-scratch-golfer-hcpw": {
+  "channel": "UC3hrq3HFzlLv4z_Y_kQqmrw",
+  "videos": [
+   "2M-7JNli-og",
+   "zxsFDeUQmtI",
+   "s5q14fIUSSk",
+   "ikIsWPd4oyk",
+   "4-TAuckhzik",
+   "2GAJ7Gq5w48",
+   "cQV13aeVIqA",
+   "rO6UdWeu7_8",
+   "fGG1i-wq3L4",
+   "h7DsF_jewd8",
+   "VjD59pMmZ34",
+   "9Gv0sO-thtw"
+  ],
+  "default": "cold",
+  "name": "Not A Scratch Golfer",
+  "first": "Adam",
+  "preview": "tqzk",
+  "handle": "@NotAScratchGolfer",
+  "peers": [
+   "UCaeGjmOiTxekbGUDPKhoU-A",
+   "UCgUueMmSpcl-aCTt5CuCKQw",
+   "UCfi-mPMOmche6WI-jkvnGXw",
+   "UCdCxaD8rWfAj12rloIYS6jQ",
+   "UC9XiKaySD5x9uZXe99cfGUA",
+   "UCuf68rfOJk0uWB3UmUuxQFw",
+   "UC-OGZ8lT76D7D0Jnp8B8xtA"
+  ]
+ },
  "ron-chang-tmzh": {
   "channel": "UCmvtjAlUhOHQfB-DY4-07hw",
   "videos": [
