@@ -15,6 +15,7 @@
 import { getStore } from '@netlify/blobs';
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import studios from './studios.mjs';
+import { alertMorgan } from './docs.mjs';
 
 const SCOPES = [
   'https://www.googleapis.com/auth/youtube.readonly',
@@ -157,6 +158,7 @@ export default async (req) => {
       return html('Different channel', `You signed in to "${c.snippet.title}". Please try again and pick the account that owns your channel.`, 400);
     await auths.setJSON(slug, { refresh_token: t.refresh_token, channel: c.id, title: c.snippet.title, at: new Date().toISOString() });
     await getStore('studio-yt-revenue').delete(slug).catch(() => {});
+    await alertMorgan(slug, studios[slug], 'connected YouTube', [`Channel: ${c.snippet.title}`, 'Revenue, click rate and watch time now load on their page and in admin.']).catch(() => {});
     return Response.redirect(`${url.origin}/for/${slug}/?yt=connected#earnings`, 302);
   }
 

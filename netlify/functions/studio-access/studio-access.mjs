@@ -16,6 +16,7 @@
 //   POST /api/studio-access {action: "calls"}  upcoming Calendly calls (needs CALENDLY_TOKEN)
 //   POST /api/studio-access {action: "research", research: {...}}  replaces the Research outliers feed (Blobs "studio-research")
 //   POST /api/studio-access {action: "send-doc", slug, doc}  emails a Client resource (kickoff | assets) to the creator, status Sent
+//   POST /api/studio-access {action: "mark-doc", slug, doc, on}  marks a Client resource Sent without emailing (sent another way, e.g. WhatsApp); on:false clears it
 //   POST /api/studio-access {action: "income", slug, items: [...]}  income Morgan logs per creator (Blobs "studio-income"), shown on their Money tab
 //   POST /api/studio-access {action: "baseline", slug, today: true}  saves Day 0 = today's numbers (before a trial starts)
 //   POST /api/studio-access {action: "profile", slug, instagram?, email?, notes?}  creator links + Morgan's private notes (Blobs "studio-notes")
@@ -233,6 +234,16 @@ export default async (req) => {
     docs[b.doc] = docs[b.doc] || {};
     if (mail.sent) { docs[b.doc].sent = new Date().toISOString(); await setDocs(b.slug, docs); }
     return json(mail.sent ? 200 : 400, { slug: b.slug, doc: b.doc, mail, status: docs[b.doc], error: mail.sent ? undefined : `Not sent: ${mail.reason}` });
+  }
+  if (b.action === 'mark-doc') {
+    if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
+    if (!RESOURCES.some((r) => r.id === b.doc)) return json(400, { error: 'unknown document' });
+    const docs = await getDocs(b.slug);
+    docs[b.doc] = docs[b.doc] || {};
+    if (b.on === false) { delete docs[b.doc].sent; delete docs[b.doc].sent_by; }
+    else { docs[b.doc].sent = new Date().toISOString(); docs[b.doc].sent_by = 'marked'; }
+    await setDocs(b.slug, docs);
+    return json(200, { slug: b.slug, doc: b.doc, status: docs[b.doc] });
   }
   if (b.action === 'income') {
     if (!studios[b.slug]) return json(404, { error: 'unknown studio' });

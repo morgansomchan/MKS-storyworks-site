@@ -875,6 +875,7 @@ def main(args):
     for fn in ("studio-access", "studio-docs"):
         (FUNCS / fn / "docs.mjs").write_text("// Copied from for/_src/docs.mjs by for/_src/build.py. Edit it there.\n" + docs_src)
         (FUNCS / fn / "kickoff.mjs").write_text("// Written from for/_src/kickoff.json by for/_src/build.py. Edit it there.\nexport default " + json.dumps(KICKOFF, indent=1, ensure_ascii=False) + ";\n")
+    (FUNCS / "yt-connect" / "docs.mjs").write_text("// Copied from for/_src/docs.mjs by for/_src/build.py. Edit it there.\n" + docs_src)
     (FUNCS / "studio-page" / "pages.mjs").write_text(head + "export default " + json.dumps(pages, ensure_ascii=False) + ";\n")
     # the studio-page function answers at each real studio URL; its config must be a literal
     paths = sorted(p for sc in allow for p in (f"/for/{sc}/", f"/for/{sc}"))
