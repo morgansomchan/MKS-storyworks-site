@@ -2,32 +2,27 @@
 export default {
  "id": "kickoff",
  "title": "Founding creator kickoff",
- "intro": "Fill this out before our kickoff call. It takes about 10 minutes. Short answers are perfect. If a question doesn't fit you, skip it. Your answers save as you type, so you can stop and come back.",
+ "intro": "Nice! Before I can get started, I need some info from you. Take your time and be as detailed as possible. Your answers save as you type, so you can stop and come back anytime.",
  "sections": [
   {
    "id": "you",
    "title": "You and your goal",
    "qs": [
     {
-     "id": "channel",
-     "q": "Your name and channel link",
-     "type": "short"
-    },
-    {
      "id": "q2",
-     "q": "What does \"full time\" look like for you in 2027?",
-     "hint": "Example: $5K a month, quitting my job, funding my tour season.",
+     "q": "What does success look like for you in 2027?",
+     "hint": "Example: $5K a month, quitting my job, funding my tour season, 100K subscribers.",
      "type": "long"
     },
     {
      "id": "q3",
-     "q": "What would make this first 30 days a win for you?",
+     "q": "What would I need to accomplish in the first 30 days to exceed your expectations?",
      "type": "long"
     },
     {
      "id": "q4",
-     "q": "How many hours a week can you give the channel, and who helps you?",
-     "hint": "Editor, filmer, friends, nobody yet. Add your editor's email if you have one.",
+     "q": "Who helps you make videos (editor, filmer), and how often can you realistically post?",
+     "hint": "Long videos and Shorts per month. Add your editor's email if you have one.",
      "type": "short"
     }
    ]
@@ -36,12 +31,6 @@ export default {
    "id": "viewers",
    "title": "Your viewers",
    "qs": [
-    {
-     "id": "q6",
-     "q": "Who is your typical viewer, and why do they watch you?",
-     "hint": "Age, golf level, what they say in your comments.",
-     "type": "long"
-    },
     {
      "id": "q9",
      "q": "Who do you WANT to reach that you aren't reaching yet?",
@@ -101,11 +90,6 @@ export default {
      "q": "Any series idea, and big moments in the next 90 days?",
      "hint": "Even a rough name. Tournaments, trips, collabs, Q School.",
      "type": "long"
-    },
-    {
-     "id": "q27",
-     "q": "How often can you realistically post long videos? Shorts?",
-     "type": "short"
     }
    ]
   },
@@ -116,8 +100,9 @@ export default {
    "qs": [
     {
      "id": "q28",
-     "q": "What does the channel earn now per month, and any sponsor deals so far?",
-     "type": "long"
+     "q": "Sponsor deals so far: which brand, what you made for them, and roughly what they paid",
+     "type": "long",
+     "hint": "Gifted products count too. Your YouTube earnings come in when you connect YouTube."
     },
     {
      "id": "q30",
@@ -144,11 +129,11 @@ export default {
    "qs": [
     {
      "id": "yt_viewer",
-     "q": "Add me as a Viewer in YouTube Studio (Settings, Permissions). I can see your real click rate and watch time, but can't change or post anything.",
+     "q": "Tap \"Connect YouTube\" on your page and sign in with your channel account. It lets me see your real click rate, watch time and earnings, and I can never change or post anything.",
      "type": "choice",
      "opts": [
       "Done",
-      "Let's do it on the call"
+      "Later"
      ]
     }
    ]
@@ -167,5 +152,5 @@ export default {
   ],
   "link_q": "Or paste a Google Drive or Dropbox folder link"
  },
- "outro": "Thanks! Bring any questions to the call. We'll spend 15 minutes on you and your brand, then 30 minutes on your series plan."
+ "outro": "Thanks! I'll go through everything and message you with next steps."
 };
