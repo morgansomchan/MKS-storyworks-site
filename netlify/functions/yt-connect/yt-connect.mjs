@@ -130,7 +130,9 @@ async function deep(auth) {
     // where half the viewers are gone, for the top 5 (lifetime retention curve of each video)
     for (const x of v.slice(0, 5)) {
       try { const c = await report(A, { startDate: '2015-01-01', endDate: R.endDate, dimensions: 'elapsedVideoTimeRatio', metrics: 'audienceWatchRatio', filters: 'video==' + x.video });
-        const h = c.find((r) => r.audienceWatchRatio < 0.5); x.half = h ? Math.round(h.elapsedVideoTimeRatio * 100) : 100; } catch (e) {}
+        const h = c.find((r) => r.audienceWatchRatio < 0.5); x.half = h ? Math.round(h.elapsedVideoTimeRatio * 100) : 100;
+        // the retention curve, 25 points (share of viewers still watching at each 4% of the video)
+        x.curve = c.filter((r, i) => i % 4 === 3 || i === 0).map((r) => +(+r.audienceWatchRatio).toFixed(3)); } catch (e) {}
     }
     return v;
   });
@@ -180,6 +182,7 @@ export default async (req) => {
     if (hit && Date.now() - Date.parse(hit.updated) < CACHE_MS) return json({ connected: true, ...hit });
     try {
       const fresh = await pull(slug, auth);
+      try { fresh.studio = await deep(auth); await getStore('studio-yt-deep').setJSON(slug, fresh.studio); } catch (e) {}
       await cache.setJSON(slug, fresh);
       return json({ connected: true, ...fresh });
     } catch (e) {

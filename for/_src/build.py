@@ -568,6 +568,8 @@ def render(d, view=None, base="", preview=False):
 
     # ---------- PERFORMANCE ----------
     perf = f'<div class="sec"><div class="lbl">Performance</div><h2>{d["performance"]["title_html"]}</h2><p class="lead">{E(d["performance"]["lead"])}</p></div>'
+    if full:  # filled by studio.js from YouTube Studio once they press Connect YouTube
+        perf += '<div class="sec yst" id="yst" hidden></div>'
     if True:
         perf += '<div class="sec"><div class="row"><div class="lbl">Your top 3 videos · by outlier score</div><a href="#vgrid">All videos</a></div><div class="vgrid top3" id="top3"></div></div>'
     pg = d.get("peer_groups")
