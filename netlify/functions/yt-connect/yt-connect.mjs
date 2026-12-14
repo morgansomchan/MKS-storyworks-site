@@ -7,6 +7,9 @@
 //                                        Netlify Blobs store "studio-yt-auth" (never sent to any page)
 //   GET /api/yt-connect/data?s=<slug>    monthly YouTube revenue, views, watch time and RPM for the
 //                                        Earnings tab (cached 6 hours in store "studio-yt-revenue")
+//   GET /api/yt-connect/studio?s=<slug>  admin only (Bearer STUDIO_ADMIN_KEY): the deeper "YouTube Studio" view for
+//                                        Morgan: top videos with click-through and % watched, traffic sources, search
+//                                        terms, audience, Shorts vs long (cached 6 hours in store "studio-yt-deep")
 //
 // Env: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET (OAuth client, Web application), STUDIO_ADMIN_KEY (signs state).
 import { getStore } from '@netlify/blobs';
@@ -97,6 +100,43 @@ async function pull(slug, auth) {
   return out;
 }
 
+
+const isAdmin = (req) => { const k = process.env.STUDIO_ADMIN_KEY, h = req.headers.get('authorization') || '';
+  if (!k) return false; const a = Buffer.from(h), b = Buffer.from('Bearer ' + k); return a.length === b.length && timingSafeEqual(a, b); };
+const TRAFFIC = { YT_SEARCH: 'YouTube search', SUGGESTED: 'Suggested videos', BROWSE: 'Home and browse', SHORTS: 'Shorts feed', EXT_URL: 'Outside YouTube',
+  YT_CHANNEL: 'Channel page', SUBSCRIBER: 'Subscriptions', PLAYLIST: 'Playlists', NO_LINK_OTHER: 'Direct or unknown', NOTIFICATION: 'Notifications',
+  YT_OTHER_PAGE: 'Other YouTube pages', END_SCREEN: 'End screens', HASHTAGS: 'Hashtags', RELATED_VIDEO: 'Related video', SOUND_PAGE: 'Sound page' };
+async function deep(auth) {
+  const t = await token({ grant_type: 'refresh_token', refresh_token: auth.refresh_token });
+  if (!t.access_token) throw new Error('reconnect');
+  const A = t.access_token, end = new Date(Date.now() - 2 * 86400000), st = new Date(end.getTime() - 27 * 86400000);
+  const R = { startDate: ymd(st), endDate: ymd(end) }, out = { updated: new Date().toISOString(), from: R.startDate, to: R.endDate };
+  const safe = async (k, fn) => { try { out[k] = await fn(); } catch (e) { out[k] = null; } };
+  await safe('totals', async () => (await report(A, { ...R, metrics: 'views,estimatedMinutesWatched,subscribersGained,subscribersLost,estimatedRevenue,averageViewPercentage' }))[0] || null);
+  await safe('ctr', async () => (await report(A, { ...R, metrics: 'videoThumbnailImpressions,videoThumbnailImpressionsClickRate' }))[0] || null);
+  await safe('formats', () => report(A, { ...R, dimensions: 'creatorContentType', metrics: 'views,estimatedMinutesWatched,subscribersGained' }));
+  await safe('traffic', async () => (await report(A, { ...R, dimensions: 'insightTrafficSourceType', metrics: 'views', sort: '-views' })).map((r) => ({ ...r, label: TRAFFIC[r.insightTrafficSourceType] || r.insightTrafficSourceType })));
+  await safe('search', () => report(A, { ...R, dimensions: 'insightTrafficSourceDetail', filters: 'insightTrafficSourceType==YT_SEARCH', metrics: 'views', sort: '-views', maxResults: '10' }));
+  await safe('age', () => report(A, { ...R, dimensions: 'ageGroup,gender', metrics: 'viewerPercentage' }));
+  await safe('countries', () => report(A, { ...R, dimensions: 'country', metrics: 'views', sort: '-views', maxResults: '5' }));
+  await safe('subscribed', () => report(A, { ...R, dimensions: 'subscribedStatus', metrics: 'views,averageViewPercentage' }));
+  await safe('videos', async () => {
+    const v = await report(A, { ...R, dimensions: 'video', metrics: 'views,estimatedMinutesWatched,averageViewPercentage,subscribersGained,estimatedRevenue', sort: '-views', maxResults: '10' });
+    if (!v.length) return v;
+    try { const c = await report(A, { ...R, dimensions: 'video', metrics: 'videoThumbnailImpressions,videoThumbnailImpressionsClickRate', filters: 'video==' + v.map((x) => x.video).join(',') });
+      const m = Object.fromEntries(c.map((x) => [x.video, x])); v.forEach((x) => { const y = m[x.video]; if (y) { x.impressions = y.videoThumbnailImpressions; x.ctr = y.videoThumbnailImpressionsClickRate; } }); } catch (e) {}
+    try { const j = await (await fetch('https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&id=' + v.map((x) => x.video).join(','), { headers: { Authorization: `Bearer ${A}` } })).json();
+      const m = Object.fromEntries((j.items || []).map((x) => [x.id, x])); v.forEach((x) => { const y = m[x.video]; if (y) { x.title = y.snippet.title; x.published = y.snippet.publishedAt; x.duration = y.contentDetails.duration; } }); } catch (e) {}
+    // where half the viewers are gone, for the top 5 (lifetime retention curve of each video)
+    for (const x of v.slice(0, 5)) {
+      try { const c = await report(A, { startDate: '2015-01-01', endDate: R.endDate, dimensions: 'elapsedVideoTimeRatio', metrics: 'audienceWatchRatio', filters: 'video==' + x.video });
+        const h = c.find((r) => r.audienceWatchRatio < 0.5); x.half = h ? Math.round(h.elapsedVideoTimeRatio * 100) : 100; } catch (e) {}
+    }
+    return v;
+  });
+  return out;
+}
+
 export default async (req) => {
   const url = new URL(req.url);
   const auths = getStore('studio-yt-auth');
@@ -120,6 +160,16 @@ export default async (req) => {
 
   const slug = url.searchParams.get('s');
   if (!slug || !studios[slug]) return json({ error: 'unknown' }, 404);
+
+  if (url.pathname.endsWith('/studio')) {
+    if (!isAdmin(req)) return json({ error: 'auth' }, 401);
+    const auth = await auths.get(slug, { type: 'json' });
+    if (!auth) return json({ connected: false });
+    const cache = getStore('studio-yt-deep'), hit = await cache.get(slug, { type: 'json' });
+    if (hit && Date.now() - Date.parse(hit.updated) < CACHE_MS && !url.searchParams.get('fresh')) return json({ connected: true, title: auth.title, at: auth.at, ...hit });
+    try { const fresh = await deep(auth); await cache.setJSON(slug, fresh); return json({ connected: true, title: auth.title, at: auth.at, ...fresh }); }
+    catch (e) { if (hit) return json({ connected: true, stale: true, title: auth.title, ...hit }); return json({ connected: true, error: e.message === 'reconnect' ? 'reconnect' : 'unavailable' }); }
+  }
 
   if (url.pathname.endsWith('/data')) {
     if ((await level(slug)) !== 'full') return json({ connected: false, locked: true });
@@ -148,4 +198,4 @@ export default async (req) => {
   return Response.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${q}`, 302);
 };
 
-export const config = { path: ['/api/yt-connect', '/api/yt-connect/callback', '/api/yt-connect/data'] };
+export const config = { path: ['/api/yt-connect', '/api/yt-connect/callback', '/api/yt-connect/data', '/api/yt-connect/studio'] };

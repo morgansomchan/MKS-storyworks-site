@@ -186,6 +186,10 @@ button.lnk{background:none;border:0;padding:4px 2px;color:var(--mut);font-weight
 .vpw textarea.vpa{min-height:90px;border-color:rgba(120,183,149,.35)}
 #asgbox select,#asgbox input{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 11px;font:inherit;font-size:14px}
 @media (max-width:900px){.vpb{grid-template-columns:1fr}}
+.ysk{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:14px 0 18px}.ysk>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.ysk b{display:block;font:400 24px Newsreader,serif;margin-top:2px}.ysk small{font-size:11px;color:var(--mut)}
+.ysg{display:grid;grid-template-columns:1fr 1fr;gap:26px}.yt{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.yt th{text-align:left;font-weight:500;color:var(--mut);font-size:12px;padding:6px 6px;border-bottom:1px solid var(--line)}.yt td{padding:7px 6px;border-bottom:1px solid var(--line)}
+.ytv img{width:96px;border-radius:6px;display:block}.ytv td:nth-child(2){max-width:300px}.yss{margin:6px 0 0;padding-left:20px;font-size:13px}.yss li{padding:4px 0;border-bottom:1px solid var(--line)}.yss li em{float:right;color:var(--mut);font-style:normal}
+@media (max-width:900px){.ysk{grid-template-columns:repeat(2,1fr)}.ysg{grid-template-columns:1fr}.ytv{display:block;overflow-x:auto}}
 .tkh{display:flex;gap:14px;align-items:center;margin:28px 0 12px}.tkh>span{width:30px;height:30px;border-radius:50%;border:1px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-size:14px;flex:none}
 .tkh h2{margin:0;font:400 24px Newsreader,serif}.tkh p{margin:2px 0 0;color:var(--mut);font-size:13px}
 .tkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.tk{margin:0;display:flex;flex-direction:column}.tk h3{font:400 21px Newsreader,serif;margin:8px 0 6px}
@@ -475,9 +479,10 @@ function select(slug) {
       </div>
     </div>
     ${benchBox(s)}
+    <div class="box" id="ytsbox"><h2>YouTube Studio</h2><p class="empty">Loading...</p></div>
     <div class="two">${docsBox(s)}${incomeBox(s)}</div>
     ${assignedBox(s)}`;
-  live(s);
+  live(s); loadYts(s);
 }
 
 // ---------- Video plan: private ideas for this creator, each with a type, an example video and a breakdown ----------
@@ -552,6 +557,59 @@ $('#main').addEventListener('change', async (e) => {
   const a = e.target.closest('.ast'); if (!a) return;
   const i = IDEAS.find((x) => x.id === a.closest('.vp').dataset.id); if (i) { i.status = a.value; await saveIdeas(); }
 });
+
+// ---------- YouTube Studio: deeper numbers once the creator pressed Connect YouTube on their page ----------
+const YTS = {};
+const yusd = (n) => '$' + (+n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const ypct = (v, d = 0) => v == null ? '-' : (+v).toFixed(d) + '%';
+const hbars = (L, lab, val, f = (v) => bfmt('n', v)) => { const mx = Math.max(1, ...L.map(val)); return L.map((r) => `<div class="bar"><span>${esc(lab(r))}</span><i><b style="width:${Math.round(val(r) / mx * 100)}%"></b></i><em>${f(val(r))}</em></div>`).join(''); };
+function ytsHtml(s, y) {
+  if (!y) return '<h2>YouTube Studio</h2><p class="empty">Loading...</p>';
+  if (!y.connected) return `<h2>YouTube Studio</h2><p class="msg" style="margin:0">Not connected yet. In their founding month they press <b>Connect YouTube</b> on their page (Money tab). Then click-through, % watched, traffic, searches and audience show here.</p>`;
+  if (y.error) return `<h2>YouTube Studio</h2><p class="msg bad" style="margin:0">${y.error === 'reconnect' ? 'Their connection expired. Ask them to press Connect YouTube again.' : 'YouTube did not answer. Try again later.'}</p>`;
+  const T = y.totals || {}, C = y.ctr || {}, V = y.videos || [], F = y.formats || [];
+  const fmt = (k) => F.find((x) => (x.creatorContentType || '').toUpperCase() === k) || {};
+  const sh = fmt('SHORTS'), lg = fmt('VIDEO_ON_DEMAND');
+  const ages = {}; (y.age || []).forEach((r) => { ages[r.ageGroup] = (ages[r.ageGroup] || 0) + r.viewerPercentage; });
+  const gen = {}; (y.age || []).forEach((r) => { gen[r.gender] = (gen[r.gender] || 0) + r.viewerPercentage; });
+  const sub = Object.fromEntries((y.subscribed || []).map((r) => [r.subscribedStatus, r])), sv = (sub.SUBSCRIBED || {}).views || 0, nv = (sub.UNSUBSCRIBED || {}).views || 0;
+  return `<div class="row" style="justify-content:space-between"><h2 style="margin:0">YouTube Studio</h2><span class="pipel">${esc(y.title || '')} · ${esc(day(y.from))} to ${esc(day(y.to))}${y.stale ? ' · older copy' : ''} <button class="lnk ytsr">Refresh</button></span></div>
+    <div class="ysk">
+      <div><div class="k">Views</div><b>${bfmt('n', T.views)}</b></div><div><div class="k">Watch hours</div><b>${bfmt('n', T.estimatedMinutesWatched / 60)}</b></div>
+      <div><div class="k">Subscribers</div><b>${T.subscribersGained != null ? '+' + bfmt('n', T.subscribersGained - (T.subscribersLost || 0)) : '-'}</b></div>
+      <div><div class="k">Revenue</div><b>${T.estimatedRevenue != null ? yusd(T.estimatedRevenue) : '-'}</b></div>
+      <div><div class="k">Click-through</div><b>${ypct(C.videoThumbnailImpressionsClickRate, 1)}</b><small>${C.videoThumbnailImpressions ? bfmt('n', C.videoThumbnailImpressions) + ' impressions' : ''}</small></div>
+      <div><div class="k">Avg % watched</div><b>${ypct(T.averageViewPercentage)}</b></div>
+    </div>
+    <div class="ysg">
+      <div><div class="k">Shorts vs long videos</div>
+        <table class="yt"><tr><th></th><th>Views</th><th>Hours</th><th>New subs</th></tr>
+        <tr><td>Long</td><td>${bfmt('n', lg.views)}</td><td>${bfmt('n', (lg.estimatedMinutesWatched || 0) / 60)}</td><td>${bfmt('n', lg.subscribersGained)}</td></tr>
+        <tr><td>Shorts</td><td>${bfmt('n', sh.views)}</td><td>${bfmt('n', (sh.estimatedMinutesWatched || 0) / 60)}</td><td>${bfmt('n', sh.subscribersGained)}</td></tr></table>
+        <div class="k" style="margin-top:16px">Who watches</div>
+        ${sv + nv ? `<div class="bar"><span>Subscribers</span><i><b style="width:${Math.round(sv / (sv + nv) * 100)}%"></b></i><em>${Math.round(sv / (sv + nv) * 100)}%</em></div><div class="bar"><span>Not subscribed</span><i><b style="width:${Math.round(nv / (sv + nv) * 100)}%"></b></i><em>${Math.round(nv / (sv + nv) * 100)}%</em></div>` : ''}
+        ${Object.keys(gen).length ? `<div class="bar"><span>Men / women</span><i><b style="width:${Math.round(gen.male || 0)}%"></b></i><em>${Math.round(gen.male || 0)} / ${Math.round(gen.female || 0)}</em></div>` : ''}
+        ${hbars(Object.entries(ages).sort(), ([a]) => { const x = a.replace('age', ''); return x.endsWith('-') ? x.slice(0, -1) + '+' : x.replace('-', ' to '); }, ([, v]) => v, (v) => ypct(v))}
+        ${(y.countries || []).length ? `<div class="k" style="margin-top:12px">Top countries</div>${hbars(y.countries, (r) => r.country, (r) => r.views)}` : ''}
+      </div>
+      <div><div class="k">Where views come from</div>${hbars((y.traffic || []).slice(0, 7), (r) => r.label, (r) => r.views) || '<p class="empty">-</p>'}
+        <div class="k" style="margin-top:16px">What people searched to find them</div>${(y.search || []).length ? `<ol class="yss">${y.search.map((r) => `<li><span>${esc(r.insightTrafficSourceDetail)}</span><em>${bfmt('n', r.views)}</em></li>`).join('')}</ol>` : '<p class="empty">No search views yet.</p>'}
+      </div>
+    </div>
+    <div class="k" style="margin-top:18px">Top videos, last 28 days</div>
+    <table class="yt ytv"><tr><th></th><th>Video</th><th>Views</th><th>Click-through</th><th>Avg % watched</th><th>Half gone at</th><th>New subs</th><th>Revenue</th></tr>
+    ${V.map((v) => `<tr><td><a href="https://www.youtube.com/watch?v=${esc(v.video)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${esc(v.video)}/mqdefault.jpg" alt=""></a></td><td>${esc(v.title || v.video)}</td><td>${bfmt('n', v.views)}</td><td>${ypct(v.ctr, 1)}</td><td>${ypct(v.averageViewPercentage)}</td><td>${v.half != null ? v.half + '% in' : '-'}</td><td>${bfmt('n', v.subscribersGained)}</td><td>${v.estimatedRevenue != null ? yusd(v.estimatedRevenue) : '-'}</td></tr>`).join('') || '<tr><td colspan="8" class="empty">No views in this window.</td></tr>'}</table>
+    <p class="msg" style="margin:8px 0 0">"Half gone at" = how far into the video half the viewers have left. Only you see this.</p>`;
+}
+async function loadYts(s, fresh) {
+  const el = () => document.getElementById('ytsbox'); if (!el()) return;
+  if (!YTS[s.slug] || fresh) {
+    try { const r = await fetch('/api/yt-connect/studio?s=' + encodeURIComponent(s.slug) + (fresh ? '&fresh=1' : ''), { headers: { Authorization: 'Bearer ' + KEY } }); YTS[s.slug] = await r.json(); }
+    catch (e) { YTS[s.slug] = { connected: true, error: 'unavailable' }; }
+  }
+  if (el() && cur() === s.slug) el().innerHTML = ytsHtml(s, YTS[s.slug]);
+}
+$('#main').addEventListener('click', (e) => { if (e.target.closest('.ytsr')) { const s = DATA.studios.find((x) => x.slug === cur()); if (s) { $('#ytsbox').innerHTML = ytsHtml(s, null); loadYts(s, true); } } });
 
 async function live(s) {
   const r = await fetch('/.netlify/functions/yt-stats?s=' + encodeURIComponent(s.slug)).then((x) => x.ok ? x.json() : null).catch(() => null);
