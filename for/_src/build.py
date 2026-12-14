@@ -496,7 +496,7 @@ def render(d, view=None, base="", preview=False):
                                                     ("mrr", "Monthly revenue", "-", "Shows once you connect YouTube")))
                  + '</div><p class="src" id="since-src">Day 0 is the day your free trial started. Updated daily.</p></div>') if full else ""
         kcard = ('<a class="sec kcard" href="#kickoff"><div><div class="lbl acc">Before our kickoff</div><h3>Your kickoff form and files</h3>'
-                 '<p>About 10 minutes. Tell me about you, your viewers and your look, and drop in your logo, photos and clips.</p></div>'
+                 '<p>Take your time. Tell me about you, your viewers and your look, and drop in your logo, photos and clips.</p></div>'
                  '<div class="kcr"><span class="kcn" id="kcn">Not started</span><span class="go">Open the form</span></div></a>') if full else ""
         overview = kcard + since + welcome + ("" if full else f'<div class="sec"><div class="row"><div class="lbl acc">{E(ft.get("header", "New this week"))}</div></div><a class="feat" href="{E(ft.get("link", "#resources"))}">'
                               f'{feat_im}'
@@ -568,6 +568,8 @@ def render(d, view=None, base="", preview=False):
 
     # ---------- PERFORMANCE ----------
     perf = f'<div class="sec"><div class="lbl">Performance</div><h2>{d["performance"]["title_html"]}</h2><p class="lead">{E(d["performance"]["lead"])}</p></div>'
+    if full:  # filled by studio.js from YouTube Studio once they press Connect YouTube
+        perf += '<div class="sec yst" id="yst" hidden></div>'
     if True:
         perf += '<div class="sec"><div class="row"><div class="lbl">Your top 3 videos · by outlier score</div><a href="#vgrid">All videos</a></div><div class="vgrid top3" id="top3"></div></div>'
     pg = d.get("peer_groups")
@@ -733,7 +735,7 @@ def render(d, view=None, base="", preview=False):
     if not d["sent"]:
         chips["resources"] = [c for c in chips["resources"] if "sent to you" not in c and d.get("sent_chip", "sent to you") not in c]
     if full:
-        chips["kickoff"] = ["About 10 minutes", "Saves as you type", "Files go to Morgan's Drive"]
+        chips["kickoff"] = ["Take your time", "Saves as you type", "Files go to Morgan's Drive"]
     titles = ({"kickoff": "Kickoff"} if full else {}) | {"resources": "Resources", "performance": "Performance", "insights": "Insights", "schedule": "Schedule", "earnings": "Money"}
     mini = ('<div class="mini"><img class="av" src="img/avatar.jpg" alt=""><div class="mt"><div class="lbl acc">' + E(d["name"]) + ' · Studio</div>'
             + "".join(f'<h1 data-t="{t}">{v}</h1>' for t, v in titles.items()) + '</div>'
@@ -774,7 +776,7 @@ def render(d, view=None, base="", preview=False):
 <!-- access level: {E(level)} -->
 <div class="amb" style="background-image:url('img/hero.jpg')"></div>
 <header class="nav" id="nav">
-  <a class="mark" href="#overview">MKS Storyworks</a>
+  <a class="mark" href="#overview"><img src="/assets/img/brand/mks-logo-horizontal-white.svg" alt="MKS Storyworks" width="132" height="34"></a>
   <button class="mtog" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Menu"><span id="mcur">Overview</span></button>
   <nav class="tabs" id="tabs" aria-label="Studio">
     <a href="#overview" data-t="overview">Overview</a>
