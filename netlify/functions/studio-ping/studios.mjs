@@ -17,6 +17,7 @@ export default {
   "default": "warm",
   "name": "Alexa Melton",
   "first": "Alexa",
+  "trial_days": 30,
   "preview": "q8mt",
   "handle": "@alexameltongolf",
   "peers": []
@@ -40,6 +41,7 @@ export default {
   "default": "cold",
   "name": "Eric Sim",
   "first": "Eric",
+  "trial_days": 14,
   "preview": "zcrm",
   "handle": "@KingofJUCOGolf",
   "peers": [
@@ -71,6 +73,7 @@ export default {
   "default": "cold",
   "name": "Evan Thompson",
   "first": "Evan",
+  "trial_days": 14,
   "preview": "mwhe",
   "handle": "@evanthompsongolf",
   "peers": [
@@ -103,6 +106,7 @@ export default {
   "default": "cold",
   "name": "Genevieve Ling",
   "first": "Gen",
+  "trial_days": 14,
   "preview": "kpda",
   "handle": "@GenevieveLingGolf",
   "peers": [
@@ -133,6 +137,7 @@ export default {
   "default": "warm",
   "name": "Harry Na",
   "first": "Harry",
+  "trial_days": 30,
   "preview": "hpjw",
   "handle": "@Harryokeh",
   "peers": []
@@ -156,6 +161,7 @@ export default {
   "default": "cold",
   "name": "Lily Golf",
   "first": "Lily",
+  "trial_days": 14,
   "preview": "sjpe",
   "handle": "@hyoeun5",
   "peers": [
@@ -186,6 +192,7 @@ export default {
   "default": "cold",
   "name": "Luke Kwon",
   "first": "Luke",
+  "trial_days": 14,
   "preview": "jqtw",
   "handle": "@LukeKwonGolf",
   "peers": [
@@ -218,6 +225,7 @@ export default {
   "default": "cold",
   "name": "Madison Pool",
   "first": "Maddie",
+  "trial_days": 14,
   "preview": "ngsk",
   "handle": "@MaddieTheCaddie",
   "peers": [
@@ -250,6 +258,7 @@ export default {
   "default": "warm",
   "name": "Not A Scratch Golfer",
   "first": "Adam",
+  "trial_days": 14,
   "preview": "tqzk",
   "handle": "@NotAScratchGolfer",
   "peers": [
@@ -281,6 +290,7 @@ export default {
   "default": "cold",
   "name": "Ron Chang",
   "first": "Ron",
+  "trial_days": 14,
   "preview": "wdyq",
   "handle": "@RonChangGolf",
   "peers": [
@@ -311,6 +321,7 @@ export default {
   "default": "cold",
   "name": "Ryan Ruffels",
   "first": "Ryan",
+  "trial_days": 14,
   "preview": "tbnc",
   "handle": "@RyanRuffelsGolf",
   "peers": [
@@ -343,6 +354,7 @@ export default {
   "default": "cold",
   "name": "Sabrina Andolpho",
   "first": "Sabrina",
+  "trial_days": 14,
   "preview": "xvje",
   "handle": "@sabrinaandolpho",
   "peers": [
@@ -374,6 +386,7 @@ export default {
   "default": "cold",
   "name": "Sam Heung Min",
   "first": "Sam",
+  "trial_days": 14,
   "preview": "acen",
   "handle": "@SamHeungMin",
   "peers": []
@@ -397,6 +410,7 @@ export default {
   "default": "cold",
   "name": "Shee Golfs",
   "first": "Kat and Isabelle",
+  "trial_days": 14,
   "preview": "gtvu",
   "handle": "@sheegolfs",
   "peers": [
@@ -427,6 +441,7 @@ export default {
   "default": "cold",
   "name": "Taco",
   "first": "Taco",
+  "trial_days": 14,
   "preview": "fzxs",
   "handle": "@tacogolf",
   "peers": []
@@ -450,6 +465,7 @@ export default {
   "default": "cold",
   "name": "Tooms Golf",
   "first": "Tooms",
+  "trial_days": 14,
   "preview": "rnhm",
   "handle": "@TOOMSGOLF",
   "peers": [
