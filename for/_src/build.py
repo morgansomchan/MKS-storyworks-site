@@ -30,6 +30,14 @@ SPOTS_TOTAL, SPOTS_LEFT = 5, 4
 TRIAL_DAYS = 14
 
 
+def after_trial(d, x):
+    """14-day creators: the money plan and the kits come with the retainer, not the trial."""
+    if d.get("trial_days", TRIAL_DAYS) >= 30:
+        return False
+    tl = x["title"].lower()
+    return "money" in tl or "kit" in tl or "graphics" in tl
+
+
 def trialize(html, d):
     """14-day creators: the 30-day founding month copy becomes the 14-day free trial."""
     if d.get("trial_days", TRIAL_DAYS) >= 30:
@@ -39,8 +47,14 @@ def trialize(html, d):
          "Week 1: your brand deck, performance report and 90-day plan. Week 2: two videos packaged and thumbnail-tested, then we review your numbers on day 14. The first 14 days are on me."),
         ("Claim free 30 days", "Claim free 14 days"), ("first 30 days", "first 14 days"),
         ("Founding month", "Free trial"), ("founding month", "free trial"),
+        # money plan and kits come after the trial
+        ("Your series kit: thumbnail template, end cards and IG covers, your 90-day calendar and money tracker.",
+         "Your brand deck, performance report and 90-day calendar."),
+        ("Money · in your free trial", "Money · after the trial"),
     ]:
         html = html.replace(a, b)
+    html = re.sub(r'(<div class="lbl acc">Money</div><h[23]>)Unlocks when you start your free trial(</h[23]>)<p( class="lead")?>[^<]*</p>',
+                  lambda m: f'{m.group(1)}Opens after your free trial{m.group(2)}<p{m.group(3) or ""}>Your money plan and earnings tracker come with the monthly plan, once the trial shows what works.</p>', html)
     return html
 CALENDLY = "https://calendly.com/morgan-mksstoryworks/20min"
 
@@ -473,10 +487,10 @@ def render(d, view=None, base="", preview=False):
     idea_card = (f'<a class="c" href="#resources"><div class="im"><img src="img/{ic_img}" alt=""></div>'
                  f'<div class="t">{E(ide.get("card_title") or ("Your series plan" if d.get("has_series") else "Your first series"))}<span>{E(d.get("series_name", ""))}</span><span class="new">New · {E(ide["date"])}</span></div></a>')
     if full:
-        files = "".join(card_open(x, "", "Open here" if x.get("file") else "Being made · lands here") for x in d["locked"])
+        files = "".join(card_open(x, "", "After the trial" if after_trial(d, x) and not x.get("file") else "Open here" if x.get("file") else "Being made · lands here") for x in d["locked"])
         files_title, files_lbl = d.get("full_locked_title", "Your founding month files"), "Your files"
     else:
-        files = "".join(card_open(x, "", "Already sent · open here") if x.get("open_now") and x.get("file") else card_lock(x, "Founding month") for x in d["locked"])
+        files = "".join(card_open(x, "", "Already sent · open here") if x.get("open_now") and x.get("file") else card_lock(x, "After the trial" if after_trial(d, x) else "Founding month") for x in d["locked"])
         files_title, files_lbl = d["locked_title"], "When we start"
     files_sec = (f'<div class="sec"><div class="lbl">{files_lbl}</div><h2>{E(files_title)}</h2>'
                  + (f'<p class="lead">{E(d["locked_note"])}</p>' if d.get("locked_note") else "")
