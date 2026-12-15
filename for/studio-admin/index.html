@@ -209,6 +209,23 @@ textarea.notes{width:100%;min-height:150px;background:#0f1012;border:1px solid v
 .tiersel{background:#111214;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:inherit;font-size:13px}
 @media (max-width:900px){.shell{flex-direction:column}.view{padding:18px 14px 60px;width:100%}.side{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);padding:14px}.nav{display:flex;flex-wrap:wrap;gap:4px}.sidefoot{display:none}.brand{padding-bottom:10px}
   .hero2 .big{grid-template-columns:repeat(2,1fr)}.hero2 .big div b{font-size:34px}.kan{grid-template-columns:1fr}.funnel{grid-template-columns:repeat(2,1fr)}.call{grid-template-columns:70px 1fr}.call .go{grid-column:1/-1}}
+/* Results (attribution) */
+.rts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 6px}
+.rt{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.rt b{display:block;font:400 32px/1.05 Newsreader,Georgia,serif}.rt b.up{color:var(--acc)}.rt b.dn{color:var(--red)}.rt b.estd{color:var(--gold)}
+.rt span{display:block;font-size:13px;margin-top:6px}.rt em{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:2px}.rt i.est{font:600 10px "Inter Tight";letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,178,124,.5);border-radius:6px;padding:1px 5px;margin-left:8px;vertical-align:middle}
+.rsec{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:22px 0 8px}.rsec h3{font:400 19px Newsreader,Georgia,serif;margin:0}.rsec .m{font-size:12px}
+.rv{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.5fr);gap:14px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.rth img{width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block}.rvt{font-weight:600;line-height:1.3}.rvm{font-size:12px;color:var(--mut);margin:4px 0 6px}.rvw .chip{font-size:11px}
+.rcp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rcp>div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.rcp small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.rcp b{display:block;font:400 22px Newsreader,Georgia,serif}.rcp span{display:block;font-size:12px}.rcp .up span:first-of-type{color:var(--acc)}.rcp .dn span:first-of-type{color:var(--red)}
+.rva{grid-column:2/-1;display:flex;gap:14px}.rvn{font-size:13px;color:#c9cac6;white-space:pre-wrap;margin-top:8px;padding:8px 10px;background:#121316;border-radius:10px;max-height:9em;overflow:auto}
+.rnf{grid-column:1/-1;display:flex;gap:10px;align-items:flex-end}#resbox textarea{flex:1;min-height:84px;background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 11px;font:13px/1.45 "Inter Tight",sans-serif;resize:vertical}.radd textarea.rvnote{flex-basis:100%}.rmf{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;background:#121316;border-radius:12px;padding:10px}.rmf>div{display:flex;flex-direction:column;gap:4px}.rmf small{font-size:11px;color:var(--mut)}
+#resbox input,#resbox select{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;color-scheme:dark}.rmf input{width:110px}
+.radd{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}.radd .rvid{flex:1;min-width:240px}.radd .rvnote,.radd .rlt{flex:1;min-width:220px}
+.rwk{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut)}.rwk label{display:flex;gap:4px;align-items:center;cursor:pointer}.rwk input{accent-color:var(--acc)}
+.rbench{font-size:13px;margin-top:12px}.rbench .dn{color:var(--red)}.rform{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.rform input{width:130px}
+.rlogs{margin-top:8px}.rl{display:grid;grid-template-columns:64px 80px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #24252a;font-size:13px}.rl .t{color:var(--mut)}.rl .chip{margin:0;text-align:center}
+@media (max-width:820px){.rts{grid-template-columns:repeat(2,1fr)}.rv{grid-template-columns:1fr}.rth img{width:100%}.rva{grid-column:1}.rcp{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -443,6 +460,16 @@ function day30Report(s) {
   const d0 = base ? new Date(base.day0 + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : 'not set';
   const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   const N = (s.trial && s.trial.days) || 14;
+  // what MKS shipped: tagged videos vs their benchmark, and the dated work log ($ only from a real RPM)
+  const X = results(s), RR = RS(s);
+  const shipV = X.V.filter((x) => x.st.cps.some((c) => c.views != null)).map(({ v, st }) => `<tr><td>${esc(v.title || v.id)}<br><small style="color:#666">${(v.work || []).map((w2) => WORKN[w2]).join(', ')}</small></td>${st.cps.map((c) => `<td>${c.views != null ? k(c.views) + (c.lift != null ? ` <span class="${c.lift >= 0 ? 'up' : 'dn'}">${pctTxt(c.lift)}</span>` : '') : '-'}</td>`).join('')}</tr>`).join('');
+  const shipL = [...RR.log, ...RR.videos.map((v) => ({ date: v.added, text: 'Packaged "' + (v.title || v.id) + '" (' + (v.work || []).map((w2) => WORKN[w2].toLowerCase()).join(', ') + ')' }))].sort((a, c) => a.date.localeCompare(c.date))
+    .map((l) => `<tr><td style="white-space:nowrap">${esc(new Date(l.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }))}</td><td>${esc(l.text)}</td></tr>`).join('');
+  const BB = RR.bench || {};
+  const shipBlock = (shipV ? `<h2>Videos we worked on</h2><p style="color:#666;margin:0">Against your typical video before we started: ${k(BB.h48)} at 48 hours, ${k(BB.d7)} at 7 days, ${k(BB.d28)} at 28 days.</p><table><thead><tr><th>Video</th><th>48 hours</th><th>7 days</th><th>28 days</th></tr></thead><tbody>${shipV}</tbody></table>`
+      + (X.extra != null ? `<p><b>${sgn(X.extra)} views</b> above your typical video${X.rpm.real && X.ytUsd != null ? `, about <b>${money(X.ytUsd)}</b> in YouTube revenue at your RPM of $${(+X.rpm.v).toFixed(2)}` : ''}.</p>` : '') : '')
+    + (X.inc ? `<p><b>${money(X.inc)}</b> in sponsor and other income we brought in.</p>` : '')
+    + (shipL ? `<h2>What we shipped</h2><table><tbody>${shipL}</tbody></table>` : '');
   const w = window.open('', '_blank');
   w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(s.name)} · Day ${N} report</title>
 <style>body{font:15px/1.5 Inter,system-ui,sans-serif;color:#141414;max-width:760px;margin:40px auto;padding:0 24px}
@@ -454,6 +481,7 @@ table{width:100%;border-collapse:collapse;margin:8px 0 24px}th,td{text-align:lef
 @media print{body{margin:0 auto}}</style>
 <h1>${esc(s.name)}: your first ${N} days</h1><div class="sub">Day 0: ${d0} · Report date: ${today} · Prepared by MKS Storyworks</div>
 <div class="hs">${hero('typical', 'Typical views', 'n')}${hero('subs', 'Subscribers', 'n')}${hero('yt_revenue', 'Monthly revenue', '$')}</div>
+${shipBlock}
 <h2>Day 0 vs today</h2><table><thead><tr><th>Metric</th><th>Day 0</th><th>Today</th><th>Change</th></tr></thead><tbody>${rows || '<tr><td colspan=4>No numbers yet.</td></tr>'}</tbody></table>
 ${peers ? `<h2>How the comparison channels sit today</h2><table><thead><tr><th>Channel</th><th>Subs</th><th>Typical views</th><th>Views per sub</th></tr></thead><tbody>${peers}</tbody></table>` : ''}
 <div class="foot">Typical views = the middle of the last 12 long videos. Revenue, RPM and click-through come from YouTube Analytics (28 days, baseline = the 28 days before Day 0).</div>
@@ -499,6 +527,7 @@ function select(slug) {
       <div class="msg" id="lvmsg" style="grid-column:1/-1"></div>
     </div>
 
+    ${isActive(s) || (s.results && (s.results.videos.length || s.results.log.length)) ? resultsBox(s) : ''}
     <div class="kpis">
       <div class="kpi"><div class="k">Page opens</div><div class="n">${st.opens || 0}</div><div class="s">${last7} in the last 7 days</div></div>
       <div class="kpi"><div class="k">Last opened</div><div class="n" style="font-size:24px">${st.last ? esc(ago(st.last)) : 'Not yet'}</div><div class="s">${st.first ? 'First opened ' + esc(day(st.first)) : ''}</div></div>
@@ -648,6 +677,7 @@ async function loadYts(s, fresh) {
     catch (e) { YTS[s.slug] = { connected: true, error: 'unavailable' }; }
   }
   if (el() && cur() === s.slug) el().innerHTML = ytsHtml(s, YTS[s.slug]);
+  const rb = document.getElementById('resbox'); if (rb && cur() === s.slug && !rb.contains(document.activeElement) && !rb.querySelector('.rform:not(.hid),.rmf:not(.hid),.rnf:not(.hid)')) rb.outerHTML = resultsBox(s);
 }
 $('#main').addEventListener('click', (e) => { if (e.target.closest('.ytsr')) { const s = DATA.studios.find((x) => x.slug === cur()); if (s) { $('#ytsbox').innerHTML = ytsHtml(s, null); loadYts(s, true); } } });
 
@@ -747,8 +777,7 @@ $('#cal').onclick = async () => {
 };
 // ================= Sidebar views: Portfolio, Creators toggle, Research, Idea bank, Calls, Settings =================
 let IDEAS = [], RES = { items: [] }, CALLS = null, CALLERR = '';
-const RPM = 7; // estimate only, used when a creator's YouTube revenue isn't connected
-const money = (n) => n == null ? '-' : n >= 1e4 ? '$' + Math.round(n / 1e3) + 'K' : n >= 1e3 ? '$' + (n / 1e3).toFixed(1) + 'K' : '$' + Math.round(n);
+const money = (n) => n == null ? '-' : n < 0 ? '-' + money(-n) : n >= 1e4 ? '$' + Math.round(n / 1e3) + 'K' : n >= 1e3 ? '$' + (n / 1e3).toFixed(1) + 'K' : '$' + Math.round(n);
 const sgn = (n, f = k) => n == null ? '-' : (n >= 0 ? '+' : '-') + f(Math.abs(n));
 const isActive = (s) => s.level === 'full' || !!(s.trial && s.trial.start);
 const nameOf = (slug) => (DATA.studios.find((x) => x.slug === slug) || {}).name || slug;
@@ -759,12 +788,12 @@ const opens7 = (s) => Object.entries((fixOpens(s.stats)).days || {}).filter(([d]
 // What changed since the creator's Day 0 (trial start). Only counts what happened while working with you.
 function gains(s) {
   const b = s.bench || {}, h = b.history || {}, d = Object.keys(h).sort(), base = b.baseline;
-  if (!base || !base.metrics || !d.length) return null;
+  if (!base || !base.metrics || !d.length) { const X = results(s); return X.V.length || X.inc ? { subs: null, views: X.extra, typ: null, usd: X.hasUsd ? X.usd : null, real: !X.est, tagged: X.V.length } : null; }
   const a = base.metrics, z = h[d[d.length - 1]];
-  const views = a.total_views != null && z.total_views != null ? Math.max(0, z.total_views - a.total_views) : null;
-  const yt = b.yt || {}, rev = yt.since != null ? yt.since : null;
-  return { subs: z.subs != null && a.subs != null ? z.subs - a.subs : null, views, typ: a.typical && z.typical ? (z.typical - a.typical) / a.typical * 100 : null,
-    usd: rev != null ? rev : views != null ? views * RPM / 1000 : null, real: rev != null, days: Math.max(1, Math.round((Date.now() - new Date(base.day0)) / 864e5)) };
+  const X = results(s);
+  // Views and $ only count MKS-tagged videos above their benchmark (see Results), never the whole channel.
+  return { subs: z.subs != null && a.subs != null ? z.subs - a.subs : null, views: X.extra, typ: a.typical && z.typical ? (z.typical - a.typical) / a.typical * 100 : null,
+    usd: X.hasUsd ? X.usd : null, real: !X.est, tagged: X.V.length, days: Math.max(1, Math.round((Date.now() - new Date(base.day0)) / 864e5)) };
 }
 function stageTag(s) {
   const t = trialInfo(s.trial), st = fixOpens(s.stats);
@@ -790,7 +819,7 @@ function clientCard(s) {
   const g = gains(s), t = trialInfo(s.trial);
   return `<a class="pc" href="#c/${encodeURIComponent(s.slug)}"><div class="ban" style="background-image:url('${hero(s)}')"></div><img class="av" src="${av(s)}" alt="">
     <span class="tierb">${tierTag(s)}</span><div class="bd"><div class="nm">${esc(s.name)}</div><div class="hd2">${esc(s.handle || '')} · ${stageTag(s)}</div>
-    <div class="g3"><div><b class="${g && g.subs > 0 ? 'up' : ''}">${g ? sgn(g.subs) : '-'}</b><span>subs</span></div><div><b>${g ? k(g.views) : '-'}</b><span>views since start</span></div><div><b>${g ? money(g.usd) : '-'}${g && !g.real && g.usd != null ? '<span class="est">est</span>' : ''}</b><span>generated</span></div></div>
+    <div class="g3"><div><b class="${g && g.subs > 0 ? 'up' : ''}">${g ? sgn(g.subs) : '-'}</b><span>subs</span></div><div><b class="${g && g.views > 0 ? 'up' : ''}">${g && g.views != null ? sgn(g.views) : '-'}</b><span>${g && g.tagged ? 'extra views, MKS videos' : 'no MKS videos yet'}</span></div><div><b>${g && g.usd != null ? money(g.usd) : '-'}${g && !g.real && g.usd != null ? '<span class="est">est</span>' : ''}</b><span>value from your work</span></div></div>
     ${t ? `<div class="tbar2"><i style="width:${t.pct}%"></i></div>` : ''}</div></a>`;
 }
 function leadCard(s) {
@@ -817,10 +846,10 @@ function renderPortfolio() {
     const typ = G.filter((g) => g.typ != null); const avgTyp = typ.length ? typ.reduce((a, g) => a + g.typ, 0) / typ.length : null;
     body = `<div class="hero2"><div class="lbl">What you've added since each client started</div><div class="big">
       <div><b class="up">${G.length ? sgn(sum((g) => g.subs)) : '-'}</b><span>subscribers gained</span></div>
-      <div><b>${G.length ? k(sum((g) => g.views)) : '-'}</b><span>views since start</span></div>
+      <div><b class="up">${G.some((g) => g.views != null) ? sgn(sum((g) => g.views)) : '-'}</b><span>extra views on MKS videos</span></div>
       <div><b class="${avgTyp > 0 ? 'up' : ''}">${avgTyp == null ? '-' : (avgTyp >= 0 ? '+' : '') + avgTyp.toFixed(0) + '%'}</b><span>typical views per video</span></div>
-      <div><b>${G.length ? money(sum((g) => g.usd)) : '-'}</b><span>generated for creators${G.some((g) => !g.real) ? ' (est.)' : ''}</span></div></div>
-      ${G.length ? '' : '<div class="m" style="font-size:13px;margin-top:14px">Starts counting the day a client\'s free trial starts.</div>'}</div>
+      <div><b>${G.some((g) => g.usd != null) ? money(sum((g) => g.usd)) : '-'}</b><span>value from your work${G.some((g) => g.usd != null && !g.real) ? ' (est.)' : ''}</span></div></div>
+      <div class="m" style="font-size:13px;margin-top:14px">${G.length ? 'Views and $ count only videos you tagged, above each creator\'s Day 0 benchmark, plus income you brought in. Subscribers and typical views are the whole channel since Day 0.' : 'Starts counting the day a client\'s free trial starts.'}</div></div>
       ${callsBlock}
       <div class="sec"><h2>Clients</h2><span class="m" style="font-size:13px">${act.length} active</span></div>
       ${act.length ? `<div class="cl3">${act.map(clientCard).join('')}</div>` : '<p class="empty">No active clients yet. A creator becomes active when their free trial starts.</p>'}`;
@@ -1059,8 +1088,8 @@ function incomeBox(s) {
   return `<div class="box" id="incbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Income you log</h2><span class="pipel">${L.length ? usd(tot) + ' total' : ''}</span></div>
     <p class="msg" style="margin:4px 0 12px">Sponsor deals, merch, memberships. It shows on their Money chart in their free trial. Real numbers only.</p>
     <div class="row inc-f" style="gap:8px"><input type="month" class="im" value="${m0}"><select class="ik">${Object.entries(IKIND).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>
-      <input type="number" class="ia" min="0" step="0.01" placeholder="Amount $" style="width:120px"><input class="in" placeholder="Brand or note (only you see this)" style="flex:1;min-width:180px"><button class="p iadd">Add</button></div>
-    ${L.length ? `<table class="dt" style="margin-top:12px"><tr><th>Month</th><th>Type</th><th>Note</th><th style="text-align:right">Amount</th><th></th></tr>${L.map((x) => `<tr><td>${esc(new Date(x.month + '-15').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }))}</td><td>${esc(IKIND[x.kind] || x.kind)}</td><td class="m">${esc(x.note)}</td><td style="text-align:right">${usd(x.amount)}</td><td style="text-align:right"><button class="idel" data-id="${esc(x.id)}" style="padding:4px 10px">Remove</button></td></tr>`).join('')}</table>` : ''}
+      <input type="number" class="ia" min="0" step="0.01" placeholder="Amount $" style="width:120px"><input class="in" placeholder="Brand or note (only you see this)" style="flex:1;min-width:180px"><label class="keep" style="margin:0"><input type="checkbox" class="imks"> MKS brought this in</label><button class="p iadd">Add</button></div>
+    ${L.length ? `<table class="dt" style="margin-top:12px"><tr><th>Month</th><th>Type</th><th>Note</th><th style="text-align:right">Amount</th><th></th></tr>${L.map((x) => `<tr><td>${esc(new Date(x.month + '-15').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }))}</td><td>${esc(IKIND[x.kind] || x.kind)}${x.mks ? ' <span class="tag a">MKS</span>' : ''}</td><td class="m">${esc(x.note)}</td><td style="text-align:right">${usd(x.amount)}</td><td style="text-align:right"><button class="idel" data-id="${esc(x.id)}" style="padding:4px 10px">Remove</button></td></tr>`).join('')}</table>` : ''}
     <div class="msg" id="imsg"></div></div>`;
 }
 async function saveIncome(s, items) {
@@ -1073,9 +1102,186 @@ $('#main').addEventListener('click', (e) => {
   if (e.target.closest('.iadd')) {
     const f = $('#incbox'), amount = +f.querySelector('.ia').value, month = f.querySelector('.im').value;
     if (!(amount > 0) || !month) { $('#imsg').className = 'msg bad'; $('#imsg').textContent = 'Add a month and an amount.'; return; }
-    saveIncome(s, [...(s.income || []), { id: Date.now().toString(36), month, kind: f.querySelector('.ik').value, amount, note: f.querySelector('.in').value.trim() }]);
+    saveIncome(s, [...(s.income || []), { id: Date.now().toString(36), month, kind: f.querySelector('.ik').value, amount, note: f.querySelector('.in').value.trim(), mks: f.querySelector('.imks').checked }]);
   }
   const d = e.target.closest('.idel'); if (d) saveIncome(s, (s.income || []).filter((x) => x.id !== d.dataset.id));
+});
+
+
+// ================= Results: what MKS shipped and what it did (attribution) =================
+// Only work Morgan tags counts. Each MKS video is measured against the creator's Day 0 benchmark
+// (a typical video of theirs at 48 hours, 7 days and 28 days). Dollars use a real RPM (Connect YouTube,
+// or one typed from a Revenue screenshot); without one the $ is labeled as an estimate.
+const EST_RPM = 7;
+const CPS = [['h48', '48 hours', 48], ['d7', '7 days', 168], ['d28', '28 days', 672]];
+const WORKN = { idea: 'Idea', title: 'Title', thumbnail: 'Thumbnail', intro: 'Intro', script: 'Script', edit: 'Edit', sponsor: 'Sponsor', other: 'Other' };
+const LOGN = { video: 'Video', brand: 'Brand', strategy: 'Strategy', sponsor: 'Sponsor', channel: 'Channel', other: 'Other' };
+const R0 = () => ({ bench: {}, base: {}, pace: [], rpm: null, videos: [], log: [] });
+const RS = (s) => s.results || R0();
+const mmss = (sec) => sec == null ? '-' : Math.floor(sec / 60) + ':' + String(Math.round(sec % 60)).padStart(2, '0');
+const secOf = (t) => { t = String(t || '').trim(); if (!t) return null; const p = t.split(':').map(Number); if (p.some(isNaN)) return null; return p.reduce((a, x) => a * 60 + x, 0); };
+const vidId = (t) => { t = String(t || '').trim(); const m = /(?:v=|youtu\.be\/|shorts\/|live\/|embed\/)([\w-]{11})/.exec(t); return m ? m[1] : /^[\w-]{11}$/.test(t) ? t : null; };
+const pctTxt = (x) => x == null ? '' : (x >= 0 ? '+' : '') + Math.round(x * 100) + '%';
+// views at exactly N hours after publish, read from the hourly public checks (straight line between two checks)
+function viewsAt(pts, pub, hrs) {
+  if (!pts || !pts.length || !pub) return null;
+  const T = Date.parse(pub) + hrs * 36e5, P = pts.map((p) => [Date.parse(p[0]), p[1]]);
+  if (P[P.length - 1][0] < T) return null;
+  const i = P.findIndex((p) => p[0] >= T);
+  if (i === 0) return P[0][0] - T < 3 * 36e5 ? P[0][1] : null; // tagged too late to see this point
+  const [t1, v1] = P[i - 1], [t2, v2] = P[i];
+  return Math.round(v1 + (v2 - v1) * (T - t1) / ((t2 - t1) || 1));
+}
+function rpmOf(s) {
+  const y = (s.bench || {}).yt || {}, r = RS(s).rpm;
+  if (y.last28 && y.last28.rpm) return { v: y.last28.rpm, real: true, src: 'their YouTube, last 28 days' };
+  if (r && r.value) return { v: r.value, real: true, src: 'Revenue screenshot' + (r.date ? ', ' + day(r.date + 'T12:00:00') : '') };
+  return { v: EST_RPM, real: false, src: 'estimate ($' + EST_RPM + ' RPM), not their real RPM' };
+}
+function vstat(s, v) {
+  const R = RS(s), B = R.bench || {}, pts = (s.vidhist || {})[v.id] || [], an = (((YTS[s.slug] || {}).tagged) || {})[v.id] || {};
+  const last = pts[pts.length - 1], hrs = v.published ? (Date.now() - Date.parse(v.published)) / 36e5 : null;
+  const cps = CPS.map(([c, label, h]) => {
+    const m = (v.manual || {})[c] || {}, a = an[c] || {}, pub = viewsAt(pts, v.published, h);
+    const views = m.views ?? a.views ?? pub, src = m.views != null ? 'Studio' : a.views != null ? 'YouTube' : pub != null ? 'public' : '';
+    const bench = B[c], lift = views != null && bench ? views / bench - 1 : null;
+    return { c, label, h, views, src, bench, lift, reached: hrs != null && hrs >= h, ctr: m.ctr ?? a.ctr ?? null, avd: m.avd ?? a.avd ?? null };
+  });
+  const done = cps.filter((x) => x.views != null && x.bench).pop();
+  return { cps, now: last ? last[1] : null, hrs, extra: done ? done.views - done.bench : null, at: done ? done.label : '' };
+}
+// one summary per creator, used by the creator page, Portfolio and the report
+function results(s) {
+  const R = RS(s), V = R.videos.map((v) => ({ v, st: vstat(s, v) })), rpm = rpmOf(s);
+  const counted = V.filter((x) => x.st.extra != null), extra = counted.length ? counted.reduce((a, x) => a + x.st.extra, 0) : null;
+  const inc = (s.income || []).filter((x) => x.mks).reduce((a, x) => a + x.amount, 0);
+  const ytUsd = extra != null ? extra * rpm.v / 1000 : null;
+  const shipped = R.log.length + R.videos.length, lastDay = [...R.log.map((l) => l.date), ...R.videos.map((v) => v.added)].sort().pop();
+  return { V, rpm, extra, counted: counted.length, ytUsd, inc, usd: (ytUsd || 0) + inc, hasUsd: ytUsd != null || inc > 0, est: ytUsd != null && !rpm.real, shipped, lastDay };
+}
+// channel pace: rolling 28 days vs the 28 days before Day 0
+function pace(s) {
+  const R = RS(s), b = s.bench || {}, y = b.yt || {}, H = b.history || {}, D = Object.keys(H).sort();
+  const snap = (R.pace || []).slice().sort((a, c) => a.date.localeCompare(c.date)).pop(), fresh = snap && Date.now() - Date.parse(snap.date) < 8 * 864e5;
+  const pub = (f) => { // from the daily public checks
+    if (D.length < 2) return null; const z = D[D.length - 1], t0 = Date.parse(z) - 28 * 864e5;
+    const a = D.find((d) => Date.parse(d) >= t0) || D[0], span = (Date.parse(z) - Date.parse(a)) / 864e5;
+    if (span < 3 || H[a][f] == null || H[z][f] == null) return null;
+    return { v: Math.round((H[z][f] - H[a][f]) * (span >= 27 ? 1 : 28 / span)), src: span >= 27 ? 'public, daily check' : `public, pace from ${Math.round(span)} days` };
+  };
+  const row = (label, fmt, base, now) => ({ label, fmt, base, now, ch: base && base.v != null && now && now.v != null && base.v ? now.v / base.v - 1 : null });
+  const B = R.base || {}, bs = (v, src) => v != null ? { v, src } : null;
+  const S = (k2) => fresh && snap[k2] != null ? { v: snap[k2], src: 'Studio, ' + day(snap.date + 'T12:00:00') } : null;
+  return [
+    row('Views', 'n', bs(B.views, 'Studio') || bs(y.baseline && y.baseline.views, 'YouTube'), (y.last28 && y.last28.views != null ? { v: y.last28.views, src: 'YouTube' } : null) || S('views') || pub('total_views')),
+    row('Subscribers gained', 'n', bs(B.subs, 'Studio'), S('subs') || pub('subs')),
+    row('Thumbnail click-through', 'p', bs(B.ctr, 'Studio') || bs(y.baseline && y.baseline.ctr, 'YouTube'), (y.last28 && y.last28.ctr != null ? { v: y.last28.ctr, src: 'YouTube' } : null) || S('ctr')),
+    row('Avg view duration', 'd', bs(B.avd, 'Studio'), S('avd')),
+    row('Monthly audience', 'n', bs(B.audience, 'Studio'), S('audience')),
+  ];
+}
+const pf = (f, v) => v == null ? '-' : f === 'd' ? mmss(v) : f === 'p' ? (+v).toFixed(1) + '%' : bfmt('n', v);
+
+function resultsBox(s) {
+  const R = RS(s), X = results(s), B = R.bench || {}, P = pace(s);
+  const tile = (n, l, sub, cls = '') => `<div class="rt"><b class="${cls}">${n}</b><span>${l}</span>${sub ? `<em>${sub}</em>` : ''}</div>`;
+  const vrows = X.V.slice().sort((a, b) => String(b.v.published || '9').localeCompare(String(a.v.published || '9'))).map(({ v, st }) => `
+    <div class="rv" data-id="${esc(v.id)}">
+      <a class="rth" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy"></a>
+      <div class="rvb"><div class="rvt">${esc(v.title || v.id)}</div>
+        <div class="rvm">${v.published ? (Date.parse(v.published) > Date.now() ? 'Scheduled ' : 'Published ') + esc(day(v.published)) : 'Not published yet'}${st.now != null ? ` · ${k(st.now)} views now${st.hrs != null && st.hrs < 720 ? ' at ' + (st.hrs < 48 ? Math.round(st.hrs) + 'h' : Math.floor(st.hrs / 24) + ' days') : ''}` : ''}</div>
+        <div class="rvw">${(v.work || []).map((w) => `<span class="chip">${WORKN[w]}</span>`).join('')}</div>${v.note ? `<div class="rvn">${esc(v.note)}</div>` : ''}</div>
+      <div class="rcp">${st.cps.map((c) => `<div class="${c.lift == null ? '' : c.lift >= 0 ? 'up' : 'dn'}"><small>${c.label}</small>
+        <b>${c.views != null ? k(c.views) : c.reached ? 'Add' : v.published ? '<span class="m" style="font-size:15px">' + esc(day(new Date(Date.parse(v.published) + c.h * 36e5).toISOString())) + '</span>' : '…'}</b>
+        <span>${c.views != null && c.bench ? pctTxt(c.lift) + ' vs ' + k(c.bench) : c.bench ? 'bar ' + k(c.bench) : 'no benchmark'}</span>
+        <span class="m">${c.ctr != null ? 'CTR ' + (+c.ctr).toFixed(1) + '%' : ''}${c.ctr != null && c.avd != null ? ' · ' : ''}${c.avd != null ? 'AVD ' + mmss(c.avd) : ''}</span></div>`).join('')}</div>
+      <div class="rva"><button class="lnk rnote">${v.note ? 'Edit notes' : 'Add notes'}</button><button class="lnk rman">Studio numbers</button><button class="lnk rvdel">Remove</button></div>
+      <div class="rnf hid"><textarea placeholder="Details: titles tested and which won, thumbnail versions, what changed in the intro or edit, why, anything to remember for the report">${esc(v.note || '')}</textarea><button class="p rnsave">Save notes</button></div>
+      <div class="rmf hid">${CPS.map(([c, label]) => { const m = (v.manual || {})[c] || {}; return `<div><small>${label}</small><input data-c="${c}" data-f="views" type="number" min="0" placeholder="Views" value="${m.views ?? ''}"><input data-c="${c}" data-f="ctr" type="number" min="0" step="0.1" placeholder="CTR %" value="${m.ctr ?? ''}"><input data-c="${c}" data-f="avd" placeholder="AVD m:ss" value="${m.avd != null ? mmss(m.avd) : ''}"></div>`; }).join('')}
+        <button class="p rmsave">Save</button><span class="m" style="font-size:12px">From YouTube Studio > this video > Analytics, set to "First 2 / 7 / 28 days". Overrides the automatic numbers.</span></div>
+    </div>`).join('');
+  const logs = [...R.log.map((l) => ({ ...l, t: 'log' })), ...R.videos.map((v) => ({ id: 'v' + v.id, date: v.added, kind: 'video', text: `Tagged "${v.title || v.id}"${(v.work || []).length ? ': ' + v.work.map((w) => WORKN[w].toLowerCase()).join(', ') : ''}`, t: 'vid' }))]
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const vopts = '<option value="">No video</option>' + R.videos.map((v) => `<option value="${esc(v.id)}">${esc((v.title || v.id).slice(0, 50))}</option>`).join('');
+  const benchSet = B.h48 || B.d7 || B.d28;
+  return `<div class="box" id="resbox">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Results from your work</h2><span class="m" style="font-size:13px">Only work you tag counts. Measured against their Day 0 benchmark.</span></div>
+    <div class="rts">
+      ${tile(X.extra == null ? '-' : sgn(X.extra), 'Extra views on MKS videos', X.counted ? `vs benchmark, ${X.counted} video${X.counted > 1 ? 's' : ''}` : R.videos.length ? 'First count at 48 hours' : 'Tag a video below', X.extra > 0 ? 'up' : X.extra < 0 ? 'dn' : '')}
+      ${tile(X.ytUsd == null ? '-' : (X.ytUsd < 0 ? '-' : '') + money(Math.abs(X.ytUsd)) + (X.rpm.real ? '' : '<i class="est">est</i>'), 'YouTube $ from those views', 'RPM $' + (+X.rpm.v).toFixed(2) + ' · ' + esc(X.rpm.src), X.rpm.real ? '' : 'estd')}
+      ${tile(X.inc ? money(X.inc) : '-', 'Income you brought in', 'Ticked "MKS brought this in" in Income')}
+      ${tile(String(X.shipped), 'Things shipped', X.lastDay ? 'Last ' + esc(day(X.lastDay + 'T12:00:00')) : 'Log work below')}
+    </div>
+
+    <div class="rsec"><h3>MKS videos</h3><span class="m">Views read every hour for 3 days, then every 6 hours, until day 28. CTR and AVD fill in when they connect YouTube, or type them from Studio.</span></div>
+    <div class="rvs">${vrows || '<p class="empty" style="margin:6px 0">No videos tagged yet. Add the first video you touched below. It starts counting from its publish time, even if it is scheduled.</p>'}</div>
+    <div class="radd"><input class="rvid" placeholder="YouTube link or video ID (scheduled is fine)">
+      <div class="rwk">${Object.entries(WORKN).map(([w, t]) => `<label><input type="checkbox" value="${w}"> ${t}</label>`).join('')}</div>
+      <textarea class="rvnote" placeholder="Notes (optional): what you did and why. e.g. Tested 5 titles, picked #2 'I Played a 7 Handicap With Only 3 Clubs'. Thumbnail B (both faces + 3 clubs). Cut the intro from 90s to 40s."></textarea><button class="p rvadd">Tag video</button></div>
+
+    <div class="rbench"><b>Benchmark</b> (a typical video of theirs before you): ${benchSet ? `48h ${k(B.h48)} · 7 days ${k(B.d7)} · 28 days ${k(B.d28)}${B.ctr != null ? ' · CTR ' + (+B.ctr).toFixed(1) + '%' : ''}${B.avd != null ? ' · AVD ' + mmss(B.avd) : ''}${B.note ? ` <span class="m">(${esc(B.note)})</span>` : ''}` : '<span class="dn">not set, so no lift can be counted</span>'} <button class="lnk redit" data-f="rbf">Edit</button>
+      <div class="rform hid" id="rbf"><input data-k="h48" type="number" placeholder="Views at 48h" value="${B.h48 ?? ''}"><input data-k="d7" type="number" placeholder="Views at 7 days" value="${B.d7 ?? ''}"><input data-k="d28" type="number" placeholder="Views at 28 days" value="${B.d28 ?? ''}"><input data-k="ctr" type="number" step="0.1" placeholder="CTR %" value="${B.ctr ?? ''}"><input data-k="avd" placeholder="AVD m:ss" value="${B.avd != null ? mmss(B.avd) : ''}"><input data-k="note" placeholder="Where from, e.g. median of last 4 videos" value="${esc(B.note || '')}" style="flex:1;min-width:200px"><button class="p rbsave">Save</button></div></div>
+
+    <div class="rsec"><h3>Channel pace, last 28 days vs the 28 days before Day 0</h3><button class="lnk redit" data-f="rpf">Log Studio numbers</button><button class="lnk redit" data-f="rdf">Edit Day 0</button></div>
+    <table class="bt"><thead><tr><th>Metric</th><th>Before Day 0</th><th>Last 28 days</th><th>Change</th><th>Source</th></tr></thead><tbody>
+      ${P.map((r) => `<tr><td>${r.label}</td><td class="t">${pf(r.fmt, r.base && r.base.v)}</td><td class="t">${pf(r.fmt, r.now && r.now.v)}</td><td class="t ${r.ch == null ? '' : r.ch >= 0 ? 'up' : 'dn'}">${r.ch == null ? '-' : pctTxt(r.ch)}</td><td class="m" style="font-size:12px">${esc([r.base && r.base.src, r.now && r.now.src].filter(Boolean).join(' → '))}</td></tr>`).join('')}
+    </tbody></table>
+    <div class="rform hid" id="rpf"><span class="m">YouTube Studio > Analytics > Last 28 days, today:</span><input data-k="date" type="date" value="${ymd(new Date())}"><input data-k="views" type="number" placeholder="Views"><input data-k="subs" type="number" placeholder="Subscribers gained"><input data-k="ctr" type="number" step="0.1" placeholder="CTR %"><input data-k="avd" placeholder="AVD m:ss"><input data-k="audience" type="number" placeholder="Monthly audience"><button class="p rpsave">Save</button></div>
+    <div class="rform hid" id="rdf"><span class="m">The 28 days before Day 0, from Studio:</span>${[['views', 'Views'], ['subs', 'Subscribers gained'], ['ctr', 'CTR %'], ['avd', 'AVD m:ss'], ['audience', 'Monthly audience']].map(([f, t]) => `<input data-k="${f}" ${f === 'avd' ? '' : 'type="number" step="any"'} placeholder="${t}" value="${f === 'avd' ? (R.base.avd != null ? mmss(R.base.avd) : '') : R.base[f] ?? ''}">`).join('')}<input data-k="note" placeholder="Note" value="${esc(R.base.note || '')}" style="flex:1;min-width:160px"><button class="p rdsave">Save</button></div>
+
+    <div class="rsec"><h3>Work log</h3><span class="m">Everything you shipped, dated. Goes in their Day ${(s.trial && s.trial.days) || 14} report.</span></div>
+    <div class="radd rlog"><input type="date" class="rld" value="${ymd(new Date())}"><select class="rlk">${Object.entries(LOGN).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select><input class="rlt" placeholder="e.g. Brand guide sent, banner + avatar live, sponsor intro to Mileseey"><select class="rlv">${vopts}</select><button class="p rladd">Log it</button></div>
+    ${logs.length ? `<div class="rlogs">${logs.map((l) => `<div class="rl"><span class="t">${esc(day(l.date + 'T12:00:00'))}</span><span class="chip">${LOGN[l.kind] || l.kind}</span><span>${esc(l.text)}${l.video ? ` <a href="https://www.youtube.com/watch?v=${esc(l.video)}" target="_blank" rel="noopener">video</a>` : ''}</span>${l.t === 'log' ? `<button class="lnk rldel" data-id="${esc(l.id)}">Remove</button>` : '<span></span>'}</div>`).join('')}</div>` : ''}
+
+    <div class="rbench" style="margin-top:14px"><b>RPM</b> $${(+X.rpm.v).toFixed(2)} from ${esc(X.rpm.src)}. <button class="lnk redit" data-f="rrf">${R.rpm ? 'Change' : 'Set from a Revenue screenshot'}</button>
+      <div class="rform hid" id="rrf"><input data-k="value" type="number" step="0.01" placeholder="RPM $" value="${R.rpm ? R.rpm.value : ''}"><input data-k="date" type="date" value="${R.rpm && R.rpm.date || ymd(new Date())}"><input data-k="src" placeholder="e.g. Revenue tab, last 28 days" value="${esc(R.rpm && R.rpm.src || '')}" style="flex:1"><button class="p rrsave">Save</button>${R.rpm ? '<button class="lnk rrclr">Clear</button>' : ''}</div></div>
+    <div class="msg" id="rmsg"></div>
+  </div>`;
+}
+async function saveResults(s, R, ok = 'Saved.') {
+  $('#rmsg').className = 'msg'; $('#rmsg').textContent = 'Saving...';
+  const r = await api({ method: 'POST', body: JSON.stringify({ action: 'results', slug: s.slug, results: R }) });
+  if (!r.ok) { $('#rmsg').className = 'msg bad'; $('#rmsg').textContent = r.body.error || 'Could not save.'; return; }
+  s.results = r.body.results; s.vidhist = r.body.vidhist || s.vidhist;
+  $('#resbox').outerHTML = resultsBox(s); $('#rmsg').className = 'msg good'; $('#rmsg').textContent = ok;
+}
+const formVals = (el) => Object.fromEntries([...el.querySelectorAll('[data-k]')].map((i) => [i.dataset.k, i.dataset.k === 'avd' ? secOf(i.value) : i.type === 'number' ? (i.value === '' ? null : +i.value) : i.value.trim()]));
+$('#main').addEventListener('click', (e) => {
+  if (!e.target.closest('#resbox')) return;
+  const s = DATA.studios.find((x) => x.slug === cur()); if (!s) return;
+  const R = JSON.parse(JSON.stringify(RS(s))), bad = (t) => { $('#rmsg').className = 'msg bad'; $('#rmsg').textContent = t; };
+  const ed = e.target.closest('.redit'); if (ed) { $('#' + ed.dataset.f).classList.toggle('hid'); return; }
+  const rv = e.target.closest('.rv'), v = rv && R.videos.find((x) => x.id === rv.dataset.id);
+  if (e.target.closest('.rnote')) { rv.querySelector('.rnf').classList.toggle('hid'); return; }
+  if (e.target.closest('.rnsave')) { v.note = rv.querySelector('.rnf textarea').value.trim(); saveResults(s, R, 'Notes saved.'); return; }
+  if (e.target.closest('.rman')) { rv.querySelector('.rmf').classList.toggle('hid'); return; }
+  if (e.target.closest('.rvdel')) { if (!confirm('Stop tracking this video?')) return; R.videos = R.videos.filter((x) => x !== v); saveResults(s, R, 'Removed.'); return; }
+  if (e.target.closest('.rmsave')) {
+    v.manual = v.manual || {};
+    rv.querySelectorAll('.rmf input').forEach((i) => { const c = (v.manual[i.dataset.c] = v.manual[i.dataset.c] || {}); c[i.dataset.f] = i.value === '' ? null : i.dataset.f === 'avd' ? secOf(i.value) : +i.value; });
+    saveResults(s, R); return;
+  }
+  if (e.target.closest('.rvadd')) {
+    const box = e.target.closest('.radd'), id = vidId(box.querySelector('.rvid').value);
+    if (!id) return bad('Paste a YouTube link or the 11-character video ID.');
+    if (R.videos.some((x) => x.id === id)) return bad('Already tracking that video.');
+    const work = [...box.querySelectorAll('.rwk input:checked')].map((i) => i.value);
+    if (!work.length) return bad('Tick what you did to it (title, thumbnail, ...).');
+    R.videos.push({ id, work, note: box.querySelector('.rvnote').value.trim(), added: ymd(new Date()), manual: {} });
+    saveResults(s, R, 'Tracking it. Views come in every hour once it is live.'); return;
+  }
+  if (e.target.closest('.rbsave')) { R.bench = formVals($('#rbf')); saveResults(s, R); return; }
+  if (e.target.closest('.rdsave')) { R.base = { ...R.base, ...formVals($('#rdf')) }; saveResults(s, R); return; }
+  if (e.target.closest('.rpsave')) { const p = formVals($('#rpf')); if (!p.date) return bad('Pick a date.'); R.pace = [...(R.pace || []).filter((x) => x.date !== p.date), { id: Date.now().toString(36), ...p }]; saveResults(s, R); return; }
+  if (e.target.closest('.rrsave')) { const p = formVals($('#rrf')); if (!(p.value > 0)) return bad('Type the RPM in dollars.'); R.rpm = p; saveResults(s, R); return; }
+  if (e.target.closest('.rrclr')) { R.rpm = null; saveResults(s, R); return; }
+  if (e.target.closest('.rladd')) {
+    const box = e.target.closest('.radd'), text = box.querySelector('.rlt').value.trim();
+    if (!text) return bad('Write what you shipped.');
+    R.log.push({ id: Date.now().toString(36), date: box.querySelector('.rld').value || ymd(new Date()), kind: box.querySelector('.rlk').value, text, video: box.querySelector('.rlv').value });
+    saveResults(s, R, 'Logged.'); return;
+  }
+  const d = e.target.closest('.rldel'); if (d) { R.log = R.log.filter((x) => x.id !== d.dataset.id); saveResults(s, R, 'Removed.'); }
 });
 
 // ---------- Settings ----------
