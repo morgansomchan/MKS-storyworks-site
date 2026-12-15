@@ -1964,3 +1964,7 @@ img,svg{ display:block; max-width:100%; }
 .foot .mark img{ height:30px; }
 @media (max-width:600px){ .mark img{ height:28px; } }
 @media (max-width:360px){ .mark img{ height:24px; } }
+
+/* 14-day trial: kit tiles that come with the retainer */
+.gk .gk-after{ display:inline-block; margin-left:8px; padding:1px 8px; border:1px solid rgba(201,178,124,.55); border-radius:999px; color:#c9b27c; font-style:normal; font-size:.68rem; font-weight:500; letter-spacing:.04em; vertical-align:1px; }
+.go-get--ret{ margin-top:18px; }

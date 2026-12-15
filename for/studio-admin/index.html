@@ -258,10 +258,10 @@ textarea.notes{width:100%;min-height:150px;background:#0f1012;border:1px solid v
 
 <script>
 const $ = (s, r = document) => r.querySelector(s);
-const LV = [['cold', 'Before booking'], ['warm', 'After booking'], ['full', 'Founding month']];
+const LV = [['cold', 'Before booking'], ['warm', 'After booking'], ['full', 'Free trial']];
 const LVN = Object.fromEntries(LV);
 const STAGE = { cold: 0, warm: 1, full: 2 };
-const NEXT = { cold: 'Waiting for them to book a call', warm: 'Next: start their founding month', full: 'Founding month is live' };
+const NEXT = { cold: 'Waiting for them to book a call', warm: 'Next: start their free trial', full: 'Free trial is live' };
 const TABS = ['overview', 'resources', 'performance', 'schedule', 'earnings'];
 let KEY = localStorage.getItem('sk') || sessionStorage.getItem('sk') || '', DATA = null, FETCHED = 0;
 const api = (opts = {}) => fetch('/api/studio-access', { ...opts, headers: { Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' } })
@@ -283,12 +283,12 @@ const av = (s) => `/for/${encodeURIComponent(s.slug)}/img/avatar.jpg`;
 const hero = (s) => `/for/${encodeURIComponent(s.slug)}/img/hero.jpg`;
 const hv = () => decodeURIComponent(location.hash.slice(1));
 const cur = () => { const h = hv(); return h.startsWith('c/') ? h.slice(2) : ''; };
-// free trial: starts when the founding month opens (or by hand), counts down to the deadline
+// free trial: starts when the page moves to Free trial (or by hand), counts down to the deadline
 function trialInfo(t) {
   if (!t || !t.start) return null;
   const start = new Date(t.start), end = new Date(start.getTime() + t.days * 864e5);
   const left = Math.ceil((end - Date.now()) / 864e5), used = Math.min(t.days, Math.max(0, t.days - left));
-  const cls = left <= 0 ? 'over' : left <= 7 ? 'soon' : '';
+  const cls = left <= 0 ? 'over' : left <= Math.max(3, Math.round(t.days / 4)) ? 'soon' : '';
   const label = left <= 0 ? `Trial ended ${day(end.toISOString())}` : `${left} day${left === 1 ? '' : 's'} left`;
   return { start, end, left, used, cls, label, pct: Math.round(used / t.days * 100) };
 }
@@ -413,15 +413,15 @@ function benchBox(s) {
   const d0 = base ? `Day 0 = ${esc(new Date(base.day0 + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}` : 'No Day 0 yet';
   return `<div class="box" id="benchbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Benchmarks</h2><span class="m">${d0}${yt.baseline ? ' · YouTube baseline = 28 days before the trial' : ''}</span></div>
     ${rows ? `<table class="bt"><thead><tr><th>Metric</th><th>Day 0</th><th>Today</th><th>Change</th><th>Trend</th><th>On their page</th></tr></thead><tbody>${rows}</tbody></table>
-      <div class="row" style="gap:10px;margin-top:10px"><button class="bshare">Save sharing</button>${base ? '' : '<button class="p bday0">Save Day 0 = today</button>'}<button class="breport" title="Opens a printable one-pager: Day 0 vs today, ready to save as PDF and send at the day-30 review">Day 30 report (PDF)</button>${s.trial ? '<button class="breset">Reset Day 0 to the trial start</button>' : ''}<span class="msg" id="bmsg"></span></div>
-      <p class="m" style="margin:8px 0 0;font-size:13px">Their founding-month Overview opens on "Since we started": typical views, subscribers and monthly revenue always show there. Tick Share to add more. Revenue rows appear after they connect YouTube. Everything else here is only for you.</p>`
+      <div class="row" style="gap:10px;margin-top:10px"><button class="bshare">Save sharing</button>${base ? '' : '<button class="p bday0">Save Day 0 = today</button>'}<button class="breport" title="Opens a printable one-pager: Day 0 vs today, ready to save as PDF and send at the day-${(s.trial && s.trial.days) || 14} review">Day ${(s.trial && s.trial.days) || 14} report (PDF)</button>${s.trial ? '<button class="breset">Reset Day 0 to the trial start</button>' : ''}<span class="msg" id="bmsg"></span></div>
+      <p class="m" style="margin:8px 0 0;font-size:13px">Their free-trial Overview opens on "Since we started": typical views, subscribers and monthly revenue always show there. Tick Share to add more. Revenue rows appear after they connect YouTube. Everything else here is only for you.</p>`
       : '<p class="m" style="margin:10px 0 0">No numbers yet. The daily check saves their public numbers every day, starting the day this goes live.</p>'}
     <div id="ytsbox" class="ytin"></div>
     ${peerRows ? `<div class="k" style="margin-top:18px">Their comparison channels (public, daily)</div><table class="bt"><thead><tr><th>Channel</th><th>Subs</th><th>Normal views</th><th>Per sub</th><th>Videos, 30 days</th></tr></thead><tbody>${peerRows}</tbody></table>` : ''}
   </div>`;
 }
 
-// ---------- Day 30 report: a printable one-pager (Save as PDF from the print dialog) ----------
+// ---------- Day 14 report (or the trial's length): a printable one-pager (Save as PDF from the print dialog) ----------
 function day30Report(s) {
   const b = s.bench || {}, hist = b.history || {}, days = Object.keys(hist).sort(), now = days.length ? hist[days[days.length - 1]] : null;
   const base = b.baseline, yt = b.yt || {};
@@ -442,8 +442,9 @@ function day30Report(s) {
     .map((p) => `<tr><td>${esc(p.name)}</td><td>${bfmt('n', p.subs)}</td><td>${bfmt('n', p.typical)}</td><td>${bfmt('x', p.per_sub)}</td></tr>`).join('');
   const d0 = base ? new Date(base.day0 + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : 'not set';
   const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const N = (s.trial && s.trial.days) || 14;
   const w = window.open('', '_blank');
-  w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(s.name)} · Day 30 report</title>
+  w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(s.name)} · Day ${N} report</title>
 <style>body{font:15px/1.5 Inter,system-ui,sans-serif;color:#141414;max-width:760px;margin:40px auto;padding:0 24px}
 h1{font:400 34px Newsreader,Georgia,serif;margin:0}.sub{color:#666;margin:4px 0 24px}
 .hs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 26px}.h{border:1px solid #ddd;border-radius:12px;padding:14px}
@@ -451,7 +452,7 @@ h1{font:400 34px Newsreader,Georgia,serif;margin:0}.sub{color:#666;margin:4px 0 
 table{width:100%;border-collapse:collapse;margin:8px 0 24px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #e5e5e5}th{font-size:12px;color:#666;font-weight:500}
 .up{color:#1E7B34}.dn{color:#B3261E}h2{font:400 22px Newsreader,Georgia,serif;margin:22px 0 4px}.foot{color:#888;font-size:12px;margin-top:30px}
 @media print{body{margin:0 auto}}</style>
-<h1>${esc(s.name)}: your first 30 days</h1><div class="sub">Day 0: ${d0} · Report date: ${today} · Prepared by MKS Storyworks</div>
+<h1>${esc(s.name)}: your first ${N} days</h1><div class="sub">Day 0: ${d0} · Report date: ${today} · Prepared by MKS Storyworks</div>
 <div class="hs">${hero('typical', 'Typical views', 'n')}${hero('subs', 'Subscribers', 'n')}${hero('yt_revenue', 'Monthly revenue', '$')}</div>
 <h2>Day 0 vs today</h2><table><thead><tr><th>Metric</th><th>Day 0</th><th>Today</th><th>Change</th></tr></thead><tbody>${rows || '<tr><td colspan=4>No numbers yet.</td></tr>'}</tbody></table>
 ${peers ? `<h2>How the comparison channels sit today</h2><table><thead><tr><th>Channel</th><th>Subs</th><th>Typical views</th><th>Views per sub</th></tr></thead><tbody>${peers}</tbody></table>` : ''}
@@ -604,7 +605,7 @@ const retSvgA = (c) => { if (!c || !c.length) return '-'; const w = 120, h = 34,
 function ytsHtml(s, y) {
   const H = '<div class="k" style="margin-top:22px">From their YouTube Studio</div>';
   if (!y) return H + '<p class="m">Loading...</p>';
-  if (!y.connected) return H + `<p class="m" style="margin:6px 0 0">Not connected yet. In their founding month they press <b>Connect YouTube</b> on their page (Money tab). Then click-through, % watched, traffic, searches and audience show here.</p>`;
+  if (!y.connected) return H + `<p class="m" style="margin:6px 0 0">Not connected yet. In their free trial they press <b>Connect YouTube</b> on their page (Money tab). Then click-through, % watched, traffic, searches and audience show here.</p>`;
   if (y.error) return H + `<p class="msg bad" style="margin:6px 0 0">${y.error === 'reconnect' ? 'Their connection expired. Ask them to press Connect YouTube again.' : 'YouTube did not answer. Try again later.'}</p>`;
   const T = y.totals || {}, C = y.ctr || {}, V = y.videos || [], F = y.formats || [];
   const fmt = (k) => F.find((x) => (x.creatorContentType || '').toUpperCase() === k) || {};
@@ -768,7 +769,7 @@ function gains(s) {
 function stageTag(s) {
   const t = trialInfo(s.trial), st = fixOpens(s.stats);
   if (t) return `<span class="tag ${t.cls === 'over' ? 'r' : t.cls === 'soon' ? 'g' : 'a'}">Trial · ${esc(t.label)}</span>`;
-  if (s.level === 'full') return '<span class="tag a">Founding month</span>';
+  if (s.level === 'full') return '<span class="tag a">Free trial</span>';
   if (s.level === 'warm') return '<span class="tag g">Booked a call</span>';
   return `<span class="tag">${st.opens ? 'Opened ' + st.opens + 'x' : 'Not opened'}</span>`;
 }
@@ -822,7 +823,7 @@ function renderPortfolio() {
       ${G.length ? '' : '<div class="m" style="font-size:13px;margin-top:14px">Starts counting the day a client\'s free trial starts.</div>'}</div>
       ${callsBlock}
       <div class="sec"><h2>Clients</h2><span class="m" style="font-size:13px">${act.length} active</span></div>
-      ${act.length ? `<div class="cl3">${act.map(clientCard).join('')}</div>` : '<p class="empty">No active clients yet. A creator becomes active when their free trial or founding month starts.</p>'}`;
+      ${act.length ? `<div class="cl3">${act.map(clientCard).join('')}</div>` : '<p class="empty">No active clients yet. A creator becomes active when their free trial starts.</p>'}`;
   } else {
     const opened = leads.filter((s) => fixOpens(s.stats).opens).length, booked = leads.filter((s) => s.level === 'warm' || (s.contact || {}).booked).length;
     const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '';
@@ -959,7 +960,7 @@ function docsBox(s) {
     return `<div class="drow"><div><b>${esc(r.title)}</b><small>${esc(r.kind)}</small></div>${dstat(d)}
       <div class="dbt"><button class="sd ${d.sent ? '' : 'p'}" data-doc="${r.id}" ${full && email && DATA.email_ready ? '' : 'disabled'}>${d.sent ? 'Send again' : 'Send to ' + esc(s.name.split(' ')[0])}</button>
       <button class="mk" data-doc="${r.id}" data-on="${d.sent ? '0' : '1'}" title="${d.sent ? 'Clear the Sent date' : 'Sent it another way (WhatsApp, text). No email goes out.'}">${d.sent ? (d.sent_by === 'marked' ? 'Marked sent · undo' : 'Clear sent') : 'Mark as sent'}</button></div>${extra}</div>`; }).join('');
-  const why = !full ? 'Sending opens when they are in their founding month (the form lives on that page).' : !email ? 'Add their email above to send.' : !DATA.email_ready ? 'Emails are off until RESEND_API_KEY is set.' : '';
+  const why = !full ? 'Sending opens when they are in their free trial (the form lives on that page).' : !email ? 'Add their email above to send.' : !DATA.email_ready ? 'Emails are off until RESEND_API_KEY is set.' : '';
   return `<div class="box" id="docsbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Docs</h2><a class="btn sm" href="#resources">Client resources</a></div>
     ${rows}${why ? `<div class="msg">${esc(why)}</div>` : ''}<div class="msg" id="dmsg2"></div></div>`;
 }
@@ -974,13 +975,13 @@ function renderResources() {
   const fm = DATA.studios.filter((s) => s.level === 'full');
   const opts = fm.map((s) => `<option value="${esc(s.slug)}">${esc(s.name)}${(s.contact || {}).email ? '' : ' (no email yet)'}</option>`).join('');
   const K = DATA.kickoff, nq = K ? K.sections.reduce((a, x) => a + x.qs.length, 0) : 0;
-  $('#v-resources').innerHTML = `<div class="vh"><div><h1>Client resources</h1><p class="sub">Templates you send to founding creators. They fill them in on their studio page; answers and files land here and in your Drive.</p></div></div>
+  $('#v-resources').innerHTML = `<div class="vh"><div><h1>Client resources</h1><p class="sub">Templates you send to creators in their free trial. They fill them in on their studio page; answers and files land here and in your Drive.</p></div></div>
     <div class="rlib">${(DATA.resources || []).map((r) => `<div class="box"><div class="kd">${esc(r.kind)}</div><h2 style="margin:0">${esc(r.title)}</h2><p>${esc(r.desc)}</p>
       ${r.id === 'kickoff' ? `<p>${nq} questions in ${K.sections.length} parts. <a href="#" class="pq">See the questions</a></p><div class="pqs hid">${answersHtml({}).replace(/<p class="no">No answer<\/p>/g, '')}</div>` : `<p>${!DATA.drive_ready ? 'Needs GOOGLE_CLIENT_ID in Netlify.' : DATA.drive && DATA.drive.connected ? 'Google Drive connected' + (DATA.drive.email ? ' (' + esc(DATA.drive.email) + ')' : '') + '.' : 'Connect Google Drive in Settings first.'}</p>`}
-      <div class="rsend"><select data-doc="${r.id}">${opts || '<option value="">No one in their founding month yet</option>'}</select><button class="p rs2" data-doc="${r.id}" ${opts ? '' : 'disabled'}>Send</button></div><div class="msg"></div></div>`).join('')}</div>
+      <div class="rsend"><select data-doc="${r.id}">${opts || '<option value="">No one in their free trial yet</option>'}</select><button class="p rs2" data-doc="${r.id}" ${opts ? '' : 'disabled'}>Send</button></div><div class="msg"></div></div>`).join('')}</div>
     <div class="box" style="margin-top:14px"><h2>Status</h2>${fm.length ? `<div class="strow h"><span>Creator</span>${(DATA.resources || []).map((r) => `<span>${esc(r.title)}</span>`).join('')}</div>
       ${fm.map((s) => `<a class="strow" href="#c/${encodeURIComponent(s.slug)}"><span class="who"><img src="${av(s)}" alt="">${esc(s.name)}</span>${(DATA.resources || []).map((r) => dstat((s.docs || {})[r.id], true)).join('')}</a>`).join('')}`
-      : '<p class="empty" style="margin:0">Creators show up here once you move them to Founding month.</p>'}</div>`;
+      : '<p class="empty" style="margin:0">Creators show up here once you move them to Free trial.</p>'}</div>`;
 }
 $('#v-resources').addEventListener('click', async (e) => {
   if (e.target.closest('.pq')) { e.preventDefault(); e.target.closest('.box').querySelector('.pqs').classList.toggle('hid'); return; }
@@ -1021,12 +1022,12 @@ const TOOLKIT = [
     { img: 'studio', t: 'Studio page', how: 'skill', cmd: '/studio-page', when: 'They replied. Send the private link.', what: 'Their private page: audit, series idea, plan, money map, booking.', ex: 'Evan Thompson' },
     { img: 'brand', t: 'Brand report (audit)', how: 'skill', cmd: '/brand-audit', when: 'After the reply or booking, before the call.', what: 'What works and what to fix across every channel, plus 4 example looks to choose from.', ex: 'Luke Kwon' },
   ]],
-  ['Founding month', 'The free 30 days.', [
+  ['Free trial', 'The free 14 days.', [
     { img: 'kickoff', t: 'Kickoff questionnaire', how: 'send', when: 'Right after the call.', what: '16 questions in 6 parts, filled in on their page. Answers show on their creator page.' },
     { img: 'upload', t: 'Brand files upload', how: 'send', when: 'With the kickoff.', what: 'Logos, photos and clips go straight to their Drive folder.' },
     { t: 'Brand guide', how: 'skill', cmd: '/brand-guide', when: 'Week 1, once they pick a look.', what: 'The new identity, not the flaws: who they are, logo, colors, fonts, voice, thumbnail and title rules, series badge.', isnew: true },
     { img: 'plan', t: 'Video plan', how: 'here', link: '#creators', when: 'Week 1 to 3.', what: 'Ideas per creator with a proven example and why it worked. On each creator page.' },
-    { img: 'day30', t: 'Day 30 report', how: 'here', link: '#creators', when: 'Day 30 review call.', what: 'Day 0 vs today on every number, as a PDF. Creator page, Benchmarks.' },
+    { img: 'day30', t: 'Day 14 report', how: 'here', link: '#creators', when: 'Day 14 review call.', what: 'Day 0 vs today on every number, as a PDF. Creator page, Benchmarks.' },
   ]],
   ['Running the business', 'Clients, money and setup.', [
     { t: 'Invoice', how: 'skill', cmd: '/invoice', when: 'Billing a client.', what: 'Branded MKS invoice, print-ready.' },
@@ -1056,7 +1057,7 @@ function incomeBox(s) {
   const L = (s.income || []).slice().sort((a, b) => b.month.localeCompare(a.month));
   const tot = L.reduce((a, x) => a + x.amount, 0), m0 = ymd(new Date()).slice(0, 7);
   return `<div class="box" id="incbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Income you log</h2><span class="pipel">${L.length ? usd(tot) + ' total' : ''}</span></div>
-    <p class="msg" style="margin:4px 0 12px">Sponsor deals, merch, memberships. It shows on their Money chart in their founding month. Real numbers only.</p>
+    <p class="msg" style="margin:4px 0 12px">Sponsor deals, merch, memberships. It shows on their Money chart in their free trial. Real numbers only.</p>
     <div class="row inc-f" style="gap:8px"><input type="month" class="im" value="${m0}"><select class="ik">${Object.entries(IKIND).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>
       <input type="number" class="ia" min="0" step="0.01" placeholder="Amount $" style="width:120px"><input class="in" placeholder="Brand or note (only you see this)" style="flex:1;min-width:180px"><button class="p iadd">Add</button></div>
     ${L.length ? `<table class="dt" style="margin-top:12px"><tr><th>Month</th><th>Type</th><th>Note</th><th style="text-align:right">Amount</th><th></th></tr>${L.map((x) => `<tr><td>${esc(new Date(x.month + '-15').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }))}</td><td>${esc(IKIND[x.kind] || x.kind)}</td><td class="m">${esc(x.note)}</td><td style="text-align:right">${usd(x.amount)}</td><td style="text-align:right"><button class="idel" data-id="${esc(x.id)}" style="padding:4px 10px">Remove</button></td></tr>`).join('')}</table>` : ''}
