@@ -20,6 +20,9 @@
 //   POST /api/studio-access {action: "income", slug, items: [...]}  income Morgan logs per creator (Blobs "studio-income"), shown on their Money tab
 //   POST /api/studio-access {action: "baseline", slug, today: true}  saves Day 0 = today's numbers (before a trial starts)
 //   POST /api/studio-access {action: "profile", slug, instagram?, email?, notes?}  creator links + Morgan's private notes (Blobs "studio-notes")
+//   POST /api/studio-access {action: "results", slug, results: {...}}  attribution tracking (Blobs "studio-results"): MKS videos and
+//        what was done to each, the Day 0 video benchmark, Studio pace numbers, real RPM, dated work log. The hourly studio-videos
+//        check saves each tracked video's public views to "studio-vidhist" so 48h / 7d / 28d come in on their own.
 //   POST /api/studio-access {action: "drive-connect"}  returns the Google sign-in link that connects Morgan's Drive for uploads
 import { getStore } from '@netlify/blobs';
 import RESEARCH from './research.mjs';
@@ -42,6 +45,29 @@ async function freezeBaseline(slug, trial, reset = false) {
     try { metrics = await channelMetrics(studios[slug].channel); day0 = new Date().toISOString().slice(0, 10); } catch (e) {}
   }
   if (metrics) await base.setJSON(slug, { day0, trial_start: t0, metrics, source: day ? 'daily' : 'live' });
+}
+
+// ---------- Results tracking (attribution): what MKS shipped and what it did ----------
+const WORK = ['idea', 'title', 'thumbnail', 'intro', 'script', 'edit', 'sponsor', 'other'];
+const LOGK = ['video', 'brand', 'strategy', 'sponsor', 'channel', 'other'];
+const num = (x, max = 1e10) => { const n = Number(x); return x === '' || x == null || !isFinite(n) || n < 0 ? null : Math.min(n, max); };
+const str = (x, n) => String(x ?? '').slice(0, n);
+const date = (x) => /^\d{4}-\d{2}-\d{2}$/.test(String(x || '')) ? String(x) : null;
+const cp = (c) => ({ views: num(c?.views), ctr: num(c?.ctr, 100), avd: num(c?.avd, 86400) }); // avd in seconds
+function cleanResults(r) {
+  const bench = r.bench || {}, base = r.base || {};
+  return {
+    bench: { h48: num(bench.h48), d7: num(bench.d7), d28: num(bench.d28), ctr: num(bench.ctr, 100), avd: num(bench.avd, 86400), note: str(bench.note, 200) },
+    base: { views: num(base.views), subs: num(base.subs), ctr: num(base.ctr, 100), audience: num(base.audience), avd: num(base.avd, 86400), from: date(base.from), to: date(base.to), note: str(base.note, 200) },
+    pace: (Array.isArray(r.pace) ? r.pace : []).slice(0, 200).map((p) => ({ id: str(p.id, 20), date: date(p.date), views: num(p.views), subs: num(p.subs), ctr: num(p.ctr, 100), audience: num(p.audience), avd: num(p.avd, 86400) })).filter((p) => p.id && p.date),
+    rpm: r.rpm && num(r.rpm.value, 1000) ? { value: num(r.rpm.value, 1000), date: date(r.rpm.date), src: str(r.rpm.src, 120) } : null,
+    videos: (Array.isArray(r.videos) ? r.videos : []).slice(0, 200).map((v) => ({
+      id: str(v.id, 20).replace(/[^\w-]/g, ''), title: str(v.title, 200), published: str(v.published, 30), added: date(v.added) || new Date().toISOString().slice(0, 10),
+      work: (Array.isArray(v.work) ? v.work : []).filter((w) => WORK.includes(w)), note: str(v.note, 400),
+      manual: { h48: cp(v.manual?.h48), d7: cp(v.manual?.d7), d28: cp(v.manual?.d28) },
+    })).filter((v) => v.id.length === 11),
+    log: (Array.isArray(r.log) ? r.log : []).slice(0, 1000).map((l) => ({ id: str(l.id, 20), date: date(l.date), kind: LOGK.includes(l.kind) ? l.kind : 'other', text: str(l.text, 300), video: str(l.video, 20) })).filter((l) => l.id && l.date && l.text),
+  };
 }
 
 const LEVELS = ['cold', 'warm', 'full'];
@@ -111,6 +137,7 @@ export default async (req) => {
         js('studio-share', slug), js('studio-yt-auth', slug), txt('studio-tier', slug), opt(getDocs(slug)),
         txt('studio-notes', slug), js('studio-income', slug), allPeers,
       ]);
+      const [results, vidhist] = await Promise.all([js('studio-results', slug), js('studio-vidhist', slug)]);
       const h = hist || {}, days = Object.keys(h).sort().slice(-180), peers = all || {};
       return {
         slug,
@@ -135,6 +162,8 @@ export default async (req) => {
         docs: docs || {},
         notes: notes || '',
         income: income || [],
+        results: results || null,
+        vidhist: vidhist || {},
       };
     };
     const [out, research, ideas, drive] = await Promise.all([
@@ -254,10 +283,30 @@ export default async (req) => {
     const KINDS = ['sponsors', 'merch', 'memberships', 'products', 'email', 'other'];
     const items = b.items.slice(0, 1000).map((x) => ({
       id: String(x.id || '').slice(0, 20), month: String(x.month || '').slice(0, 7), kind: KINDS.includes(x.kind) ? x.kind : 'other',
-      amount: Math.round((Number(x.amount) || 0) * 100) / 100, note: String(x.note || '').slice(0, 120),
+      amount: Math.round((Number(x.amount) || 0) * 100) / 100, note: String(x.note || '').slice(0, 120), mks: x.mks === true,
     })).filter((x) => x.id && /^\d{4}-\d{2}$/.test(x.month) && x.amount > 0);
     await getStore('studio-income').setJSON(b.slug, items);
     return json(200, { slug: b.slug, income: items });
+  }
+  if (b.action === 'results') {
+    if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
+    const r = cleanResults(b.results || {});
+    // fill title and publish time for new videos right away (the hourly check keeps them fresh)
+    const need = r.videos.filter((v) => !v.title || !v.published).map((v) => v.id);
+    if (need.length && process.env.YOUTUBE_API_KEY) {
+      try {
+        const j = await (await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${need.join(',')}&key=${process.env.YOUTUBE_API_KEY}`)).json();
+        const h = getStore('studio-vidhist'), all = (await h.get(b.slug, { type: 'json' })) || {}, now = new Date().toISOString();
+        for (const it of j.items || []) {
+          const v = r.videos.find((x) => x.id === it.id); if (!v) continue;
+          v.title = v.title || it.snippet.title; v.published = it.snippet.publishedAt;
+          (all[it.id] = all[it.id] || []).push([now, +it.statistics.viewCount || 0, +it.statistics.likeCount || 0, +it.statistics.commentCount || 0]);
+        }
+        await h.setJSON(b.slug, all);
+      } catch (e) {}
+    }
+    await getStore('studio-results').setJSON(b.slug, r);
+    return json(200, { slug: b.slug, results: r, vidhist: (await getStore('studio-vidhist').get(b.slug, { type: 'json' })) || {} });
   }
   if (b.action === 'drive-connect') {
     if (!process.env.GOOGLE_CLIENT_ID) return json(400, { error: 'GOOGLE_CLIENT_ID is missing in Netlify.' });

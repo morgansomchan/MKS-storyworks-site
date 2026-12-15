@@ -107,7 +107,7 @@ const isAdmin = (req) => { const k = process.env.STUDIO_ADMIN_KEY, h = req.heade
 const TRAFFIC = { YT_SEARCH: 'YouTube search', SUGGESTED: 'Suggested videos', BROWSE: 'Home and browse', SHORTS: 'Shorts feed', EXT_URL: 'Outside YouTube',
   YT_CHANNEL: 'Channel page', SUBSCRIBER: 'Subscriptions', PLAYLIST: 'Playlists', NO_LINK_OTHER: 'Direct or unknown', NOTIFICATION: 'Notifications',
   YT_OTHER_PAGE: 'Other YouTube pages', END_SCREEN: 'End screens', HASHTAGS: 'Hashtags', RELATED_VIDEO: 'Related video', SOUND_PAGE: 'Sound page' };
-async function deep(auth) {
+async function deep(auth, slug) {
   const t = await token({ grant_type: 'refresh_token', refresh_token: auth.refresh_token });
   if (!t.access_token) throw new Error('reconnect');
   const A = t.access_token, end = new Date(Date.now() - 2 * 86400000), st = new Date(end.getTime() - 27 * 86400000);
@@ -136,6 +136,27 @@ async function deep(auth) {
         x.curve = c.filter((r, i) => i % 4 === 3 || i === 0).map((r) => +(+r.audienceWatchRatio).toFixed(3)); } catch (e) {}
     }
     return v;
+  });
+  // MKS-tagged videos (admin > Results): views, watch time, % watched and click-through for the first 2, 7 and 28 days
+  // after publish (YouTube Analytics is by day, so "48h" = publish day + the next day).
+  await safe('tagged', async () => {
+    const r = slug ? await getStore('studio-results').get(slug, { type: 'json' }) : null, outT = {};
+    const lastDay = ymd(end);
+    for (const v of (r?.videos || []).filter((x) => x.published).slice(0, 25)) {
+      const p0 = new Date(v.published.slice(0, 10) + 'T00:00:00Z'), row = {};
+      for (const [cpk, n] of [['h48', 2], ['d7', 7], ['d28', 28]]) {
+        const e = ymd(new Date(p0.getTime() + (n - 1) * 86400000));
+        if (e > lastDay) break; // not reached yet (or YouTube has not finished counting it)
+        const F = { startDate: ymd(p0), endDate: e, filters: 'video==' + v.id };
+        try {
+          const [a] = await report(A, { ...F, metrics: 'views,averageViewDuration,averageViewPercentage,subscribersGained,estimatedRevenue' });
+          if (a) row[cpk] = { views: a.views, avd: a.averageViewDuration, pct: a.averageViewPercentage, subs: a.subscribersGained, revenue: a.estimatedRevenue };
+          try { const [c] = await report(A, { ...F, metrics: 'videoThumbnailImpressions,videoThumbnailImpressionsClickRate' }); if (c && row[cpk]) { row[cpk].impressions = c.videoThumbnailImpressions; row[cpk].ctr = +(+c.videoThumbnailImpressionsClickRate).toFixed(2); } } catch (e2) {}
+        } catch (e1) {}
+      }
+      outT[v.id] = row;
+    }
+    return outT;
   });
   return out;
 }
@@ -171,7 +192,7 @@ export default async (req) => {
     if (!auth) return json({ connected: false });
     const cache = getStore('studio-yt-deep'), hit = await cache.get(slug, { type: 'json' });
     if (hit && Date.now() - Date.parse(hit.updated) < CACHE_MS && !url.searchParams.get('fresh')) return json({ connected: true, title: auth.title, at: auth.at, ...hit });
-    try { const fresh = await deep(auth); await cache.setJSON(slug, fresh); return json({ connected: true, title: auth.title, at: auth.at, ...fresh }); }
+    try { const fresh = await deep(auth, slug); await cache.setJSON(slug, fresh); return json({ connected: true, title: auth.title, at: auth.at, ...fresh }); }
     catch (e) { if (hit) return json({ connected: true, stale: true, title: auth.title, ...hit }); return json({ connected: true, error: e.message === 'reconnect' ? 'reconnect' : 'unavailable' }); }
   }
 
@@ -184,7 +205,7 @@ export default async (req) => {
     if (hit && Date.now() - Date.parse(hit.updated) < CACHE_MS) return json({ connected: true, ...hit });
     try {
       const fresh = await pull(slug, auth);
-      try { fresh.studio = await deep(auth); await getStore('studio-yt-deep').setJSON(slug, fresh.studio); } catch (e) {}
+      try { fresh.studio = await deep(auth, slug); await getStore('studio-yt-deep').setJSON(slug, fresh.studio); } catch (e) {}
       await cache.setJSON(slug, fresh);
       return json({ connected: true, ...fresh });
     } catch (e) {
