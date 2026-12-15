@@ -25,7 +25,23 @@ KICKOFF = json.loads((ROOT / "for" / "_src" / "kickoff.json").read_text())
 E = html.escape  # plain text fields are escaped; *_html fields are trusted markup we write
 VIEWS = ("cold", "warm", "full")
 # founding spots shown on the end card; set SPOTS_LEFT to a number only while it is true
-SPOTS_TOTAL, SPOTS_LEFT = 5, None
+SPOTS_TOTAL, SPOTS_LEFT = 5, 4
+# free trial length: 14 days, except creators promised the original 30 ("trial_days": 30 in their JSON)
+TRIAL_DAYS = 14
+
+
+def trialize(html, d):
+    """14-day creators: the 30-day founding month copy becomes the 14-day free trial."""
+    if d.get("trial_days", TRIAL_DAYS) >= 30:
+        return html
+    for a, b in [
+        ("Week 1: your brand deck and series kit. Weeks 2 and 3: two videos packaged and thumbnail-tested. Week 4: your money plan and sponsor one-pager. The first 30 days are on me.",
+         "Week 1: your brand deck, performance report and 90-day plan. Week 2: two videos packaged and thumbnail-tested, then we review your numbers on day 14. The first 14 days are on me."),
+        ("Claim free 30 days", "Claim free 14 days"), ("first 30 days", "first 14 days"),
+        ("Founding month", "Free trial"), ("founding month", "free trial"),
+    ]:
+        html = html.replace(a, b)
+    return html
 CALENDLY = "https://calendly.com/morgan-mksstoryworks/20min"
 
 
@@ -832,7 +848,7 @@ def render(d, view=None, base="", preview=False):
     assert "—" not in page, "no em dashes in site code"
     if base:  # preview copies live two folders down and share the page's images and files
         page = page.replace("'img/", f"'{base}img/").replace('"img/', f'"{base}img/').replace('"files/', f'"{base}files/')
-    return page
+    return trialize(page, d)
 
 
 def main(args):
@@ -843,7 +859,7 @@ def main(args):
         d = json.loads(f.read_text())
         sc = f'{d["slug"]}-{d["code"]}'
         allow[sc] = {"channel": d["channel_id"], "videos": [v["id"] for v in d["videos"]], "default": d.get("access", "warm"),
-                   "name": d["name"], "first": d.get("first") or d["name"].split()[0],
+                   "name": d["name"], "first": d.get("first") or d["name"].split()[0], "trial_days": d.get("trial_days", TRIAL_DAYS),
                    "preview": d.get("preview_code", ""), "handle": d.get("handle", ""),
                    "peers": [r["channel"] for g in d.get("peer_groups", {}).get("groups", []) for r in g["rows"] if r.get("channel")]}
         pages[sc] = {v: render(json.loads(f.read_text()), v) for v in VIEWS}

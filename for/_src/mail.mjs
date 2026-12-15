@@ -9,6 +9,9 @@
 
 const SITE = 'https://mksstoryworks.com';
 
+// 30-day creators (Harry, Alexa) keep "founding month"; everyone else is on the 14-day free trial
+const term = (s) => ((s.trial_days || 30) >= 30 ? 'founding month' : 'free trial');
+
 const COPY = {
   warm: {
     subject: (s) => `${s.first}, your studio page just opened up`,
@@ -16,18 +19,20 @@ const COPY = {
     title: 'Your studio page just opened up',
     body: (s) => [
       `Thanks for booking a call, ${s.first}. I've opened the next part of your studio page so you can look around before we talk.`,
-      'You can now see your series plan, three video ideas built on what already works on your channel, the numbers for every video, your full brand audit and your first 30 days, step by step.',
+      `You can now see your series plan, three video ideas built on what already works on your channel, the numbers for every video, your full brand audit and your first ${s.trial_days || 30} days, step by step.`,
       "It's the same link as before. Open it again and everything new is there.",
     ],
     cta: 'Open your studio page',
   },
   full: {
-    subject: (s) => `${s.first}, your founding month starts now`,
-    kicker: 'Founding month',
+    subject: (s) => `${s.first}, your ${term(s)} starts now`,
+    kicker: (s) => term(s)[0].toUpperCase() + term(s).slice(1),
     title: 'Everything is open',
     body: (s) => [
-      `Welcome in, ${s.first}. Your founding month has started and every part of your studio page is now open.`,
-      'That includes the full 90-day plan, your money plan and earnings tracker, and your handoff files: the brand deck, the series kit, on-screen graphics and the 90-day calendar.',
+      `Welcome in, ${s.first}. Your ${term(s)} has started and every part of your studio page is now open.`,
+      term(s) === 'free trial'
+        ? 'That includes the full 90-day plan, your earnings tracker and your trial files as they land: the brand deck, the performance report and the 90-day calendar.'
+        : 'That includes the full 90-day plan, your money plan and earnings tracker, and your handoff files: the brand deck, the series kit, on-screen graphics and the 90-day calendar.',
       'This page is where we work from now on. I update it as we go, so keep the link close.',
     ],
     cta: 'Open your studio page',
@@ -47,7 +52,7 @@ export function unlockEmail(slug, studio, level) {
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#17181b;border:1px solid #2a2b30;border-radius:18px;overflow:hidden">
 <tr><td><a href="${url}"><img src="${hero}" width="560" alt="" style="display:block;width:100%;height:auto;max-height:260px;object-fit:cover;border:0"></a></td></tr>
 <tr><td style="padding:30px 32px 8px">
-<div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#78b795;font-weight:600">${esc(c.kicker)}</div>
+<div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#78b795;font-weight:600">${esc(typeof c.kicker === 'function' ? c.kicker(studio) : c.kicker)}</div>
 <h1 style="margin:10px 0 18px;font-family:Newsreader,Georgia,'Times New Roman',serif;font-weight:400;font-size:30px;line-height:1.15;color:#fff">${esc(c.title)}</h1>
 ${paras.map((p) => `<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#c9cac6">${esc(p)}</p>`).join('\n')}
 </td></tr>
