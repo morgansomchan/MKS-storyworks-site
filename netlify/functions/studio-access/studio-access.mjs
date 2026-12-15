@@ -63,7 +63,7 @@ function cleanResults(r) {
     rpm: r.rpm && num(r.rpm.value, 1000) ? { value: num(r.rpm.value, 1000), date: date(r.rpm.date), src: str(r.rpm.src, 120) } : null,
     videos: (Array.isArray(r.videos) ? r.videos : []).slice(0, 200).map((v) => ({
       id: str(v.id, 20).replace(/[^\w-]/g, ''), title: str(v.title, 200), published: str(v.published, 30), added: date(v.added) || new Date().toISOString().slice(0, 10),
-      work: (Array.isArray(v.work) ? v.work : []).filter((w) => WORK.includes(w)), note: str(v.note, 400),
+      work: (Array.isArray(v.work) ? v.work : []).filter((w) => WORK.includes(w)), note: str(v.note, 4000),
       manual: { h48: cp(v.manual?.h48), d7: cp(v.manual?.d7), d28: cp(v.manual?.d28) },
     })).filter((v) => v.id.length === 11),
     log: (Array.isArray(r.log) ? r.log : []).slice(0, 1000).map((l) => ({ id: str(l.id, 20), date: date(l.date), kind: LOGK.includes(l.kind) ? l.kind : 'other', text: str(l.text, 300), video: str(l.video, 20) })).filter((l) => l.id && l.date && l.text),

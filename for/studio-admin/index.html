@@ -218,7 +218,8 @@ textarea.notes{width:100%;min-height:150px;background:#0f1012;border:1px solid v
 .rth img{width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block}.rvt{font-weight:600;line-height:1.3}.rvm{font-size:12px;color:var(--mut);margin:4px 0 6px}.rvw .chip{font-size:11px}
 .rcp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rcp>div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.rcp small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
 .rcp b{display:block;font:400 22px Newsreader,Georgia,serif}.rcp span{display:block;font-size:12px}.rcp .up span:first-of-type{color:var(--acc)}.rcp .dn span:first-of-type{color:var(--red)}
-.rva{grid-column:2/-1;display:flex;gap:14px}.rmf{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;background:#121316;border-radius:12px;padding:10px}.rmf>div{display:flex;flex-direction:column;gap:4px}.rmf small{font-size:11px;color:var(--mut)}
+.rva{grid-column:2/-1;display:flex;gap:14px}.rvn{font-size:13px;color:#c9cac6;white-space:pre-wrap;margin-top:8px;padding:8px 10px;background:#121316;border-radius:10px;max-height:9em;overflow:auto}
+.rnf{grid-column:1/-1;display:flex;gap:10px;align-items:flex-end}#resbox textarea{flex:1;min-height:84px;background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 11px;font:13px/1.45 "Inter Tight",sans-serif;resize:vertical}.radd textarea.rvnote{flex-basis:100%}.rmf{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;background:#121316;border-radius:12px;padding:10px}.rmf>div{display:flex;flex-direction:column;gap:4px}.rmf small{font-size:11px;color:var(--mut)}
 #resbox input,#resbox select{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;color-scheme:dark}.rmf input{width:110px}
 .radd{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}.radd .rvid{flex:1;min-width:240px}.radd .rvnote,.radd .rlt{flex:1;min-width:220px}
 .rwk{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut)}.rwk label{display:flex;gap:4px;align-items:center;cursor:pointer}.rwk input{accent-color:var(--acc)}
@@ -676,7 +677,7 @@ async function loadYts(s, fresh) {
     catch (e) { YTS[s.slug] = { connected: true, error: 'unavailable' }; }
   }
   if (el() && cur() === s.slug) el().innerHTML = ytsHtml(s, YTS[s.slug]);
-  const rb = document.getElementById('resbox'); if (rb && cur() === s.slug && !rb.contains(document.activeElement) && !rb.querySelector('.rform:not(.hid),.rmf:not(.hid)')) rb.outerHTML = resultsBox(s);
+  const rb = document.getElementById('resbox'); if (rb && cur() === s.slug && !rb.contains(document.activeElement) && !rb.querySelector('.rform:not(.hid),.rmf:not(.hid),.rnf:not(.hid)')) rb.outerHTML = resultsBox(s);
 }
 $('#main').addEventListener('click', (e) => { if (e.target.closest('.ytsr')) { const s = DATA.studios.find((x) => x.slug === cur()); if (s) { $('#ytsbox').innerHTML = ytsHtml(s, null); loadYts(s, true); } } });
 
@@ -1189,12 +1190,13 @@ function resultsBox(s) {
       <a class="rth" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy"></a>
       <div class="rvb"><div class="rvt">${esc(v.title || v.id)}</div>
         <div class="rvm">${v.published ? (Date.parse(v.published) > Date.now() ? 'Scheduled ' : 'Published ') + esc(day(v.published)) : 'Not published yet'}${st.now != null ? ` · ${k(st.now)} views now${st.hrs != null && st.hrs < 720 ? ' at ' + (st.hrs < 48 ? Math.round(st.hrs) + 'h' : Math.floor(st.hrs / 24) + ' days') : ''}` : ''}</div>
-        <div class="rvw">${(v.work || []).map((w) => `<span class="chip">${WORKN[w]}</span>`).join('')}${v.note ? `<span class="m" style="font-size:12px">${esc(v.note)}</span>` : ''}</div></div>
+        <div class="rvw">${(v.work || []).map((w) => `<span class="chip">${WORKN[w]}</span>`).join('')}</div>${v.note ? `<div class="rvn">${esc(v.note)}</div>` : ''}</div>
       <div class="rcp">${st.cps.map((c) => `<div class="${c.lift == null ? '' : c.lift >= 0 ? 'up' : 'dn'}"><small>${c.label}</small>
         <b>${c.views != null ? k(c.views) : c.reached ? 'Add' : v.published ? '<span class="m" style="font-size:15px">' + esc(day(new Date(Date.parse(v.published) + c.h * 36e5).toISOString())) + '</span>' : '…'}</b>
         <span>${c.views != null && c.bench ? pctTxt(c.lift) + ' vs ' + k(c.bench) : c.bench ? 'bar ' + k(c.bench) : 'no benchmark'}</span>
         <span class="m">${c.ctr != null ? 'CTR ' + (+c.ctr).toFixed(1) + '%' : ''}${c.ctr != null && c.avd != null ? ' · ' : ''}${c.avd != null ? 'AVD ' + mmss(c.avd) : ''}</span></div>`).join('')}</div>
-      <div class="rva"><button class="lnk rman">Studio numbers</button><button class="lnk rvdel">Remove</button></div>
+      <div class="rva"><button class="lnk rnote">${v.note ? 'Edit notes' : 'Add notes'}</button><button class="lnk rman">Studio numbers</button><button class="lnk rvdel">Remove</button></div>
+      <div class="rnf hid"><textarea placeholder="Details: titles tested and which won, thumbnail versions, what changed in the intro or edit, why, anything to remember for the report">${esc(v.note || '')}</textarea><button class="p rnsave">Save notes</button></div>
       <div class="rmf hid">${CPS.map(([c, label]) => { const m = (v.manual || {})[c] || {}; return `<div><small>${label}</small><input data-c="${c}" data-f="views" type="number" min="0" placeholder="Views" value="${m.views ?? ''}"><input data-c="${c}" data-f="ctr" type="number" min="0" step="0.1" placeholder="CTR %" value="${m.ctr ?? ''}"><input data-c="${c}" data-f="avd" placeholder="AVD m:ss" value="${m.avd != null ? mmss(m.avd) : ''}"></div>`; }).join('')}
         <button class="p rmsave">Save</button><span class="m" style="font-size:12px">From YouTube Studio > this video > Analytics, set to "First 2 / 7 / 28 days". Overrides the automatic numbers.</span></div>
     </div>`).join('');
@@ -1215,7 +1217,7 @@ function resultsBox(s) {
     <div class="rvs">${vrows || '<p class="empty" style="margin:6px 0">No videos tagged yet. Add the first video you touched below. It starts counting from its publish time, even if it is scheduled.</p>'}</div>
     <div class="radd"><input class="rvid" placeholder="YouTube link or video ID (scheduled is fine)">
       <div class="rwk">${Object.entries(WORKN).map(([w, t]) => `<label><input type="checkbox" value="${w}"> ${t}</label>`).join('')}</div>
-      <input class="rvnote" placeholder="What you did, e.g. 5 titles tested, picked #2"><button class="p rvadd">Tag video</button></div>
+      <textarea class="rvnote" placeholder="Notes (optional): what you did and why. e.g. Tested 5 titles, picked #2 'I Played a 7 Handicap With Only 3 Clubs'. Thumbnail B (both faces + 3 clubs). Cut the intro from 90s to 40s."></textarea><button class="p rvadd">Tag video</button></div>
 
     <div class="rbench"><b>Benchmark</b> (a typical video of theirs before you): ${benchSet ? `48h ${k(B.h48)} · 7 days ${k(B.d7)} · 28 days ${k(B.d28)}${B.ctr != null ? ' · CTR ' + (+B.ctr).toFixed(1) + '%' : ''}${B.avd != null ? ' · AVD ' + mmss(B.avd) : ''}${B.note ? ` <span class="m">(${esc(B.note)})</span>` : ''}` : '<span class="dn">not set, so no lift can be counted</span>'} <button class="lnk redit" data-f="rbf">Edit</button>
       <div class="rform hid" id="rbf"><input data-k="h48" type="number" placeholder="Views at 48h" value="${B.h48 ?? ''}"><input data-k="d7" type="number" placeholder="Views at 7 days" value="${B.d7 ?? ''}"><input data-k="d28" type="number" placeholder="Views at 28 days" value="${B.d28 ?? ''}"><input data-k="ctr" type="number" step="0.1" placeholder="CTR %" value="${B.ctr ?? ''}"><input data-k="avd" placeholder="AVD m:ss" value="${B.avd != null ? mmss(B.avd) : ''}"><input data-k="note" placeholder="Where from, e.g. median of last 4 videos" value="${esc(B.note || '')}" style="flex:1;min-width:200px"><button class="p rbsave">Save</button></div></div>
@@ -1250,6 +1252,8 @@ $('#main').addEventListener('click', (e) => {
   const R = JSON.parse(JSON.stringify(RS(s))), bad = (t) => { $('#rmsg').className = 'msg bad'; $('#rmsg').textContent = t; };
   const ed = e.target.closest('.redit'); if (ed) { $('#' + ed.dataset.f).classList.toggle('hid'); return; }
   const rv = e.target.closest('.rv'), v = rv && R.videos.find((x) => x.id === rv.dataset.id);
+  if (e.target.closest('.rnote')) { rv.querySelector('.rnf').classList.toggle('hid'); return; }
+  if (e.target.closest('.rnsave')) { v.note = rv.querySelector('.rnf textarea').value.trim(); saveResults(s, R, 'Notes saved.'); return; }
   if (e.target.closest('.rman')) { rv.querySelector('.rmf').classList.toggle('hid'); return; }
   if (e.target.closest('.rvdel')) { if (!confirm('Stop tracking this video?')) return; R.videos = R.videos.filter((x) => x !== v); saveResults(s, R, 'Removed.'); return; }
   if (e.target.closest('.rmsave')) {
