@@ -45,7 +45,10 @@ async function freezeBaseline(slug, trial, reset = false) {
 }
 
 const LEVELS = ['cold', 'warm', 'full'];
-const TRIAL_DAYS = 14;  // new trials only; trials already saved keep their own length (Harry: 30)
+const TRIAL_DAYS = 14;  // new trials only; trials already saved keep their own length
+// Creators promised the original 30 days (Morgan, Dec 15)
+const TRIAL_DAYS_FOR = { 'harry-na-qczb': 30, 'alexa-melton-jbcs': 30 };
+const trialDays = (slug) => TRIAL_DAYS_FOR[slug] || TRIAL_DAYS;
 const HOOK = 'https://mksstoryworks.com/api/calendly-webhook';
 const json = (status, body) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -152,7 +155,7 @@ export default async (req) => {
     if (b.clear) { await trials.delete(b.slug); return json(200, { slug: b.slug, trial: null }); }
     const old = (await trials.get(b.slug, { type: 'json' })) || {};
     const start = b.start ? new Date(b.start) : old.start ? new Date(old.start) : new Date();
-    const days = Number(b.days || old.days || TRIAL_DAYS);
+    const days = Number(b.days || old.days || trialDays(b.slug));
     if (isNaN(start) || !(days >= 1 && days <= 365)) return json(400, { error: 'check the start date and the number of days' });
     const trial = { start: start.toISOString(), days };
     await trials.setJSON(b.slug, trial);
@@ -278,7 +281,7 @@ export default async (req) => {
   await levels.set(slug, level);
   let trial = (await getStore('studio-trial').get(slug, { type: 'json' })) || null;
   if (level === 'full' && !trial) {
-    trial = { start: new Date().toISOString(), days: TRIAL_DAYS };
+    trial = { start: new Date().toISOString(), days: trialDays(slug) };
     await getStore('studio-trial').setJSON(slug, trial);
     await freezeBaseline(slug, trial);
   }
