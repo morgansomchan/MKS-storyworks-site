@@ -91,9 +91,9 @@
     "img": "idea-1.jpg",
     "badge": "",
     "thumb_html": "",
-    "title": "Golf Saved My Life: The Story Behind Not A Scratch Golfer",
-    "text": "How you beat a life-threatening illness and fell for golf, told on camera. It's the reason to root for you, and no video tells it yet.",
-    "why": "How This Round Broke Reddit: 53K"
+    "title": "Golf Saved My Life: 5 Years Later",
+    "text": "Your story video reached 88K and still opens your channel. Show where that story went: from the hardest chapter of your life to a 6 handicap.",
+    "why": "How Golf Saved My Life: 88K"
    },
    {
     "img": "idea-2.jpg",
@@ -487,9 +487,9 @@
   "full": "Your founding month is live. Everything is open."
  },
  "audit": {
-  "score": 45,
+  "score": 48,
   "date": "Dec 10",
-  "line": "What's holding the channel back is the year-long gap, a story that's only in the bio and no links for the golfers you help.",
+  "line": "What's holding the channel back is the year-long gap, a story that hasn't moved on screen in 5 years and no links for the golfers you help.",
   "areas": [
    [
     "Packaging",
@@ -504,12 +504,12 @@
     67
    ],
    [
-    "Income and partnerships",
+    "Story and personality",
     50
    ],
    [
-    "Story and personality",
-    25
+    "Income and partnerships",
+    50
    ],
    [
     "Owned audience",
@@ -605,7 +605,7 @@
  },
  "holding_back": [
   "A year off reset your momentum. Your biggest videos are about a year old, and uploads only picked back up in the last two weeks.",
-  "Your story is only in the bio. Beating a life-threatening illness and then falling for golf is the reason to root for you, and no video tells it.",
+  "Your story is 5 years old on screen. \"How Golf Saved My Life\" (88K) is still your trailer, and no video since shows where that story went.",
   "Your best topic isn't a series. Breaking 80 videos (165K to 175K) are your strongest theme, with no series name or playlist.",
   "Fans have nowhere to go. No links on the channel, so there's no email list, course or store for the golfers you help."
  ],
@@ -691,8 +691,8 @@
     ],
     [
      "Personal story on camera",
-     "fail",
-     "The illness story is only in the bio."
+     "partial",
+     "\"How Golf Saved My Life\" (88K) is the trailer, but it is 5 years old with no follow-up."
     ]
    ]
   ],
