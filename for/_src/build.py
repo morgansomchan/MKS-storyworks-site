@@ -532,7 +532,7 @@ def render(d, view=None, base="", preview=False):
                  + ("" if cold else f'<div class="sec{" two" if full else ""}"><div><div class="row"><div class="lbl">{"This month" if full else "Coming up"}</div><a href=#schedule>Full schedule</a></div><div class="list">{coming}</div></div>'
                  + (f'<div><div class="row"><div class="lbl">Money</div><a href="#earnings">Details</a></div><div class="n" style="color:var(--mute)" id="esum">{earn_small[0]}</div>'
                     f'<p class="s" style="margin-top:6px">{earn_small[1]}</p></div>' if full else "") + '</div>'))
-    spots = SPOTS_LEFT
+    spots = SPOTS_LEFT if d.get("trial_days", TRIAL_DAYS) < 30 else None  # Harry and Alexa: page left as it was
     spot_line = (f'{spots} of {SPOTS_TOTAL} founding spots left for 2027.' if spots is not None else f'{SPOTS_TOTAL} founding creator spots for 2027.')
     ep1 = (se["episodes"][0][1] if se.get("episodes") else "your first episode")
     if cold:

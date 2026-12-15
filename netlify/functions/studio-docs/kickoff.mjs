@@ -16,7 +16,7 @@ export default {
     },
     {
      "id": "q3",
-     "q": "What would I need to accomplish in your free trial to exceed your expectations?",
+     "q": "What would I need to accomplish in the first 30 days to exceed your expectations?",
      "type": "long"
     },
     {
