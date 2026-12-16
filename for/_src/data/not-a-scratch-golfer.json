@@ -7,8 +7,8 @@
  "series_name": "Honest Handicap",
  "handle": "@NotAScratchGolfer",
  "channel_id": "UC3hrq3HFzlLv4z_Y_kQqmrw",
- "updated": "Dec 14",
- "updated_note": "New: your series plan, video ideas and phase 1, ahead of our call.",
+ "updated": "Dec 16",
+ "updated_note": "New: why your packaging needs one clear goal and real stakes, ahead of our call.",
  "title_html": "Honest golf, <em>every shot.</em>",
  "stats": {
   "subscribers": 71800,
@@ -22,9 +22,13 @@
   "text": "277K people watched you play an honest round as a 7 handicap. That's the show. I'd love to help you turn it into a weekly series golfers follow."
  },
  "featured": {
-  "label": "Series plan · Dec 14",
-  "title": "Honest Handicap, every week.",
-  "text": "Your handicap on every thumbnail, a numbered episode and one lesson per round. Episode map and thumbnail look inside."
+  "header": "New this week",
+  "label": "Packaging · Dec 16",
+  "title": "Your series is hiding in plain sight.",
+  "text": "Your 260K video worked because the title and thumbnail sell one clear idea: a 7.5 against a +1.6, who wins? Every video needs that before it needs a series name: one concept, a clear goal for the round and real stakes if you miss it.",
+  "img": "v/FAQtWKiwsXA.jpg",
+  "link": "#resources",
+  "cta": "See the packaging fix"
  },
  "series": {
   "date": "Dec 14",
