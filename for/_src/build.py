@@ -25,7 +25,7 @@ KICKOFF = json.loads((ROOT / "for" / "_src" / "kickoff.json").read_text())
 E = html.escape  # plain text fields are escaped; *_html fields are trusted markup we write
 VIEWS = ("cold", "warm", "full")
 # founding spots shown on the end card; set SPOTS_LEFT to a number only while it is true
-SPOTS_TOTAL, SPOTS_LEFT = 5, 4
+SPOTS_TOTAL, SPOTS_LEFT = 5, 3
 # free trial length: 14 days, except creators promised the original 30 ("trial_days": 30 in their JSON)
 TRIAL_DAYS = 14
 
