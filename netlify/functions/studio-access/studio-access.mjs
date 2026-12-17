@@ -23,6 +23,10 @@
 //   POST /api/studio-access {action: "results", slug, results: {...}}  attribution tracking (Blobs "studio-results"): MKS videos and
 //        what was done to each, the Day 0 video benchmark, Studio pace numbers, real RPM, dated work log. The hourly studio-videos
 //        check saves each tracked video's public views to "studio-vidhist" so 48h / 7d / 28d come in on their own.
+//   POST /api/studio-access {action: "journey", steps: [...]}  saves the client journey (what every client gets and on which day)
+//   POST /api/studio-access {action: "journey", slug, items: {...}, pause?}  one client's deliverables: ready / sent / skipped dates
+//        steps: {id, t, day, auto, for: '' | d14 | d30 | pick, only: [slugs]}
+//        (Blobs "studio-journey": key "@steps" = the journey, key <slug> = that client's checklist)
 //   POST /api/studio-access {action: "drive-connect"}  returns the Google sign-in link that connects Morgan's Drive for uploads
 import { getStore } from '@netlify/blobs';
 import RESEARCH from './research.mjs';
@@ -68,6 +72,44 @@ function cleanResults(r) {
     })).filter((v) => v.id.length === 11),
     log: (Array.isArray(r.log) ? r.log : []).slice(0, 1000).map((l) => ({ id: str(l.id, 20), date: date(l.date), kind: LOGK.includes(l.kind) ? l.kind : 'other', text: str(l.text, 300), video: str(l.video, 20) })).filter((l) => l.id && l.date && l.text),
   };
+}
+
+// The client journey: what every client gets after signing and on which day of a 14-day trial.
+// Longer trials (Harry and Alexa: 30 days) stretch the same days to fit. Morgan edits it in the admin Journey view.
+// "auto" ticks a step from data the admin already has: trial = trial started, baseline = Day 0 saved,
+// kickoff / assets = that Client resource was sent, video1 / video2 = that many MKS videos tagged in Results.
+const JOURNEY = [
+  { id: 'portal', t: 'Portal access (studio page opened to Free trial)', day: 0, auto: 'trial' },
+  { id: 'day0', t: 'Day 0 benchmark saved', day: 0, auto: 'baseline' },
+  { id: 'kickoff', t: 'Kickoff questionnaire sent', day: 1, auto: 'kickoff' },
+  { id: 'call', t: 'Kickoff call', day: 2 },
+  { id: 'audit', t: 'Brand audit report', day: 5 },
+  { id: 'rebrand', t: 'Rebrand deck / brand guide', day: 7 },
+  { id: 'plan90', t: '90-day plan', day: 7 },
+  { id: 'video1', t: 'Video 1 packaged (title, thumbnail, intro)', day: 10, auto: 'video1' },
+  { id: 'video2', t: 'Video 2 packaged', day: 13, auto: 'video2' },
+  { id: 'perf', t: 'Performance report', day: 13 },
+  { id: 'review', t: 'End-of-trial review call', day: 14 },
+];
+const AUTOS = ['', 'trial', 'baseline', 'kickoff', 'assets', 'video1', 'video2'];
+function cleanSteps(a) {
+  const seen = new Set();
+  return (Array.isArray(a) ? a : []).slice(0, 60).map((x) => ({
+    id: str(x.id, 20).replace(/[^\w-]/g, ''), t: str(x.t, 120).trim(), day: Math.min(365, Math.max(0, Math.round(Number(x.day) || 0))),
+    auto: AUTOS.includes(x.auto) ? x.auto : '', note: str(x.note, 300),
+    // who gets it: '' everyone, d14 = 14-day trials, d30 = longer trials, pick = only the slugs in "only"
+    for: ['d14', 'd30', 'pick'].includes(x.for) ? x.for : '',
+    only: x.for === 'pick' && Array.isArray(x.only) ? x.only.filter((k) => studios[k]).slice(0, 100) : [],
+  })).filter((x) => x.id && x.t && !seen.has(x.id) && seen.add(x.id));
+}
+function cleanItems(o) {
+  const out = {};
+  for (const [id, v] of Object.entries(o && typeof o === 'object' ? o : {}).slice(0, 100)) {
+    if (!/^[\w-]{1,20}$/.test(id) || !v) continue;
+    const x = { ready: date(v.ready), sent: date(v.sent), skip: v.skip === true, link: str(v.link, 500), note: str(v.note, 300) };
+    if (x.ready || x.sent || x.skip || x.link || x.note) out[id] = Object.fromEntries(Object.entries(x).filter(([, y]) => y));
+  }
+  return out;
 }
 
 const LEVELS = ['cold', 'warm', 'full'];
@@ -137,7 +179,7 @@ export default async (req) => {
         js('studio-share', slug), js('studio-yt-auth', slug), txt('studio-tier', slug), opt(getDocs(slug)),
         txt('studio-notes', slug), js('studio-income', slug), allPeers,
       ]);
-      const [results, vidhist] = await Promise.all([js('studio-results', slug), js('studio-vidhist', slug)]);
+      const [results, vidhist, journey] = await Promise.all([js('studio-results', slug), js('studio-vidhist', slug), js('studio-journey', slug)]);
       const h = hist || {}, days = Object.keys(h).sort().slice(-180), peers = all || {};
       return {
         slug,
@@ -164,16 +206,18 @@ export default async (req) => {
         income: income || [],
         results: results || null,
         vidhist: vidhist || {},
+        journey: journey || { items: {} },
       };
     };
-    const [out, research, ideas, drive] = await Promise.all([
+    const [out, research, ideas, drive, steps] = await Promise.all([
       Promise.all(Object.entries(studios).map(([slug, s]) => one(slug, s))),
       js('studio-research', 'feed'),
       js('studio-ideas', 'all'),
       driveStatus().catch(() => ({ connected: false })),
+      js('studio-journey', '@steps'),
     ]);
     const resources = RESOURCES.map((r) => ({ id: r.id, title: r.title, kind: r.kind, desc: r.desc }));
-    return json(200, { studios: out, research: research || RESEARCH, ideas: ideas || [], resources, kickoff: KICKOFF, drive, drive_ready: Boolean(process.env.GOOGLE_CLIENT_ID), email_ready: Boolean(process.env.RESEND_API_KEY), calendly_token: Boolean(process.env.CALENDLY_TOKEN) });
+    return json(200, { studios: out, journey: steps || JOURNEY, journey_default: JOURNEY, research: research || RESEARCH, ideas: ideas || [], resources, kickoff: KICKOFF, drive, drive_ready: Boolean(process.env.GOOGLE_CLIENT_ID), email_ready: Boolean(process.env.RESEND_API_KEY), calendly_token: Boolean(process.env.CALENDLY_TOKEN) });
   }
   if (req.method !== 'POST') return json(405, { error: 'method not allowed' });
 
@@ -307,6 +351,19 @@ export default async (req) => {
     }
     await getStore('studio-results').setJSON(b.slug, r);
     return json(200, { slug: b.slug, results: r, vidhist: (await getStore('studio-vidhist').get(b.slug, { type: 'json' })) || {} });
+  }
+  if (b.action === 'journey') {
+    const J = getStore('studio-journey');
+    if (!b.slug) {
+      const steps = b.reset ? JOURNEY : cleanSteps(b.steps);
+      if (!steps.length) return json(400, { error: 'the journey needs at least one step' });
+      if (b.reset) await J.delete('@steps'); else await J.setJSON('@steps', steps);
+      return json(200, { journey: steps });
+    }
+    if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
+    const j = { items: cleanItems(b.items), pause: Math.min(90, Math.max(0, Math.round(Number(b.pause) || 0))) };
+    await J.setJSON(b.slug, j);
+    return json(200, { slug: b.slug, journey: j });
   }
   if (b.action === 'drive-connect') {
     if (!process.env.GOOGLE_CLIENT_ID) return json(400, { error: 'GOOGLE_CLIENT_ID is missing in Netlify.' });
