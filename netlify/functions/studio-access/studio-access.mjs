@@ -25,6 +25,7 @@
 //        check saves each tracked video's public views to "studio-vidhist" so 48h / 7d / 28d come in on their own.
 //   POST /api/studio-access {action: "journey", steps: [...]}  saves the client journey (what every client gets and on which day)
 //   POST /api/studio-access {action: "journey", slug, items: {...}, pause?}  one client's deliverables: ready / sent / skipped dates
+//        steps: {id, t, day, auto, for: '' | d14 | d30 | pick, only: [slugs]}
 //        (Blobs "studio-journey": key "@steps" = the journey, key <slug> = that client's checklist)
 //   POST /api/studio-access {action: "drive-connect"}  returns the Google sign-in link that connects Morgan's Drive for uploads
 import { getStore } from '@netlify/blobs';
@@ -96,6 +97,9 @@ function cleanSteps(a) {
   return (Array.isArray(a) ? a : []).slice(0, 60).map((x) => ({
     id: str(x.id, 20).replace(/[^\w-]/g, ''), t: str(x.t, 120).trim(), day: Math.min(365, Math.max(0, Math.round(Number(x.day) || 0))),
     auto: AUTOS.includes(x.auto) ? x.auto : '', note: str(x.note, 300),
+    // who gets it: '' everyone, d14 = 14-day trials, d30 = longer trials, pick = only the slugs in "only"
+    for: ['d14', 'd30', 'pick'].includes(x.for) ? x.for : '',
+    only: x.for === 'pick' && Array.isArray(x.only) ? x.only.filter((k) => studios[k]).slice(0, 100) : [],
   })).filter((x) => x.id && x.t && !seen.has(x.id) && seen.add(x.id));
 }
 function cleanItems(o) {

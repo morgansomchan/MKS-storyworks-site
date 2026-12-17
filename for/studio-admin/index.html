@@ -227,6 +227,11 @@ textarea.notes{width:100%;min-height:150px;background:#0f1012;border:1px solid v
 .rlogs{margin-top:8px}.rl{display:grid;grid-template-columns:64px 80px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #24252a;font-size:13px}.rl .t{color:var(--mut)}.rl .chip{margin:0;text-align:center}
 @media (max-width:820px){.rts{grid-template-columns:repeat(2,1fr)}.rv{grid-template-columns:1fr}.rth img{width:100%}.rva{grid-column:1}.rcp{grid-template-columns:repeat(3,1fr)}}
 /* journey / deliverables */
+.jnow{color:var(--gold)}.jnow b{font-weight:600}.jph.now .jphh:before{background:var(--gold);border-color:var(--gold)}.jph.now .jphh b{color:var(--gold)}
+.jfor{font-size:12px;font-weight:600;color:var(--gold);border:1px solid rgba(201,178,124,.45);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.jform{grid-template-columns:1fr auto auto auto!important}.jform .row{order:6}.jpick{order:5;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.jchip{display:flex!important;flex-direction:row!important;align-items:center;gap:8px!important;text-transform:none!important;letter-spacing:0!important;font-size:13px!important;color:var(--txt)!important;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;cursor:pointer}
+.jchip img{width:24px;height:24px;border-radius:50%;object-fit:cover}.jchip input{display:none}.jchip:has(input:checked){border-color:var(--acc);background:rgba(120,183,149,.14)}
 .tag.jp-behind{color:var(--red);border-color:rgba(239,95,95,.45)}.tag.jp-ahead,.tag.jp-done{color:var(--ink);background:var(--acc);border-color:var(--acc)}.tag.jp-on{color:var(--acc);border-color:rgba(120,183,149,.45)}
 .nm .tag{font:600 11px/1.4 "Inter Tight",sans-serif;vertical-align:middle;margin-left:4px}
 .jhd{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
@@ -238,7 +243,7 @@ textarea.notes{width:100%;min-height:150px;background:#0f1012;border:1px solid v
 .jphh{position:relative;display:flex;gap:10px;align-items:baseline;margin:0 0 8px}.jphh:before{content:"";position:absolute;left:-25px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--mut)}
 .jphh b{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.jphh span{font-size:12px;color:var(--mut)}
 .jitem,.jstep{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 8px}
-.jstep{grid-template-columns:64px minmax(0,1fr) auto}
+.jstep{grid-template-columns:64px minmax(0,1fr) auto auto}
 .jitem .jd{width:10px;height:10px;border-radius:50%;background:#3a3b40}.jitem.js-sent .jd{background:var(--acc)}.jitem.js-ready .jd,.jitem.js-today .jd{background:var(--gold)}.jitem.js-late .jd{background:var(--red)}
 .jitem.js-late{border-color:rgba(239,95,95,.4)}.jitem.js-skip{opacity:.5}.jitem.js-skip .jt b{text-decoration:line-through}
 .jt b{display:block;font-weight:600;font-size:14px}.jt small{display:block;color:var(--mut);font-size:12px;margin-top:2px}.js-late .jt small{color:var(--red)}.js-ready .jt small{color:var(--gold)}
@@ -857,6 +862,9 @@ const JPHASE = [[0, 'Start'], [1, 'Kickoff'], [4, 'First week'], [8, 'Second wee
 const jphase = (d) => JPHASE.filter(([n]) => d >= n).pop()[1];
 const JSTATUS = [['todo', 'To do'], ['ready', 'Ready'], ['sent', 'Sent'], ['skip', 'Skip']];
 const jsteps = () => (DATA.journey || []);
+const JFOR = { '': 'All clients', d14: '14-day trial clients', d30: '30-day trial clients', pick: 'Only clients I pick' };
+const japplies = (st, s) => !st.for || (st.for === 'd14' ? (s.trial.days || 14) <= 14 : st.for === 'd30' ? (s.trial.days || 14) > 14 : (st.only || []).includes(s.slug));
+const jforLabel = (x) => x.for === 'pick' ? 'Only ' + ((x.only || []).map((k) => ((DATA.studios.find((y) => y.slug === k) || {}).name || k).split(' ')[0]).join(', ') || 'nobody yet') : x.for ? JFOR[x.for] + ' only' : '';
 const iso10 = (d) => ymd(new Date(d));
 function jauto(s, a) {
   const docs = s.docs || {}, b = (s.bench || {}).baseline, R = RS(s);
@@ -872,7 +880,7 @@ function jstate(s) {
   const J = s.journey || { items: {} }, items = J.items || {}, scale = (t.days || 14) / 14;
   const start = new Date(t.start); start.setHours(12, 0, 0, 0);
   const today = ymd(new Date()), dayN = Math.max(0, Math.floor((Date.now() - start) / 864e5) - (J.pause || 0));
-  const rows = jsteps().slice().sort((a, b) => a.day - b.day).map((st) => {
+  const rows = jsteps().filter((st) => japplies(st, s)).slice().sort((a, b) => a.day - b.day).map((st) => {
     const it = items[st.id] || {}, dd = Math.round(st.day * scale);
     const due = ymd(new Date(start.getTime() + (dd + (J.pause || 0)) * 864e5));
     const a0 = st.auto ? jauto(s, st.auto) : '', auto = a0 && a0 <= today ? a0 : '', sent = it.sent || auto;
@@ -884,8 +892,11 @@ function jstate(s) {
   const done = live.filter((r) => r.sent).length, ahead = live.filter((r) => r.sent && r.due > today).length;
   const dueNow = live.filter((r) => r.due <= today).length, next = live.find((r) => !r.sent);
   const pace = done === live.length ? ['done', 'All delivered'] : over.length ? ['behind', `Behind · ${over.length} overdue`] : ahead ? ['ahead', `Ahead · ${ahead} early`] : ['on', 'On pace'];
-  return { rows, over, done, total: live.length, dueNow, ahead, next, pace, dayN, days: t.days || 14, pause: J.pause || 0 };
+  const ended = Date.now() > start.getTime() + (t.days + (J.pause || 0)) * 864e5;
+  const stage = ended ? 'Trial ended' : jphase(Math.floor(dayN * 14 / (t.days || 14)));
+  return { rows, over, done, total: live.length, dueNow, ahead, next, pace, dayN, days: t.days || 14, pause: J.pause || 0, stage };
 }
+const stageTag2 = (j) => j ? `<span class="jnow">Now: <b>${esc(j.stage)}</b></span>` : '';
 const paceTag = (j) => j ? `<span class="tag jp-${j.pace[0]}">${esc(j.pace[1])}</span>` : '';
 const jday = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 const jdots = (j) => `<div class="jdots">${j.rows.map((r) => `<i class="js-${r.state}" title="${esc(r.st.t)}"></i>`).join('')}</div>`;
@@ -909,11 +920,11 @@ function journeyBox(s) {
         <button class="jic" data-j="more" title="Add a link or note">${r.it.link || r.it.note ? '✎' : '🔗'}</button></div>
       <div class="jmore hid"><input class="jlink" placeholder="Link to the file (Drive, Canva, PDF)" value="${esc(r.it.link || '')}"><input class="jnote" placeholder="Note" value="${esc(r.it.note || '')}"><button class="sm p" data-j="savemore">Save</button><button class="lnk" data-j="more">Cancel</button></div>
     </div>`;
-  const groups = jgroup(j.rows, (r) => r.st.day).map((g) => `<div class="jph"><div class="jphh"><b>${esc(g.p)}</b><span>${esc(jday(g.rows[0].due))}${g.rows.length > 1 && g.rows[g.rows.length - 1].due !== g.rows[0].due ? ' to ' + esc(jday(g.rows[g.rows.length - 1].due)) : ''}</span></div>${g.rows.map(row).join('')}</div>`).join('');
+  const groups = jgroup(j.rows, (r) => r.st.day).map((g) => `<div class="jph ${g.p === j.stage ? 'now' : ''}"><div class="jphh"><b>${esc(g.p)}${g.p === j.stage ? ' · now' : ''}</b><span>${esc(jday(g.rows[0].due))}${g.rows.length > 1 && g.rows[g.rows.length - 1].due !== g.rows[0].due ? ' to ' + esc(jday(g.rows[g.rows.length - 1].due)) : ''}</span></div>${g.rows.map(row).join('')}</div>`).join('');
   const PZ = [0, 3, 5, 7, 10, 14, 15, 21, 30];
   if (!PZ.includes(j.pause)) PZ.push(j.pause);
   return `<div class="box" id="jbox">
-    <div class="jhd"><div><h2 style="margin:0">Deliverables</h2><p class="m" style="margin:4px 0 0;font-size:13px">Day ${Math.min(j.dayN, j.days)} of ${j.days} · ${j.done} of ${j.total} sent</p></div>
+    <div class="jhd"><div><h2 style="margin:0">Deliverables</h2><p class="m" style="margin:4px 0 0;font-size:13px">${stageTag2(j)} · Day ${Math.min(j.dayN, j.days)} of ${j.days} · ${j.done} of ${j.total} sent</p></div>
       <div class="row">${paceTag(j)}<select class="jpause" title="Days the clock stopped (holidays). Pushes every due date back.">${PZ.sort((a, b) => a - b).map((n) => `<option value="${n}" ${n === j.pause ? 'selected' : ''}>${n ? 'Paused ' + n + ' days' : 'No pause'}</option>`).join('')}</select><a class="btn sm" href="#journey">Edit steps</a></div></div>
     <div class="jbar"><i style="width:${Math.round(j.done / Math.max(1, j.total) * 100)}%"></i><em style="left:${Math.min(100, Math.round(j.dayN / j.days * 100))}%"><span>Today</span></em></div>
     <div class="jtl">${groups}</div><div class="msg" id="jmsg"></div></div>`;
@@ -958,7 +969,7 @@ function renderJourney() {
   const act = DATA.studios.filter((s) => s.trial && s.trial.start).map((s) => ({ s, j: jstate(s) }))
     .sort((a, b) => b.j.over.length - a.j.over.length || a.s.name.localeCompare(b.s.name));
   const cards = act.length ? `<div class="jcards">${act.map(({ s, j }) => `<a class="jcard" href="#c/${encodeURIComponent(s.slug)}">
-      <div class="jch"><img class="av" src="${av(s)}" alt=""><div><b>${esc(s.name)}</b><small>Day ${Math.min(j.dayN, j.days)} of ${j.days}${j.pause ? ` · paused ${j.pause} days` : ''}</small></div>${paceTag(j)}</div>
+      <div class="jch"><img class="av" src="${av(s)}" alt=""><div><b>${esc(s.name)}</b><small>${stageTag2(j)} · Day ${Math.min(j.dayN, j.days)} of ${j.days}${j.pause ? ` · paused ${j.pause} days` : ''}</small></div>${paceTag(j)}</div>
       ${jdots(j)}
       <div class="jcn">${j.over.length ? `<span class="r">Overdue: ${esc(j.over[0].st.t)}${j.over.length > 1 ? ` +${j.over.length - 1} more` : ''}</span>` : j.next ? `<span>Next: <b>${esc(j.next.st.t)}</b> · ${esc(jday(j.next.due))}</span>` : '<span>Everything sent</span>'}<em>${j.done}/${j.total}</em></div></a>`).join('')}</div>`
     : '<p class="empty">No client has started a free trial yet.</p>';
@@ -967,9 +978,11 @@ function renderJourney() {
   const form = (x) => `<div class="jform" data-id="${esc(x ? x.id : 'new')}">
       <input class="jft" placeholder="What they get, e.g. Sponsor one-pager" value="${esc(x ? x.t : '')}">
       <label>Due<select class="jfd">${DAYS.map((d) => `<option value="${d}" ${(x ? x.day : 7) === d ? 'selected' : ''}>Day ${d}</option>`).join('')}</select></label>
+      <label>Applies to<select class="jff">${Object.entries(JFOR).map(([v, t]) => `<option value="${v}" ${(x ? x.for || '' : '') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <div class="jpick ${(x && x.for === 'pick') ? '' : 'hid'}">${DATA.studios.filter(isActive).map((c) => `<label class="jchip"><input type="checkbox" value="${esc(c.slug)}" ${x && (x.only || []).includes(c.slug) ? 'checked' : ''}><img src="${av(c)}" alt="">${esc(c.name)}</label>`).join('') || '<small>No active clients yet.</small>'}</div>
       <label>Ticks off<select class="jfa">${Object.entries(JAUTO).map(([v, t]) => `<option value="${v}" ${(x ? x.auto : '') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
       <div class="row"><button class="p sm" data-e="save">Save</button><button class="lnk" data-e="cancel">Cancel</button>${x ? '<button class="lnk jdanger" data-e="del">Remove step</button>' : ''}</div></div>`;
-  const tl = jgroup(steps, (x) => x.day).map((g) => `<div class="jph"><div class="jphh"><b>${esc(g.p)}</b></div>${g.rows.map((x) => JEDIT === x.id ? form(x) : `<div class="jstep" data-id="${esc(x.id)}"><span class="jdn">Day ${x.day}</span><div class="jt"><b>${esc(x.t)}</b>${x.auto ? `<small>Ticks itself ${esc(JAUTO[x.auto].replace(/^W/, 'w'))}</small>` : ''}</div><button class="jic" data-e="edit" title="Edit">✎</button></div>`).join('')}</div>`).join('');
+  const tl = jgroup(steps, (x) => x.day).map((g) => `<div class="jph"><div class="jphh"><b>${esc(g.p)}</b></div>${g.rows.map((x) => JEDIT === x.id ? form(x) : `<div class="jstep" data-id="${esc(x.id)}"><span class="jdn">Day ${x.day}</span><div class="jt"><b>${esc(x.t)}</b>${x.auto ? `<small>Ticks itself ${esc(JAUTO[x.auto].replace(/^W/, 'w'))}</small>` : ''}</div>${x.for ? `<span class="jfor">${esc(jforLabel(x))}</span>` : ''}<button class="jic" data-e="edit" title="Edit">✎</button></div>`).join('')}</div>`).join('');
   $('#v-journey').innerHTML = `<div class="vh"><div><h1>Client journey</h1><p class="sub">What every client gets after signing, and who is ahead, on pace or behind.</p></div></div>
     <div class="sec"><h2>Clients</h2><span class="m" style="font-size:13px">${act.length} in a trial</span></div>${cards}
     <div class="sec"><h2>The journey</h2><span class="m" style="font-size:13px">Days for a 14-day trial. 30-day clients get the same steps spread over 30 days.</span></div>
@@ -977,6 +990,7 @@ function renderJourney() {
       ${JEDIT === 'new' ? form(null) : '<button class="jaddb" data-e="add">+ Add a step</button>'}
       <div class="row" style="margin-top:14px"><button class="lnk" data-e="reset">Back to the default steps</button><span class="msg" id="jemsg"></span></div></div>`;
 }
+$('#v-journey').addEventListener('change', (e) => { if (e.target.classList.contains('jff')) e.target.closest('.jform').querySelector('.jpick').classList.toggle('hid', e.target.value !== 'pick'); });
 $('#v-journey').addEventListener('click', async (e) => {
   const b = e.target.closest('[data-e]'); if (!b) return;
   const a = b.dataset.e, f = b.closest('.jform');
@@ -989,7 +1003,8 @@ $('#v-journey').addEventListener('click', async (e) => {
     const id = f.dataset.id;
     if (a === 'del') { if (!confirm('Remove this step for every client?')) return; steps = steps.filter((x) => x.id !== id); }
     if (a === 'save') {
-      const x = { id: id === 'new' ? 's' + Date.now().toString(36) : id, t: f.querySelector('.jft').value.trim(), day: +f.querySelector('.jfd').value, auto: f.querySelector('.jfa').value };
+      const x = { id: id === 'new' ? 's' + Date.now().toString(36) : id, t: f.querySelector('.jft').value.trim(), day: +f.querySelector('.jfd').value, auto: f.querySelector('.jfa').value,
+        for: f.querySelector('.jff').value, only: [...f.querySelectorAll('.jpick input:checked')].map((c) => c.value) };
       if (!x.t) { f.querySelector('.jft').focus(); return; }
       steps = id === 'new' ? [...steps, x] : steps.map((y) => y.id === id ? x : y);
     }
@@ -1004,7 +1019,7 @@ $('#v-journey').addEventListener('click', async (e) => {
 function clientCard(s) {
   const g = gains(s), t = trialInfo(s.trial);
   return `<a class="pc" href="#c/${encodeURIComponent(s.slug)}"><div class="ban" style="background-image:url('${hero(s)}')"></div><img class="av" src="${av(s)}" alt="">
-    <span class="tierb">${tierTag(s)}</span><div class="bd"><div class="nm">${esc(s.name)} ${paceTag(jstate(s))}</div><div class="hd2">${esc(s.handle || '')} · ${stageTag(s)}</div>
+    <span class="tierb">${tierTag(s)}</span><div class="bd"><div class="nm">${esc(s.name)} ${paceTag(jstate(s))}</div>${(() => { const j = jstate(s); return j ? `<div class="hd2">${stageTag2(j)} · day ${Math.min(j.dayN, j.days)} of ${j.days}</div>` : ''; })()}<div class="hd2">${esc(s.handle || '')} · ${stageTag(s)}</div>
     <div class="g3"><div><b class="${g && g.subs > 0 ? 'up' : ''}">${g ? sgn(g.subs) : '-'}</b><span>subs</span></div><div><b class="${g && g.views > 0 ? 'up' : ''}">${g && g.views != null ? sgn(g.views) : '-'}</b><span>${g && g.tagged ? 'extra views, MKS videos' : 'no MKS videos yet'}</span></div><div><b>${g && g.usd != null ? money(g.usd) : '-'}${g && !g.real && g.usd != null ? '<span class="est">est</span>' : ''}</b><span>value from your work</span></div></div>
     ${t ? `<div class="tbar2"><i style="width:${t.pct}%"></i></div>` : ''}</div></a>`;
 }
