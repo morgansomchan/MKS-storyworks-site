@@ -228,21 +228,36 @@ textarea.notes{width:100%;min-height:150px;background:#0f1012;border:1px solid v
 @media (max-width:820px){.rts{grid-template-columns:repeat(2,1fr)}.rv{grid-template-columns:1fr}.rth img{width:100%}.rva{grid-column:1}.rcp{grid-template-columns:repeat(3,1fr)}}
 /* journey / deliverables */
 .tag.jp-behind{color:var(--red);border-color:rgba(239,95,95,.45)}.tag.jp-ahead,.tag.jp-done{color:var(--ink);background:var(--acc);border-color:var(--acc)}.tag.jp-on{color:var(--acc);border-color:rgba(120,183,149,.45)}
-.jhd{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.jpz{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center}
-.jpz input,.jdate,.jmore input,#jedit input,#jedit select{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:6px 9px;font:inherit;font-size:13px;color-scheme:dark}.jpz input{width:56px}
-.jbar{position:relative;height:6px;border-radius:9px;background:#26272c;margin:14px 0 6px}.jbar i{display:block;height:100%;border-radius:9px;background:var(--acc)}.jbar em{position:absolute;top:-4px;width:2px;height:14px;background:var(--gold)}
-.jrow{display:grid;grid-template-columns:14px minmax(0,1fr) 150px auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
-.jrow .jd{width:12px;height:12px;border-radius:50%;border:2px solid var(--mut)}.js-sent .jd{background:var(--acc);border-color:var(--acc)}.js-ready .jd{border-color:var(--gold);background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}
-.js-late .jd{border-color:var(--red)}.js-today .jd{border-color:var(--gold)}.js-skip{opacity:.45}.js-skip .jt b{text-decoration:line-through}
-.jt b{display:block;font-weight:600;font-size:14px}.jt small,.jst small{display:block;color:var(--mut);font-size:12px}.jt .jl{font-size:12px}.jt .jn{color:var(--txt);opacity:.8}
-.jst b{font-size:13px;font-weight:600}.js-sent .jst b{color:var(--acc)}.js-late .jst b{color:var(--red)}.js-ready .jst b,.js-today .jst b{color:var(--gold)}.js-todo .jst b{color:var(--mut)}
-.jbt{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}button.sm{padding:5px 11px;font-size:12px}.jdate{width:140px}
-.jmore{grid-column:2/-1;display:flex;gap:8px}.jmore .jlink{flex:2}.jmore .jnote{flex:1}
-.jtab{padding:6px 20px}.jcl{display:grid;grid-template-columns:40px minmax(140px,1fr) 150px 70px minmax(0,1.6fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);color:var(--txt);text-decoration:none}.jcl:first-child{border-top:0}
-.jcl .av{width:40px;height:40px;border-radius:50%;object-fit:cover}.jcl small{display:block;color:var(--mut);font-size:12px}.jcm b{font-size:15px}.jnx span{display:block;font-size:13px}.jnx .r{color:var(--red)}
-.jer{display:grid;grid-template-columns:70px minmax(0,1fr) 180px 30px;gap:10px;margin:0 0 8px}.jnew{opacity:.75}
 .nm .tag{font:600 11px/1.4 "Inter Tight",sans-serif;vertical-align:middle;margin-left:4px}
-@media (max-width:760px){.jrow{grid-template-columns:14px 1fr}.jst,.jbt{grid-column:2}.jbt{justify-content:flex-start}.jcl{grid-template-columns:40px 1fr}.jcl>div:nth-child(n+3){grid-column:2}.jer{grid-template-columns:60px 1fr}.jer select{grid-column:2}}
+.jhd{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+#jbox select,#jedit select,#jbox input,#jedit input{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;color-scheme:dark;cursor:pointer}
+#jbox input,#jedit input{border-radius:10px;cursor:text}
+.jbar{position:relative;height:6px;border-radius:9px;background:#26272c;margin:18px 0 28px}.jbar i{display:block;height:100%;border-radius:9px;background:var(--acc)}
+.jbar em{position:absolute;top:-4px;width:2px;height:14px;background:var(--gold)}.jbar em span{position:absolute;top:16px;left:-16px;font-size:11px;color:var(--gold);font-style:normal}
+.jtl .jph{position:relative;padding-left:26px;margin-bottom:6px}.jtl .jph:before{content:"";position:absolute;left:6px;top:8px;bottom:-6px;width:2px;background:var(--line)}.jtl .jph:last-of-type:before{bottom:18px}
+.jphh{position:relative;display:flex;gap:10px;align-items:baseline;margin:0 0 8px}.jphh:before{content:"";position:absolute;left:-25px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--mut)}
+.jphh b{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.jphh span{font-size:12px;color:var(--mut)}
+.jitem,.jstep{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 8px}
+.jstep{grid-template-columns:64px minmax(0,1fr) auto}
+.jitem .jd{width:10px;height:10px;border-radius:50%;background:#3a3b40}.jitem.js-sent .jd{background:var(--acc)}.jitem.js-ready .jd,.jitem.js-today .jd{background:var(--gold)}.jitem.js-late .jd{background:var(--red)}
+.jitem.js-late{border-color:rgba(239,95,95,.4)}.jitem.js-skip{opacity:.5}.jitem.js-skip .jt b{text-decoration:line-through}
+.jt b{display:block;font-weight:600;font-size:14px}.jt small{display:block;color:var(--mut);font-size:12px;margin-top:2px}.js-late .jt small{color:var(--red)}.js-ready .jt small{color:var(--gold)}
+.jt .jl{display:inline-block;font-size:12px;margin-top:4px;text-decoration:none}.jt .jn{display:block;font-size:12px;opacity:.8;margin-top:2px}
+.jbt{display:flex;gap:8px;align-items:center}
+#jbox select.jsel{font-weight:600;padding-right:28px}.jsel.js-sent{color:var(--ink)!important;background:var(--acc)!important;border-color:var(--acc)!important}.jsel.js-ready,.jsel.js-today{color:var(--gold)!important;border-color:rgba(201,178,124,.55)!important}.jsel.js-late{color:var(--red)!important;border-color:rgba(239,95,95,.55)!important}
+.jauto{font-size:12px;font-weight:600;color:var(--acc);border:1px solid rgba(120,183,149,.45);border-radius:999px;padding:6px 12px}
+.jdate{width:138px}button.jic{width:34px;height:34px;padding:0;border-radius:50%;font-size:14px;display:inline-grid;place-items:center}button.sm{padding:6px 13px;font-size:12px}
+.jmore{grid-column:2/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.jmore .jlink{flex:2;min-width:200px}.jmore .jnote{flex:1;min-width:120px}
+.jdn{font-size:12px;font-weight:600;color:var(--acc);background:rgba(120,183,149,.12);border-radius:999px;padding:4px 10px;text-align:center}
+.jform{display:grid;grid-template-columns:1fr auto auto;gap:10px 14px;align-items:end;background:var(--card2);border:1px solid var(--acc);border-radius:14px;padding:14px;margin:0 0 8px}.jform .jft{grid-column:1/-1;font-size:14px!important;padding:10px 12px!important}
+.jform label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}.jform .row{grid-column:1/-1}button.jdanger{color:var(--red)}
+button.jaddb{width:100%;margin:6px 0 0 26px;width:calc(100% - 26px);background:none;border:1px dashed var(--line);border-radius:14px;padding:12px;color:var(--mut)}button.jaddb:hover{border-color:var(--acc);color:var(--acc)}
+.jcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-bottom:10px}
+.jcard{display:flex;flex-direction:column;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--txt);text-decoration:none}.jcard:hover{border-color:var(--acc)}
+.jch{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center}.jch .av{width:40px;height:40px;border-radius:50%;object-fit:cover}.jch small{display:block;color:var(--mut);font-size:12px}
+.jdots{display:flex;gap:5px}.jdots i{flex:1;height:8px;border-radius:9px;background:#2f3035}.jdots .js-sent{background:var(--acc)}.jdots .js-ready,.jdots .js-today{background:var(--gold)}.jdots .js-late{background:var(--red)}.jdots .js-skip{background:transparent;border:1px dashed #3a3b40}
+.jcn{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut)}.jcn b{color:var(--txt);font-weight:600}.jcn .r{color:var(--red)}.jcn em{font-style:normal;font-weight:600;color:var(--txt)}
+@media (max-width:760px){.jitem{grid-template-columns:12px 1fr}.jbt{grid-column:2;flex-wrap:wrap}.jform{grid-template-columns:1fr}.jstep{grid-template-columns:56px 1fr auto}}
 </style>
 </head>
 <body>
@@ -836,8 +851,11 @@ async function loadCalls() {
 }
 
 // ---------- Journey: what every client gets after signing, and whether each client is ahead, on pace or behind ----------
-// Steps are set on a 14-day trial; longer trials (Harry, Alexa: 30) stretch the same days. "Paused days" shifts every due date (holidays).
-const JAUTO = { '': 'Tick by hand', trial: 'Trial started', baseline: 'Day 0 saved', kickoff: 'Kickoff form sent', assets: 'Upload box sent', video1: '1 MKS video tagged', video2: '2 MKS videos tagged' };
+// Steps are set on a 14-day trial; longer trials (Harry, Alexa: 30) stretch the same days. "Paused" shifts every due date (holidays).
+const JAUTO = { '': 'I tick it myself', trial: 'When their trial starts', baseline: 'When Day 0 is saved', kickoff: 'When the kickoff form is sent', assets: 'When the upload box is sent', video1: 'When 1 MKS video is tagged', video2: 'When 2 MKS videos are tagged' };
+const JPHASE = [[0, 'Start'], [1, 'Kickoff'], [4, 'First week'], [8, 'Second week'], [14, 'Wrap-up']];
+const jphase = (d) => JPHASE.filter(([n]) => d >= n).pop()[1];
+const JSTATUS = [['todo', 'To do'], ['ready', 'Ready'], ['sent', 'Sent'], ['skip', 'Skip']];
 const jsteps = () => (DATA.journey || []);
 const iso10 = (d) => ymd(new Date(d));
 function jauto(s, a) {
@@ -854,7 +872,7 @@ function jstate(s) {
   const J = s.journey || { items: {} }, items = J.items || {}, scale = (t.days || 14) / 14;
   const start = new Date(t.start); start.setHours(12, 0, 0, 0);
   const today = ymd(new Date()), dayN = Math.max(0, Math.floor((Date.now() - start) / 864e5) - (J.pause || 0));
-  const rows = jsteps().map((st) => {
+  const rows = jsteps().slice().sort((a, b) => a.day - b.day).map((st) => {
     const it = items[st.id] || {}, dd = Math.round(st.day * scale);
     const due = ymd(new Date(start.getTime() + (dd + (J.pause || 0)) * 864e5));
     const a0 = st.auto ? jauto(s, st.auto) : '', auto = a0 && a0 <= today ? a0 : '', sent = it.sent || auto;
@@ -870,29 +888,35 @@ function jstate(s) {
 }
 const paceTag = (j) => j ? `<span class="tag jp-${j.pace[0]}">${esc(j.pace[1])}</span>` : '';
 const jday = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+const jdots = (j) => `<div class="jdots">${j.rows.map((r) => `<i class="js-${r.state}" title="${esc(r.st.t)}"></i>`).join('')}</div>`;
+// group rows by phase, keeping order
+const jgroup = (rows, day) => rows.reduce((g, r) => { const p = jphase(day(r)); (g[g.length - 1] || {}).p === p ? g[g.length - 1].rows.push(r) : g.push({ p, rows: [r] }); return g; }, []);
+
 function journeyBox(s) {
   const j = jstate(s);
   if (!j) return `<div class="box" id="jbox"><h2>Deliverables</h2><p class="empty">The checklist starts when their free trial starts.</p></div>`;
-  const ST = { sent: 'Sent', ready: 'Ready, not sent', late: 'Overdue', today: 'Due today', todo: 'To do', skip: 'Skipped' };
-  const rows = j.rows.map((r) => `<div class="jrow js-${r.state}" data-id="${esc(r.st.id)}">
-      <i class="jd"></i>
-      <div class="jt"><b>${esc(r.st.t)}</b><small>Day ${r.dd} · due ${esc(jday(r.due))}${r.st.auto ? ' · auto: ' + esc(JAUTO[r.st.auto]) : ''}</small>
-        ${r.it.link ? `<a href="${esc(r.it.link)}" target="_blank" rel="noopener" class="jl">${esc(r.it.link.replace(/^https?:\/\//, '').slice(0, 48))}</a>` : ''}${r.it.note ? `<small class="jn">${esc(r.it.note)}</small>` : ''}</div>
-      <div class="jst"><b>${ST[r.state]}</b>${r.sent ? `<small>${esc(jday(r.sent))}${r.late ? ` · ${r.late} day${r.late === 1 ? '' : 's'} late` : r.early ? ' · early' : ''}${r.autoSent ? ' · auto' : ''}</small>` : r.it.ready ? `<small>made ${esc(jday(r.it.ready))}</small>` : ''}</div>
-      <div class="jbt">
-        ${r.state === 'skip' ? '<button class="lnk" data-j="unskip">Undo skip</button>' : `
-        ${r.sent && !r.autoSent ? `<input type="date" class="jdate" value="${esc(r.it.sent)}" title="Date sent"><button class="lnk" data-j="unsend">Undo</button>` : r.sent ? '' : `
-          <button class="sm ${r.it.ready ? 'on' : ''}" data-j="ready" title="Made it, not sent yet">${r.it.ready ? 'Ready ✓' : 'Ready'}</button>
-          <button class="sm p" data-j="sent">Mark sent</button>`}
-        <button class="lnk" data-j="more">${r.it.link || r.it.note ? 'Edit' : '+ Link'}</button>${r.sent ? '' : '<button class="lnk" data-j="skip">Skip</button>'}`}
-      </div>
-      <div class="jmore hid"><input class="jlink" placeholder="Link (Drive, Canva, PDF)" value="${esc(r.it.link || '')}"><input class="jnote" placeholder="Note" value="${esc(r.it.note || '')}"><button class="sm p" data-j="savemore">Save</button></div>
-    </div>`).join('');
+  const LBL = { sent: 'Sent', ready: 'Ready', late: 'Overdue', today: 'Due today', todo: 'To do', skip: 'Skipped' };
+  const sel = (r) => {
+    const v = r.it.skip ? 'skip' : r.it.sent ? 'sent' : r.it.ready ? 'ready' : 'todo';
+    return `<select class="jsel js-${r.state}" aria-label="Status">${JSTATUS.map(([k2, t2]) => `<option value="${k2}" ${k2 === v ? 'selected' : ''}>${k2 === 'todo' && (r.state === 'late' || r.state === 'today') ? LBL[r.state] : t2}</option>`).join('')}</select>`;
+  };
+  const row = (r) => `<div class="jitem js-${r.state}" data-id="${esc(r.st.id)}"><i class="jd"></i>
+      <div class="jt"><b>${esc(r.st.t)}</b>
+        <small>${r.sent ? `Sent ${esc(jday(r.sent))}${r.late ? ` · ${r.late} day${r.late === 1 ? '' : 's'} late` : r.early ? ' · early' : ''}` : r.state === 'skip' ? 'Skipped' : r.it.ready ? `Ready since ${esc(jday(r.it.ready))} · not sent yet` : `Due ${esc(jday(r.due))} · day ${r.dd}`}</small>
+        ${r.it.link ? `<a href="${esc(r.it.link)}" target="_blank" rel="noopener" class="jl">↗ Open file</a>` : ''}${r.it.note ? `<span class="jn">${esc(r.it.note)}</span>` : ''}</div>
+      <div class="jbt">${r.autoSent ? `<span class="jauto" title="${esc(JAUTO[r.st.auto])}">✓ Sent · auto</span>` : sel(r)}
+        ${r.it.sent ? `<input type="date" class="jdate" value="${esc(r.it.sent)}" title="Date sent">` : ''}
+        <button class="jic" data-j="more" title="Add a link or note">${r.it.link || r.it.note ? '✎' : '🔗'}</button></div>
+      <div class="jmore hid"><input class="jlink" placeholder="Link to the file (Drive, Canva, PDF)" value="${esc(r.it.link || '')}"><input class="jnote" placeholder="Note" value="${esc(r.it.note || '')}"><button class="sm p" data-j="savemore">Save</button><button class="lnk" data-j="more">Cancel</button></div>
+    </div>`;
+  const groups = jgroup(j.rows, (r) => r.st.day).map((g) => `<div class="jph"><div class="jphh"><b>${esc(g.p)}</b><span>${esc(jday(g.rows[0].due))}${g.rows.length > 1 && g.rows[g.rows.length - 1].due !== g.rows[0].due ? ' to ' + esc(jday(g.rows[g.rows.length - 1].due)) : ''}</span></div>${g.rows.map(row).join('')}</div>`).join('');
+  const PZ = [0, 3, 5, 7, 10, 14, 15, 21, 30];
+  if (!PZ.includes(j.pause)) PZ.push(j.pause);
   return `<div class="box" id="jbox">
-    <div class="jhd"><div><h2 style="margin:0">Deliverables</h2><p class="m" style="margin:4px 0 0;font-size:13px">Day ${Math.min(j.dayN, j.days)} of ${j.days} · ${j.done} of ${j.total} sent · ${j.dueNow} due so far</p></div>
-      <div class="row">${paceTag(j)}<label class="jpz" title="Days the clock stopped (holidays). Pushes every due date back.">Paused days <input type="number" min="0" max="90" class="jpause" value="${j.pause}"></label><a class="btn sm" href="#journey">Edit journey</a></div></div>
-    <div class="jbar"><i style="width:${Math.round(j.done / Math.max(1, j.total) * 100)}%"></i><em style="left:${Math.min(100, Math.round(j.dayN / j.days * 100))}%" title="Today"></em></div>
-    ${rows}<div class="msg" id="jmsg"></div></div>`;
+    <div class="jhd"><div><h2 style="margin:0">Deliverables</h2><p class="m" style="margin:4px 0 0;font-size:13px">Day ${Math.min(j.dayN, j.days)} of ${j.days} · ${j.done} of ${j.total} sent</p></div>
+      <div class="row">${paceTag(j)}<select class="jpause" title="Days the clock stopped (holidays). Pushes every due date back.">${PZ.sort((a, b) => a - b).map((n) => `<option value="${n}" ${n === j.pause ? 'selected' : ''}>${n ? 'Paused ' + n + ' days' : 'No pause'}</option>`).join('')}</select><a class="btn sm" href="#journey">Edit steps</a></div></div>
+    <div class="jbar"><i style="width:${Math.round(j.done / Math.max(1, j.total) * 100)}%"></i><em style="left:${Math.min(100, Math.round(j.dayN / j.days * 100))}%"><span>Today</span></em></div>
+    <div class="jtl">${groups}</div><div class="msg" id="jmsg"></div></div>`;
 }
 async function saveJourney(s, msg = 'Saved.') {
   const J = s.journey || { items: {} };
@@ -901,54 +925,78 @@ async function saveJourney(s, msg = 'Saved.') {
   $('#jbox').outerHTML = journeyBox(s);
   const m = $('#jmsg'); m.className = 'msg ' + (r.ok ? 'good' : 'bad'); m.textContent = r.ok ? msg : (r.body.error || 'Could not save.');
 }
+const jcur = () => { const s = DATA.studios.find((x) => x.slug === cur()); if (s) { s.journey = s.journey || { items: {} }; s.journey.items = s.journey.items || {}; } return s; };
 $('#main').addEventListener('click', async (e) => {
   const b = e.target.closest('#jbox [data-j]'); if (!b) return;
-  const s = DATA.studios.find((x) => x.slug === cur()); if (!s) return;
-  const row = b.closest('.jrow'), id = row.dataset.id, J = s.journey = s.journey || { items: {} }; J.items = J.items || {};
-  const it = J.items[id] = J.items[id] || {}, today = ymd(new Date()), a = b.dataset.j;
-  if (a === 'more') { row.querySelector('.jmore').classList.toggle('hid'); return; }
-  if (a === 'ready') { if (it.ready) delete it.ready; else it.ready = today; }
-  if (a === 'sent') it.sent = today;
-  if (a === 'unsend') delete it.sent;
-  if (a === 'skip') it.skip = true;
-  if (a === 'unskip') delete it.skip;
-  if (a === 'savemore') { it.link = row.querySelector('.jlink').value.trim(); it.note = row.querySelector('.jnote').value.trim(); }
-  await saveJourney(s, a === 'sent' ? 'Marked sent today. Change the date if it went out earlier.' : 'Saved.');
+  const s = jcur(); if (!s) return;
+  const row = b.closest('.jitem'), it = s.journey.items[row.dataset.id] = s.journey.items[row.dataset.id] || {};
+  if (b.dataset.j === 'more') { row.querySelector('.jmore').classList.toggle('hid'); return; }
+  it.link = row.querySelector('.jlink').value.trim(); it.note = row.querySelector('.jnote').value.trim();
+  await saveJourney(s);
 });
 $('#main').addEventListener('change', async (e) => {
-  const s = DATA.studios.find((x) => x.slug === cur()); if (!s || !e.target.closest('#jbox')) return;
-  const J = s.journey = s.journey || { items: {} }; J.items = J.items || {};
-  if (e.target.classList.contains('jpause')) { J.pause = Math.max(0, Math.round(+e.target.value || 0)); return saveJourney(s, 'Due dates moved.'); }
-  if (e.target.classList.contains('jdate') && e.target.value) { const id = e.target.closest('.jrow').dataset.id; (J.items[id] = J.items[id] || {}).sent = e.target.value; return saveJourney(s); }
+  if (!e.target.closest('#jbox')) return;
+  const s = jcur(); if (!s) return;
+  const t = e.target, row = t.closest('.jitem'), today = ymd(new Date());
+  if (t.classList.contains('jpause')) { s.journey.pause = +t.value || 0; return saveJourney(s, 'Due dates moved.'); }
+  if (!row) return;
+  const it = s.journey.items[row.dataset.id] = s.journey.items[row.dataset.id] || {};
+  if (t.classList.contains('jdate') && t.value) { it.sent = t.value; return saveJourney(s); }
+  if (t.classList.contains('jsel')) {
+    const v = t.value; delete it.skip;
+    if (v === 'todo') { delete it.ready; delete it.sent; }
+    if (v === 'ready') { it.ready = it.ready || today; delete it.sent; }
+    if (v === 'sent') it.sent = it.sent || today;
+    if (v === 'skip') { it.skip = true; delete it.sent; }
+    return saveJourney(s, v === 'sent' ? 'Marked sent today. Change the date if it went out earlier.' : 'Saved.');
+  }
 });
 
-// Journey view: every active client's pace, then the journey itself (editable)
+// Journey view: every active client's pace, then the journey itself as a timeline you edit with buttons
+let JEDIT = null; // step id being edited, or 'new'
 function renderJourney() {
   const act = DATA.studios.filter((s) => s.trial && s.trial.start).map((s) => ({ s, j: jstate(s) }))
     .sort((a, b) => b.j.over.length - a.j.over.length || a.s.name.localeCompare(b.s.name));
-  const tbl = act.length ? `<div class="box jtab">${act.map(({ s, j }) => `<a class="jcl" href="#c/${encodeURIComponent(s.slug)}"><img class="av" src="${av(s)}" alt="">
-      <div><b>${esc(s.name)}</b><small>Day ${Math.min(j.dayN, j.days)} of ${j.days}${j.pause ? ` · paused ${j.pause}d` : ''}</small></div>
-      <div>${paceTag(j)}</div>
-      <div class="jcm"><b>${j.done} of ${j.total}</b><small>sent</small></div>
-      <div class="jnx">${j.over.length ? `<small>Overdue</small>${j.over.slice(0, 3).map((r) => `<span class="r">${esc(r.st.t)}${r.state === 'ready' ? ' (ready, not sent)' : ''}</span>`).join('')}` : j.next ? `<small>Next</small><span>${esc(j.next.st.t)} · ${esc(jday(j.next.due))}</span>` : '<small>Everything sent</small>'}</div></a>`).join('')}</div>`
+  const cards = act.length ? `<div class="jcards">${act.map(({ s, j }) => `<a class="jcard" href="#c/${encodeURIComponent(s.slug)}">
+      <div class="jch"><img class="av" src="${av(s)}" alt=""><div><b>${esc(s.name)}</b><small>Day ${Math.min(j.dayN, j.days)} of ${j.days}${j.pause ? ` · paused ${j.pause} days` : ''}</small></div>${paceTag(j)}</div>
+      ${jdots(j)}
+      <div class="jcn">${j.over.length ? `<span class="r">Overdue: ${esc(j.over[0].st.t)}${j.over.length > 1 ? ` +${j.over.length - 1} more` : ''}</span>` : j.next ? `<span>Next: <b>${esc(j.next.st.t)}</b> · ${esc(jday(j.next.due))}</span>` : '<span>Everything sent</span>'}<em>${j.done}/${j.total}</em></div></a>`).join('')}</div>`
     : '<p class="empty">No client has started a free trial yet.</p>';
   const steps = jsteps().slice().sort((a, b) => a.day - b.day);
+  const DAYS = Array.from({ length: 31 }, (_, i) => i);
+  const form = (x) => `<div class="jform" data-id="${esc(x ? x.id : 'new')}">
+      <input class="jft" placeholder="What they get, e.g. Sponsor one-pager" value="${esc(x ? x.t : '')}">
+      <label>Due<select class="jfd">${DAYS.map((d) => `<option value="${d}" ${(x ? x.day : 7) === d ? 'selected' : ''}>Day ${d}</option>`).join('')}</select></label>
+      <label>Ticks off<select class="jfa">${Object.entries(JAUTO).map(([v, t]) => `<option value="${v}" ${(x ? x.auto : '') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <div class="row"><button class="p sm" data-e="save">Save</button><button class="lnk" data-e="cancel">Cancel</button>${x ? '<button class="lnk jdanger" data-e="del">Remove step</button>' : ''}</div></div>`;
+  const tl = jgroup(steps, (x) => x.day).map((g) => `<div class="jph"><div class="jphh"><b>${esc(g.p)}</b></div>${g.rows.map((x) => JEDIT === x.id ? form(x) : `<div class="jstep" data-id="${esc(x.id)}"><span class="jdn">Day ${x.day}</span><div class="jt"><b>${esc(x.t)}</b>${x.auto ? `<small>Ticks itself ${esc(JAUTO[x.auto].replace(/^W/, 'w'))}</small>` : ''}</div><button class="jic" data-e="edit" title="Edit">✎</button></div>`).join('')}</div>`).join('');
   $('#v-journey').innerHTML = `<div class="vh"><div><h1>Client journey</h1><p class="sub">What every client gets after signing, and who is ahead, on pace or behind.</p></div></div>
-    <div class="sec"><h2>Clients</h2><span class="m" style="font-size:13px">${act.length} in a trial</span></div>${tbl}
-    <div class="sec"><h2>The journey</h2><span class="m" style="font-size:13px">Days are for a 14-day trial. 30-day clients get the same steps spread over 30 days.</span></div>
-    <div class="box" id="jedit">${steps.map((x) => `<div class="jer" data-id="${esc(x.id)}"><input type="number" class="jeday" min="0" max="365" value="${x.day}" title="Day"><input class="jet" value="${esc(x.t)}">
-      <select class="jea">${Object.entries(JAUTO).map(([v, t]) => `<option value="${v}" ${x.auto === v ? 'selected' : ''}>${t}</option>`).join('')}</select><button class="lnk jdel" title="Remove">✕</button></div>`).join('')}
-      <div class="jer jnew"><input type="number" class="jeday" min="0" max="365" placeholder="Day"><input class="jet" placeholder="Add a deliverable, e.g. Sponsor one-pager"><select class="jea">${Object.entries(JAUTO).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select><span></span></div>
-      <div class="row" style="margin-top:12px"><button class="p jsave">Save journey</button><button class="lnk jreset">Back to the default</button><span class="msg" id="jemsg"></span></div></div>`;
+    <div class="sec"><h2>Clients</h2><span class="m" style="font-size:13px">${act.length} in a trial</span></div>${cards}
+    <div class="sec"><h2>The journey</h2><span class="m" style="font-size:13px">Days for a 14-day trial. 30-day clients get the same steps spread over 30 days.</span></div>
+    <div class="box jtl" id="jedit">${tl}
+      ${JEDIT === 'new' ? form(null) : '<button class="jaddb" data-e="add">+ Add a step</button>'}
+      <div class="row" style="margin-top:14px"><button class="lnk" data-e="reset">Back to the default steps</button><span class="msg" id="jemsg"></span></div></div>`;
 }
 $('#v-journey').addEventListener('click', async (e) => {
-  if (e.target.closest('.jdel')) { e.target.closest('.jer').remove(); return; }
-  const reset = e.target.closest('.jreset'); if (!reset && !e.target.closest('.jsave')) return;
-  if (reset && !confirm('Put the journey back to the default steps? Ticks on matching steps stay.')) return;
-  const steps = reset ? [] : [...document.querySelectorAll('#jedit .jer')].map((r) => ({ id: r.dataset.id || ('s' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5)),
-    t: r.querySelector('.jet').value.trim(), day: +r.querySelector('.jeday').value || 0, auto: r.querySelector('.jea').value })).filter((x) => x.t);
-  const r = await api({ method: 'POST', body: JSON.stringify(reset ? { action: 'journey', reset: true } : { action: 'journey', steps }) });
-  if (r.ok) { DATA.journey = r.body.journey; renderJourney(); }
+  const b = e.target.closest('[data-e]'); if (!b) return;
+  const a = b.dataset.e, f = b.closest('.jform');
+  if (a === 'edit') { JEDIT = b.closest('.jstep').dataset.id; return renderJourney(); }
+  if (a === 'add') { JEDIT = 'new'; renderJourney(); return $('#jedit .jft').focus(); }
+  if (a === 'cancel') { JEDIT = null; return renderJourney(); }
+  let steps = jsteps().slice(), body;
+  if (a === 'reset') { if (!confirm('Put the journey back to the default steps? Ticks on matching steps stay.')) return; body = { action: 'journey', reset: true }; }
+  else {
+    const id = f.dataset.id;
+    if (a === 'del') { if (!confirm('Remove this step for every client?')) return; steps = steps.filter((x) => x.id !== id); }
+    if (a === 'save') {
+      const x = { id: id === 'new' ? 's' + Date.now().toString(36) : id, t: f.querySelector('.jft').value.trim(), day: +f.querySelector('.jfd').value, auto: f.querySelector('.jfa').value };
+      if (!x.t) { f.querySelector('.jft').focus(); return; }
+      steps = id === 'new' ? [...steps, x] : steps.map((y) => y.id === id ? x : y);
+    }
+    body = { action: 'journey', steps };
+  }
+  const r = await api({ method: 'POST', body: JSON.stringify(body) });
+  if (r.ok) { DATA.journey = r.body.journey; JEDIT = null; renderJourney(); }
   const m = $('#jemsg'); m.className = 'msg ' + (r.ok ? 'good' : 'bad'); m.textContent = r.ok ? 'Saved. Every client checklist uses it now.' : (r.body.error || 'Could not save.');
 });
 
