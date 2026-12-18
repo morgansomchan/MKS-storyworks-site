@@ -72,6 +72,8 @@ function cleanResults(r) {
       id: str(v.id, 20).replace(/[^\w-]/g, ''), title: str(v.title, 200), published: str(v.published, 30), added: date(v.added) || new Date().toISOString().slice(0, 10),
       work: (Array.isArray(v.work) ? v.work : []).filter((w) => WORK.includes(w)), note: str(v.note, 4000),
       tstyle: TSTYLE.includes(v.tstyle) ? v.tstyle : '', ttype: TTYPE.includes(v.ttype) ? v.ttype : '',
+      // what the creator had before Morgan changed it; img = when the original thumbnail was saved (Blobs "studio-before")
+      before: { title: str(v.before?.title, 200).trim(), why: str(v.before?.why, 500).trim(), img: /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(v.before?.img || '') ? v.before.img : '' },
       manual: { h48: cp(v.manual?.h48), d7: cp(v.manual?.d7), d28: cp(v.manual?.d28) },
     })).filter((v) => v.id.length === 11),
     log: (Array.isArray(r.log) ? r.log : []).slice(0, 1000).map((l) => ({ id: str(l.id, 20), date: date(l.date), kind: LOGK.includes(l.kind) ? l.kind : 'other', text: str(l.text, 300), video: str(l.video, 20) })).filter((l) => l.id && l.date && l.text),
@@ -356,6 +358,16 @@ export default async (req) => {
     }
     await getStore('studio-results').setJSON(b.slug, r);
     return json(200, { slug: b.slug, results: r, vidhist: (await getStore('studio-vidhist').get(b.slug, { type: 'json' })) || {} });
+  }
+  // original thumbnails: saved once per video, read back only when a page shows them
+  if (b.action === 'before-save' || b.action === 'before-get') {
+    if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
+    if (!/^[\w-]{11}$/.test(b.id || '')) return json(400, { error: 'unknown video' });
+    const B = getStore('studio-before'), key = `${b.slug}/${b.id}`;
+    if (b.action === 'before-get') return json(200, { img: (await B.get(key)) || '' });
+    if (typeof b.img !== 'string' || b.img.length > 6e5 || !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(b.img)) return json(400, { error: 'That image could not be saved. Try a JPG or PNG.' });
+    await B.set(key, b.img);
+    return json(200, { at: new Date().toISOString() });
   }
   // the Lesson note on the Playbook, with the best and worst video it was written about
   if (b.action === 'lesson') {
