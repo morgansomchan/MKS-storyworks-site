@@ -228,18 +228,22 @@ textarea.notes{width:100%;min-height:150px;background:#0f1012;border:1px solid v
 @media (max-width:820px){.rts{grid-template-columns:repeat(2,1fr)}.rv{grid-template-columns:1fr}.rth img{width:100%}.rva{grid-column:1}.rcp{grid-template-columns:repeat(3,1fr)}}
 /* packaging tags + Playbook */
 .rtg{display:flex;gap:8px;flex-wrap:wrap}.rv .rtg{margin-top:6px}
-#v-playbook>.box{margin:0 0 14px}#v-playbook small{font-size:12px;color:var(--mut)}#v-playbook h2 .m{color:var(--mut);font-size:15px}#v-playbook .chip{font-size:11px;white-space:nowrap}
-.pbn{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.pbn>b{font:400 clamp(56px,9vw,92px)/1 Newsreader,Georgia,serif}.pbn h2{margin:0}.pbn p{margin:4px 0 0;color:var(--mut);font-size:14px}
-.pbas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 14px}#v-playbook .pba{margin:0}.pba.w{border-color:rgba(120,183,149,.45)}.pba.l{border-color:rgba(239,95,95,.4)}.pba>b{display:block;font:400 25px/1.2 Newsreader,Georgia,serif;margin:6px 0 2px}.pba p{margin:4px 0 0;font-size:13px;color:var(--mut)}
+#v-playbook .box{margin:0 0 14px}#v-playbook small{font-size:12px;color:var(--mut)}#v-playbook small a{color:inherit}#v-playbook .chip{font-size:11px;white-space:nowrap}
+.pbn{display:flex;gap:14px 26px;align-items:center;flex-wrap:wrap}.pbn>b{font:400 60px/1 Newsreader,Georgia,serif}.pbn h3{margin:0;font-size:16px;font-weight:500}.pbn p{margin:4px 0 0;color:var(--mut);font-size:13px}.pbn>b+div{flex:1;min-width:230px}.pbx{border-left:1px solid var(--line);padding-left:26px}.pbx strong{font:400 34px/1 Newsreader,Georgia,serif}
+.pbk{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.pbas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}#v-playbook .pba{margin:0}.pba.w{border-top:3px solid var(--acc)}.pba.l{border-top:3px solid var(--red)}.pba>b{display:block;font:400 25px/1.2 Newsreader,Georgia,serif;margin:6px 0 8px}.pba strong{display:block;font-size:15px;font-weight:600;margin-bottom:8px}.pba p{margin:8px 0 0;font-size:14px;color:var(--mut)}
 .pbth{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#222328}.pbth img{width:100%;height:100%;object-fit:cover;display:block}
-.pbb{position:absolute;top:8px;left:8px;background:#222328;color:var(--txt);font-weight:700;font-size:13px;line-height:1;padding:6px 9px;border-radius:999px}.pbb.w{background:var(--acc);color:var(--ink)}.pbb.l{background:var(--red);color:var(--ink)}
-.pbt{display:block;color:var(--txt);text-decoration:none;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.pbt:hover{color:var(--acc)}.pbc .pbt,.pbp .pbt{margin:9px 0 2px}.pbc>div,.pbp>div{margin-top:6px}
-.pbp h3{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--mut)}.pbl{display:block;font-weight:600;font-size:14px;margin:4px 0 6px}#pblesson,#pbstyle{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px}#pblesson{width:100%;margin:0 0 10px;resize:vertical}#pbmsg{margin:0}
-.pbh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.pbh h2{margin:0}.pbh select{width:auto}.pbseg{display:flex;gap:4px}.pbseg button{padding:7px 13px;font-size:13px}
-.pbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px 16px}.pbf{display:inline-block;font-size:11px;font-weight:600;color:var(--gold);border:1px solid rgba(201,178,124,.45);border-radius:999px;padding:3px 9px;white-space:nowrap}
-.pbw{overflow-x:auto}.pb{min-width:860px}.pb td{vertical-align:top}.pb small{display:block;white-space:nowrap}.pbv{display:flex;gap:10px;min-width:250px}.pbv img{width:84px;border-radius:7px;display:block}
-.pb2{align-items:start}.pbr{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #24252a;font-size:14px}.pbr>div:first-child,.pbr>a+div{flex:1;min-width:0}.pbr small{display:block}.pbr img{width:84px;border-radius:7px;display:block}.pbe{text-align:right;white-space:nowrap}
-@media (max-width:900px){.pbas{grid-template-columns:1fr 1fr}}@media (max-width:480px){.pbg{grid-template-columns:1fr}}
+.pbb{position:absolute;top:8px;right:8px;background:#222328;color:var(--txt);font-weight:700;font-size:13px;line-height:1;padding:6px 10px;border-radius:999px}.pbb.w{background:var(--acc);color:var(--ink)}.pbb.l{background:var(--red);color:var(--ink)}
+.pbt{display:block;color:var(--txt);text-decoration:none;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.pbt:hover{color:var(--acc)}
+.pbvs{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;margin-top:12px}.pbvs>i{align-self:center;font:400 20px Newsreader,Georgia,serif;color:var(--mut)}.pbp .pbk{margin:12px 0 4px}.pbp small{display:block;margin-top:2px}
+.pbd{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mut);margin-top:8px}.pbd b{font-weight:600;color:var(--txt)}.pbd b.up{color:var(--acc)}.pbd b.dn{color:var(--red)}
+.pbl{display:flex;gap:8px;align-items:flex-start;background:var(--card2);border:1px solid transparent;border-radius:12px;padding:12px 14px;margin-top:16px;font-size:14px;line-height:1.5}.pbl:hover,.pbl:focus-within{border-color:var(--acc)}.pbl label{color:var(--acc);font-weight:600}#pblesson{flex:1;min-width:0;background:none;border:0;outline:0;padding:0;margin:0;color:var(--txt);font:inherit;resize:none;overflow:hidden}.pbl button{padding:4px 14px;font-size:13px}#pbmsg:empty{display:none}
+.pbm{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}.pbh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.pbh h2{margin:0}.pbfs{display:flex;flex-wrap:wrap;gap:10px 18px;margin:14px 0 16px}
+.pbseg{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.pbseg>span{font-size:12px;color:var(--mut);margin-right:2px}.pbseg button{padding:6px 13px;font-size:13px}.pbvw{border:1px solid var(--line);border-radius:999px;padding:2px;gap:0}.pbvw button:not(.on){background:none;border-color:transparent;color:var(--mut)}
+.pbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}.pbc{background:var(--card2);border:1px solid var(--line);border-radius:12px;overflow:hidden}.pbc .pbth{border-radius:0}.pbcb{padding:11px 12px 13px;font-size:14px}.pbcb small{display:block;margin:3px 0 8px}.pbf{display:block;font-size:12px;font-weight:600;color:var(--gold);margin-top:8px;white-space:nowrap}
+.pbw{overflow-x:auto}.pb{min-width:700px}.pb td{vertical-align:top}.pb small{display:block;white-space:nowrap}.pbv{display:flex;gap:10px;min-width:230px}.pbv img{width:84px;border-radius:7px;display:block}
+.pbr{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #24252a;font-size:14px}.pbr:last-child{border-bottom:0}.pbr>div{flex:1;min-width:0}.pbr>div>a{color:var(--txt);text-decoration:none;font-weight:600}.pbr>div>a:hover{color:var(--acc)}.pbr small{display:block;margin-top:2px}.pbr small b{color:var(--txt);font-weight:600}.pbr img{width:84px;border-radius:7px;display:block}.pbr img.av{width:34px;height:34px;border-radius:50%;object-fit:cover}
+@media (max-width:1100px){.pbm{grid-template-columns:minmax(0,1fr)}}@media (max-width:700px){.pbas,.pbvs{grid-template-columns:1fr}.pbvs>i{display:none}.pbx{border:0;padding:0}.pbg{grid-template-columns:1fr 1fr;gap:10px}.pbcb{padding:9px 10px 11px;font-size:13px}}
 /* journey / deliverables */
 .jnow{color:var(--gold)}.jnow b{font-weight:600}.jph.now .jphh:before{background:var(--gold);border-color:var(--gold)}.jph.now .jphh b{color:var(--gold)}
 .jfor{font-size:12px;font-weight:600;color:var(--gold);border:1px solid rgba(201,178,124,.45);border-radius:999px;padding:4px 10px;white-space:nowrap}
@@ -297,8 +301,8 @@ button.jaddb{width:100%;margin:6px 0 0 26px;width:calc(100% - 26px);background:n
     <nav class="nav" id="nav">
       <a href="#portfolio" data-v="portfolio"><i>▦</i>Portfolio</a>
       <a href="#creators" data-v="creators"><i>◉</i>Creators</a>
+      <a href="#playbook" data-v="playbook"><i>◆</i>Playbook</a>
       <a href="#research" data-v="research"><i>✦</i>Research</a>
-      <a href="#playbook" data-v="playbook"><i>▶</i>Playbook</a>
       <a href="#journey" data-v="journey"><i>➜</i>Client journey<span class="cnt hot" id="njour"></span></a>
       <a href="#resources" data-v="resources"><i>❏</i>Client resources<span class="cnt hot" id="ndocs"></span></a>
       <a href="#toolkit" data-v="toolkit"><i>✦</i>My toolkit</a>
@@ -1520,59 +1524,71 @@ $('#main').addEventListener('change', (e) => {
 const pbLift = (c, v) => c.lift != null ? `<b class="${c.lift >= 0 ? 'up' : 'dn'}">${pctTxt(c.lift)}</b><small>${k(c.views)} vs ${k(c.bench)}</small>`
   : `<small>${!c.bench ? 'No benchmark' : c.reached ? 'No number yet' : v.published ? 'Due ' + esc(day(new Date(Date.parse(v.published) + c.h * 36e5).toISOString())) : 'Not live yet'}</small>`;
 // The page leads with 28 days. Win = at or above the benchmark, miss = below it.
-const PB = { view: 'grid', show: 'all', style: '', draft: null };
+const PB = { view: 'grid', show: 'all', style: '', work: '', draft: null };
 const PBMIN = 2; // a style needs this many videos before it earns advice
-const pbRows = () => DATA.studios.flatMap((s) => RS(s).videos.map((v) => { const st = vstat(s, v), at = (c) => st.cps.find((x) => x.c === c); return { s, v, hrs: st.hrs, d7: at('d7'), d28: at('d28'), lift: at('d28').lift }; }))
+const pbRows = () => DATA.studios.flatMap((s) => RS(s).videos.map((v) => { const st = vstat(s, v), at = (c) => st.cps.find((x) => x.c === c); return { s, v, hrs: st.hrs, d7: at('d7'), d28: at('d28'), lift: at('d28').lift, extra: at('d28').lift != null ? at('d28').views - at('d28').bench : null }; }))
   .sort((a, b) => String(b.v.published || '9').localeCompare(String(a.v.published || '9')));
 const pbYt = (v) => 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id);
 const pbImg = (v, size = 'mq') => `<img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/${size}default.jpg" alt="" loading="lazy">`;
 const pbName = (s) => `<a href="#c/${encodeURIComponent(s.slug)}">${esc(s.name)}</a>`;
-const pbTags = (v) => [TSTYLE[v.tstyle], TTYPE[v.ttype]].filter(Boolean).map((t) => `<span class="chip">${t}</span>`).join('') || '<small>No title or thumbnail tag</small>';
+const pbTags = (v) => [TSTYLE[v.tstyle], TTYPE[v.ttype]].filter(Boolean).map((t) => `<span class="chip">${t}</span>`).join('') || `<small>No title or thumbnail tag</small>`;
+const pbWork = (v) => (v.work || []).map((w) => WORKN[w]).join(', ');
+const pbX = (n) => (n < 0 ? '-' : '+') + k(Math.abs(n)); // views above (or below) usual
+const pbSum = (L) => L.reduce((a, r) => a + r.extra, 0);
+const pbMore = (x) => `${x >= 0 ? '+' : ''}${Math.abs(Math.round(x * 100))}% ${x >= 0 ? 'more' : 'fewer'} views`;
 const pbBadge = (r) => r.lift != null ? `<span class="pbb ${r.lift >= 0 ? 'w' : 'l'}">${pctTxt(r.lift)}</span>` : `<span class="pbb">${r.d28.bench ? 'No number' : 'No benchmark'}</span>`;
 const pbN = (n, w = 'video') => `${n} ${w}${n === 1 ? '' : 's'}`;
 // median 28-day lift per tag, best first. "Other" is left out: it is not something to do more or less of.
 const pbRank = (rows, field, names) => Object.keys(names).filter((x) => x !== 'other').map((key) => { const L = rows.filter((r) => r.v[field] === key && r.lift != null); return { t: names[key], n: L.length, m: median(L.map((r) => r.lift)) }; })
   .filter((g) => g.n >= PBMIN).sort((a, b) => b.m - a.m);
 function pbAdvice(rows) {
-  const card = (up, what, G) => {
-    const g = up ? G[0] : G[G.length - 1], ok = g && (up ? g.m > 0 : g.m < 0);
-    const none = !G.length ? `Needs ${PBMIN} videos with the same ${what} and a 28-day number.` : up ? `No ${what} is beating usual yet.` : `No ${what} is below usual.`;
-    return `<div class="box pba ${ok ? (up ? 'w' : 'l') : ''}"><small>${up ? 'Do more' : 'Do less'}: ${what}</small>${ok ? `<b>${g.t}</b><p><span class="${up ? 'up' : 'dn'}">${pctTxt(g.m)}</span> median, ${pbN(g.n)}</p>` : `<p>${none}</p>`}</div>`;
-  };
-  const T = pbRank(rows, 'tstyle', TSTYLE), H = pbRank(rows, 'ttype', TTYPE);
-  return `<div class="pbas">${card(true, 'title style', T)}${card(true, 'thumbnail type', H)}${card(false, 'title style', T)}${card(false, 'thumbnail type', H)}</div>`;
+  const T = pbRank(rows, 'tstyle', TSTYLE).map((g) => ({ ...g, w: 'titles', f: 'Title style' })), H = pbRank(rows, 'ttype', TTYPE).map((g) => ({ ...g, w: 'thumbnails', f: 'Thumbnail' }));
+  const low = [...T, ...H].sort((a, b) => a.m - b.m)[0];
+  const card = (up, g, ok, none) => `<div class="box pba ${ok ? (up ? 'w' : 'l') : ''}"><span class="pbk">Do ${up ? 'more' : 'less'} of this</span>${ok ? `<b>${g.t} ${g.w}</b><strong class="${up ? 'up' : 'dn'}">${pbMore(g.m)}</strong><small>${g.f} &middot; based on ${pbN(g.n)}</small>` : `<p>${none}</p>`}</div>`;
+  const need = (w) => `Tag ${PBMIN} videos with the same ${w} to see this. They need a 28-day result.`;
+  return `<div class="pbas">${card(true, T[0], T[0] && T[0].m > 0, T.length ? 'No title style is beating usual yet.' : need('title style'))}${card(true, H[0], H[0] && H[0].m > 0, H.length ? 'No thumbnail type is beating usual yet.' : need('thumbnail type'))}${card(false, low, low && low.m < 0, low ? 'Nothing is below usual. Keep going.' : need('title style or thumbnail type'))}</div>`;
 }
 function pbPair(rows) {
   const L = rows.filter((r) => r.lift != null).sort((a, b) => b.lift - a.lift); if (L.length < 2) return '';
   const best = L[0], worst = L[L.length - 1], N = DATA.playbook || {}, old = N.text && (N.best !== best.v.id || N.worst !== worst.v.id);
-  const side = (r, t) => `<div class="pbp"><h3>${t}</h3><a class="pbth" href="${pbYt(r.v)}" target="_blank" rel="noopener">${pbImg(r.v, 'hq')}${pbBadge(r)}</a><a class="pbt" href="${pbYt(r.v)}" target="_blank" rel="noopener">${esc(r.v.title || r.v.id)}</a><small>${pbName(r.s)} &middot; ${k(r.d28.views)} views vs ${k(r.d28.bench)} usual</small><div>${pbTags(r.v)}</div></div>`;
-  return `<div class="box" id="pbpair"><h2>Best vs worst</h2><div class="two">${side(best, 'Best')}${side(worst, 'Worst')}</div>
-    <label class="pbl" for="pblesson">Lesson</label><textarea id="pblesson" rows="3" maxlength="2000" data-best="${esc(best.v.id)}" data-worst="${esc(worst.v.id)}" placeholder="What did the best one do that the worst one didn't?">${esc(PB.draft ?? N.text ?? '')}</textarea>
-    <div class="row"><button class="p" id="pbsave">Save lesson</button><span class="msg" id="pbmsg">${N.text && N.at ? 'Saved ' + esc(day(N.at)) + (old ? ', about an earlier best and worst pair.' : '.') : ''}</span></div></div>`;
+  const tag = (v) => [TSTYLE[v.tstyle] && TSTYLE[v.tstyle] + ' title', TTYPE[v.ttype] && TTYPE[v.ttype].toLowerCase() + ' thumbnail'].filter(Boolean).map((t) => ' &middot; ' + t).join('');
+  const side = (r, t) => `<div class="pbp"><a class="pbth" href="${pbYt(r.v)}" target="_blank" rel="noopener">${pbImg(r.v, 'hq')}${pbBadge(r)}</a><span class="pbk">${t} &middot; ${pbMore(r.lift)}</span><a class="pbt" href="${pbYt(r.v)}" target="_blank" rel="noopener">${esc(r.v.title || r.v.id)}</a><small>${pbName(r.s)}${tag(r.v)}</small>${pbDid(r)}</div>`;
+  return `<div class="box" id="pbpair"><h2>Best vs worst</h2><div class="pbvs">${side(best, 'Best')}<i>vs</i>${side(worst, 'Worst')}</div>
+    <div class="pbl"><label for="pblesson">Lesson:</label><textarea id="pblesson" rows="1" maxlength="2000" data-best="${esc(best.v.id)}" data-worst="${esc(worst.v.id)}" placeholder="Click to write what the best one did that the worst one didn't.">${esc(PB.draft ?? N.text ?? '')}</textarea><button class="p ${PB.draft == null ? 'hid' : ''}" id="pbsave">Save</button></div>
+    <p class="msg" id="pbmsg">${old ? 'This lesson is about an earlier best and worst pair.' : ''}</p></div>`;
 }
+// what Morgan did on a video, and the views it got next to that creator's usual
+const pbDid = (r) => `<div class="pbd"><span>You did: <b>${pbWork(r.v) || 'not set'}</b></span>${r.extra != null ? `<span>${k(r.d28.views)} views, usual ${k(r.d28.bench)} <b class="${r.extra >= 0 ? 'up' : 'dn'}">(${pbX(r.extra)})</b></span>` : ''}</div>`;
 function pbVideos(rows) {
-  const L = rows.filter((r) => (PB.show === 'all' || (r.lift != null && (r.lift >= 0) === (PB.show === 'wins'))) && (!PB.style || (PB.style === 'none' ? !r.v.tstyle : r.v.tstyle === PB.style)));
+  const L = rows.filter((r) => (PB.show === 'all' || (r.lift != null && (r.lift >= 0) === (PB.show === 'wins'))) && (!PB.style || (PB.style === 'none' ? !r.v.tstyle : r.v.tstyle === PB.style)) && (!PB.work || (r.v.work || []).includes(PB.work)));
   const free = (r) => r.lift != null && r.lift < 0 ? '<span class="pbf">Next video free</span>' : '';
-  const grid = () => `<div class="pbg">${L.map((r) => `<div class="pbc"><a class="pbth" href="${pbYt(r.v)}" target="_blank" rel="noopener">${pbImg(r.v)}${pbBadge(r)}</a><a class="pbt" href="${pbYt(r.v)}" target="_blank" rel="noopener">${esc(r.v.title || r.v.id)}</a><small>${pbName(r.s)} &middot; ${esc(day(r.v.published))}</small><div>${pbTags(r.v)}${free(r)}</div></div>`).join('')}</div>`;
-  const list = () => `<div class="pbw"><table class="bt pb"><thead><tr><th>Video</th><th>Creator</th><th>Tags</th><th>Work done</th><th>7 days</th><th>28 days</th></tr></thead><tbody>${L.map((r) => `<tr><td><div class="pbv"><a href="${pbYt(r.v)}" target="_blank" rel="noopener">${pbImg(r.v)}</a><div><a class="pbt" href="${pbYt(r.v)}" target="_blank" rel="noopener">${esc(r.v.title || r.v.id)}</a><small>${esc(day(r.v.published))}</small></div></div></td><td>${pbName(r.s)}</td><td>${pbTags(r.v)}</td><td>${(r.v.work || []).map((w) => `<span class="chip">${WORKN[w]}</span>`).join('')}</td><td class="t">${pbLift(r.d7, r.v)}</td><td class="t">${pbLift(r.d28, r.v)}${free(r)}</td></tr>`).join('')}</tbody></table></div>`;
-  const seg = (key, O) => `<div class="pbseg" role="group">${Object.entries(O).map(([v, t]) => `<button data-pb="${key}" data-v="${v}" class="${PB[key] === v ? 'on' : ''}" aria-pressed="${PB[key] === v}">${t}</button>`).join('')}</div>`;
-  return `<div class="pbh"><h2>Videos <span class="m">${L.length}</span></h2><div class="row">${seg('show', { all: 'All', wins: 'Wins', misses: 'Misses' })}<select id="pbstyle" aria-label="Filter by title style"><option value="">All title styles</option>${Object.entries({ ...TSTYLE, none: 'Not set' }).map(([v, t]) => `<option value="${v}" ${PB.style === v ? 'selected' : ''}>${t}</option>`).join('')}</select>${seg('view', { grid: 'Grid', list: 'List' })}</div></div>
+  const grid = () => `<div class="pbg">${L.map((r) => `<div class="pbc"><a class="pbth" href="${pbYt(r.v)}" target="_blank" rel="noopener">${pbImg(r.v)}${pbBadge(r)}</a><div class="pbcb"><a class="pbt" href="${pbYt(r.v)}" target="_blank" rel="noopener">${esc(r.v.title || r.v.id)}</a><small>${pbName(r.s)} &middot; ${esc(day(r.v.published))}</small><div>${pbTags(r.v)}</div>${pbDid(r)}${free(r)}</div></div>`).join('')}</div>`;
+  const list = () => `<div class="pbw"><table class="bt pb"><thead><tr><th>Video</th><th>Title and thumbnail</th><th>You did</th><th>7 days</th><th>28 days</th></tr></thead><tbody>${L.map((r) => `<tr><td><div class="pbv"><a href="${pbYt(r.v)}" target="_blank" rel="noopener">${pbImg(r.v)}</a><div><a class="pbt" href="${pbYt(r.v)}" target="_blank" rel="noopener">${esc(r.v.title || r.v.id)}</a><small>${pbName(r.s)} &middot; ${esc(day(r.v.published))}</small></div></div></td><td>${pbTags(r.v)}</td><td>${pbWork(r.v) || '<small>Not set</small>'}</td><td class="t">${pbLift(r.d7, r.v)}</td><td class="t">${pbLift(r.d28, r.v)}${free(r)}</td></tr>`).join('')}</tbody></table></div>`;
+  const seg = (key, O, label) => `<div class="pbseg" role="group" aria-label="${label}"><span>${label}</span>${Object.entries(O).map(([v, t]) => `<button data-pb="${key}" data-v="${v}" class="${PB[key] === v ? 'on' : ''}" aria-pressed="${PB[key] === v}">${t}</button>`).join('')}</div>`;
+  const used = (N, has) => Object.fromEntries([['', 'All'], ...Object.entries(N).filter(([x]) => x === PB.style || x === PB.work || rows.some((r) => has(r.v, x)))]);
+  return `<div class="pbh"><h2>Every video we packaged</h2><div class="pbseg pbvw" role="group" aria-label="View">${['grid', 'list'].map((v) => `<button data-pb="view" data-v="${v}" class="${PB.view === v ? 'on' : ''}" aria-pressed="${PB.view === v}">${v === 'grid' ? 'Grid' : 'List'}</button>`).join('')}</div></div>
+    <div class="pbfs">${seg('show', { all: 'All', wins: 'Wins', misses: 'Misses' }, 'Show')}${seg('style', used({ ...TSTYLE, none: 'Not set' }, (v, x) => (v.tstyle || 'none') === x), 'Title style')}${seg('work', used(WORKN, (v, x) => (v.work || []).includes(x)), 'You did')}</div>
     ${L.length ? (PB.view === 'grid' ? grid() : list()) : `<p class="empty">${rows.length ? 'No videos match these filters.' : 'No video has reached 28 days yet.'}</p>`}`;
 }
 const pbSplit = () => { const rows = pbRows(), wait = (r) => r.lift == null && !(r.hrs != null && r.hrs >= r.d28.h); return { rows, done: rows.filter((r) => !wait(r)), next: rows.filter(wait).reverse() }; };
 function renderPlaybook() {
   const { rows, done, next } = pbSplit(), L = done.filter((r) => r.lift != null), m = L.length ? median(L.map((r) => r.lift)) : null, wins = L.filter((r) => r.lift >= 0).length;
-  const by = DATA.studios.map((s) => { const all = rows.filter((r) => r.s === s), c = all.filter((r) => r.lift != null); return { s, n: all.length, c: c.length, w: c.filter((r) => r.lift >= 0).length, m: c.length ? median(c.map((r) => r.lift)) : null }; }).filter((x) => x.n).sort((a, b) => (b.m ?? -1e9) - (a.m ?? -1e9));
-  const due = (r) => !r.v.published || r.hrs < 0 ? 'Not live yet' : `28-day result ${esc(day(new Date(Date.parse(r.v.published) + r.d28.h * 36e5).toISOString()))}`;
-  $('#v-playbook').innerHTML = `<div class="vh"><div><h1>Playbook</h1><p class="sub">What works across every video you tagged. Usual = that creator's own Day 0 benchmark.</p></div></div>
+  const by = DATA.studios.map((s) => { const all = rows.filter((r) => r.s === s), c = all.filter((r) => r.lift != null); return { s, n: all.length, c: c.length, x: pbSum(c), m: c.length ? median(c.map((r) => r.lift)) : null }; }).filter((x) => x.n).sort((a, b) => (b.m ?? -1e9) - (a.m ?? -1e9));
+  const due = (r) => !r.v.published || r.hrs < 0 ? 'Not live yet' : `measured ${esc(day(new Date(Date.parse(r.v.published) + r.d28.h * 36e5).toISOString()))}`;
+  const now = (r) => { const p = (r.s.vidhist || {})[r.v.id] || []; return p.length && !(r.hrs < 0) ? k(p[p.length - 1][1]) : null; };
+  const work = Object.keys(WORKN).map((w) => { const c = L.filter((r) => (r.v.work || []).includes(w)); return { t: WORKN[w], n: c.length, x: pbSum(c), m: median(c.map((r) => r.lift)) }; }).filter((x) => x.n).sort((a, b) => b.m - a.m);
+  const pct = (m) => m == null ? '<small>-</small>' : `<b class="${m >= 0 ? 'up' : 'dn'}">${pctTxt(m)}</b>`, sum = pbSum(L);
+  $('#v-playbook').innerHTML = `<div class="vh"><div><h1>Playbook</h1><p class="sub">What's working across every video we package. Usual = the creator's own benchmark from before we started.</p></div></div>
     ${!rows.length ? '<p class="empty">No videos tagged yet. Open a creator and tag one under Results from your work.</p>' : `
-    <div class="box pbn">${m == null ? '<p>The big number shows up when the first tagged video reaches 28 days.</p>' : `<b class="${m >= 0 ? 'up' : 'dn'}">${m >= 0 ? '+' : ''}${Math.abs(Math.round(m * 100))}%</b><div><h2>${m >= 0 ? 'more' : 'fewer'} views than usual</h2><p>Median at 28 days across ${pbN(L.length)}. ${wins} of ${L.length} beat usual.</p></div>`}</div>
+    <div class="box pbn">${m == null ? '<p>The big number shows up when the first tagged video reaches 28 days.</p>' : `<b class="${m >= 0 ? 'up' : 'dn'}">${m >= 0 ? '+' : ''}${Math.abs(Math.round(m * 100))}%</b><div><h3>${m >= 0 ? 'more' : 'fewer'} views than usual on the videos we package.</h3><p>${wins} of ${pbN(L.length)} beat the creator's usual views. Median at 28 days.</p></div><div class="pbx"><strong class="${sum >= 0 ? 'up' : 'dn'}">${pbX(sum)}</strong><p>${sum >= 0 ? 'extra views' : 'views'} vs usual, all videos added up</p></div>`}</div>
     ${pbAdvice(done)}${pbPair(done)}
-    <div class="box" id="pbvids">${pbVideos(done)}</div>
-    <div class="two pb2"><div class="box"><h2>By creator</h2>${by.map((x) => `<div class="pbr"><div>${pbName(x.s)}<small>${x.c ? `${x.w} of ${x.c} beat usual` : (RS(x.s).bench || {}).d28 ? 'No 28-day result yet' : 'No 28-day benchmark saved'}${x.n > x.c && x.c ? `, ${x.n - x.c} without a result` : ''}</small></div>${x.m == null ? '<small>-</small>' : `<b class="${x.m >= 0 ? 'up' : 'dn'}">${pctTxt(x.m)}</b>`}</div>`).join('')}</div>
-    <div class="box"><h2>Coming next</h2>${next.map((r) => `<div class="pbr"><a href="${pbYt(r.v)}" target="_blank" rel="noopener">${pbImg(r.v)}</a><div><a class="pbt" href="${pbYt(r.v)}" target="_blank" rel="noopener">${esc(r.v.title || r.v.id)}</a><small>${pbName(r.s)} &middot; ${due(r)}</small></div>${r.d7.lift != null ? `<div class="pbe"><b class="${r.d7.lift >= 0 ? 'up' : 'dn'}">${pctTxt(r.d7.lift)}</b><small>at 7 days</small></div>` : ''}</div>`).join('') || '<p class="empty">Nothing waiting on its 28-day number.</p>'}</div></div>`}`;
-  loadPlaybookYts();
+    <div class="pbm"><div class="box" id="pbvids">${pbVideos(done)}</div>
+    <div class="pbsd">${work.length ? `<div class="box"><h2>By what you did</h2>${work.map((x) => `<div class="pbr"><div>${x.t}<small>${pbN(x.n)} &middot; ${pbX(x.x)} views</small></div>${pct(x.m)}</div>`).join('')}<p class="msg">A video counts under each job you did on it.</p></div>` : ''}
+    <div class="box"><h2>By creator</h2>${by.map((x) => `<div class="pbr"><img class="av" src="${av(x.s)}" alt=""><div>${pbName(x.s)}<small>${x.c ? `${pbN(x.c)} &middot; ${pbX(x.x)} views` : (RS(x.s).bench || {}).d28 ? 'No 28-day result yet' : 'No benchmark saved'}</small></div>${pct(x.m)}</div>`).join('')}</div>
+    <div class="box"><h2>Coming next</h2>${next.map((r) => `<div class="pbr"><a href="${pbYt(r.v)}" target="_blank" rel="noopener">${pbImg(r.v)}</a><div><a class="pbt" href="${pbYt(r.v)}" target="_blank" rel="noopener">${esc(r.v.title || r.v.id)}</a><small>${now(r) ? `<b>${now(r)} views now</b> &middot; ` : ''}${due(r)}</small></div></div>`).join('') || "<p class=\"msg\">Videos tagged but still under 28 days show here with a live count until they're measured.</p>"}</div></div></div>`}`;
+  pbFit(); loadPlaybookYts();
 }
+const pbFit = () => { const t = $('#pblesson'); if (t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; } };
 const pbRedraw = () => { $('#pbvids').innerHTML = pbVideos(pbSplit().done); };
 $('#v-playbook').addEventListener('click', async (e) => {
   const b = e.target.closest('button[data-pb]');
@@ -1583,10 +1599,10 @@ $('#v-playbook').addEventListener('click', async (e) => {
   const r = await api({ method: 'POST', body: JSON.stringify({ action: 'lesson', text, best: t.dataset.best, worst: t.dataset.worst }) }).catch(() => ({ ok: false, body: {} }));
   if (!r.ok) return say('bad', r.body.error || 'Could not save.');
   DATA.playbook = r.body.playbook; if (PB.draft == null || PB.draft.trim() === text) PB.draft = null;
+  if (PB.draft == null) $('#pbsave')?.classList.add('hid');
   say('good', 'Lesson saved.');
 });
-$('#v-playbook').addEventListener('input', (e) => { if (e.target.id === 'pblesson') PB.draft = e.target.value; }); // survives a refresh
-$('#v-playbook').addEventListener('change', (e) => { if (e.target.id === 'pbstyle') { PB.style = e.target.value; pbRedraw(); $('#pbstyle').focus(); } });
+$('#v-playbook').addEventListener('input', (e) => { if (e.target.id === 'pblesson') { PB.draft = e.target.value; $('#pbsave').classList.remove('hid'); pbFit(); } }); // survives a refresh
 // creators who connected YouTube have exact numbers; fetch them once so lifts match their own page
 let PBLOAD = false;
 async function loadPlaybookYts() {
