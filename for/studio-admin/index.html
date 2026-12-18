@@ -570,7 +570,7 @@ function select(slug) {
           ${ig ? `<a href="https://www.instagram.com/${esc(ig)}/" target="_blank" rel="noopener" class="pl ig">Instagram</a>` : ''}
           <button class="pl edl">${ig ? 'Edit links' : '+ Instagram'}</button>
           <a href="${esc(s.link)}?preview" target="_blank" rel="noopener" class="pl">Open their page</a>
-          <button class="pl cp">Copy link</button>
+          <button class="pl cp">Copy link</button><button class="pl rs">Reset visits</button>
         </div>
         <div class="pedit hid"><input class="eig" placeholder="Instagram handle" value="${esc(ig || '')}"><input type="email" class="em" placeholder="Their email (for sending)" value="${esc(c.email || '')}"><button class="p esave">Save</button></div>
       </div>
@@ -603,7 +603,7 @@ function select(slug) {
       <div class="box"><h2>What they look at</h2>
         ${st.opens ? ['overview', 'kickoff', 'resources', 'performance', 'schedule', 'earnings'].filter((t2) => tabs[t2] || t2 !== 'kickoff').map((t2) => `<div class="bar"><span>${TN[t2]}</span><i><b style="width:${Math.round((tabs[t2] || 0) / tmax * 100)}%"></b></i><em>${tabs[t2] || 0}</em></div>`).join('') : '<p class="empty">Nothing yet.</p>'}
         ${visRows ? `<div class="k" style="margin-top:16px">Recent visits</div>${visRows}` : ''}
-        <button class="lnk rs" style="margin-top:10px">Reset visits</button>
+        <button class="rs" style="margin-top:14px">Reset visits</button>
       </div>
     </div>
     ${benchBox(s)}
