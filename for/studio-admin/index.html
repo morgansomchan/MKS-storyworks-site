@@ -226,6 +226,10 @@ textarea.notes{width:100%;min-height:150px;background:#0f1012;border:1px solid v
 .rbench{font-size:13px;margin-top:12px}.rbench .dn{color:var(--red)}.rform{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.rform input{width:130px}
 .rlogs{margin-top:8px}.rl{display:grid;grid-template-columns:64px 80px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #24252a;font-size:13px}.rl .t{color:var(--mut)}.rl .chip{margin:0;text-align:center}
 @media (max-width:820px){.rts{grid-template-columns:repeat(2,1fr)}.rv{grid-template-columns:1fr}.rth img{width:100%}.rva{grid-column:1}.rcp{grid-template-columns:repeat(3,1fr)}}
+/* packaging tags + Playbook */
+.rtg{display:flex;gap:8px;flex-wrap:wrap}.rv .rtg{margin-top:6px}
+.pbt{align-items:start}.pbt .box{margin:0}.pbt+.box{margin-top:14px}.pbw{overflow-x:auto}.pb{min-width:860px}.pb td{vertical-align:top}.pb .chip{font-size:11px;white-space:nowrap}
+.pb small,.pbs small{display:block;font-size:12px;color:var(--mut);white-space:nowrap}.pbv{min-width:220px}.pbv a{color:var(--txt);text-decoration:none;font-weight:600}.pbv a:hover{color:var(--acc)}#v-playbook h2 .m{color:var(--mut);font-size:15px}
 /* journey / deliverables */
 .jnow{color:var(--gold)}.jnow b{font-weight:600}.jph.now .jphh:before{background:var(--gold);border-color:var(--gold)}.jph.now .jphh b{color:var(--gold)}
 .jfor{font-size:12px;font-weight:600;color:var(--gold);border:1px solid rgba(201,178,124,.45);border-radius:999px;padding:4px 10px;white-space:nowrap}
@@ -284,6 +288,7 @@ button.jaddb{width:100%;margin:6px 0 0 26px;width:calc(100% - 26px);background:n
       <a href="#portfolio" data-v="portfolio"><i>▦</i>Portfolio</a>
       <a href="#creators" data-v="creators"><i>◉</i>Creators</a>
       <a href="#research" data-v="research"><i>✦</i>Research</a>
+      <a href="#playbook" data-v="playbook"><i>▶</i>Playbook</a>
       <a href="#journey" data-v="journey"><i>➜</i>Client journey<span class="cnt hot" id="njour"></span></a>
       <a href="#resources" data-v="resources"><i>❏</i>Client resources<span class="cnt hot" id="ndocs"></span></a>
       <a href="#toolkit" data-v="toolkit"><i>✦</i>My toolkit</a>
@@ -298,6 +303,7 @@ button.jaddb{width:100%;margin:6px 0 0 26px;width:calc(100% - 26px);background:n
     <section id="v-creators" class="hid"><div class="vh"><div><h1>Creators</h1><p class="sub">Everyone with a studio page.</p></div><div class="seg" id="cmode"></div></div><div class="cl3" id="clients"></div></section>
     <main id="main" class="hid"></main>
     <section id="v-research" class="hid"></section>
+    <section id="v-playbook" class="hid"></section>
     <section id="v-journey" class="hid"></section>
     <section id="v-resources" class="hid"></section>
     <section id="v-toolkit" class="hid"></section>
@@ -395,7 +401,7 @@ async function refresh(force) {
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - FETCHED > 60e3) refresh(); });
 setInterval(() => { freshLabel(); if (document.visibilityState === 'visible' && Date.now() - FETCHED > 180e3) refresh(); }, 30e3);
-const VIEWS = ['portfolio', 'creators', 'research', 'journey', 'resources', 'toolkit', 'ideas', 'calls', 'settings'];
+const VIEWS = ['portfolio', 'creators', 'research', 'playbook', 'journey', 'resources', 'toolkit', 'ideas', 'calls', 'settings'];
 function route() {
   let h = hv();
   if (h && !h.startsWith('c/') && !VIEWS.includes(h) && DATA.studios.find((x) => x.slug === h)) { location.replace('#c/' + h); return; } // old links
@@ -404,7 +410,7 @@ function route() {
   VIEWS.forEach((x) => $('#v-' + x).classList.toggle('hid', x !== v || !!detail));
   $('#main').classList.toggle('hid', !detail);
   document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
-  if (detail) select(slug); else ({ portfolio: renderPortfolio, creators: renderCreators, research: renderResearch, journey: renderJourney, resources: renderResources, toolkit: renderToolkit, ideas: renderIdeas, calls: renderCalls, settings: renderSettings })[v]();
+  if (detail) select(slug); else ({ portfolio: renderPortfolio, creators: renderCreators, research: renderResearch, playbook: renderPlaybook, journey: renderJourney, resources: renderResources, toolkit: renderToolkit, ideas: renderIdeas, calls: renderCalls, settings: renderSettings })[v]();
   counts(); window.scrollTo(0, 0);
 }
 function renderList() {
@@ -1316,6 +1322,10 @@ $('#main').addEventListener('click', (e) => {
 const EST_RPM = 7;
 const CPS = [['h48', '48 hours', 48], ['d7', '7 days', 168], ['d28', '28 days', 672]];
 const WORKN = { idea: 'Idea', title: 'Title', thumbnail: 'Thumbnail', intro: 'Intro', script: 'Script', edit: 'Edit', sponsor: 'Sponsor', other: 'Other' };
+// packaging tags: what kind of title and thumbnail it went out with (compared across creators in the Playbook)
+const TSTYLE = { challenge: 'Challenge', vs: 'Vs', stakes: 'Stakes', howto: 'How-to', story: 'Story', other: 'Other' };
+const TTYPE = { face: 'Face reaction', split: 'Split', text: 'Text-heavy', product: 'Product', scene: 'Scene', other: 'Other' };
+const tagOpts = (N, cur, ph) => `<option value="">${ph}</option>` + Object.entries(N).map(([v, t]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${t}</option>`).join('');
 const LOGN = { video: 'Video', brand: 'Brand', strategy: 'Strategy', sponsor: 'Sponsor', channel: 'Channel', other: 'Other' };
 const R0 = () => ({ bench: {}, base: {}, pace: [], rpm: null, videos: [], log: [] });
 const RS = (s) => s.results || R0();
@@ -1391,7 +1401,8 @@ function resultsBox(s) {
       <a class="rth" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy"></a>
       <div class="rvb"><div class="rvt">${esc(v.title || v.id)}</div>
         <div class="rvm">${v.published ? (Date.parse(v.published) > Date.now() ? 'Scheduled ' : 'Published ') + esc(day(v.published)) : 'Not published yet'}${st.now != null ? ` · ${k(st.now)} views now${st.hrs != null && st.hrs < 720 ? ' at ' + (st.hrs < 48 ? Math.round(st.hrs) + 'h' : Math.floor(st.hrs / 24) + ' days') : ''}` : ''}</div>
-        <div class="rvw">${(v.work || []).map((w) => `<span class="chip">${WORKN[w]}</span>`).join('')}</div>${v.note ? `<div class="rvn">${esc(v.note)}</div>` : ''}</div>
+        <div class="rvw">${(v.work || []).map((w) => `<span class="chip">${WORKN[w]}</span>`).join('')}</div>
+        <div class="rtg"><select data-t="tstyle" aria-label="Title style">${tagOpts(TSTYLE, v.tstyle, 'Title style...')}</select><select data-t="ttype" aria-label="Thumbnail type">${tagOpts(TTYPE, v.ttype, 'Thumbnail type...')}</select></div>${v.note ? `<div class="rvn">${esc(v.note)}</div>` : ''}</div>
       <div class="rcp">${st.cps.map((c) => `<div class="${c.lift == null ? '' : c.lift >= 0 ? 'up' : 'dn'}"><small>${c.label}</small>
         <b>${c.views != null ? k(c.views) : c.reached ? 'Add' : v.published ? '<span class="m" style="font-size:15px">' + esc(day(new Date(Date.parse(v.published) + c.h * 36e5).toISOString())) + '</span>' : '…'}</b>
         <span>${c.views != null && c.bench ? pctTxt(c.lift) + ' vs ' + k(c.bench) : c.bench ? 'bar ' + k(c.bench) : 'no benchmark'}</span>
@@ -1418,6 +1429,7 @@ function resultsBox(s) {
     <div class="rvs">${vrows || '<p class="empty" style="margin:6px 0">No videos tagged yet. Add the first video you touched below. It starts counting from its publish time, even if it is scheduled.</p>'}</div>
     <div class="radd"><input class="rvid" placeholder="YouTube link or video ID (scheduled is fine)">
       <div class="rwk">${Object.entries(WORKN).map(([w, t]) => `<label><input type="checkbox" value="${w}"> ${t}</label>`).join('')}</div>
+      <div class="rtg"><select class="rvts" aria-label="Title style">${tagOpts(TSTYLE, '', 'Title style...')}</select><select class="rvtt" aria-label="Thumbnail type">${tagOpts(TTYPE, '', 'Thumbnail type...')}</select></div>
       <textarea class="rvnote" placeholder="Notes (optional): what you did and why. e.g. Tested 5 titles, picked #2 'I Played a 7 Handicap With Only 3 Clubs'. Thumbnail B (both faces + 3 clubs). Cut the intro from 90s to 40s."></textarea><button class="p rvadd">Tag video</button></div>
 
     <div class="rbench"><b>Benchmark</b> (a typical video of theirs before you): ${benchSet ? `48h ${k(B.h48)} · 7 days ${k(B.d7)} · 28 days ${k(B.d28)}${B.ctr != null ? ' · CTR ' + (+B.ctr).toFixed(1) + '%' : ''}${B.avd != null ? ' · AVD ' + mmss(B.avd) : ''}${B.note ? ` <span class="m">(${esc(B.note)})</span>` : ''}` : '<span class="dn">not set, so no lift can be counted</span>'} <button class="lnk redit" data-f="rbf">Edit</button>
@@ -1468,7 +1480,7 @@ $('#main').addEventListener('click', (e) => {
     if (R.videos.some((x) => x.id === id)) return bad('Already tracking that video.');
     const work = [...box.querySelectorAll('.rwk input:checked')].map((i) => i.value);
     if (!work.length) return bad('Tick what you did to it (title, thumbnail, ...).');
-    R.videos.push({ id, work, note: box.querySelector('.rvnote').value.trim(), added: ymd(new Date()), manual: {} });
+    R.videos.push({ id, work, tstyle: box.querySelector('.rvts').value, ttype: box.querySelector('.rvtt').value, note: box.querySelector('.rvnote').value.trim(), added: ymd(new Date()), manual: {} });
     saveResults(s, R, 'Tracking it. Views come in every hour once it is live.'); return;
   }
   if (e.target.closest('.rbsave')) { R.bench = formVals($('#rbf')); saveResults(s, R); return; }
@@ -1484,6 +1496,48 @@ $('#main').addEventListener('click', (e) => {
   }
   const d = e.target.closest('.rldel'); if (d) { R.log = R.log.filter((x) => x.id !== d.dataset.id); saveResults(s, R, 'Removed.'); }
 });
+
+// title style / thumbnail type on a video that is already tagged: saves as soon as you pick
+$('#main').addEventListener('change', (e) => {
+  const sel = e.target.closest('#resbox .rv select[data-t]'); if (!sel) return;
+  const s = DATA.studios.find((x) => x.slug === cur()); if (!s) return;
+  const R = JSON.parse(JSON.stringify(RS(s))), v = R.videos.find((x) => x.id === sel.closest('.rv').dataset.id); if (!v) return;
+  v[sel.dataset.t] = sel.value; saveResults(s, R, 'Tag saved.');
+});
+
+// ---------- Playbook: every tagged video across creators, and which packaging lifts views ----------
+// Same numbers as Results (vstat): views at 7 and 28 days against that creator's own Day 0 benchmark.
+const pbLift = (c, v) => c.lift != null ? `<b class="${c.lift >= 0 ? 'up' : 'dn'}">${pctTxt(c.lift)}</b><small>${k(c.views)} vs ${k(c.bench)}</small>`
+  : `<small>${!c.bench ? 'No benchmark' : c.reached ? 'No number yet' : v.published ? 'Due ' + esc(day(new Date(Date.parse(v.published) + c.h * 36e5).toISOString())) : 'Not live yet'}</small>`;
+function pbSummary(rows, field, names, title) {
+  const med = (L, c) => { const a = L.map((r) => r[c].lift).filter((x) => x != null); return { n: a.length, m: a.length ? median(a) : null }; };
+  const G = Object.entries(names).map(([key, t]) => { const L = rows.filter((r) => r.v[field] === key); return { t, n: L.length, d7: med(L, 'd7'), d28: med(L, 'd28') }; }).filter((g) => g.n)
+    .sort((a, b) => (b.d7.m ?? -1e9) - (a.d7.m ?? -1e9));
+  const un = rows.filter((r) => !r.v[field]).length;
+  const cell = (x) => x.m == null ? '<small>-</small>' : `<b class="${x.m >= 0 ? 'up' : 'dn'}">${pctTxt(x.m)}</b><small>${x.n} video${x.n > 1 ? 's' : ''}</small>`;
+  return `<div class="box"><h2>${title}</h2>${G.length ? `<table class="bt pbs"><thead><tr><th></th><th>Tagged</th><th>7 days</th><th>28 days</th></tr></thead><tbody>${G.map((g) => `<tr><td>${g.t}</td><td class="t">${g.n}</td><td class="t">${cell(g.d7)}</td><td class="t">${cell(g.d28)}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">Nothing tagged yet.</p>'}
+    ${un ? `<p class="msg">${un} video${un > 1 ? 's have' : ' has'} no tag here yet, so ${un > 1 ? 'they are' : 'it is'} left out.</p>` : ''}</div>`;
+}
+function renderPlaybook() {
+  const rows = DATA.studios.flatMap((s) => RS(s).videos.map((v) => { const st = vstat(s, v); return { s, v, d7: st.cps.find((c) => c.c === 'd7'), d28: st.cps.find((c) => c.c === 'd28') }; }))
+    .sort((a, b) => String(b.v.published || '9').localeCompare(String(a.v.published || '9')));
+  const tg = (N, x) => N[x] ? `<span class="chip">${N[x]}</span>` : '<small>Not set</small>';
+  $('#v-playbook').innerHTML = `<div class="vh"><div><h1>Playbook</h1><p class="sub">Every video you tagged, and which titles and thumbnails lift views. Lift = views vs that creator's own Day 0 benchmark.</p></div></div>
+    ${rows.length ? `<div class="two pbt">${pbSummary(rows, 'tstyle', TSTYLE, 'Median lift by title style')}${pbSummary(rows, 'ttype', TTYPE, 'Median lift by thumbnail type')}</div>
+    <div class="box"><h2>All tagged videos <span class="m">${rows.length}</span></h2><div class="pbw"><table class="bt pb"><thead><tr><th>Creator</th><th>Video</th><th>Title style</th><th>Thumbnail</th><th>Work done</th><th>7 days</th><th>28 days</th></tr></thead><tbody>
+      ${rows.map(({ s, v, d7, d28 }) => `<tr><td><a href="#c/${encodeURIComponent(s.slug)}">${esc(s.name)}</a></td><td class="pbv"><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.title || v.id)}</a><small>${v.published ? esc(day(v.published)) : 'Not published yet'}</small></td><td>${tg(TSTYLE, v.tstyle)}</td><td>${tg(TTYPE, v.ttype)}</td><td>${(v.work || []).map((w) => `<span class="chip">${WORKN[w]}</span>`).join('')}</td><td class="t">${pbLift(d7, v)}</td><td class="t">${pbLift(d28, v)}</td></tr>`).join('')}
+    </tbody></table></div><p class="msg">Set or change tags on the creator's page, under Results from your work.</p></div>` : '<p class="empty">No videos tagged yet. Open a creator and tag one under Results from your work.</p>'}`;
+  loadPlaybookYts();
+}
+// creators who connected YouTube have exact numbers; fetch them once so lifts match their own page
+let PBLOAD = false;
+async function loadPlaybookYts() {
+  const need = DATA.studios.filter((s) => s.youtube && RS(s).videos.length && !YTS[s.slug]); if (PBLOAD || !need.length) return;
+  PBLOAD = true;
+  await Promise.all(need.map((s) => fetch('/api/yt-connect/studio?s=' + encodeURIComponent(s.slug), { headers: { Authorization: 'Bearer ' + KEY } }).then((r) => r.json())
+    .catch(() => ({ connected: true, error: 'unavailable' })).then((y) => { YTS[s.slug] = y; })));
+  PBLOAD = false; if (hv() === 'playbook') renderPlaybook();
+}
 
 // ---------- Settings ----------
 function renderSettings() {

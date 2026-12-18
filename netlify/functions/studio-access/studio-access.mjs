@@ -21,7 +21,7 @@
 //   POST /api/studio-access {action: "baseline", slug, today: true}  saves Day 0 = today's numbers (before a trial starts)
 //   POST /api/studio-access {action: "profile", slug, instagram?, email?, notes?}  creator links + Morgan's private notes (Blobs "studio-notes")
 //   POST /api/studio-access {action: "results", slug, results: {...}}  attribution tracking (Blobs "studio-results"): MKS videos and
-//        what was done to each, the Day 0 video benchmark, Studio pace numbers, real RPM, dated work log. The hourly studio-videos
+//        what was done to each, title style + thumbnail type (the Playbook view), the Day 0 video benchmark, Studio pace numbers, real RPM, dated work log. The hourly studio-videos
 //        check saves each tracked video's public views to "studio-vidhist" so 48h / 7d / 28d come in on their own.
 //   POST /api/studio-access {action: "journey", steps: [...]}  saves the client journey (what every client gets and on which day)
 //   POST /api/studio-access {action: "journey", slug, items: {...}, pause?}  one client's deliverables: ready / sent / skipped dates
@@ -53,6 +53,9 @@ async function freezeBaseline(slug, trial, reset = false) {
 
 // ---------- Results tracking (attribution): what MKS shipped and what it did ----------
 const WORK = ['idea', 'title', 'thumbnail', 'intro', 'script', 'edit', 'sponsor', 'other'];
+// packaging tags for the Playbook (keys match TSTYLE and TTYPE in for/studio-admin/index.html); '' = not tagged yet
+const TSTYLE = ['challenge', 'vs', 'stakes', 'howto', 'story', 'other'];
+const TTYPE = ['face', 'split', 'text', 'product', 'scene', 'other'];
 const LOGK = ['video', 'brand', 'strategy', 'sponsor', 'channel', 'other'];
 const num = (x, max = 1e10) => { const n = Number(x); return x === '' || x == null || !isFinite(n) || n < 0 ? null : Math.min(n, max); };
 const str = (x, n) => String(x ?? '').slice(0, n);
@@ -68,6 +71,7 @@ function cleanResults(r) {
     videos: (Array.isArray(r.videos) ? r.videos : []).slice(0, 200).map((v) => ({
       id: str(v.id, 20).replace(/[^\w-]/g, ''), title: str(v.title, 200), published: str(v.published, 30), added: date(v.added) || new Date().toISOString().slice(0, 10),
       work: (Array.isArray(v.work) ? v.work : []).filter((w) => WORK.includes(w)), note: str(v.note, 4000),
+      tstyle: TSTYLE.includes(v.tstyle) ? v.tstyle : '', ttype: TTYPE.includes(v.ttype) ? v.ttype : '',
       manual: { h48: cp(v.manual?.h48), d7: cp(v.manual?.d7), d28: cp(v.manual?.d28) },
     })).filter((v) => v.id.length === 11),
     log: (Array.isArray(r.log) ? r.log : []).slice(0, 1000).map((l) => ({ id: str(l.id, 20), date: date(l.date), kind: LOGK.includes(l.kind) ? l.kind : 'other', text: str(l.text, 300), video: str(l.video, 20) })).filter((l) => l.id && l.date && l.text),
