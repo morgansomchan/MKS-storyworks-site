@@ -213,15 +213,16 @@ export default async (req) => {
         journey: journey || { items: {} },
       };
     };
-    const [out, research, ideas, drive, steps] = await Promise.all([
+    const [out, research, ideas, drive, steps, playbook] = await Promise.all([
       Promise.all(Object.entries(studios).map(([slug, s]) => one(slug, s))),
       js('studio-research', 'feed'),
       js('studio-ideas', 'all'),
       driveStatus().catch(() => ({ connected: false })),
       js('studio-journey', '@steps'),
+      js('studio-playbook', 'lesson'),
     ]);
     const resources = RESOURCES.map((r) => ({ id: r.id, title: r.title, kind: r.kind, desc: r.desc }));
-    return json(200, { studios: out, journey: steps || JOURNEY, journey_default: JOURNEY, research: research || RESEARCH, ideas: ideas || [], resources, kickoff: KICKOFF, drive, drive_ready: Boolean(process.env.GOOGLE_CLIENT_ID), email_ready: Boolean(process.env.RESEND_API_KEY), calendly_token: Boolean(process.env.CALENDLY_TOKEN) });
+    return json(200, { studios: out, journey: steps || JOURNEY, journey_default: JOURNEY, research: research || RESEARCH, ideas: ideas || [], playbook: playbook || null, resources, kickoff: KICKOFF, drive, drive_ready: Boolean(process.env.GOOGLE_CLIENT_ID), email_ready: Boolean(process.env.RESEND_API_KEY), calendly_token: Boolean(process.env.CALENDLY_TOKEN) });
   }
   if (req.method !== 'POST') return json(405, { error: 'method not allowed' });
 
@@ -355,6 +356,14 @@ export default async (req) => {
     }
     await getStore('studio-results').setJSON(b.slug, r);
     return json(200, { slug: b.slug, results: r, vidhist: (await getStore('studio-vidhist').get(b.slug, { type: 'json' })) || {} });
+  }
+  // the Lesson note on the Playbook, with the best and worst video it was written about
+  if (b.action === 'lesson') {
+    if (typeof b.text !== 'string') return json(400, { error: 'text must be a string' });
+    const vid = (x) => str(x, 20).replace(/[^\w-]/g, '');
+    const note = { text: str(b.text, 2000).trim(), best: vid(b.best), worst: vid(b.worst), at: new Date().toISOString() };
+    await getStore('studio-playbook').setJSON('lesson', note);
+    return json(200, { playbook: note });
   }
   if (b.action === 'journey') {
     const J = getStore('studio-journey');
