@@ -67,6 +67,10 @@ Redeploy, open `/for/studio-admin/`, press Connect Calendly.
 
 `netlify/functions/studio-ping` keeps, per studio, anonymous counts and a log of the last 60 visits (start time, phone or desktop, time on page while visible, tabs opened, clicks on videos, files and Book a call). A visit id is random and lives only in the visitor's sessionStorage. No cookies, names, IPs or locations. Visits with `?preview` and the preview copies are never counted. The admin page shows it under each creator.
 
+## Playbook
+
+Each video tagged in admin under "Results from your work" can carry a title style and a thumbnail type (keys in `TSTYLE` and `TTYPE`, in both `studio-access.mjs` and the admin page). The admin **Playbook** view lists every tagged video across creators with its 7 and 28 day lift against that creator's Day 0 benchmark, and the median lift per tag.
+
 ## Kickoff form, uploads and Client resources
 
 - Founding month pages (`full`) get a **Kickoff** tab: the questionnaire from `for/_src/kickoff.json` (edit questions there, then rebuild) and a file upload box. Answers autosave; "Send to Morgan" marks it Received and emails `MAIL_ALERT_TO` (or `MAIL_REPLY_TO`, then `MAIL_BCC`).
