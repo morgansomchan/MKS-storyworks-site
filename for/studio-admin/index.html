@@ -244,6 +244,8 @@ textarea.notes{width:100%;min-height:150px;background:#0f1012;border:1px solid v
 .pbw{overflow-x:auto}.pb{min-width:700px}.pb td{vertical-align:top}.pb small{display:block;white-space:nowrap}.pbv{display:flex;gap:10px;min-width:230px}.pbv img{width:84px;border-radius:7px;display:block}
 .pbr{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #24252a;font-size:14px}.pbr:last-child{border-bottom:0}.pbr>div{flex:1;min-width:0}.pbr>div>a{color:var(--txt);text-decoration:none;font-weight:600}.pbr>div>a:hover{color:var(--acc)}.pbr small{display:block;margin-top:2px}.pbr small b{color:var(--txt);font-weight:600}.pbr img{width:84px;border-radius:7px;display:block}.pbr img.av{width:34px;height:34px;border-radius:50%;object-fit:cover}
 @media (max-width:1100px){.pbm{grid-template-columns:minmax(0,1fr)}}@media (max-width:700px){.pbas,.pbvs{grid-template-columns:1fr}.pbvs>i{display:none}.pbx{border:0;padding:0}.pbg{grid-template-columns:1fr 1fr;gap:10px}.pbcb{padding:9px 10px 11px;font-size:13px}}
+.pbcp{font-size:12px;margin-top:8px;padding:0}.pbn .pbcp{margin:0}.pbbas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.pbba{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px}.pbba .pbvs{margin:0;gap:10px;grid-template-columns:1fr 1fr}.pbba .pbvs>i{display:none}.pbba .pbt{font-size:14px}@media (max-width:820px){.pbbas{grid-template-columns:1fr}}.pbth>span:not(.pbb){position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:13px;text-align:center;padding:10px}.pbwhy{font-size:14px;margin:12px 0 6px}#pbmore{margin-top:16px}
+.rbaf{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;background:#121316;border-radius:12px;padding:12px}.rbaf label{display:flex;flex-direction:column;gap:5px;flex:1;min-width:210px;font-size:12px;color:var(--mut)}.radd .rvot{flex-basis:100%}
 /* journey / deliverables */
 .jnow{color:var(--gold)}.jnow b{font-weight:600}.jph.now .jphh:before{background:var(--gold);border-color:var(--gold)}.jph.now .jphh b{color:var(--gold)}
 .jfor{font-size:12px;font-weight:600;color:var(--gold);border:1px solid rgba(201,178,124,.45);border-radius:999px;padding:4px 10px;white-space:nowrap}
@@ -1421,8 +1423,11 @@ function resultsBox(s) {
         <b>${c.views != null ? k(c.views) : c.reached ? 'Add' : v.published ? '<span class="m" style="font-size:15px">' + esc(day(new Date(Date.parse(v.published) + c.h * 36e5).toISOString())) + '</span>' : '…'}</b>
         <span>${c.views != null && c.bench ? pctTxt(c.lift) + ' vs ' + k(c.bench) : c.bench ? 'bar ' + k(c.bench) : 'no benchmark'}</span>
         <span class="m">${c.ctr != null ? 'CTR ' + (+c.ctr).toFixed(1) + '%' : ''}${c.ctr != null && c.avd != null ? ' · ' : ''}${c.avd != null ? 'AVD ' + mmss(c.avd) : ''}</span></div>`).join('')}</div>
-      <div class="rva"><button class="lnk rnote">${v.note ? 'Edit notes' : 'Add notes'}</button><button class="lnk rman">Studio numbers</button><button class="lnk rvdel">Remove</button></div>
+      <div class="rva"><button class="lnk rnote">${v.note ? 'Edit notes' : 'Add notes'}</button><button class="lnk rbab">${hasBefore(v) ? 'Edit before and after' : 'Add before and after'}</button><button class="lnk rman">Studio numbers</button><button class="lnk rvdel">Remove</button></div>
       <div class="rnf hid"><textarea placeholder="Details: titles tested and which won, thumbnail versions, what changed in the intro or edit, why, anything to remember for the report">${esc(v.note || '')}</textarea><button class="p rnsave">Save notes</button></div>
+      <div class="rbaf hid"><label>Their original title<input class="rbt" maxlength="200" placeholder="What it was called before you changed it" value="${esc((v.before || {}).title || '')}"></label>
+        <label>Their original thumbnail ${(v.before || {}).img ? '(saved, pick a file to replace it)' : ''}<input class="rbi" type="file" accept="image/*"></label>
+        <label>Why you changed it<input class="rbw" maxlength="500" placeholder="One line, e.g. the bet was buried, so I put it first" value="${esc((v.before || {}).why || '')}"></label><button class="p rbasave">Save</button></div>
       <div class="rmf hid">${CPS.map(([c, label]) => { const m = (v.manual || {})[c] || {}; return `<div><small>${label}</small><input data-c="${c}" data-f="views" type="number" min="0" placeholder="Views" value="${m.views ?? ''}"><input data-c="${c}" data-f="ctr" type="number" min="0" step="0.1" placeholder="CTR %" value="${m.ctr ?? ''}"><input data-c="${c}" data-f="avd" placeholder="AVD m:ss" value="${m.avd != null ? mmss(m.avd) : ''}"></div>`; }).join('')}
         <button class="p rmsave">Save</button><span class="m" style="font-size:12px">From YouTube Studio > this video > Analytics, set to "First 2 / 7 / 28 days". Overrides the automatic numbers.</span></div>
     </div>`).join('');
@@ -1444,6 +1449,7 @@ function resultsBox(s) {
     <div class="radd"><input class="rvid" placeholder="YouTube link or video ID (scheduled is fine)">
       <div class="rwk">${Object.entries(WORKN).map(([w, t]) => `<label><input type="checkbox" value="${w}"> ${t}</label>`).join('')}</div>
       <div class="rtg"><select class="rvts" aria-label="Title style">${tagOpts(TSTYLE, '', 'Title style...')}</select><select class="rvtt" aria-label="Thumbnail type">${tagOpts(TTYPE, '', 'Thumbnail type...')}</select></div>
+      <input class="rvot" maxlength="200" placeholder="Their original title, before you changed it (optional)">
       <textarea class="rvnote" placeholder="Notes (optional): what you did and why. e.g. Tested 5 titles, picked #2 'I Played a 7 Handicap With Only 3 Clubs'. Thumbnail B (both faces + 3 clubs). Cut the intro from 90s to 40s."></textarea><button class="p rvadd">Tag video</button></div>
 
     <div class="rbench"><b>Benchmark</b> (a typical video of theirs before you): ${benchSet ? `48h ${k(B.h48)} · 7 days ${k(B.d7)} · 28 days ${k(B.d28)}${B.ctr != null ? ' · CTR ' + (+B.ctr).toFixed(1) + '%' : ''}${B.avd != null ? ' · AVD ' + mmss(B.avd) : ''}${B.note ? ` <span class="m">(${esc(B.note)})</span>` : ''}` : '<span class="dn">not set, so no lift can be counted</span>'} <button class="lnk redit" data-f="rbf">Edit</button>
@@ -1472,6 +1478,25 @@ async function saveResults(s, R, ok = 'Saved.') {
   s.results = r.body.results; s.vidhist = r.body.vidhist || s.vidhist;
   $('#resbox').outerHTML = resultsBox(s); $('#rmsg').className = 'msg good'; $('#rmsg').textContent = ok;
 }
+const hasBefore = (v) => { const b = v.before || {}; return Boolean(b.title || b.img); };
+const BIMG = {}; // original thumbnails already fetched, by slug/id/saved time
+const bkey = (s, v) => `${s.slug}/${v.id}/${v.before.img}`;
+async function shrink(file) { // 640px wide JPEG, so originals stay small
+  const bmp = await createImageBitmap(file), w = Math.min(640, bmp.width), c = document.createElement('canvas');
+  c.width = w; c.height = Math.round(bmp.height * w / bmp.width); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .82);
+}
+async function saveBefore(s, R, v, rv, bad) {
+  const file = rv.querySelector('.rbi').files[0], before = { ...(v.before || {}), title: rv.querySelector('.rbt').value.trim(), why: rv.querySelector('.rbw').value.trim() };
+  if (file) {
+    $('#rmsg').className = 'msg'; $('#rmsg').textContent = 'Saving the thumbnail...';
+    const img = await shrink(file).catch(() => null); if (!img) return bad('That file is not an image this browser can read. Try a JPG or PNG.');
+    const r = await api({ method: 'POST', body: JSON.stringify({ action: 'before-save', slug: s.slug, id: v.id, img }) }).catch(() => ({ ok: false, body: {} }));
+    if (!r.ok) return bad(r.body.error || 'Could not save the thumbnail.');
+    before.img = r.body.at; v.before = before; BIMG[bkey(s, v)] = img;
+  }
+  v.before = before; saveResults(s, R, 'Before and after saved.');
+}
 const formVals = (el) => Object.fromEntries([...el.querySelectorAll('[data-k]')].map((i) => [i.dataset.k, i.dataset.k === 'avd' ? secOf(i.value) : i.type === 'number' ? (i.value === '' ? null : +i.value) : i.value.trim()]));
 $('#main').addEventListener('click', (e) => {
   if (!e.target.closest('#resbox')) return;
@@ -1481,6 +1506,8 @@ $('#main').addEventListener('click', (e) => {
   const rv = e.target.closest('.rv'), v = rv && R.videos.find((x) => x.id === rv.dataset.id);
   if (e.target.closest('.rnote')) { rv.querySelector('.rnf').classList.toggle('hid'); return; }
   if (e.target.closest('.rnsave')) { v.note = rv.querySelector('.rnf textarea').value.trim(); saveResults(s, R, 'Notes saved.'); return; }
+  if (e.target.closest('.rbab')) { rv.querySelector('.rbaf').classList.toggle('hid'); return; }
+  if (e.target.closest('.rbasave')) { saveBefore(s, R, v, rv, bad); return; }
   if (e.target.closest('.rman')) { rv.querySelector('.rmf').classList.toggle('hid'); return; }
   if (e.target.closest('.rvdel')) { if (!confirm('Stop tracking this video?')) return; R.videos = R.videos.filter((x) => x !== v); saveResults(s, R, 'Removed.'); return; }
   if (e.target.closest('.rmsave')) {
@@ -1494,7 +1521,7 @@ $('#main').addEventListener('click', (e) => {
     if (R.videos.some((x) => x.id === id)) return bad('Already tracking that video.');
     const work = [...box.querySelectorAll('.rwk input:checked')].map((i) => i.value);
     if (!work.length) return bad('Tick what you did to it (title, thumbnail, ...).');
-    R.videos.push({ id, work, tstyle: box.querySelector('.rvts').value, ttype: box.querySelector('.rvtt').value, note: box.querySelector('.rvnote').value.trim(), added: ymd(new Date()), manual: {} });
+    R.videos.push({ id, work, tstyle: box.querySelector('.rvts').value, ttype: box.querySelector('.rvtt').value, note: box.querySelector('.rvnote').value.trim(), added: ymd(new Date()), manual: {}, before: { title: box.querySelector('.rvot').value.trim() } });
     saveResults(s, R, 'Tracking it. Views come in every hour once it is live.'); return;
   }
   if (e.target.closest('.rbsave')) { R.bench = formVals($('#rbf')); saveResults(s, R); return; }
@@ -1524,9 +1551,9 @@ $('#main').addEventListener('change', (e) => {
 const pbLift = (c, v) => c.lift != null ? `<b class="${c.lift >= 0 ? 'up' : 'dn'}">${pctTxt(c.lift)}</b><small>${k(c.views)} vs ${k(c.bench)}</small>`
   : `<small>${!c.bench ? 'No benchmark' : c.reached ? 'No number yet' : v.published ? 'Due ' + esc(day(new Date(Date.parse(v.published) + c.h * 36e5).toISOString())) : 'Not live yet'}</small>`;
 // The page leads with 28 days. Win = at or above the benchmark, miss = below it.
-const PB = { view: 'grid', show: 'all', style: '', work: '', draft: null };
+const PB = { view: 'grid', show: 'all', style: '', work: '', draft: null, allba: false };
 const PBMIN = 2; // a style needs this many videos before it earns advice
-const pbRows = () => DATA.studios.flatMap((s) => RS(s).videos.map((v) => { const st = vstat(s, v), at = (c) => st.cps.find((x) => x.c === c); return { s, v, hrs: st.hrs, d7: at('d7'), d28: at('d28'), lift: at('d28').lift, extra: at('d28').lift != null ? at('d28').views - at('d28').bench : null }; }))
+const pbRows = () => DATA.studios.flatMap((s) => RS(s).videos.map((v) => { const st = vstat(s, v), at = (c) => st.cps.find((x) => x.c === c); return { s, v, hrs: st.hrs, d7: at('d7'), d28: at('d28'), lift: at('d28').lift, extra: at('d28').lift != null ? at('d28').views - at('d28').bench : null, ctr: at('d28').ctr, ctr0: (RS(s).bench || {}).ctr ?? null }; }))
   .sort((a, b) => String(b.v.published || '9').localeCompare(String(a.v.published || '9')));
 const pbYt = (v) => 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id);
 const pbImg = (v, size = 'mq') => `<img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/${size}default.jpg" alt="" loading="lazy">`;
@@ -1557,13 +1584,48 @@ function pbPair(rows) {
     <div class="pbl"><label for="pblesson">Lesson:</label><textarea id="pblesson" rows="1" maxlength="2000" data-best="${esc(best.v.id)}" data-worst="${esc(worst.v.id)}" placeholder="Click to write what the best one did that the worst one didn't.">${esc(PB.draft ?? N.text ?? '')}</textarea><button class="p ${PB.draft == null ? 'hid' : ''}" id="pbsave">Save</button></div>
     <p class="msg" id="pbmsg">${old ? 'This lesson is about an earlier best and worst pair.' : ''}</p></div>`;
 }
+const pbC = (n) => (+n).toFixed(1) + '%', pbPts = (n) => `${n >= 0 ? '+' : ''}${(+n).toFixed(1)} pts`;
+// lines to paste into a DM, pitch or report: always the time period and the comparison, wins and misses alike
+const pbAnd = (L) => L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' and ' + L[L.length - 1];
+const pbUsual = (m, whose) => Math.round(m * 100) === 0 ? `about the same views as ${whose} usual` : `${Math.abs(Math.round(m * 100))}% ${m >= 0 ? 'more' : 'fewer'} views than ${whose} usual`;
+function pbLine(key) {
+  const L = pbRows().filter((r) => r.lift != null), [kind, a, b] = key.split('|');
+  if (kind === 'v') {
+    const r = L.find((x) => x.s.slug === a && x.v.id === b), W = (r.v.work || []).filter((w) => w !== 'other'), N = { sponsor: 'sponsor segment' };
+    const did = !W.length ? 'Worked on this video.' : `${W.every((w) => ['title', 'thumbnail', 'intro', 'script', 'edit'].includes(w)) ? 'Made' : 'Worked on'} the ${pbAnd(W.map((w) => N[w] || w))}.`;
+    return `${did} ${k(r.d28.views)} views in 28 days vs their usual ${k(r.d28.bench)} (${pctTxt(r.lift)}).${r.ctr != null && r.ctr0 != null ? ` Click-through ${pbC(r.ctr)} vs their usual ${pbC(r.ctr0)}.` : ''}`;
+  }
+  const C = kind === 'c' ? L.filter((r) => r.s.slug === a) : L, m = median(C.map((r) => r.lift)), w = C.filter((r) => r.lift >= 0).length, x = pbSum(C), who = new Set(C.map((r) => r.s.slug)).size;
+  const tail = C.length > 1 ? ` ${w} of ${C.length} beat usual. ${pbX(x)} views vs usual in total.` : ` ${pbX(x)} views vs usual.`;
+  return kind === 'c' ? `${pbN(C.length)} for ${C[0].s.name}: ${pbUsual(m, 'their')} after 28 days${C.length > 1 ? ' (median)' : ''}.${tail}`
+    : `Across ${pbN(C.length)} for ${pbN(who, 'creator')}: ${pbUsual(m, "the creator's")} after 28 days (median).${tail}`;
+}
+const pbCopy = (key, t = 'Copy result') => `<button class="lnk pbcp" data-cp="${esc(key)}">${t}</button>`;
+const pbCv = (r) => r.lift != null ? pbCopy(`v|${r.s.slug}|${r.v.id}`) : '';
+// what the creator had next to what went live
+function pbBA(rows) {
+  const L = rows.filter((r) => hasBefore(r.v)), show = PB.allba ? L : L.slice(0, 2);
+  if (!L.length) return '<div class="box"><h2>Before and after</h2><p class="msg">Your strongest proof. On a creator\'s page, press "Add before and after" on a video and save their original title and thumbnail.</p></div>';
+  return `<div class="box"><h2>Before and after</h2><div class="pbbas">${show.map((r) => { const b = r.v.before; return `<div class="pbba"><div class="pbvs">
+      <div class="pbp"><div class="pbth">${b.img ? `<img alt="Original thumbnail" data-b="${esc(r.s.slug)}|${esc(r.v.id)}">` : '<span>No original thumbnail saved</span>'}</div><span class="pbk">Before</span><div class="pbt">${esc(b.title || 'Same title')}</div></div><i>to</i>
+      <div class="pbp"><a class="pbth" href="${pbYt(r.v)}" target="_blank" rel="noopener">${pbImg(r.v, 'hq')}${r.lift != null ? pbBadge(r) : ''}</a><span class="pbk">After</span><a class="pbt" href="${pbYt(r.v)}" target="_blank" rel="noopener">${esc(r.v.title || r.v.id)}</a></div></div>
+      ${b.why ? `<p class="pbwhy"><b>Why:</b> ${esc(b.why)}</p>` : ''}<small>${pbName(r.s)}${r.lift == null ? ' &middot; waiting on a 28-day result' : ''}</small>${pbDid(r)}${pbCv(r)}</div>`; }).join('')}</div>
+    ${L.length > 2 ? `<button id="pbmore">${PB.allba ? 'Show fewer' : `Show all ${L.length}`}</button>` : ''}</div>`;
+}
+function pbLoadBefore() {
+  document.querySelectorAll('#v-playbook img[data-b]').forEach(async (im) => {
+    const [slug, id] = im.dataset.b.split('|'), s = DATA.studios.find((x) => x.slug === slug), v = RS(s).videos.find((x) => x.id === id), key = bkey(s, v);
+    if (!BIMG[key]) { const r = await api({ method: 'POST', body: JSON.stringify({ action: 'before-get', slug, id }) }).catch(() => ({})); if (r.ok && r.body.img) BIMG[key] = r.body.img; }
+    if (BIMG[key]) im.src = BIMG[key]; else im.replaceWith(Object.assign(document.createElement('span'), { textContent: 'Could not load the original' }));
+  });
+}
 // what Morgan did on a video, and the views it got next to that creator's usual
-const pbDid = (r) => `<div class="pbd"><span>You did: <b>${pbWork(r.v) || 'not set'}</b></span>${r.extra != null ? `<span>${k(r.d28.views)} views, usual ${k(r.d28.bench)} <b class="${r.extra >= 0 ? 'up' : 'dn'}">(${pbX(r.extra)})</b></span>` : ''}</div>`;
+const pbDid = (r) => `<div class="pbd"><span>You did: <b>${pbWork(r.v) || 'not set'}</b></span>${r.extra != null ? `<span>${k(r.d28.views)} views, usual ${k(r.d28.bench)} <b class="${r.extra >= 0 ? 'up' : 'dn'}">(${pbX(r.extra)})</b></span>` : ''}${r.ctr != null ? `<span>${pbC(r.ctr)} clicked${r.ctr0 != null ? `, usual ${pbC(r.ctr0)} <b class="${r.ctr >= r.ctr0 ? 'up' : 'dn'}">(${pbPts(r.ctr - r.ctr0)})</b>` : ''}</span>` : ''}</div>`;
 function pbVideos(rows) {
   const L = rows.filter((r) => (PB.show === 'all' || (r.lift != null && (r.lift >= 0) === (PB.show === 'wins'))) && (!PB.style || (PB.style === 'none' ? !r.v.tstyle : r.v.tstyle === PB.style)) && (!PB.work || (r.v.work || []).includes(PB.work)));
   const free = (r) => r.lift != null && r.lift < 0 ? '<span class="pbf">Next video free</span>' : '';
-  const grid = () => `<div class="pbg">${L.map((r) => `<div class="pbc"><a class="pbth" href="${pbYt(r.v)}" target="_blank" rel="noopener">${pbImg(r.v)}${pbBadge(r)}</a><div class="pbcb"><a class="pbt" href="${pbYt(r.v)}" target="_blank" rel="noopener">${esc(r.v.title || r.v.id)}</a><small>${pbName(r.s)} &middot; ${esc(day(r.v.published))}</small><div>${pbTags(r.v)}</div>${pbDid(r)}${free(r)}</div></div>`).join('')}</div>`;
-  const list = () => `<div class="pbw"><table class="bt pb"><thead><tr><th>Video</th><th>Title and thumbnail</th><th>You did</th><th>7 days</th><th>28 days</th></tr></thead><tbody>${L.map((r) => `<tr><td><div class="pbv"><a href="${pbYt(r.v)}" target="_blank" rel="noopener">${pbImg(r.v)}</a><div><a class="pbt" href="${pbYt(r.v)}" target="_blank" rel="noopener">${esc(r.v.title || r.v.id)}</a><small>${pbName(r.s)} &middot; ${esc(day(r.v.published))}</small></div></div></td><td>${pbTags(r.v)}</td><td>${pbWork(r.v) || '<small>Not set</small>'}</td><td class="t">${pbLift(r.d7, r.v)}</td><td class="t">${pbLift(r.d28, r.v)}${free(r)}</td></tr>`).join('')}</tbody></table></div>`;
+  const grid = () => `<div class="pbg">${L.map((r) => `<div class="pbc"><a class="pbth" href="${pbYt(r.v)}" target="_blank" rel="noopener">${pbImg(r.v)}${pbBadge(r)}</a><div class="pbcb"><a class="pbt" href="${pbYt(r.v)}" target="_blank" rel="noopener">${esc(r.v.title || r.v.id)}</a><small>${pbName(r.s)} &middot; ${esc(day(r.v.published))}</small><div>${pbTags(r.v)}</div>${pbDid(r)}${free(r)}${pbCv(r)}</div></div>`).join('')}</div>`;
+  const list = () => `<div class="pbw"><table class="bt pb"><thead><tr><th>Video</th><th>Title and thumbnail</th><th>You did</th><th>Clicked</th><th>7 days</th><th>28 days</th></tr></thead><tbody>${L.map((r) => `<tr><td><div class="pbv"><a href="${pbYt(r.v)}" target="_blank" rel="noopener">${pbImg(r.v)}</a><div><a class="pbt" href="${pbYt(r.v)}" target="_blank" rel="noopener">${esc(r.v.title || r.v.id)}</a><small>${pbName(r.s)} &middot; ${esc(day(r.v.published))}</small></div></div></td><td>${pbTags(r.v)}</td><td>${pbWork(r.v) || '<small>Not set</small>'}</td><td class="t">${r.ctr == null ? '<small>-</small>' : `${pbC(r.ctr)}${r.ctr0 != null ? `<small>usual ${pbC(r.ctr0)}</small>` : ''}`}</td><td class="t">${pbLift(r.d7, r.v)}</td><td class="t">${pbLift(r.d28, r.v)}${free(r)}${pbCv(r)}</td></tr>`).join('')}</tbody></table></div>`;
   const seg = (key, O, label) => `<div class="pbseg" role="group" aria-label="${label}"><span>${label}</span>${Object.entries(O).map(([v, t]) => `<button data-pb="${key}" data-v="${v}" class="${PB[key] === v ? 'on' : ''}" aria-pressed="${PB[key] === v}">${t}</button>`).join('')}</div>`;
   const used = (N, has) => Object.fromEntries([['', 'All'], ...Object.entries(N).filter(([x]) => x === PB.style || x === PB.work || rows.some((r) => has(r.v, x)))]);
   return `<div class="pbh"><h2>Every video we packaged</h2><div class="pbseg pbvw" role="group" aria-label="View">${['grid', 'list'].map((v) => `<button data-pb="view" data-v="${v}" class="${PB.view === v ? 'on' : ''}" aria-pressed="${PB.view === v}">${v === 'grid' ? 'Grid' : 'List'}</button>`).join('')}</div></div>
@@ -1577,22 +1639,25 @@ function renderPlaybook() {
   const due = (r) => !r.v.published || r.hrs < 0 ? 'Not live yet' : `measured ${esc(day(new Date(Date.parse(r.v.published) + r.d28.h * 36e5).toISOString()))}`;
   const now = (r) => { const p = (r.s.vidhist || {})[r.v.id] || []; return p.length && !(r.hrs < 0) ? k(p[p.length - 1][1]) : null; };
   const work = Object.keys(WORKN).map((w) => { const c = L.filter((r) => (r.v.work || []).includes(w)); return { t: WORKN[w], n: c.length, x: pbSum(c), m: median(c.map((r) => r.lift)) }; }).filter((x) => x.n).sort((a, b) => b.m - a.m);
-  const pct = (m) => m == null ? '<small>-</small>' : `<b class="${m >= 0 ? 'up' : 'dn'}">${pctTxt(m)}</b>`, sum = pbSum(L);
+  const pct = (m) => m == null ? '<small>-</small>' : `<b class="${m >= 0 ? 'up' : 'dn'}">${pctTxt(m)}</b>`, sum = pbSum(L), cl = L.filter((r) => r.ctr != null && r.ctr0 != null).map((r) => r.ctr - r.ctr0), cm = cl.length ? median(cl) : null;
   $('#v-playbook').innerHTML = `<div class="vh"><div><h1>Playbook</h1><p class="sub">What's working across every video we package. Usual = the creator's own benchmark from before we started.</p></div></div>
     ${!rows.length ? '<p class="empty">No videos tagged yet. Open a creator and tag one under Results from your work.</p>' : `
-    <div class="box pbn">${m == null ? '<p>The big number shows up when the first tagged video reaches 28 days.</p>' : `<b class="${m >= 0 ? 'up' : 'dn'}">${m >= 0 ? '+' : ''}${Math.abs(Math.round(m * 100))}%</b><div><h3>${m >= 0 ? 'more' : 'fewer'} views than usual on the videos we package.</h3><p>${wins} of ${pbN(L.length)} beat the creator's usual views. Median at 28 days.</p></div><div class="pbx"><strong class="${sum >= 0 ? 'up' : 'dn'}">${pbX(sum)}</strong><p>${sum >= 0 ? 'extra views' : 'views'} vs usual, all videos added up</p></div>`}</div>
-    ${pbAdvice(done)}${pbPair(done)}
+    <div class="box pbn">${m == null ? '<p>The big number shows up when the first tagged video reaches 28 days.</p>' : `<b class="${m >= 0 ? 'up' : 'dn'}">${m >= 0 ? '+' : ''}${Math.abs(Math.round(m * 100))}%</b><div><h3>${m >= 0 ? 'more' : 'fewer'} views than usual on the videos we package.</h3><p>${wins} of ${pbN(L.length)} beat the creator's usual views. Median at 28 days.</p></div><div class="pbx"><strong class="${sum >= 0 ? 'up' : 'dn'}">${pbX(sum)}</strong><p>${sum >= 0 ? 'extra views' : 'views'} vs usual, all videos added up</p></div>${cm != null ? `<div class="pbx"><strong class="${cm >= 0 ? 'up' : 'dn'}">${pbPts(cm)}</strong><p>click-through vs usual, ${pbN(cl.length)}</p></div>` : ''}${pbCopy('all', 'Copy summary')}`}</div>
+    ${pbAdvice(done)}${pbPair(done)}${pbBA(rows)}
     <div class="pbm"><div class="box" id="pbvids">${pbVideos(done)}</div>
     <div class="pbsd">${work.length ? `<div class="box"><h2>By what you did</h2>${work.map((x) => `<div class="pbr"><div>${x.t}<small>${pbN(x.n)} &middot; ${pbX(x.x)} views</small></div>${pct(x.m)}</div>`).join('')}<p class="msg">A video counts under each job you did on it.</p></div>` : ''}
-    <div class="box"><h2>By creator</h2>${by.map((x) => `<div class="pbr"><img class="av" src="${av(x.s)}" alt=""><div>${pbName(x.s)}<small>${x.c ? `${pbN(x.c)} &middot; ${pbX(x.x)} views` : (RS(x.s).bench || {}).d28 ? 'No 28-day result yet' : 'No benchmark saved'}</small></div>${pct(x.m)}</div>`).join('')}</div>
+    <div class="box"><h2>By creator</h2>${by.map((x) => `<div class="pbr"><img class="av" src="${av(x.s)}" alt=""><div>${pbName(x.s)}<small>${x.c ? `${pbN(x.c)} &middot; ${pbX(x.x)} views` : (RS(x.s).bench || {}).d28 ? 'No 28-day result yet' : 'No benchmark saved'}</small>${x.c ? pbCopy('c|' + x.s.slug) : ''}</div>${pct(x.m)}</div>`).join('')}</div>
     <div class="box"><h2>Coming next</h2>${next.map((r) => `<div class="pbr"><a href="${pbYt(r.v)}" target="_blank" rel="noopener">${pbImg(r.v)}</a><div><a class="pbt" href="${pbYt(r.v)}" target="_blank" rel="noopener">${esc(r.v.title || r.v.id)}</a><small>${now(r) ? `<b>${now(r)} views now</b> &middot; ` : ''}${due(r)}</small></div></div>`).join('') || "<p class=\"msg\">Videos tagged but still under 28 days show here with a live count until they're measured.</p>"}</div></div></div>`}`;
-  pbFit(); loadPlaybookYts();
+  pbFit(); pbLoadBefore(); loadPlaybookYts();
 }
 const pbFit = () => { const t = $('#pblesson'); if (t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; } };
 const pbRedraw = () => { $('#pbvids').innerHTML = pbVideos(pbSplit().done); };
 $('#v-playbook').addEventListener('click', async (e) => {
   const b = e.target.closest('button[data-pb]');
   if (b) { const { pb, v } = b.dataset; PB[pb] = v; pbRedraw(); $(`#pbvids [data-pb="${pb}"][data-v="${v}"]`).focus(); return; }
+  const cp = e.target.closest('.pbcp');
+  if (cp) { const text = pbLine(cp.dataset.cp), was = cp.textContent; try { await navigator.clipboard.writeText(text); cp.textContent = 'Copied'; setTimeout(() => (cp.textContent = was), 1600); } catch { prompt('Copy this:', text); } return; }
+  if (e.target.closest('#pbmore')) { PB.allba = !PB.allba; renderPlaybook(); return; }
   if (!e.target.closest('#pbsave')) return;
   const t = $('#pblesson'), text = t.value.trim(), say = (c, x) => { const m = $('#pbmsg'); if (m) { m.className = 'msg ' + c; m.textContent = x; } };
   say('', 'Saving...');
