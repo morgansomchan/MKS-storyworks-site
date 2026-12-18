@@ -69,7 +69,7 @@ Redeploy, open `/for/studio-admin/`, press Connect Calendly.
 
 ## Playbook
 
-Each video tagged in admin under "Results from your work" can carry a title style and a thumbnail type (keys in `TSTYLE` and `TTYPE`, in both `studio-access.mjs` and the admin page). The admin **Playbook** view lists every tagged video across creators with its 7 and 28 day lift against that creator's Day 0 benchmark, and the median lift per tag.
+Each video tagged in admin under "Results from your work" can carry a title style and a thumbnail type (keys in `TSTYLE` and `TTYPE`, in both `studio-access.mjs` and the admin page). The admin **Playbook** view leads with the median 28 day lift against each creator's Day 0 benchmark and the net extra views, then the best title style, best thumbnail type and weakest tag (2 videos minimum, "Other" left out), best vs worst with a Lesson note (blob store `studio-playbook`, key `lesson`, action `lesson`), every video as a grid or list with the work done on it, lift by work done and by creator, and videos still under 28 days. A miss (below the benchmark) shows "Next video free".
 
 ## Kickoff form, uploads and Client resources
 
