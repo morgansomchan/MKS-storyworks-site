@@ -71,6 +71,7 @@ const BOOKING_URL = 'https://calendly.com/morgan-mksstoryworks/20min?utm_source=
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (ch) ch.dispatchEvent(new Event('blur'));
+      if (!form.reportValidity()) return;  /* channel was only spaces */
       if (errorBox) errorBox.hidden = true;
       if (submitBtn) submitBtn.disabled = true;
 
