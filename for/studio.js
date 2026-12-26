@@ -151,10 +151,10 @@
     };
   });
   drawVideos();
-  countTo(D.subs);
+  if (subsEl) countTo(D.subs);
 
   /* live numbers: public counts from the YouTube Data API, cached an hour on Netlify */
-  fetch('/.netlify/functions/yt-stats?s=' + encodeURIComponent(D.slug))
+  if (D.kind !== 'instagram') fetch('/.netlify/functions/yt-stats?s=' + encodeURIComponent(D.slug))
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
       if (!j) return;

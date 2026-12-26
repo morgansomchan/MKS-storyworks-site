@@ -27,6 +27,8 @@
 //   POST /api/studio-access {action: "journey", slug, items: {...}, pause?}  one client's deliverables: ready / sent / skipped dates
 //        steps: {id, t, day, auto, for: '' | d14 | d30 | pick, only: [slugs]}
 //        (Blobs "studio-journey": key "@steps" = the journey, key <slug> = that client's checklist)
+//        Instagram clients have their own list: {slug, items, pause?, steps: [...]} saves it, without steps the saved list stays
+//   POST /api/studio-access {action: "ig", slug, date, metrics: {...}}  Instagram and website numbers for one day (Blobs "studio-ig"); empty metrics removes the day
 //   POST /api/studio-access {action: "drive-connect"}  returns the Google sign-in link that connects Morgan's Drive for uploads
 import { getStore } from '@netlify/blobs';
 import RESEARCH from './research.mjs';
@@ -34,11 +36,13 @@ import studios from './studios.mjs';
 import { sendUnlockEmail } from './mail.mjs';
 import { channelMetrics } from './metrics.mjs';
 import KICKOFF from './kickoff.mjs';
+import { cleanIg, igBench, isIG, trialOf } from './client.mjs';
 import { RESOURCES, getDocs, setDocs, sendDocEmail, driveAuthUrl, driveStatus } from './docs.mjs';
 
 // Day 0: the creator's public numbers on the day the free trial starts, frozen for before/after.
 // Uses the daily history for the trial's start date when there is one, otherwise today's live numbers.
 async function freezeBaseline(slug, trial, reset = false) {
+  if (isIG(studios[slug])) return; // their Day 0 is the first reading in "studio-ig"
   const base = getStore('studio-baseline');
   if (!reset && (await base.get(slug))) return;
   const t0 = trial.start.slice(0, 10);
@@ -56,7 +60,7 @@ const WORK = ['idea', 'title', 'thumbnail', 'intro', 'script', 'edit', 'sponsor'
 // packaging tags for the Playbook (keys match TSTYLE and TTYPE in for/studio-admin/index.html); '' = not tagged yet
 const TSTYLE = ['challenge', 'vs', 'stakes', 'howto', 'story', 'other'];
 const TTYPE = ['face', 'split', 'text', 'product', 'scene', 'other'];
-const LOGK = ['video', 'brand', 'strategy', 'sponsor', 'channel', 'other'];
+const LOGK = ['video', 'brand', 'strategy', 'sponsor', 'channel', 'instagram', 'website', 'other'];
 const num = (x, max = 1e10) => { const n = Number(x); return x === '' || x == null || !isFinite(n) || n < 0 ? null : Math.min(n, max); };
 const str = (x, n) => String(x ?? '').slice(0, n);
 const date = (x) => /^\d{4}-\d{2}-\d{2}$/.test(String(x || '')) ? String(x) : null;
@@ -103,6 +107,7 @@ function cleanSteps(a) {
   return (Array.isArray(a) ? a : []).slice(0, 60).map((x) => ({
     id: str(x.id, 20).replace(/[^\w-]/g, ''), t: str(x.t, 120).trim(), day: Math.min(365, Math.max(0, Math.round(Number(x.day) || 0))),
     auto: AUTOS.includes(x.auto) ? x.auto : '', note: str(x.note, 300),
+    ...(['client', 'both'].includes(x.who) ? { who: x.who } : {}), // who owes it; left out = MKS
     // who gets it: '' everyone, d14 = 14-day trials, d30 = longer trials, pick = only the slugs in "only"
     for: ['d14', 'd30', 'pick'].includes(x.for) ? x.for : '',
     only: x.for === 'pick' && Array.isArray(x.only) ? x.only.filter((k) => studios[k]).slice(0, 100) : [],
@@ -185,17 +190,19 @@ export default async (req) => {
         js('studio-share', slug), js('studio-yt-auth', slug), txt('studio-tier', slug), opt(getDocs(slug)),
         txt('studio-notes', slug), js('studio-income', slug), allPeers,
       ]);
-      const [results, vidhist, journey] = await Promise.all([js('studio-results', slug), js('studio-vidhist', slug), js('studio-journey', slug)]);
+      const [results, vidhist, journey, igSaved] = await Promise.all([js('studio-results', slug), js('studio-vidhist', slug), js('studio-journey', slug), isIG(s) ? js('studio-ig', slug) : null]);
+      const ig = isIG(s) ? igBench(s, igSaved) : null;
       const h = hist || {}, days = Object.keys(h).sort().slice(-180), peers = all || {};
       return {
         slug,
         name: s.name,
         level: level || s.default,
-        contact: contact || null,
-        trial: trial || null,
+        kind: s.kind || '',
+        contact: ig ? { instagram: s.instagram, ...contact } : contact || null,
+        trial: trialOf(s, trial),
         stats: stats || null,
         channel: channel || null,
-        bench: {
+        bench: ig ? { ...ig, share: share || [] } : {
           baseline: baseline || null,
           history: Object.fromEntries(days.map((d) => [d, h[d]])),
           share: share || [],
@@ -213,6 +220,7 @@ export default async (req) => {
         results: results || null,
         vidhist: vidhist || {},
         journey: journey || { items: {} },
+        own_steps: ig ? (journey && journey.steps) || s.steps : null,
       };
     };
     const [out, research, ideas, drive, steps, playbook] = await Promise.all([
@@ -232,8 +240,8 @@ export default async (req) => {
   if (b.action === 'trial') {
     if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
     const trials = getStore('studio-trial');
-    if (b.clear) { await trials.delete(b.slug); return json(200, { slug: b.slug, trial: null }); }
-    const old = (await trials.get(b.slug, { type: 'json' })) || {};
+    if (b.clear) { if (studios[b.slug].trial_start) await trials.setJSON(b.slug, { off: true }); else await trials.delete(b.slug); return json(200, { slug: b.slug, trial: null }); }
+    const old = trialOf(studios[b.slug], await trials.get(b.slug, { type: 'json' })) || {};
     const start = b.start ? new Date(b.start) : old.start ? new Date(old.start) : new Date();
     const days = Number(b.days || old.days || trialDays(b.slug));
     if (isNaN(start) || !(days >= 1 && days <= 365)) return json(400, { error: 'check the start date and the number of days' });
@@ -310,6 +318,7 @@ export default async (req) => {
   if (b.action === 'send-doc') {
     if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
     if (!RESOURCES.some((r) => r.id === b.doc)) return json(400, { error: 'unknown document' });
+    if (b.doc === 'kickoff' && isIG(studios[b.slug])) return json(400, { error: 'Their page has no kickoff form.' });
     if (((await levels.get(b.slug)) || studios[b.slug].default) !== 'full') return json(400, { error: 'Move them to Free trial first. The form opens on their page then.' });
     const contact = (await contacts.get(b.slug, { type: 'json' })) || {};
     const mail = await sendDocEmail(contact.email, b.slug, studios[b.slug], b.doc);
@@ -331,7 +340,7 @@ export default async (req) => {
   if (b.action === 'income') {
     if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
     if (!Array.isArray(b.items)) return json(400, { error: 'items must be a list' });
-    const KINDS = ['sponsors', 'merch', 'memberships', 'products', 'email', 'other'];
+    const KINDS = ['speaking', 'coaching', 'sponsors', 'merch', 'memberships', 'products', 'email', 'other'];
     const items = b.items.slice(0, 1000).map((x) => ({
       id: String(x.id || '').slice(0, 20), month: String(x.month || '').slice(0, 7), kind: KINDS.includes(x.kind) ? x.kind : 'other',
       amount: Math.round((Number(x.amount) || 0) * 100) / 100, note: String(x.note || '').slice(0, 120), mks: x.mks === true,
@@ -387,8 +396,22 @@ export default async (req) => {
     }
     if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
     const j = { items: cleanItems(b.items), pause: Math.min(90, Math.max(0, Math.round(Number(b.pause) || 0))) };
+    if (isIG(studios[b.slug])) {
+      const own = Array.isArray(b.steps) ? cleanSteps(b.steps) : ((await J.get(b.slug, { type: 'json' })) || {}).steps;
+      if (Array.isArray(b.steps) && !own.length) return json(400, { error: 'the plan needs at least one step' });
+      if (own) j.steps = own;
+    }
     await J.setJSON(b.slug, j);
-    return json(200, { slug: b.slug, journey: j });
+    return json(200, { slug: b.slug, journey: j, own_steps: isIG(studios[b.slug]) ? j.steps || studios[b.slug].steps : null });
+  }
+  if (b.action === 'ig') {
+    if (!isIG(studios[b.slug])) return json(404, { error: 'not an Instagram client' });
+    const d = date(b.date);
+    if (!d || d > new Date(Date.now() + 864e5).toISOString().slice(0, 10)) return json(400, { error: 'Pick a date, today or earlier.' });
+    const S = getStore('studio-ig'), all = (await S.get(b.slug, { type: 'json' })) || {}, m = cleanIg(b.metrics);
+    if (Object.keys(m).length) all[d] = m; else delete all[d];
+    await S.setJSON(b.slug, all);
+    return json(200, { slug: b.slug, bench: igBench(studios[b.slug], all) });
   }
   if (b.action === 'drive-connect') {
     if (!process.env.GOOGLE_CLIENT_ID) return json(400, { error: 'GOOGLE_CLIENT_ID is missing in Netlify.' });
@@ -410,7 +433,7 @@ export default async (req) => {
     await contacts.setJSON(slug, contact);
   }
   await levels.set(slug, level);
-  let trial = (await getStore('studio-trial').get(slug, { type: 'json' })) || null;
+  let trial = trialOf(studios[slug], await getStore('studio-trial').get(slug, { type: 'json' }));
   if (level === 'full' && !trial) {
     trial = { start: new Date().toISOString(), days: trialDays(slug) };
     await getStore('studio-trial').setJSON(slug, trial);

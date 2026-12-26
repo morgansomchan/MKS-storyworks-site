@@ -77,3 +77,11 @@ Each video tagged in admin under "Results from your work" can carry a title styl
 - Uploads go from the creator's browser straight to Google Drive (resumable, no 6 MB function limit) into `MKS Creator Uploads/<Name>` in Morgan's Drive. Connect once from admin Settings, "Connect Google Drive" (scope drive.file, uses the same `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` as Connect YouTube). In Google Cloud: enable the Google Drive API and add `https://mksstoryworks.com/api/studio-docs/drive-callback` as an authorized redirect URI.
 - Admin **Client resources**: the template library (`RESOURCES` in `for/_src/docs.mjs`), Send to a creator (Resend email), and status Sent / Opened / Received per creator. Each creator's page in admin has a **Docs** box with their answers and files.
 - Function: `netlify/functions/studio-docs`. Data: Blobs `studio-docs` (per creator) and `studio-drive` (Drive sign-in, root folder).
+
+## Instagram and website clients (`"kind": "instagram"`)
+
+- For a client whose trial is about Instagram and a website, not YouTube (first one: `phillis-meti`). `for/_src/ig_page.py` builds the page: Overview, Your plan, Instagram, Files, Access. It is one page at every access level.
+- Their trial comes from `trial_start` + `trial_days`, and their plan from `steps` (`id`, `t`, `day`, `who`: mks / client / both). Edit steps on the client's page in admin (saved in Blobs `studio-journey`, over the JSON). Other clients keep the shared journey. "Behind" counts only what MKS owes; late client items show "Waiting on <name>".
+- Instagram has no public numbers API, so type the numbers in admin under **Benchmarks, Add numbers** (Blobs `studio-ig`, action `ig`). The first reading of a number is its Day 0. `speaking` and `coaching` are running totals of what got booked since Day 0 (the goal for the first client: speaking events that lead into 1-on-1 coaching). Public Day 0 numbers can sit in the JSON as `ig0`.
+- The page opens with the link alone and this repo is public: only followers and typical Reel views (middle of the last 12) always show. Private numbers go in admin, never in the JSON, and show only with Share ticked.
+- `files[].file` turns a planned file into an open link (`files/<name>` in the client's folder). Shared logic: `for/_src/client.mjs`, copied into the functions by the build.

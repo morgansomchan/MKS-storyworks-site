@@ -18,6 +18,8 @@ Standard library only.
 """
 import html, json, os, pathlib, re, sys
 
+from ig_page import render_ig
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DATA = ROOT / "for" / "_src" / "data"
 FUNCS = ROOT / "netlify" / "functions"
@@ -872,6 +874,12 @@ def main(args):
     for f in all_files:
         d = json.loads(f.read_text())
         sc = f'{d["slug"]}-{d["code"]}'
+        if d.get("kind") == "instagram":  # no YouTube channel: same page at every stage, plus the client's own steps
+            allow[sc] = {"channel": "", "videos": [], "default": d["access"], "name": d["name"], "first": d["first"], "trial_days": d["trial_days"],
+                         "preview": "", "handle": "", "peers": [], "kind": "instagram", "instagram": d["instagram"], "trial_start": d["trial_start"],
+                         "ig0": d["ig0"], "steps": d["steps"]}
+            pages[sc] = dict.fromkeys(VIEWS, render_ig(d, book_url(sc)))
+            continue
         allow[sc] = {"channel": d["channel_id"], "videos": [v["id"] for v in d["videos"]], "default": d.get("access", "warm"),
                    "name": d["name"], "first": d.get("first") or d["name"].split()[0], "trial_days": d.get("trial_days", TRIAL_DAYS),
                    "preview": d.get("preview_code", ""), "handle": d.get("handle", ""),
@@ -899,6 +907,9 @@ def main(args):
     metrics = (ROOT / "for" / "_src" / "metrics.mjs").read_text()
     for fn in ("studio-daily", "studio-data", "studio-access"):
         (FUNCS / fn / "metrics.mjs").write_text("// Copied from for/_src/metrics.mjs by for/_src/build.py. Edit it there.\n" + metrics)
+    client = (ROOT / "for" / "_src" / "client.mjs").read_text()
+    for fn in ("studio-access", "studio-data"):
+        (FUNCS / fn / "client.mjs").write_text("// Copied from for/_src/client.mjs by for/_src/build.py. Edit it there.\n" + client)
     for fn in ("calendly-webhook", "studio-access"):
         (FUNCS / fn / "mail.mjs").write_text("// Copied from for/_src/mail.mjs by for/_src/build.py. Edit it there.\n" + mail)
     docs_src = (ROOT / "for" / "_src" / "docs.mjs").read_text()

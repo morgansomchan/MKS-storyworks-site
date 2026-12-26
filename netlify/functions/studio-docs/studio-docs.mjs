@@ -64,6 +64,7 @@ export default async (req) => {
   if (!studio) return json({ error: 'not found' }, 404);
   if ((await level(slug)) !== 'full') return json({ error: 'The kickoff form opens with your founding month.' }, 403);
   if (b.action === 'income') {
+    if (studio.kind === 'instagram') return json({ months: {} }); // their page has no Money tab: logged income stays in the admin
     const list = (await getStore('studio-income').get(slug, { type: 'json' }).catch(() => null)) || [];
     const months = {};
     for (const x of list) { const m = (months[x.month] = months[x.month] || {}); m[x.kind] = (m[x.kind] || 0) + x.amount; }

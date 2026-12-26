@@ -1,0 +1,71 @@
+{
+ "kind": "instagram",
+ "slug": "phillis-meti",
+ "code": "qfss",
+ "name": "Phillis Meti",
+ "first": "Phillis",
+ "instagram": "phillis.meti",
+ "website": "phillismetigolf.com",
+ "access": "full",
+ "trial_start": "2026-12-26",
+ "trial_days": 14,
+ "updated": "Dec 26",
+ "hero_pos": "50% 22%",
+ "title_html": "Phillis Meti <em>Golf</em>",
+ "goal": "Speaking events at private clubs first, leading into one-on-one coaching.",
+ "ig0": {"date": "2026-12-26", "followers": 81400, "posts": 454, "reel_views": 2700, "reels_30d": 3, "speaking": 0, "coaching": 0},
+ "steps": [
+  {"id": "portal", "t": "Your portal", "day": 0, "who": "mks"},
+  {"id": "day0", "t": "Day 0 benchmark: Instagram and website", "day": 1, "who": "mks", "auto": "baseline"},
+  {"id": "sqsp", "t": "Squarespace access", "day": 1, "who": "client"},
+  {"id": "igacc", "t": "Instagram access", "day": 1, "who": "client"},
+  {"id": "audit", "t": "Brand and Instagram audit report", "day": 5, "who": "mks"},
+  {"id": "checkin", "t": "Check-in call, 9:30 AM ET", "day": 5, "who": "both"},
+  {"id": "quotes", "t": "Client testimonials", "day": 7, "who": "client"},
+  {"id": "strategy", "t": "Content strategy: series, video ideas and reference videos", "day": 7, "who": "mks"},
+  {"id": "refresh", "t": "Instagram refresh: bio, highlights and look", "day": 10, "who": "mks"},
+  {"id": "site", "t": "Website redo: speaking, coaching and testimonials", "day": 12, "who": "mks"},
+  {"id": "recap", "t": "Recap: results and the plan forward", "day": 14, "who": "both"}
+ ],
+ "building": [
+  {"img": "instagram.jpg", "title": "Instagram refresh", "text": "A clear bio, highlights that sell the work, and one look across your page.", "step": "refresh"},
+  {"img": "series.jpg", "title": "Your Instagram series", "text": "Short clips that show clubs why to book you. I plan them, you film them in batches.", "step": "strategy"},
+  {"img": "website.jpg", "title": "Your new website", "text": "Speaking, coaching and testimonials, each easy to find and easy to book.", "step": "site"}
+ ],
+ "files": [
+  {"title": "Brand and Instagram audit report", "text": "What works, what to fix, and what to fix first", "step": "audit"},
+  {"title": "Content strategy", "text": "Your series, the first videos, and reference clips to copy from", "step": "strategy"},
+  {"title": "Instagram refresh kit", "text": "Bio, highlight covers and post templates", "step": "refresh"},
+  {"title": "Website redo", "text": "The new pages on your own Squarespace", "step": "site"},
+  {"title": "Trial recap", "text": "Day 0 next to Day 14, and the plan from there", "step": "recap"}
+ ],
+ "access_cards": [
+  {"step": "sqsp", "title": "Squarespace", "lead": "So I can work on your website. You stay the owner.", "steps": ["Open your site and go to Settings, then Permissions & Ownership.", "Press Invite Contributor and enter the email Morgan sends you.", "Turn on Website Editor and press Invite."]},
+  {"step": "igacc", "title": "Instagram", "lead": "So I can see your real reach and update your page with you.", "steps": ["Open Meta Business Suite, then Settings, then People.", "Press Invite people and enter the email Morgan sends you.", "Under assets, pick your Instagram account and tick Content and Insights, then press Invite."]}
+ ],
+ "upload": {
+  "title": "Testimonials, photos and clips",
+  "lead": "Drop anything you have here. It goes straight to your private folder in my Google Drive.",
+  "checklist": ["Messages or emails from happy clients", "Photos and clips from speaking events", "Coaching photos and before and after swings", "Your logo files", "Your best long drive clips"]
+ },
+ "reels_note": "Public views on your Reels tab, Dec 26, 2026.",
+ "reels": [
+  {"id": "DhD8pJQBoEK", "date": "2026-12-17", "views": 363},
+  {"id": "DhDnGivB26y", "date": "2026-12-17", "views": 556},
+  {"id": "DhDbIz-h4up", "date": "2026-12-17", "views": 806},
+  {"id": "DfTZvHhRLAo", "date": "2026-11-04", "views": 2433},
+  {"id": "DeqUflPvct4", "date": "2026-10-19", "views": 2885},
+  {"id": "Deo-Vc0vlV6", "date": "2026-10-18", "views": 3840},
+  {"id": "DRtR62ej8Wa", "date": "2025-12-01", "views": 2514},
+  {"id": "DRTamVAkVIS", "date": "2025-11-21", "views": 1977},
+  {"id": "DNi0ReUsf2Z", "date": "2025-08-19", "views": 4918},
+  {"id": "DMO3zMatcVx", "date": "2025-07-18", "views": 16100},
+  {"id": "DMOzhaKtLBG", "date": "2025-07-18", "views": 17600},
+  {"id": "DMLb6U6tQw1", "date": "2025-07-16", "views": 3858}
+ ],
+ "insights": [
+  {"n": "6x", "title": "Your power stops people", "text": "The 342 and 352 yard clips got 16.1K and 17.6K views. Your typical Reel gets 2.7K."},
+  {"n": "321 days", "title": "Your longest break between Reels", "text": "Nothing new on your Reels tab from Dec 1, 2025 to Oct 18, 2026. Filming in batches fixes this."},
+  {"n": "3", "title": "Reels in the last 30 days", "text": "All three are clips from a podcast you were a guest on. Next up: you teaching, and you speaking."}
+ ]
+}
