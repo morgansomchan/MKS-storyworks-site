@@ -757,3 +757,23 @@ textarea.koin{min-height:86px}
 /* logo image (Dec 14 rebrand) */
 .mark img{display:block;height:30px;width:auto}
 @media(max-width:600px){.nav .mark{overflow:visible}.nav .mark img{height:26px}}
+
+/* ---------- Instagram and website clients (studio-ig.js) ---------- */
+.iggoal{font-size:clamp(24px,2.8vw,34px);line-height:1.2;max-width:860px}
+.igd{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:14px 0;border-top:1px solid rgba(255,255,255,.08)}
+.igp{margin-top:20px}.igw{color:var(--dim);font-size:14px;padding-top:7px}
+.igs{display:grid;grid-template-columns:14px 1fr auto;gap:14px;align-items:center;padding:7px 0;font-size:15px}.igs b{font-weight:500}
+.igs i{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35)}.igs.done i{background:var(--acc);border-color:var(--acc)}.igs.done b{color:var(--dim)}
+.igo{font-size:12.5px;color:var(--dim);padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.06);white-space:nowrap}.igo.you{color:var(--ink);background:var(--acc);font-weight:600}.igs.done .igo{color:var(--acc);background:none;font-weight:500}
+.igrs{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:16px}
+.igr{text-decoration:none;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}.igr img{width:100%;aspect-ratio:9/14;object-fit:cover}
+.igr>div{padding:10px 12px 12px}.igr b{font-weight:600;font-size:17px;display:block}.igr span{font-size:12px;color:var(--mute)}.igr i{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.1);margin-top:8px}.igr i em{display:block;height:100%;border-radius:4px;background:rgba(255,255,255,.45)}
+.igr.hi b{color:var(--acc)}.igr.hi i em{background:var(--acc)}
+.mvs .due[data-due]{color:var(--dim);background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.igacc .row{align-items:baseline}.igacc .kosc{margin:0}
+.ig2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pane>.ig2{margin-top:18px;margin-bottom:18px}
+.igacc{margin:0!important;background:var(--glass);border:1px solid var(--gb);border-radius:20px;padding:24px 26px}.igol{margin:14px 0 0 20px;color:var(--dim);font-size:14.5px}.igol li{padding:4px 0}.igacc.done .kcn{color:var(--acc)}
+.kup .row,.igacc .row{margin-bottom:6px}
+@media(max-width:900px){.igrs{grid-template-columns:repeat(3,1fr)}.ig2{grid-template-columns:1fr}}
+@media(max-width:600px){.igrs{grid-template-columns:repeat(2,1fr)}.igd{grid-template-columns:1fr;gap:2px}.igs{grid-template-columns:14px 1fr auto;gap:10px}}
+@media(max-width:600px){#p-performance .inss{grid-template-columns:1fr}}

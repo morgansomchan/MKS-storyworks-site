@@ -271,6 +271,98 @@ export default {
    "UC-OGZ8lT76D7D0Jnp8B8xtA"
   ]
  },
+ "phillis-meti-qfss": {
+  "channel": "",
+  "videos": [],
+  "default": "full",
+  "name": "Phillis Meti",
+  "first": "Phillis",
+  "trial_days": 14,
+  "preview": "",
+  "handle": "",
+  "peers": [],
+  "kind": "instagram",
+  "instagram": "phillis.meti",
+  "trial_start": "2026-12-26",
+  "ig0": {
+   "date": "2026-12-26",
+   "followers": 81400,
+   "posts": 454,
+   "reel_views": 2700,
+   "reels_30d": 3,
+   "speaking": 0,
+   "coaching": 0
+  },
+  "steps": [
+   {
+    "id": "portal",
+    "t": "Your portal",
+    "day": 0,
+    "who": "mks"
+   },
+   {
+    "id": "day0",
+    "t": "Day 0 benchmark: Instagram and website",
+    "day": 1,
+    "who": "mks",
+    "auto": "baseline"
+   },
+   {
+    "id": "sqsp",
+    "t": "Squarespace access",
+    "day": 1,
+    "who": "client"
+   },
+   {
+    "id": "igacc",
+    "t": "Instagram access",
+    "day": 1,
+    "who": "client"
+   },
+   {
+    "id": "audit",
+    "t": "Brand and Instagram audit report",
+    "day": 5,
+    "who": "mks"
+   },
+   {
+    "id": "checkin",
+    "t": "Check-in call, 9:30 AM ET",
+    "day": 5,
+    "who": "both"
+   },
+   {
+    "id": "quotes",
+    "t": "Client testimonials",
+    "day": 7,
+    "who": "client"
+   },
+   {
+    "id": "strategy",
+    "t": "Content strategy: series, video ideas and reference videos",
+    "day": 7,
+    "who": "mks"
+   },
+   {
+    "id": "refresh",
+    "t": "Instagram refresh: bio, highlights and look",
+    "day": 10,
+    "who": "mks"
+   },
+   {
+    "id": "site",
+    "t": "Website redo: speaking, coaching and testimonials",
+    "day": 12,
+    "who": "mks"
+   },
+   {
+    "id": "recap",
+    "t": "Recap: results and the plan forward",
+    "day": 14,
+    "who": "both"
+   }
+  ]
+ },
  "ron-chang-tmzh": {
   "channel": "UCmvtjAlUhOHQfB-DY4-07hw",
   "videos": [
