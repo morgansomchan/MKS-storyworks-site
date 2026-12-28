@@ -184,6 +184,7 @@ export default async (req) => {
     // about 250 Blobs reads that used to take 10+ seconds in a row now finish together.
     const opt = (p) => p.catch(() => null);
     const js = (store, key) => opt(getStore(store).get(key, { type: 'json' }));
+    const jsNow = (store, key) => opt(getStore(store).get(key, { type: 'json', consistency: 'strong' })); // right after a save
     const txt = (store, key) => opt(getStore(store).get(key));
     const allPeers = js('studio-peerstats', 'all');
     const one = async (slug, s) => {
@@ -193,7 +194,7 @@ export default async (req) => {
         js('studio-share', slug), js('studio-yt-auth', slug), txt('studio-tier', slug), opt(getDocs(slug)),
         txt('studio-notes', slug), js('studio-income', slug), allPeers,
       ]);
-      const [results, vidhist, journey, igSaved, goals, shots] = await Promise.all([js('studio-results', slug), js('studio-vidhist', slug), js('studio-journey', slug), isIG(s) ? js('studio-ig', slug) : null, isIG(s) ? js('studio-goals', slug) : null, isIG(s) ? js('studio-shots', slug) : null]);
+      const [results, vidhist, journey, igSaved, goals, shots] = await Promise.all([js('studio-results', slug), js('studio-vidhist', slug), js('studio-journey', slug), isIG(s) ? jsNow('studio-ig', slug) : null, isIG(s) ? jsNow('studio-goals', slug) : null, isIG(s) ? jsNow('studio-shots', slug) : null]);
       const ig = isIG(s) ? igBench(s, igSaved) : null;
       const h = hist || {}, days = Object.keys(h).sort().slice(-180), peers = all || {};
       return {
@@ -420,7 +421,8 @@ export default async (req) => {
     if (!/^[a-z0-9-]{2,40}$/.test(b.id || '') || !['before', 'after'].includes(b.side)) return json(400, { error: 'unknown screenshot' });
     const S = getStore('studio-shots'), key = `${b.slug}/${b.id}/${b.side}`;
     if (b.action === 'shot-get') return json(200, { img: (await S.get(key)) || '' });
-    const list = (await S.get(b.slug, { type: 'json' })) || [];
+    // strong: the default read can be a minute old, and saving on top of an old list drops the newest entries
+    const list = (await S.get(b.slug, { type: 'json', consistency: 'strong' })) || [];
     let it = list.find((x) => x.id === b.id);
     if (b.clear) {
       if (it) delete it[b.side];
@@ -442,7 +444,7 @@ export default async (req) => {
     if (!isIG(studios[b.slug])) return json(404, { error: 'not an Instagram client' });
     const d = date(b.date);
     if (!d || d > new Date(Date.now() + 864e5).toISOString().slice(0, 10)) return json(400, { error: 'Pick a date, today or earlier.' });
-    const S = getStore('studio-ig'), all = (await S.get(b.slug, { type: 'json' })) || {}, m = cleanIg(b.metrics);
+    const S = getStore('studio-ig'), all = (await S.get(b.slug, { type: 'json', consistency: 'strong' })) || {}, m = cleanIg(b.metrics);
     if (Object.keys(m).length) all[d] = m; else delete all[d];
     await S.setJSON(b.slug, all);
     return json(200, { slug: b.slug, bench: igBench(studios[b.slug], all) });
