@@ -85,10 +85,10 @@ input[type=date],input[type=number]{background:#0f1012;border:1px solid var(--li
 .bt tr.bg th{color:var(--acc);font-weight:600;padding-top:18px;text-align:left}
 .gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}.gcard{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:16px}.gcard h3{margin:0;font-size:16px}.gcard .n{font-size:36px;margin-top:10px}.gcard p{margin:12px 0 0;font-size:13px}
 .gbars{display:flex;align-items:flex-end;gap:14px;margin-top:16px}.gbars div{flex:1;text-align:center;font-size:13px}.gbars em{font-style:normal;font-weight:600;display:block;margin-bottom:4px}.gbars i{display:flex;align-items:flex-end;background:#4a4c53;border-radius:4px 4px 0 0}.gbars span{display:block;color:var(--mut);margin-top:6px}.gbars .goal i{background:rgba(120,183,149,.12);border:1.5px dashed var(--acc);border-bottom:0}.gbars i b{display:block;width:100%;background:var(--acc)}
-.gform{margin-top:16px}.gedit{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.gedit>b,.gedit .w{grid-column:1/-1}.gedit label{font-size:13px;color:var(--mut)}.gedit input{width:100%;margin-top:4px}
+
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.pair>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.pair small{color:var(--mut)}.pair .shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:#26272c}.pair .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}.pair .shot.add{display:grid;place-items:center;text-align:center;border-style:dashed;color:var(--mut);font-size:13px;padding:8px;cursor:pointer}.shot.add:focus-within{border-color:var(--acc)}.shot.add input{position:absolute;opacity:0;width:1px;height:1px}
 .shotbig{border:0;padding:0;background:none;max-width:94vw;max-height:92vh}.shotbig img{display:block;max-width:94vw;max-height:92vh;border-radius:8px}.shotbig::backdrop{background:rgba(0,0,0,.8)}
-@media (max-width:820px){.vis th:nth-child(3),.vis td:nth-child(3){display:none}.steps{flex-direction:column}.kpis{grid-template-columns:repeat(2,1fr)}.two,.vids,.shots{grid-template-columns:1fr}.gedit{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){#benchbox{overflow-x:auto}.vis th:nth-child(3),.vis td:nth-child(3){display:none}.steps{flex-direction:column}.kpis{grid-template-columns:repeat(2,1fr)}.two,.vids,.shots{grid-template-columns:1fr}}
 .bt{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.bt th{text-align:left;font-weight:500;color:var(--mut);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}.bt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}.bt td.t{font-variant-numeric:tabular-nums;white-space:nowrap}@media(max-width:700px){.bt th:nth-child(5),.bt td:nth-child(5){display:none}}
 .m{color:var(--mut)}
 
@@ -451,17 +451,18 @@ window.addEventListener('hashchange', () => { if (DATA) route(); });
 // ---------- Benchmarks: Day 0 (free trial start) vs today, admin only ----------
 const isIG = (s) => s.kind === 'instagram'; // Instagram and website clients: no YouTube anywhere on their page
 const CORE_IG = ['followers', 'reel_views'];
-const BOOKS = ['speaking', 'coaching']; // the goal: running totals since Day 0, so change is a count, not a percent
+const BOOKS = ['speaking', 'coaching', 'clubs_pitched', 'speak_requests', 'event_value', 'signups']; // the goal: running totals since Day 0, so change is a count, not a percent
 const BM_IG = [
   ['speaking', 'Speaking events booked since Day 0', 'i'], ['coaching', '1-on-1 coaching calls booked since Day 0', 'i'],
   ['followers', 'Instagram followers', 'n1'], ['reel_views', 'Typical Reel views (middle of last 12)', 'n1'], ['reels_30d', 'Reels, last 30 days', 'i'], ['posts', 'Posts in total', 'i'],
   ['reach', 'Accounts reached, 30 days', 'n1'], ['profile_visits', 'Profile visits, 30 days', 'n1'], ['link_taps', 'Website link taps, 30 days', 'n1'],
   ['site_visitors', 'Website visitors, 30 days', 'n1'], ['site_views', 'Website page views, 30 days', 'n1'], ['site_visits', 'Website visits, 30 days', 'n1'],
   ['site_from_ig', 'Website visits from Instagram, 30 days', 'i'], ['site_forms', 'Website forms sent, 30 days', 'i'], ['site_clicks', 'Website button clicks, 30 days', 'i'],
-  ['site_bounce', 'Left after one page (bounce rate)', 'p'], ['active_clients', 'Active coaching clients', 'i'], ['testimonials', 'Testimonials collected', 'i'], ['fb_followers', 'Facebook followers', 'n1'],
+  ['site_bounce', 'Left after one page (bounce rate)', 'p'], ['active_clients', 'Active coaching clients', 'i'], ['clubs_pitched', 'Clubs contacted since Day 0', 'i'], ['speak_requests', 'Speaking requests since Day 0', 'i'],
+  ['event_value', 'Value of events booked since Day 0', '$'], ['signups', 'Event sign-ups for coaching since Day 0', 'i'], ['testimonials', 'Testimonials collected', 'i'], ['fb_followers', 'Facebook followers', 'n1'],
 ];
 // the order they show in, by what they are about
-const IG_GROUPS = [['The goal', ['speaking', 'coaching', 'active_clients', 'testimonials']], ['Instagram', ['followers', 'reel_views', 'reels_30d', 'posts', 'reach', 'profile_visits', 'link_taps']],
+const IG_GROUPS = [['Speaking and coaching', ['clubs_pitched', 'speak_requests', 'speaking', 'event_value', 'signups', 'coaching', 'active_clients', 'testimonials']], ['Instagram', ['followers', 'reel_views', 'reels_30d', 'posts', 'reach', 'profile_visits', 'link_taps']],
   ['Website', ['site_visits', 'site_visitors', 'site_views', 'site_from_ig', 'site_forms', 'site_clicks', 'site_bounce']], ['Facebook', ['fb_followers']]];
 const LOWER = ['site_bounce']; // a drop is good
 const bmOf = (s) => isIG(s) ? BM_IG : BM;
@@ -472,6 +473,18 @@ const BM = [
   ['yt_revenue', 'Monthly revenue (YouTube, 28 days)', '$'], ['yt_rpm', 'RPM (pay per 1,000 views)', '$2'], ['yt_views', 'Views, 28 days', 'n'],
   ['yt_hours', 'Watch hours, 28 days', 'n'], ['yt_ctr', 'Thumbnail click-through', 'p'],
 ];
+const YT_GROUPS = [['YouTube, public numbers', ['subs', 'typical', 'per_sub', 'uploads_30d', 'like_rate', 'comment_rate']], ['YouTube Studio', ['yt_revenue', 'yt_rpm', 'yt_views', 'yt_hours', 'yt_ctr']]];
+const grp = (t, rows) => rows && `<tr class="bg"><th colspan="6">${t}</th></tr>${rows}`;
+// a YouTube creator's Instagram, saved by date; the first reading is the "before"
+function socialRows(s) {
+  const b = s.social || {}, a = b.baseline; if (!a) return '';
+  const days = Object.keys(b.history || {}).sort(), now = b.history[days[days.length - 1]] || {};
+  return ['followers', 'reel_views', 'posts'].filter((k) => a.metrics[k] != null).map((k) => {
+    const [, label, f] = BM_IG.find((m) => m[0] === k), v = a.metrics[k], z = now[k], ch = z != null && v ? (z - v) / v * 100 : null;
+    return `<tr><td>${esc(label)}</td><td class="t">${bfmt(f, v)}<small class="m"> ${esc(jday(a.first[k]))}</small></td><td class="t">${bfmt(f, z)}</td>
+      <td class="t ${!ch ? '' : ch > 0 ? 'up' : 'dn'}">${ch == null ? '-' : (ch >= 0 ? '+' : '') + ch.toFixed(0) + '%'}</td><td>${spark([v, ...days.map((d) => b.history[d][k])])}</td><td class="m">Only you</td></tr>`;
+  }).join('');
+}
 function bfmt(f, v) {
   if (v == null || isNaN(v)) return '-';
   if (f === 'n') return v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'K' : Math.round(v).toLocaleString('en-US');
@@ -493,16 +506,7 @@ function spark(vals) {
 }
 // Older visits could be logged without their open counted (two pings raced). Count each logged visit at least once.
 function fixOpens(st) { st = st || {}; return { ...st, opens: Math.max(st.opens || 0, (st.visits || []).length) }; }
-// numbers Morgan types from Instagram Insights and Squarespace Analytics, one set per day
-function igForm(s) {
-  return `<div class="rsec"><h3>Add numbers</h3><span class="m">From Instagram Insights and Squarespace Analytics. Fill in what you have. The first number you save for a row is its Day 0.</span></div>
-    <div class="igf"><label>Date<input type="date" class="igd" value="${ymd(new Date())}" max="${ymd(new Date())}"></label></div>${IG_GROUPS.map(([g, ks]) => `<div class="k" style="margin:14px 0 6px">${g}</div><div class="igf">${ks.map((k2) => [k2, BM_IG.find((m) => m[0] === k2)[1]]).map(([k2, t]) => `<label>${t.replace(' (middle of last 12)', '').replace(' since Day 0', '')}<input type="number" min="0" ${k2 === 'site_bounce' ? 'max="100" step="0.1" ' : ''}data-ig="${k2}"></label>`).join('')}</div>`).join('')}
-    <div class="row" style="margin-top:10px"><button class="p igsave">Save numbers</button></div>`;
-}
-function igFill(s) { // picking a day that already has numbers loads them, so saving never drops one
-  const m = (((s.bench || {}).days || {})[$('#benchbox .igd').value]) || {};
-  document.querySelectorAll('#benchbox [data-ig]').forEach((i) => { i.value = m[i.dataset.ig] ?? ''; });
-}
+// Instagram clients: numbers come in through the API (action "ig"), one set per day
 function benchBox(s) {
   const b = s.bench || {}, hist = b.history || {}, days = Object.keys(hist).sort(), now = days.length ? hist[days[days.length - 1]] : null;
   const base = b.baseline, yt = b.yt || {}, share = new Set(b.share || []);
@@ -518,10 +522,10 @@ function benchBox(s) {
     const trend = k.startsWith('yt_') || !base ? '' : spark([...(ig ? [a] : []), ...days.filter((d) => d >= base.day0).map((d) => hist[d][k])]);
     const f0 = ig && a != null && base.first[k] !== base.day0 ? `<small class="m"> ${esc(jday(base.first[k]))}</small>` : '';
     return `<tr><td>${esc(label)}</td><td class="t">${bfmt(f, a)}${f0}</td><td class="t">${bfmt(f, z)}</td>
-      <td class="t ${ch == null || !ch ? '' : (ch > 0) !== LOWER.includes(k) ? 'up' : 'dn'}">${BOOKS.includes(k) && z != null ? sgn(z - a) : ch == null ? '-' : (ch >= 0 ? '+' : '') + ch.toFixed(0) + '%'}</td>
+      <td class="t ${ch == null || !ch ? '' : (ch > 0) !== LOWER.includes(k) ? 'up' : 'dn'}">${BOOKS.includes(k) && z != null ? sgn(z - a, (x) => bfmt(f, x)) : ch == null ? '-' : (ch >= 0 ? '+' : '') + ch.toFixed(0) + '%'}</td>
       <td>${trend}</td><td><label class="row" style="gap:6px;color:var(--mut);font-size:13px"><input type="checkbox" class="shr" value="${k}" ${core.includes(k) ? 'checked disabled' : share.has(k) ? 'checked' : ''}> ${core.includes(k) ? 'Always' : 'Share'}</label></td></tr>`;
   };
-  const rows = ig ? IG_GROUPS.map(([g, ks]) => { const r = ks.map((k2) => rowOf(BM_IG.find((m) => m[0] === k2))).join(''); return r && `<tr class="bg"><th colspan="6">${g}</th></tr>${r}`; }).join('') : bmOf(s).map(rowOf).join('');
+  const rows = ig ? IG_GROUPS.map(([g, ks]) => grp(g, ks.map((k2) => rowOf(BM_IG.find((m) => m[0] === k2))).join(''))).join('') : YT_GROUPS.map(([g, ks]) => grp(g, ks.map((k2) => rowOf(BM.find((m) => m[0] === k2))).join(''))).join('') + grp('Instagram', socialRows(s));
   const peers = Object.values(b.peers || {});
   const peerRows = peers.sort((x, y) => (y.typical || 0) - (x.typical || 0)).map((p) => `<tr><td>${esc(p.name)}</td><td class="t">${bfmt('n', p.subs)}</td><td class="t">${bfmt('n', p.typical)}</td><td class="t">${bfmt('x', p.per_sub)}</td><td class="t">${p.uploads_30d ?? '-'}</td></tr>`).join('');
   const d0 = base ? `Day 0 = ${esc(new Date(base.day0 + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}` : 'No Day 0 yet';
@@ -530,12 +534,12 @@ function benchBox(s) {
       <div class="row" style="gap:10px;margin-top:10px"><button class="bshare">Save sharing</button>${base ? '' : '<button class="p bday0">Save Day 0 = today</button>'}<button class="breport" title="Opens a printable one-pager: Day 0 vs today, ready to save as PDF and send at the day-${(s.trial && s.trial.days) || 14} review">Day ${(s.trial && s.trial.days) || 14} report (PDF)</button>${s.trial && !ig ? '<button class="breset">Reset Day 0 to the trial start</button>' : ''}<span class="msg" id="bmsg"></span></div>
       ${ig ? '<p class="m" style="margin:8px 0 0;font-size:13px">Followers and typical Reel views always show on their page. Everything else stays here unless you tick Share and save. Their page opens with the link alone, so share website numbers only if you are happy with that.</p>' : `<p class="m" style="margin:8px 0 0;font-size:13px">Their free-trial Overview opens on "Since we started": typical views, subscribers and monthly revenue always show there. Tick Share to add more. Revenue rows appear after they connect YouTube. Everything else here is only for you.</p>`}`
       : '<p class="m" style="margin:10px 0 0">No numbers yet. The daily check saves their public numbers every day, starting the day this goes live.</p>'}
-    ${ig ? igForm(s) : '<div id="ytsbox" class="ytin"></div>'}
+    ${ig ? '' : '<div id="ytsbox" class="ytin"></div>'}
     ${peerRows ? `<div class="k" style="margin-top:18px">Their comparison channels (public, daily)</div><table class="bt"><thead><tr><th>Channel</th><th>Subs</th><th>Normal views</th><th>Per sub</th><th>Videos, 30 days</th></tr></thead><tbody>${peerRows}</tbody></table>` : ''}
   </div>`;
 }
 
-// ---------- Goals by year and before / after screenshots (Instagram clients, admin only) ----------
+// ---------- Goals by year and before / after screenshots (admin only) ----------
 function goalsBox(s) {
   const G = s.goals || [], booked = igNow(s, 'speaking') || 0;
   const card = (g) => {
@@ -546,10 +550,8 @@ function goalsBox(s) {
       ${bars.length > 1 ? `<div class="gbars">${bars.map((x) => `<div class="${x.goal ? 'goal' : ''}"><em>${x.v}</em><i style="height:${Math.round(x.v / mx * 84)}px">${x.goal && got ? `<b style="height:${Math.min(100, got / x.v * 100)}%"></b>` : ''}</i><span>${x.y}${x.goal ? ' goal' : ''}</span></div>`).join('')}</div>` : ''}
       ${g.note ? `<p class="m">${esc(g.note)}</p>` : ''}</div>`;
   };
-  const edit = (g) => `<div class="gedit" data-g="${esc(g.id)}"><b>${esc(g.t)}</b><label>Year<input type="number" class="gy" value="${g.year ?? ''}"></label><label>Target<input type="number" min="0" class="gt" value="${g.target ?? ''}"></label><label>Today<input type="number" min="0" class="gn" value="${g.now ?? ''}"></label><label>Past years<input class="gp" placeholder="2025: 4, 2026: 2" value="${esc(g.past.map((p) => p.y + ': ' + p.v).join(', '))}"></label><label class="w">Note<input class="gx" value="${esc(g.note)}"></label></div>`;
-  return `<div class="box" id="goalbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Goals</h2>${G.length ? '<button class="gtog">Edit goals</button>' : ''}</div>
-    ${G.length ? `<div class="gcards">${G.map(card).join('')}</div><div class="hid gform">${G.map(edit).join('')}<div class="row"><button class="p gsave">Save goals</button></div></div>` : '<p class="empty">No goals saved yet.</p>'}
-    <span class="msg" id="gmsg"></span></div>`;
+  return `<div class="box" id="goalbox"><h2 style="margin:0">Goals</h2>
+    ${G.length ? `<div class="gcards">${G.map(card).join('')}</div>` : '<p class="empty">No goals saved yet.</p>'}</div>`;
 }
 const SHOTS = {}; // screenshots already fetched, by slug/id/side/saved time
 const skey = (s, x, side) => `${s.slug}/${x.id}/${side}/${x[side].at}`;
@@ -571,15 +573,6 @@ function loadShots(s) {
 }
 $('#main').addEventListener('click', async (e) => {
   const s = DATA && DATA.studios.find((x) => x.slug === cur()); if (!s) return;
-  if (e.target.closest('.gtog')) return void $('#goalbox .gform').classList.toggle('hid');
-  if (e.target.closest('.gsave')) {
-    const goals = (s.goals || []).map((g) => { const f = document.querySelector(`.gedit[data-g="${g.id}"]`), v = (c) => f.querySelector(c).value;
-      return { ...g, year: v('.gy'), target: v('.gt'), now: v('.gn'), note: v('.gx'), past: [...v('.gp').matchAll(/(\d{4})\s*:\s*(\d+)/g)].map((m) => ({ y: +m[1], v: +m[2] })) }; });
-    const r = await api({ method: 'POST', body: JSON.stringify({ action: 'goals', slug: s.slug, goals }) }).catch(() => ({ ok: false, body: {} }));
-    if (r.ok) { s.goals = r.body.goals; const y = window.scrollY; select(s.slug); window.scrollTo(0, y); }
-    $('#gmsg').className = 'msg ' + (r.ok ? 'good' : 'bad'); $('#gmsg').textContent = r.ok ? 'Goals saved.' : (r.body.error || 'Could not save.');
-    return;
-  }
   const del = e.target.closest('.sdel');
   if (del) {
     if (!confirm('Remove this after screenshot?')) return;
@@ -612,11 +605,11 @@ function day30Report(s) {
     const a = val(k, 'start'), z = val(k, 'now');
     if (a == null || z == null) return '';
     const ch = a ? (z - a) / Math.abs(a) * 100 : 0;
-    return `<tr><td>${esc(label)}</td><td>${bfmt(f, a)}</td><td>${bfmt(f, z)}</td><td class="${!ch ? '' : (ch > 0) !== LOWER.includes(k) ? 'up' : 'dn'}">${BOOKS.includes(k) ? sgn(z - a) : (ch >= 0 ? '+' : '') + ch.toFixed(0) + '%'}</td></tr>`;
+    return `<tr><td>${esc(label)}</td><td>${bfmt(f, a)}</td><td>${bfmt(f, z)}</td><td class="${!ch ? '' : (ch > 0) !== LOWER.includes(k) ? 'up' : 'dn'}">${BOOKS.includes(k) ? sgn(z - a, (x) => bfmt(f, x)) : (ch >= 0 ? '+' : '') + ch.toFixed(0) + '%'}</td></tr>`;
   }).join('');
   const hero = (k, label, f) => { const a = val(k, 'start'), z = val(k, 'now'); if (a == null && z == null) return '';
     const ch = a && z != null ? (z - a) / Math.abs(a) * 100 : null;
-    return `<div class="h"><div class="l">${label}</div><div class="v">${bfmt(f, z ?? a)}</div><div class="c ${ch == null ? '' : ch >= 0 ? 'up' : 'dn'}">${BOOKS.includes(k) ? 'booked since Day 0' : ch == null ? 'Day 0' : (ch >= 0 ? '▲ ' : '▼ ') + Math.abs(ch).toFixed(0) + '% from ' + bfmt(f, a)}</div></div>`; };
+    return `<div class="h"><div class="l">${label}</div><div class="v">${bfmt(f, z ?? a)}</div><div class="c ${ch == null ? '' : ch >= 0 ? 'up' : 'dn'}">${BOOKS.includes(k) ? 'since Day 0' : ch == null ? 'Day 0' : (ch >= 0 ? '▲ ' : '▼ ') + Math.abs(ch).toFixed(0) + '% from ' + bfmt(f, a)}</div></div>`; };
   const peers = Object.values(b.peers || {}).sort((x, y) => (y.typical || 0) - (x.typical || 0))
     .map((p) => `<tr><td>${esc(p.name)}</td><td>${bfmt('n', p.subs)}</td><td>${bfmt('n', p.typical)}</td><td>${bfmt('x', p.per_sub)}</td></tr>`).join('');
   const d0 = base ? new Date(base.day0 + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : 'not set';
@@ -709,12 +702,12 @@ function select(slug) {
         <button class="rs" style="margin-top:14px">Reset visits</button>
       </div>
     </div>
-    ${isIG(s) ? goalsBox(s) : ''}
+    ${isIG(s) || isActive(s) || (s.goals || []).length ? goalsBox(s) : ''}
     ${benchBox(s)}
-    ${isIG(s) ? shotsBox(s) : ''}
+    ${shotsBox(s)}
     <div class="two">${docsBox(s)}${incomeBox(s)}</div>
     ${assignedBox(s)}`;
-  if (isIG(s)) { igFill(s); loadShots(s); } else { live(s); loadYts(s); }
+  loadShots(s); if (!isIG(s)) { live(s); loadYts(s); }
 }
 
 // ---------- Video plan: private ideas for this creator, each with a type, an example video and a breakdown ----------
@@ -793,15 +786,7 @@ $('#main').addEventListener('click', async (e) => {
     if (r.ok) { s.bench = s.bench || {}; s.bench.baseline = r.body.baseline; select(s.slug); } else alert(r.body.error || 'Could not save Day 0.');
   }
 });
-$('#main').addEventListener('click', async (e) => {
-  if (!e.target.closest('.igsave')) return;
-  const s = DATA.studios.find((x) => x.slug === cur()), metrics = Object.fromEntries([...document.querySelectorAll('#benchbox [data-ig]')].map((i) => [i.dataset.ig, i.value]));
-  if (!Object.values(metrics).some((v) => v !== '') && !confirm('Everything is empty. Remove the numbers saved for this day?')) return;
-  const r = await api({ method: 'POST', body: JSON.stringify({ action: 'ig', slug: s.slug, date: $('#benchbox .igd').value, metrics }) });
-  if (r.ok) { s.bench = { ...r.body.bench, share: (s.bench || {}).share }; const y = window.scrollY; select(s.slug); window.scrollTo(0, y); }
-  $('#bmsg').className = 'msg ' + (r.ok ? 'good' : 'bad'); $('#bmsg').textContent = r.ok ? 'Numbers saved.' : (r.body.error || 'Could not save.');
-});
-$('#main').addEventListener('change', (e) => { if (e.target.classList.contains('igd')) igFill(DATA.studios.find((x) => x.slug === cur())); });
+
 $('#main').addEventListener('change', async (e) => {
   const a = e.target.closest('.ast'); if (!a) return;
   const i = IDEAS.find((x) => x.id === a.closest('.vp').dataset.id); if (i) { i.status = a.value; await saveIdeas(); }
@@ -861,7 +846,7 @@ async function loadYts(s, fresh) {
     catch (e) { YTS[s.slug] = { connected: true, error: 'unavailable' }; }
   }
   if (el() && cur() === s.slug) el().innerHTML = ytsHtml(s, YTS[s.slug]);
-  const rb = document.getElementById('resbox'); if (rb && cur() === s.slug && !rb.contains(document.activeElement) && !rb.querySelector('.rform:not(.hid),.rmf:not(.hid),.rnf:not(.hid)')) rb.outerHTML = resultsBox(s);
+  const rb = document.getElementById('resbox'); if (rb && cur() === s.slug && !rb.contains(document.activeElement) && !rb.querySelector('.rnf:not(.hid)')) rb.outerHTML = resultsBox(s);
 }
 $('#main').addEventListener('click', (e) => { if (e.target.closest('.ytsr')) { const s = DATA.studios.find((x) => x.slug === cur()); if (s) { $('#ytsbox').innerHTML = ytsHtml(s, null); loadYts(s, true); } } });
 
@@ -1489,7 +1474,6 @@ const LOGN = { video: 'Video', brand: 'Brand', strategy: 'Strategy', sponsor: 'S
 const R0 = () => ({ bench: {}, base: {}, pace: [], rpm: null, videos: [], log: [] });
 const RS = (s) => s.results || R0();
 const mmss = (sec) => sec == null ? '-' : Math.floor(sec / 60) + ':' + String(Math.round(sec % 60)).padStart(2, '0');
-const secOf = (t) => { t = String(t || '').trim(); if (!t) return null; const p = t.split(':').map(Number); if (p.some(isNaN)) return null; return p.reduce((a, x) => a * 60 + x, 0); };
 const vidId = (t) => { t = String(t || '').trim(); const m = /(?:v=|youtu\.be\/|shorts\/|live\/|embed\/)([\w-]{11})/.exec(t); return m ? m[1] : /^[\w-]{11}$/.test(t) ? t : null; };
 const pctTxt = (x) => x == null ? '' : (x >= 0 ? '+' : '') + Math.round(x * 100) + '%';
 // views at exactly N hours after publish, read from the hourly public checks (straight line between two checks)
@@ -1577,13 +1561,11 @@ function resultsBox(s) {
         <b>${c.views != null ? k(c.views) : c.reached ? 'Add' : v.published ? '<span class="m" style="font-size:15px">' + esc(day(new Date(Date.parse(v.published) + c.h * 36e5).toISOString())) + '</span>' : '…'}</b>
         <span>${c.views != null && c.bench ? pctTxt(c.lift) + ' vs ' + k(c.bench) : c.bench ? 'bar ' + k(c.bench) : 'no benchmark'}</span>
         <span class="m">${c.ctr != null ? 'CTR ' + (+c.ctr).toFixed(1) + '%' : ''}${c.ctr != null && c.avd != null ? ' · ' : ''}${c.avd != null ? 'AVD ' + mmss(c.avd) : ''}</span></div>`).join('')}</div>
-      <div class="rva"><button class="lnk rnote">${v.note ? 'Edit notes' : 'Add notes'}</button><button class="lnk rbab">${hasBefore(v) ? 'Edit before and after' : 'Add before and after'}</button><button class="lnk rman">Studio numbers</button><button class="lnk rvdel">Remove</button></div>
+      <div class="rva"><button class="lnk rnote">${v.note ? 'Edit notes' : 'Add notes'}</button><button class="lnk rbab">${hasBefore(v) ? 'Edit before and after' : 'Add before and after'}</button><button class="lnk rvdel">Remove</button></div>
       <div class="rnf hid"><textarea placeholder="Details: titles tested and which won, thumbnail versions, what changed in the intro or edit, why, anything to remember for the report">${esc(v.note || '')}</textarea><button class="p rnsave">Save notes</button></div>
       <div class="rbaf hid"><label>Their original title<input class="rbt" maxlength="200" placeholder="What it was called before you changed it" value="${esc((v.before || {}).title || '')}"></label>
         <label>Their original thumbnail ${(v.before || {}).img ? '(saved, pick a file to replace it)' : ''}<input class="rbi" type="file" accept="image/*"></label>
         <label>Why you changed it<input class="rbw" maxlength="500" placeholder="One line, e.g. the bet was buried, so I put it first" value="${esc((v.before || {}).why || '')}"></label><button class="p rbasave">Save</button></div>
-      <div class="rmf hid">${CPS.map(([c, label]) => { const m = (v.manual || {})[c] || {}; return `<div><small>${label}</small><input data-c="${c}" data-f="views" type="number" min="0" placeholder="Views" value="${m.views ?? ''}"><input data-c="${c}" data-f="ctr" type="number" min="0" step="0.1" placeholder="CTR %" value="${m.ctr ?? ''}"><input data-c="${c}" data-f="avd" placeholder="AVD m:ss" value="${m.avd != null ? mmss(m.avd) : ''}"></div>`; }).join('')}
-        <button class="p rmsave">Save</button><span class="m" style="font-size:12px">From YouTube Studio > this video > Analytics, set to "First 2 / 7 / 28 days". Overrides the automatic numbers.</span></div>
     </div>`).join('');
   const logs = [...R.log.map((l) => ({ ...l, t: 'log' })), ...R.videos.map((v) => ({ id: 'v' + v.id, date: v.added, kind: 'video', text: `Tagged "${v.title || v.id}"${(v.work || []).length ? ': ' + v.work.map((w) => WORKN[w].toLowerCase()).join(', ') : ''}`, t: 'vid' }))]
     .sort((a, b) => b.date.localeCompare(a.date));
@@ -1598,7 +1580,7 @@ function resultsBox(s) {
       ${tile(String(X.shipped), 'Things shipped', X.lastDay ? 'Last ' + esc(day(X.lastDay + 'T12:00:00')) : 'Log work below')}
     </div>
 
-    <div class="rsec"><h3>MKS videos</h3><span class="m">Views read every hour for 3 days, then every 6 hours, until day 28. CTR and AVD fill in when they connect YouTube, or type them from Studio.</span></div>
+    <div class="rsec"><h3>MKS videos</h3><span class="m">Views read every hour for 3 days, then every 6 hours, until day 28. CTR and AVD fill in when they connect YouTube.</span></div>
     <div class="rvs">${vrows || '<p class="empty" style="margin:6px 0">No videos tagged yet. Add the first video you touched below. It starts counting from its publish time, even if it is scheduled.</p>'}</div>
     <div class="radd"><input class="rvid" placeholder="YouTube link or video ID (scheduled is fine)">
       <div class="rwk">${Object.entries(WORKN).map(([w, t]) => `<label><input type="checkbox" value="${w}"> ${t}</label>`).join('')}</div>
@@ -1606,22 +1588,18 @@ function resultsBox(s) {
       <input class="rvot" maxlength="200" placeholder="Their original title, before you changed it (optional)">
       <textarea class="rvnote" placeholder="Notes (optional): what you did and why. e.g. Tested 5 titles, picked #2 'I Played a 7 Handicap With Only 3 Clubs'. Thumbnail B (both faces + 3 clubs). Cut the intro from 90s to 40s."></textarea><button class="p rvadd">Tag video</button></div>
 
-    <div class="rbench"><b>Benchmark</b> (a typical video of theirs before you): ${benchSet ? `48h ${k(B.h48)} · 7 days ${k(B.d7)} · 28 days ${k(B.d28)}${B.ctr != null ? ' · CTR ' + (+B.ctr).toFixed(1) + '%' : ''}${B.avd != null ? ' · AVD ' + mmss(B.avd) : ''}${B.note ? ` <span class="m">(${esc(B.note)})</span>` : ''}` : '<span class="dn">not set, so no lift can be counted</span>'} <button class="lnk redit" data-f="rbf">Edit</button>
-      <div class="rform hid" id="rbf"><input data-k="h48" type="number" placeholder="Views at 48h" value="${B.h48 ?? ''}"><input data-k="d7" type="number" placeholder="Views at 7 days" value="${B.d7 ?? ''}"><input data-k="d28" type="number" placeholder="Views at 28 days" value="${B.d28 ?? ''}"><input data-k="ctr" type="number" step="0.1" placeholder="CTR %" value="${B.ctr ?? ''}"><input data-k="avd" placeholder="AVD m:ss" value="${B.avd != null ? mmss(B.avd) : ''}"><input data-k="note" placeholder="Where from, e.g. median of last 4 videos" value="${esc(B.note || '')}" style="flex:1;min-width:200px"><button class="p rbsave">Save</button></div></div>
+    <div class="rbench"><b>Benchmark</b> (a typical video of theirs before you): ${benchSet ? `48h ${k(B.h48)} · 7 days ${k(B.d7)} · 28 days ${k(B.d28)}${B.ctr != null ? ' · CTR ' + (+B.ctr).toFixed(1) + '%' : ''}${B.avd != null ? ' · AVD ' + mmss(B.avd) : ''}${B.note ? ` <span class="m">(${esc(B.note)})</span>` : ''}` : '<span class="dn">not set, so no lift can be counted</span>'}</div>
 
-    <div class="rsec"><h3>Channel pace, last 28 days vs the 28 days before Day 0</h3><button class="lnk redit" data-f="rpf">Log Studio numbers</button><button class="lnk redit" data-f="rdf">Edit Day 0</button></div>
+    <div class="rsec"><h3>Channel pace, last 28 days vs the 28 days before Day 0</h3></div>
     <table class="bt"><thead><tr><th>Metric</th><th>Before Day 0</th><th>Last 28 days</th><th>Change</th><th>Source</th></tr></thead><tbody>
       ${P.map((r) => `<tr><td>${r.label}</td><td class="t">${pf(r.fmt, r.base && r.base.v)}</td><td class="t">${pf(r.fmt, r.now && r.now.v)}</td><td class="t ${r.ch == null ? '' : r.ch >= 0 ? 'up' : 'dn'}">${r.ch == null ? '-' : pctTxt(r.ch)}</td><td class="m" style="font-size:12px">${esc([r.base && r.base.src, r.now && r.now.src].filter(Boolean).join(' → '))}</td></tr>`).join('')}
     </tbody></table>
-    <div class="rform hid" id="rpf"><span class="m">YouTube Studio > Analytics > Last 28 days, today:</span><input data-k="date" type="date" value="${ymd(new Date())}"><input data-k="views" type="number" placeholder="Views"><input data-k="subs" type="number" placeholder="Subscribers gained"><input data-k="ctr" type="number" step="0.1" placeholder="CTR %"><input data-k="avd" placeholder="AVD m:ss"><input data-k="audience" type="number" placeholder="Monthly audience"><button class="p rpsave">Save</button></div>
-    <div class="rform hid" id="rdf"><span class="m">The 28 days before Day 0, from Studio:</span>${[['views', 'Views'], ['subs', 'Subscribers gained'], ['ctr', 'CTR %'], ['avd', 'AVD m:ss'], ['audience', 'Monthly audience']].map(([f, t]) => `<input data-k="${f}" ${f === 'avd' ? '' : 'type="number" step="any"'} placeholder="${t}" value="${f === 'avd' ? (R.base.avd != null ? mmss(R.base.avd) : '') : R.base[f] ?? ''}">`).join('')}<input data-k="note" placeholder="Note" value="${esc(R.base.note || '')}" style="flex:1;min-width:160px"><button class="p rdsave">Save</button></div>
 
     <div class="rsec"><h3>Work log</h3><span class="m">Everything you shipped, dated. Goes in their Day ${(s.trial && s.trial.days) || 14} report.</span></div>
     <div class="radd rlog"><input type="date" class="rld" value="${ymd(new Date())}"><select class="rlk">${Object.entries(LOGN).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select><input class="rlt" placeholder="e.g. Brand guide sent, banner + avatar live, sponsor intro to Mileseey"><select class="rlv">${vopts}</select><button class="p rladd">Log it</button></div>
     ${logs.length ? `<div class="rlogs">${logs.map((l) => `<div class="rl"><span class="t">${esc(day(l.date + 'T12:00:00'))}</span><span class="chip">${LOGN[l.kind] || l.kind}</span><span>${esc(l.text)}${l.video ? ` <a href="https://www.youtube.com/watch?v=${esc(l.video)}" target="_blank" rel="noopener">video</a>` : ''}</span>${l.t === 'log' ? `<button class="lnk rldel" data-id="${esc(l.id)}">Remove</button>` : '<span></span>'}</div>`).join('')}</div>` : ''}
 
-    <div class="rbench" style="margin-top:14px"><b>RPM</b> $${(+X.rpm.v).toFixed(2)} from ${esc(X.rpm.src)}. <button class="lnk redit" data-f="rrf">${R.rpm ? 'Change' : 'Set from a Revenue screenshot'}</button>
-      <div class="rform hid" id="rrf"><input data-k="value" type="number" step="0.01" placeholder="RPM $" value="${R.rpm ? R.rpm.value : ''}"><input data-k="date" type="date" value="${R.rpm && R.rpm.date || ymd(new Date())}"><input data-k="src" placeholder="e.g. Revenue tab, last 28 days" value="${esc(R.rpm && R.rpm.src || '')}" style="flex:1"><button class="p rrsave">Save</button>${R.rpm ? '<button class="lnk rrclr">Clear</button>' : ''}</div></div>
+    <div class="rbench" style="margin-top:14px"><b>RPM</b> $${(+X.rpm.v).toFixed(2)} from ${esc(X.rpm.src)}.</div>
     <div class="msg" id="rmsg"></div>
   </div>`;
 }
@@ -1651,24 +1629,16 @@ async function saveBefore(s, R, v, rv, bad) {
   }
   v.before = before; saveResults(s, R, 'Before and after saved.');
 }
-const formVals = (el) => Object.fromEntries([...el.querySelectorAll('[data-k]')].map((i) => [i.dataset.k, i.dataset.k === 'avd' ? secOf(i.value) : i.type === 'number' ? (i.value === '' ? null : +i.value) : i.value.trim()]));
 $('#main').addEventListener('click', (e) => {
   if (!e.target.closest('#resbox')) return;
   const s = DATA.studios.find((x) => x.slug === cur()); if (!s) return;
   const R = JSON.parse(JSON.stringify(RS(s))), bad = (t) => { $('#rmsg').className = 'msg bad'; $('#rmsg').textContent = t; };
-  const ed = e.target.closest('.redit'); if (ed) { $('#' + ed.dataset.f).classList.toggle('hid'); return; }
   const rv = e.target.closest('.rv'), v = rv && R.videos.find((x) => x.id === rv.dataset.id);
   if (e.target.closest('.rnote')) { rv.querySelector('.rnf').classList.toggle('hid'); return; }
   if (e.target.closest('.rnsave')) { v.note = rv.querySelector('.rnf textarea').value.trim(); saveResults(s, R, 'Notes saved.'); return; }
   if (e.target.closest('.rbab')) { rv.querySelector('.rbaf').classList.toggle('hid'); return; }
   if (e.target.closest('.rbasave')) { saveBefore(s, R, v, rv, bad); return; }
-  if (e.target.closest('.rman')) { rv.querySelector('.rmf').classList.toggle('hid'); return; }
   if (e.target.closest('.rvdel')) { if (!confirm('Stop tracking this video?')) return; R.videos = R.videos.filter((x) => x !== v); saveResults(s, R, 'Removed.'); return; }
-  if (e.target.closest('.rmsave')) {
-    v.manual = v.manual || {};
-    rv.querySelectorAll('.rmf input').forEach((i) => { const c = (v.manual[i.dataset.c] = v.manual[i.dataset.c] || {}); c[i.dataset.f] = i.value === '' ? null : i.dataset.f === 'avd' ? secOf(i.value) : +i.value; });
-    saveResults(s, R); return;
-  }
   if (e.target.closest('.rvadd')) {
     const box = e.target.closest('.radd'), id = vidId(box.querySelector('.rvid').value);
     if (!id) return bad('Paste a YouTube link or the 11-character video ID.');
@@ -1678,11 +1648,6 @@ $('#main').addEventListener('click', (e) => {
     R.videos.push({ id, work, tstyle: box.querySelector('.rvts').value, ttype: box.querySelector('.rvtt').value, note: box.querySelector('.rvnote').value.trim(), added: ymd(new Date()), manual: {}, before: { title: box.querySelector('.rvot').value.trim() } });
     saveResults(s, R, 'Tracking it. Views come in every hour once it is live.'); return;
   }
-  if (e.target.closest('.rbsave')) { R.bench = formVals($('#rbf')); saveResults(s, R); return; }
-  if (e.target.closest('.rdsave')) { R.base = { ...R.base, ...formVals($('#rdf')) }; saveResults(s, R); return; }
-  if (e.target.closest('.rpsave')) { const p = formVals($('#rpf')); if (!p.date) return bad('Pick a date.'); R.pace = [...(R.pace || []).filter((x) => x.date !== p.date), { id: Date.now().toString(36), ...p }]; saveResults(s, R); return; }
-  if (e.target.closest('.rrsave')) { const p = formVals($('#rrf')); if (!(p.value > 0)) return bad('Type the RPM in dollars.'); R.rpm = p; saveResults(s, R); return; }
-  if (e.target.closest('.rrclr')) { R.rpm = null; saveResults(s, R); return; }
   if (e.target.closest('.rladd')) {
     const box = e.target.closest('.radd'), text = box.querySelector('.rlt').value.trim();
     if (!text) return bad('Write what you shipped.');

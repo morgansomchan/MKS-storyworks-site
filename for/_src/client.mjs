@@ -1,12 +1,13 @@
 // Clients whose trial is about Instagram and a website ("kind": "instagram" in their JSON), shared by the
 // admin API and the client page. for/_src/build.py copies this file into the functions. Edit it here, then rebuild.
 //
-// Instagram has no public numbers API, so Morgan types the numbers in the admin. They are saved per day in
+// Instagram has no public numbers API, so Morgan tells Claude the numbers and Claude saves them through the API. They are saved per day in
 // Blobs "studio-ig", key = studio slug: { "2026-12-26": { followers: 81400, ... } }.
 // Public Day 0 numbers come from "ig0" in the client's JSON. Website and private Instagram numbers live only in
 // Blobs and reach the client page only when Morgan ticks Share.
 export const IG_KEYS = ['speaking', 'coaching', 'followers', 'reel_views', 'reels_30d', 'posts', 'reach', 'profile_visits', 'link_taps', 'site_visitors', 'site_views',
-  'site_visits', 'site_bounce', 'site_forms', 'site_clicks', 'site_from_ig', 'active_clients', 'testimonials', 'fb_followers'];
+  'site_visits', 'site_bounce', 'site_forms', 'site_clicks', 'site_from_ig', 'active_clients', 'testimonials', 'fb_followers',
+  'clubs_pitched', 'speak_requests', 'event_value', 'signups'];
 export const IG_CORE = ['followers', 'reel_views'];
 export const isIG = (studio) => studio?.kind === 'instagram';
 
