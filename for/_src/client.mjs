@@ -6,7 +6,8 @@
 // Public Day 0 numbers come from "ig0" in the client's JSON. Website and private Instagram numbers live only in
 // Blobs and reach the client page only when Morgan ticks Share.
 export const IG_KEYS = ['speaking', 'coaching', 'followers', 'reel_views', 'reels_30d', 'posts', 'reach', 'profile_visits', 'link_taps', 'site_visitors', 'site_views',
-  'site_visits', 'site_bounce', 'site_forms', 'site_clicks', 'site_from_ig', 'active_clients', 'testimonials', 'fb_followers'];
+  'site_visits', 'site_bounce', 'site_forms', 'site_clicks', 'site_from_ig', 'active_clients', 'testimonials', 'fb_followers',
+  'clubs_pitched', 'speak_requests', 'event_value', 'signups'];
 export const IG_CORE = ['followers', 'reel_views'];
 export const isIG = (studio) => studio?.kind === 'instagram';
 
