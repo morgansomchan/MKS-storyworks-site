@@ -85,3 +85,5 @@ Each video tagged in admin under "Results from your work" can carry a title styl
 - Instagram has no public numbers API, so type the numbers in admin under **Benchmarks, Add numbers** (Blobs `studio-ig`, action `ig`). The first reading of a number is its Day 0. `speaking` and `coaching` are running totals of what got booked since Day 0 (the goal for the first client: speaking events that lead into 1-on-1 coaching). Public Day 0 numbers can sit in the JSON as `ig0`.
 - The page opens with the link alone and this repo is public: only followers and typical Reel views (middle of the last 12) always show. Private numbers go in admin, never in the JSON, and show only with Share ticked.
 - `files[].file` turns a planned file into an open link (`files/<name>` in the client's folder). Shared logic: `for/_src/client.mjs`, copied into the functions by the build.
+
+Instagram clients also have two admin-only boxes: **Goals** (Blobs `studio-goals`) and **Before and after** screenshots (Blobs `studio-shots`). Neither is sent to the client's page. Keep goals, numbers and screenshots out of this repo, because it is public.
