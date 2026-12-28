@@ -86,4 +86,4 @@ Each video tagged in admin under "Results from your work" can carry a title styl
 - The page opens with the link alone and this repo is public: only followers and typical Reel views (middle of the last 12) always show. Private numbers go in admin, never in the JSON, and show only with Share ticked.
 - `files[].file` turns a planned file into an open link (`files/<name>` in the client's folder). Shared logic: `for/_src/client.mjs`, copied into the functions by the build.
 
-Instagram clients also have two admin-only boxes: **Goals** (Blobs `studio-goals`) and **Before and after** screenshots (Blobs `studio-shots`). Neither is sent to the client's page. Keep goals, numbers and screenshots out of this repo, because it is public.
+Every client in admin has two more admin-only boxes: **Goals** (Blobs `studio-goals`) and **Before and after** screenshots (Blobs `studio-shots`). Neither is sent to the client's page. Keep goals, numbers and screenshots out of this repo, because it is public.

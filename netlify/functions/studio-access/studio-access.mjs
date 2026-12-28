@@ -194,7 +194,7 @@ export default async (req) => {
         js('studio-share', slug), js('studio-yt-auth', slug), txt('studio-tier', slug), opt(getDocs(slug)),
         txt('studio-notes', slug), js('studio-income', slug), allPeers,
       ]);
-      const [results, vidhist, journey, igSaved, goals, shots] = await Promise.all([js('studio-results', slug), js('studio-vidhist', slug), js('studio-journey', slug), isIG(s) ? jsNow('studio-ig', slug) : null, isIG(s) ? jsNow('studio-goals', slug) : null, isIG(s) ? jsNow('studio-shots', slug) : null]);
+      const [results, vidhist, journey, igSaved, goals, shots] = await Promise.all([js('studio-results', slug), js('studio-vidhist', slug), js('studio-journey', slug), jsNow('studio-ig', slug), jsNow('studio-goals', slug), jsNow('studio-shots', slug)]);
       const ig = isIG(s) ? igBench(s, igSaved) : null;
       const h = hist || {}, days = Object.keys(h).sort().slice(-180), peers = all || {};
       return {
@@ -224,6 +224,7 @@ export default async (req) => {
         results: results || null,
         vidhist: vidhist || {},
         journey: journey || { items: {} },
+        social: ig ? null : igBench({}, igSaved), // a YouTube creator's Instagram numbers, admin only
         goals: goals || [],
         shots: shots || [],
         own_steps: ig ? (journey && journey.steps) || s.steps : null,
@@ -411,13 +412,13 @@ export default async (req) => {
     return json(200, { slug: b.slug, journey: j, own_steps: isIG(studios[b.slug]) ? j.steps || studios[b.slug].steps : null });
   }
   if (b.action === 'goals') {
-    if (!isIG(studios[b.slug])) return json(404, { error: 'not an Instagram client' });
+    if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
     const goals = cleanGoals(b.goals);
     await getStore('studio-goals').setJSON(b.slug, goals);
     return json(200, { slug: b.slug, goals });
   }
   if (b.action === 'shot-save' || b.action === 'shot-get') {
-    if (!isIG(studios[b.slug])) return json(404, { error: 'not an Instagram client' });
+    if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
     if (!/^[a-z0-9-]{2,40}$/.test(b.id || '') || !['before', 'after'].includes(b.side)) return json(400, { error: 'unknown screenshot' });
     const S = getStore('studio-shots'), key = `${b.slug}/${b.id}/${b.side}`;
     if (b.action === 'shot-get') return json(200, { img: (await S.get(key)) || '' });
@@ -441,7 +442,7 @@ export default async (req) => {
     return json(200, { shots: list });
   }
   if (b.action === 'ig') {
-    if (!isIG(studios[b.slug])) return json(404, { error: 'not an Instagram client' });
+    if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
     const d = date(b.date);
     if (!d || d > new Date(Date.now() + 864e5).toISOString().slice(0, 10)) return json(400, { error: 'Pick a date, today or earlier.' });
     const S = getStore('studio-ig'), all = (await S.get(b.slug, { type: 'json', consistency: 'strong' })) || {}, m = cleanIg(b.metrics);
