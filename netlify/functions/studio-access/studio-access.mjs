@@ -29,6 +29,9 @@
 //        (Blobs "studio-journey": key "@steps" = the journey, key <slug> = that client's checklist)
 //        Instagram clients have their own list: {slug, items, pause?, steps: [...]} saves it, without steps the saved list stays
 //   POST /api/studio-access {action: "ig", slug, date, metrics: {...}}  Instagram and website numbers for one day (Blobs "studio-ig"); empty metrics removes the day
+//   POST /api/studio-access {action: "goals", slug, goals: [...]}  the client's yearly goals (Blobs "studio-goals"), admin only
+//   POST /api/studio-access {action: "shot-save", slug, id, side: before | after, t?, group?, img?, date?, clear?}  before and after screenshots
+//   POST /api/studio-access {action: "shot-get", slug, id, side}   (Blobs "studio-shots": key <slug> = the list, <slug>/<id>/<side> = the JPEG), admin only
 //   POST /api/studio-access {action: "drive-connect"}  returns the Google sign-in link that connects Morgan's Drive for uploads
 import { getStore } from '@netlify/blobs';
 import RESEARCH from './research.mjs';
@@ -36,7 +39,7 @@ import studios from './studios.mjs';
 import { sendUnlockEmail } from './mail.mjs';
 import { channelMetrics } from './metrics.mjs';
 import KICKOFF from './kickoff.mjs';
-import { cleanIg, igBench, isIG, trialOf } from './client.mjs';
+import { cleanGoals, cleanIg, igBench, isIG, trialOf } from './client.mjs';
 import { RESOURCES, getDocs, setDocs, sendDocEmail, driveAuthUrl, driveStatus } from './docs.mjs';
 
 // Day 0: the creator's public numbers on the day the free trial starts, frozen for before/after.
@@ -190,7 +193,7 @@ export default async (req) => {
         js('studio-share', slug), js('studio-yt-auth', slug), txt('studio-tier', slug), opt(getDocs(slug)),
         txt('studio-notes', slug), js('studio-income', slug), allPeers,
       ]);
-      const [results, vidhist, journey, igSaved] = await Promise.all([js('studio-results', slug), js('studio-vidhist', slug), js('studio-journey', slug), isIG(s) ? js('studio-ig', slug) : null]);
+      const [results, vidhist, journey, igSaved, goals, shots] = await Promise.all([js('studio-results', slug), js('studio-vidhist', slug), js('studio-journey', slug), isIG(s) ? js('studio-ig', slug) : null, isIG(s) ? js('studio-goals', slug) : null, isIG(s) ? js('studio-shots', slug) : null]);
       const ig = isIG(s) ? igBench(s, igSaved) : null;
       const h = hist || {}, days = Object.keys(h).sort().slice(-180), peers = all || {};
       return {
@@ -220,6 +223,8 @@ export default async (req) => {
         results: results || null,
         vidhist: vidhist || {},
         journey: journey || { items: {} },
+        goals: goals || [],
+        shots: shots || [],
         own_steps: ig ? (journey && journey.steps) || s.steps : null,
       };
     };
@@ -403,6 +408,35 @@ export default async (req) => {
     }
     await J.setJSON(b.slug, j);
     return json(200, { slug: b.slug, journey: j, own_steps: isIG(studios[b.slug]) ? j.steps || studios[b.slug].steps : null });
+  }
+  if (b.action === 'goals') {
+    if (!isIG(studios[b.slug])) return json(404, { error: 'not an Instagram client' });
+    const goals = cleanGoals(b.goals);
+    await getStore('studio-goals').setJSON(b.slug, goals);
+    return json(200, { slug: b.slug, goals });
+  }
+  if (b.action === 'shot-save' || b.action === 'shot-get') {
+    if (!isIG(studios[b.slug])) return json(404, { error: 'not an Instagram client' });
+    if (!/^[a-z0-9-]{2,40}$/.test(b.id || '') || !['before', 'after'].includes(b.side)) return json(400, { error: 'unknown screenshot' });
+    const S = getStore('studio-shots'), key = `${b.slug}/${b.id}/${b.side}`;
+    if (b.action === 'shot-get') return json(200, { img: (await S.get(key)) || '' });
+    const list = (await S.get(b.slug, { type: 'json' })) || [];
+    let it = list.find((x) => x.id === b.id);
+    if (b.clear) {
+      if (it) delete it[b.side];
+      await S.delete(key);
+      const left = list.filter((x) => x.before || x.after);
+      await S.setJSON(b.slug, left);
+      return json(200, { shots: left });
+    }
+    if (typeof b.img !== 'string' || b.img.length > 9e5 || !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(b.img)) return json(400, { error: 'That image could not be saved. Try a JPG or PNG.' });
+    if (!it) { if (list.length >= 40) return json(400, { error: 'That is the most screenshots one client can have.' }); it = { id: b.id }; list.push(it); }
+    if (b.t) it.t = str(b.t, 60).trim();
+    if (b.group) it.group = str(b.group, 30).trim();
+    await S.set(key, b.img);
+    it[b.side] = { date: date(b.date) || new Date().toISOString().slice(0, 10), at: new Date().toISOString() };
+    await S.setJSON(b.slug, list);
+    return json(200, { shots: list });
   }
   if (b.action === 'ig') {
     if (!isIG(studios[b.slug])) return json(404, { error: 'not an Instagram client' });

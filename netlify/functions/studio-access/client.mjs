@@ -6,7 +6,8 @@
 // Blobs "studio-ig", key = studio slug: { "2026-12-26": { followers: 81400, ... } }.
 // Public Day 0 numbers come from "ig0" in the client's JSON. Website and private Instagram numbers live only in
 // Blobs and reach the client page only when Morgan ticks Share.
-export const IG_KEYS = ['speaking', 'coaching', 'followers', 'reel_views', 'reels_30d', 'posts', 'reach', 'profile_visits', 'link_taps', 'site_visitors', 'site_views'];
+export const IG_KEYS = ['speaking', 'coaching', 'followers', 'reel_views', 'reels_30d', 'posts', 'reach', 'profile_visits', 'link_taps', 'site_visitors', 'site_views',
+  'site_visits', 'site_bounce', 'site_forms', 'site_clicks', 'site_from_ig', 'active_clients', 'testimonials', 'fb_followers'];
 export const IG_CORE = ['followers', 'reel_views'];
 export const isIG = (studio) => studio?.kind === 'instagram';
 
@@ -35,7 +36,7 @@ export function igBench(studio, saved) {
   return { baseline: all.length ? { day0: all[0], metrics, first } : null, history, days };
 }
 
-export const cleanIg = (m) => Object.fromEntries(IG_KEYS.filter((k) => m?.[k] !== '' && m?.[k] != null && isFinite(m[k]) && +m[k] >= 0).map((k) => [k, Math.round(Math.min(+m[k], 1e10))]));
+export const cleanIg = (m) => Object.fromEntries(IG_KEYS.filter((k) => m?.[k] !== '' && m?.[k] != null && isFinite(m[k]) && +m[k] >= 0).map((k) => [k, k === 'site_bounce' ? Math.round(Math.min(+m[k], 100) * 10) / 10 : Math.round(Math.min(+m[k], 1e10))]));
 
 // The Day 0 benchmark is done once both halves are in: Instagram and the website.
 export function benchDone(bench) {
@@ -52,4 +53,14 @@ export function clientSteps(studio, trial, journey, bench) {
     due: new Date(t0 + (s.day + (j.pause || 0)) * 864e5).toISOString().slice(0, 10),
     done: Boolean(s.id === 'portal' || (items[s.id] || {}).sent || (s.auto === 'baseline' && benchDone(bench))),
   }));
+}
+
+// The client's yearly goals, set in the admin (Blobs "studio-goals"). Never shown on their page: it opens without a login.
+export function cleanGoals(g) {
+  const num = (v) => (v === '' || v == null || !isFinite(v) || +v < 0 ? null : Math.round(Math.min(+v, 1e6)));
+  const list = (Array.isArray(g) ? g : []).slice(0, 6).map((x) => ({
+    id: String(x?.id || '').replace(/[^a-z0-9_]/g, '').slice(0, 20), t: String(x?.t || '').trim().slice(0, 80), year: num(x?.year), target: num(x?.target), now: num(x?.now), note: String(x?.note || '').trim().slice(0, 200),
+    past: (Array.isArray(x?.past) ? x.past : []).slice(0, 8).map((p) => ({ y: num(p?.y), v: num(p?.v) })).filter((p) => p.y && p.v != null).sort((a, b) => a.y - b.y),
+  }));
+  return list.filter((x) => x.id && x.t);
 }

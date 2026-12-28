@@ -82,7 +82,13 @@ button.on,button.p{background:var(--acc);border-color:var(--acc);color:var(--ink
 .tbar{height:8px;border-radius:4px;background:#26272c;overflow:hidden;margin:14px 0 6px}.tbar b{display:block;height:100%;background:var(--acc)}
 .tbar.soon b{background:var(--gold)}.tbar.over b{background:var(--red)}
 input[type=date],input[type=number]{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;color-scheme:dark}
-@media (max-width:820px){.vis th:nth-child(3),.vis td:nth-child(3){display:none}.steps{flex-direction:column}.kpis{grid-template-columns:repeat(2,1fr)}.two,.vids{grid-template-columns:1fr}}
+.bt tr.bg th{color:var(--acc);font-weight:600;padding-top:18px;text-align:left}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}.gcard{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:16px}.gcard h3{margin:0;font-size:16px}.gcard .n{font-size:36px;margin-top:10px}.gcard p{margin:12px 0 0;font-size:13px}
+.gbars{display:flex;align-items:flex-end;gap:14px;margin-top:16px}.gbars div{flex:1;text-align:center;font-size:13px}.gbars em{font-style:normal;font-weight:600;display:block;margin-bottom:4px}.gbars i{display:flex;align-items:flex-end;background:#4a4c53;border-radius:4px 4px 0 0}.gbars span{display:block;color:var(--mut);margin-top:6px}.gbars .goal i{background:rgba(120,183,149,.12);border:1.5px dashed var(--acc);border-bottom:0}.gbars i b{display:block;width:100%;background:var(--acc)}
+.gform{margin-top:16px}.gedit{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.gedit>b,.gedit .w{grid-column:1/-1}.gedit label{font-size:13px;color:var(--mut)}.gedit input{width:100%;margin-top:4px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.pair>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.pair small{color:var(--mut)}.pair .shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:#26272c}.pair .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}.pair .shot.add{display:grid;place-items:center;text-align:center;border-style:dashed;color:var(--mut);font-size:13px;padding:8px;cursor:pointer}.shot.add:focus-within{border-color:var(--acc)}.shot.add input{position:absolute;opacity:0;width:1px;height:1px}
+.shotbig{border:0;padding:0;background:none;max-width:94vw;max-height:92vh}.shotbig img{display:block;max-width:94vw;max-height:92vh;border-radius:8px}.shotbig::backdrop{background:rgba(0,0,0,.8)}
+@media (max-width:820px){.vis th:nth-child(3),.vis td:nth-child(3){display:none}.steps{flex-direction:column}.kpis{grid-template-columns:repeat(2,1fr)}.two,.vids,.shots{grid-template-columns:1fr}.gedit{grid-template-columns:1fr 1fr}}
 .bt{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.bt th{text-align:left;font-weight:500;color:var(--mut);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}.bt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}.bt td.t{font-variant-numeric:tabular-nums;white-space:nowrap}@media(max-width:700px){.bt th:nth-child(5),.bt td:nth-child(5){display:none}}
 .m{color:var(--mut)}
 
@@ -450,8 +456,14 @@ const BM_IG = [
   ['speaking', 'Speaking events booked since Day 0', 'i'], ['coaching', '1-on-1 coaching calls booked since Day 0', 'i'],
   ['followers', 'Instagram followers', 'n1'], ['reel_views', 'Typical Reel views (middle of last 12)', 'n1'], ['reels_30d', 'Reels, last 30 days', 'i'], ['posts', 'Posts in total', 'i'],
   ['reach', 'Accounts reached, 30 days', 'n1'], ['profile_visits', 'Profile visits, 30 days', 'n1'], ['link_taps', 'Website link taps, 30 days', 'n1'],
-  ['site_visitors', 'Website visitors, 30 days', 'n1'], ['site_views', 'Website page views, 30 days', 'n1'],
+  ['site_visitors', 'Website visitors, 30 days', 'n1'], ['site_views', 'Website page views, 30 days', 'n1'], ['site_visits', 'Website visits, 30 days', 'n1'],
+  ['site_from_ig', 'Website visits from Instagram, 30 days', 'i'], ['site_forms', 'Website forms sent, 30 days', 'i'], ['site_clicks', 'Website button clicks, 30 days', 'i'],
+  ['site_bounce', 'Left after one page (bounce rate)', 'p'], ['active_clients', 'Active coaching clients', 'i'], ['testimonials', 'Testimonials collected', 'i'], ['fb_followers', 'Facebook followers', 'n1'],
 ];
+// the order they show in, by what they are about
+const IG_GROUPS = [['The goal', ['speaking', 'coaching', 'active_clients', 'testimonials']], ['Instagram', ['followers', 'reel_views', 'reels_30d', 'posts', 'reach', 'profile_visits', 'link_taps']],
+  ['Website', ['site_visits', 'site_visitors', 'site_views', 'site_from_ig', 'site_forms', 'site_clicks', 'site_bounce']], ['Facebook', ['fb_followers']]];
+const LOWER = ['site_bounce']; // a drop is good
 const bmOf = (s) => isIG(s) ? BM_IG : BM;
 const CORE = ['subs', 'typical', 'yt_revenue'];
 const BM = [
@@ -484,7 +496,7 @@ function fixOpens(st) { st = st || {}; return { ...st, opens: Math.max(st.opens 
 // numbers Morgan types from Instagram Insights and Squarespace Analytics, one set per day
 function igForm(s) {
   return `<div class="rsec"><h3>Add numbers</h3><span class="m">From Instagram Insights and Squarespace Analytics. Fill in what you have. The first number you save for a row is its Day 0.</span></div>
-    <div class="igf"><label>Date<input type="date" class="igd" value="${ymd(new Date())}" max="${ymd(new Date())}"></label>${BM_IG.map(([k2, t]) => `<label>${t.replace(' (middle of last 12)', '').replace(' since Day 0', '')}<input type="number" min="0" data-ig="${k2}"></label>`).join('')}</div>
+    <div class="igf"><label>Date<input type="date" class="igd" value="${ymd(new Date())}" max="${ymd(new Date())}"></label></div>${IG_GROUPS.map(([g, ks]) => `<div class="k" style="margin:14px 0 6px">${g}</div><div class="igf">${ks.map((k2) => [k2, BM_IG.find((m) => m[0] === k2)[1]]).map(([k2, t]) => `<label>${t.replace(' (middle of last 12)', '').replace(' since Day 0', '')}<input type="number" min="0" ${k2 === 'site_bounce' ? 'max="100" step="0.1" ' : ''}data-ig="${k2}"></label>`).join('')}</div>`).join('')}
     <div class="row" style="margin-top:10px"><button class="p igsave">Save numbers</button></div>`;
 }
 function igFill(s) { // picking a day that already has numbers loads them, so saving never drops one
@@ -499,16 +511,17 @@ function benchBox(s) {
     const src = which === 'start' ? base && base.metrics : now; return src ? src[k] : null;
   };
   const ig = isIG(s), core = ig ? CORE_IG : CORE;
-  const rows = bmOf(s).map(([k, label, f]) => {
+  const rowOf = ([k, label, f]) => {
     const a = val(k, 'start'), z = val(k, 'now');
     if (a == null && z == null) return '';
     const ch = a != null && z != null && a !== 0 ? (z - a) / Math.abs(a) * 100 : null;
     const trend = k.startsWith('yt_') || !base ? '' : spark([...(ig ? [a] : []), ...days.filter((d) => d >= base.day0).map((d) => hist[d][k])]);
     const f0 = ig && a != null && base.first[k] !== base.day0 ? `<small class="m"> ${esc(jday(base.first[k]))}</small>` : '';
     return `<tr><td>${esc(label)}</td><td class="t">${bfmt(f, a)}${f0}</td><td class="t">${bfmt(f, z)}</td>
-      <td class="t ${ch == null ? '' : ch >= 0 ? 'up' : 'dn'}">${BOOKS.includes(k) && z != null ? sgn(z - a) : ch == null ? '-' : (ch >= 0 ? '+' : '') + ch.toFixed(0) + '%'}</td>
+      <td class="t ${ch == null || !ch ? '' : (ch > 0) !== LOWER.includes(k) ? 'up' : 'dn'}">${BOOKS.includes(k) && z != null ? sgn(z - a) : ch == null ? '-' : (ch >= 0 ? '+' : '') + ch.toFixed(0) + '%'}</td>
       <td>${trend}</td><td><label class="row" style="gap:6px;color:var(--mut);font-size:13px"><input type="checkbox" class="shr" value="${k}" ${core.includes(k) ? 'checked disabled' : share.has(k) ? 'checked' : ''}> ${core.includes(k) ? 'Always' : 'Share'}</label></td></tr>`;
-  }).join('');
+  };
+  const rows = ig ? IG_GROUPS.map(([g, ks]) => { const r = ks.map((k2) => rowOf(BM_IG.find((m) => m[0] === k2))).join(''); return r && `<tr class="bg"><th colspan="6">${g}</th></tr>${r}`; }).join('') : bmOf(s).map(rowOf).join('');
   const peers = Object.values(b.peers || {});
   const peerRows = peers.sort((x, y) => (y.typical || 0) - (x.typical || 0)).map((p) => `<tr><td>${esc(p.name)}</td><td class="t">${bfmt('n', p.subs)}</td><td class="t">${bfmt('n', p.typical)}</td><td class="t">${bfmt('x', p.per_sub)}</td><td class="t">${p.uploads_30d ?? '-'}</td></tr>`).join('');
   const d0 = base ? `Day 0 = ${esc(new Date(base.day0 + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}` : 'No Day 0 yet';
@@ -521,6 +534,70 @@ function benchBox(s) {
     ${peerRows ? `<div class="k" style="margin-top:18px">Their comparison channels (public, daily)</div><table class="bt"><thead><tr><th>Channel</th><th>Subs</th><th>Normal views</th><th>Per sub</th><th>Videos, 30 days</th></tr></thead><tbody>${peerRows}</tbody></table>` : ''}
   </div>`;
 }
+
+// ---------- Goals by year and before / after screenshots (Instagram clients, admin only) ----------
+function goalsBox(s) {
+  const G = s.goals || [], booked = igNow(s, 'speaking') || 0;
+  const card = (g) => {
+    const bars = [...g.past.map((p) => ({ y: p.y, v: p.v })), ...(g.target != null ? [{ y: g.year, v: g.target, goal: 1 }] : [])], mx = Math.max(1, ...bars.map((x) => x.v));
+    const got = g.id === 'speaking' ? booked : null;
+    return `<div class="gcard"><div class="row" style="justify-content:space-between"><h3>${esc(g.t)}</h3>${g.target != null ? `<b>${got != null ? got + ' of ' : 'Goal: '}${g.target.toLocaleString('en-US')}${g.year ? ' in ' + g.year : ''}</b>` : '<span class="m">No target set yet</span>'}</div>
+      ${g.now != null ? `<div class="n">${g.now.toLocaleString('en-US')}</div>` : ''}
+      ${bars.length > 1 ? `<div class="gbars">${bars.map((x) => `<div class="${x.goal ? 'goal' : ''}"><em>${x.v}</em><i style="height:${Math.round(x.v / mx * 84)}px">${x.goal && got ? `<b style="height:${Math.min(100, got / x.v * 100)}%"></b>` : ''}</i><span>${x.y}${x.goal ? ' goal' : ''}</span></div>`).join('')}</div>` : ''}
+      ${g.note ? `<p class="m">${esc(g.note)}</p>` : ''}</div>`;
+  };
+  const edit = (g) => `<div class="gedit" data-g="${esc(g.id)}"><b>${esc(g.t)}</b><label>Year<input type="number" class="gy" value="${g.year ?? ''}"></label><label>Target<input type="number" min="0" class="gt" value="${g.target ?? ''}"></label><label>Today<input type="number" min="0" class="gn" value="${g.now ?? ''}"></label><label>Past years<input class="gp" placeholder="2025: 4, 2026: 2" value="${esc(g.past.map((p) => p.y + ': ' + p.v).join(', '))}"></label><label class="w">Note<input class="gx" value="${esc(g.note)}"></label></div>`;
+  return `<div class="box" id="goalbox"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Goals</h2>${G.length ? '<button class="gtog">Edit goals</button>' : ''}</div>
+    ${G.length ? `<div class="gcards">${G.map(card).join('')}</div><div class="hid gform">${G.map(edit).join('')}<div class="row"><button class="p gsave">Save goals</button></div></div>` : '<p class="empty">No goals saved yet.</p>'}
+    <span class="msg" id="gmsg"></span></div>`;
+}
+const SHOTS = {}; // screenshots already fetched, by slug/id/side/saved time
+const skey = (s, x, side) => `${s.slug}/${x.id}/${side}/${x[side].at}`;
+function shotsBox(s) {
+  const L = s.shots || [], groups = [...new Set(L.map((x) => x.group || 'Other'))];
+  const side = (x, d) => x[d] ? `<button class="shot" data-id="${esc(x.id)}" data-side="${d}" title="Open full size"><img alt="${esc(x.t)}, ${d}"></button><small>${d === 'before' ? 'Before' : 'After'}, ${esc(jday(x[d].date))}${d === 'after' ? ` <button class="lnk sdel" data-id="${esc(x.id)}">Remove</button>` : ''}</small>`
+    : `<label class="shot add">Add the ${d} screenshot<input type="file" accept="image/*" class="sup" data-id="${esc(x.id)}" data-side="${d}"></label><small>${d === 'before' ? 'Before' : 'After'}</small>`;
+  return `<div class="box" id="shotbox"><h2 style="margin:0">Before and after</h2>
+    ${groups.map((g) => `<div class="k" style="margin:16px 0 8px">${esc(g)}</div><div class="shots">${L.filter((x) => (x.group || 'Other') === g).map((x) => `<div class="pair"><b>${esc(x.t || x.id)}</b><div><div>${side(x, 'before')}</div><div>${side(x, 'after')}</div></div></div>`).join('')}</div>`).join('') || '<p class="empty">No screenshots saved yet.</p>'}
+    <span class="msg" id="smsg"></span></div>`;
+}
+async function shotImg(s, x, side) {
+  const key = skey(s, x, side);
+  if (!SHOTS[key]) { const r = await api({ method: 'POST', body: JSON.stringify({ action: 'shot-get', slug: s.slug, id: x.id, side }) }).catch(() => ({})); if (r.ok && r.body.img) SHOTS[key] = r.body.img; }
+  return SHOTS[key] || '';
+}
+function loadShots(s) {
+  document.querySelectorAll('#shotbox button.shot').forEach(async (el) => { const x = s.shots.find((y) => y.id === el.dataset.id); const src = await shotImg(s, x, el.dataset.side); if (src) el.querySelector('img').src = src; });
+}
+$('#main').addEventListener('click', async (e) => {
+  const s = DATA && DATA.studios.find((x) => x.slug === cur()); if (!s) return;
+  if (e.target.closest('.gtog')) return void $('#goalbox .gform').classList.toggle('hid');
+  if (e.target.closest('.gsave')) {
+    const goals = (s.goals || []).map((g) => { const f = document.querySelector(`.gedit[data-g="${g.id}"]`), v = (c) => f.querySelector(c).value;
+      return { ...g, year: v('.gy'), target: v('.gt'), now: v('.gn'), note: v('.gx'), past: [...v('.gp').matchAll(/(\d{4})\s*:\s*(\d+)/g)].map((m) => ({ y: +m[1], v: +m[2] })) }; });
+    const r = await api({ method: 'POST', body: JSON.stringify({ action: 'goals', slug: s.slug, goals }) }).catch(() => ({ ok: false, body: {} }));
+    if (r.ok) { s.goals = r.body.goals; const y = window.scrollY; select(s.slug); window.scrollTo(0, y); }
+    $('#gmsg').className = 'msg ' + (r.ok ? 'good' : 'bad'); $('#gmsg').textContent = r.ok ? 'Goals saved.' : (r.body.error || 'Could not save.');
+    return;
+  }
+  const del = e.target.closest('.sdel');
+  if (del) {
+    if (!confirm('Remove this after screenshot?')) return;
+    const r = await api({ method: 'POST', body: JSON.stringify({ action: 'shot-save', slug: s.slug, id: del.dataset.id, side: 'after', clear: true }) }).catch(() => ({ ok: false, body: {} }));
+    if (r.ok) { s.shots = r.body.shots; const y = window.scrollY; select(s.slug); window.scrollTo(0, y); } else { $('#smsg').className = 'msg bad'; $('#smsg').textContent = 'Could not remove it.'; }
+    return;
+  }
+  const sh = e.target.closest('#shotbox button.shot');
+  if (sh) { const img = sh.querySelector('img'); if (!img.src) return; const d = document.createElement('dialog'); d.className = 'shotbig'; const big = new Image(); big.src = img.src; big.alt = img.alt; d.append(big); d.addEventListener('click', () => d.close()); d.addEventListener('close', () => d.remove()); document.body.append(d); d.showModal(); }
+});
+$('#main').addEventListener('change', async (e) => {
+  const f = e.target.closest('.sup'); if (!f || !f.files[0]) return;
+  const s = DATA.studios.find((x) => x.slug === cur()), msg = (t, c) => { $('#smsg').className = 'msg ' + c; $('#smsg').textContent = t; };
+  msg('Saving the screenshot...', '');
+  const img = await shrink(f.files[0], 1440).catch(() => null); if (!img) return msg('That file is not an image this browser can read. Try a JPG or PNG.', 'bad');
+  const r = await api({ method: 'POST', body: JSON.stringify({ action: 'shot-save', slug: s.slug, id: f.dataset.id, side: f.dataset.side, img, date: ymd(new Date()) }) }).catch(() => ({ ok: false, body: {} }));
+  if (r.ok) { s.shots = r.body.shots; const y = window.scrollY; select(s.slug); window.scrollTo(0, y); msg('Screenshot saved.', 'good'); } else msg(r.body.error || 'Could not save it.', 'bad');
+});
 
 // ---------- Day 14 report (or the trial's length): a printable one-pager (Save as PDF from the print dialog) ----------
 function day30Report(s) {
@@ -535,7 +612,7 @@ function day30Report(s) {
     const a = val(k, 'start'), z = val(k, 'now');
     if (a == null || z == null) return '';
     const ch = a ? (z - a) / Math.abs(a) * 100 : 0;
-    return `<tr><td>${esc(label)}</td><td>${bfmt(f, a)}</td><td>${bfmt(f, z)}</td><td class="${ch >= 0 ? 'up' : 'dn'}">${BOOKS.includes(k) ? sgn(z - a) : (ch >= 0 ? '+' : '') + ch.toFixed(0) + '%'}</td></tr>`;
+    return `<tr><td>${esc(label)}</td><td>${bfmt(f, a)}</td><td>${bfmt(f, z)}</td><td class="${!ch ? '' : (ch > 0) !== LOWER.includes(k) ? 'up' : 'dn'}">${BOOKS.includes(k) ? sgn(z - a) : (ch >= 0 ? '+' : '') + ch.toFixed(0) + '%'}</td></tr>`;
   }).join('');
   const hero = (k, label, f) => { const a = val(k, 'start'), z = val(k, 'now'); if (a == null && z == null) return '';
     const ch = a && z != null ? (z - a) / Math.abs(a) * 100 : null;
@@ -632,10 +709,12 @@ function select(slug) {
         <button class="rs" style="margin-top:14px">Reset visits</button>
       </div>
     </div>
+    ${isIG(s) ? goalsBox(s) : ''}
     ${benchBox(s)}
+    ${isIG(s) ? shotsBox(s) : ''}
     <div class="two">${docsBox(s)}${incomeBox(s)}</div>
     ${assignedBox(s)}`;
-  if (isIG(s)) igFill(s); else { live(s); loadYts(s); }
+  if (isIG(s)) { igFill(s); loadShots(s); } else { live(s); loadYts(s); }
 }
 
 // ---------- Video plan: private ideas for this creator, each with a type, an example video and a breakdown ----------
@@ -1556,8 +1635,8 @@ async function saveResults(s, R, ok = 'Saved.') {
 const hasBefore = (v) => { const b = v.before || {}; return Boolean(b.title || b.img); };
 const BIMG = {}; // original thumbnails already fetched, by slug/id/saved time
 const bkey = (s, v) => `${s.slug}/${v.id}/${v.before.img}`;
-async function shrink(file) { // 640px wide JPEG, so originals stay small
-  const bmp = await createImageBitmap(file), w = Math.min(640, bmp.width), c = document.createElement('canvas');
+async function shrink(file, max = 640) { // a JPEG at most this wide, so originals stay small
+  const bmp = await createImageBitmap(file), w = Math.min(max, bmp.width), c = document.createElement('canvas');
   c.width = w; c.height = Math.round(bmp.height * w / bmp.width); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
   return c.toDataURL('image/jpeg', .82);
 }
