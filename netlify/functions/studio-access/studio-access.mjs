@@ -30,6 +30,10 @@
 //        Instagram clients have their own list: {slug, items, pause?, steps: [...]} saves it, without steps the saved list stays
 //   POST /api/studio-access {action: "ig", slug, date, metrics: {...}}  Instagram and website numbers for one day (Blobs "studio-ig"); empty metrics removes the day
 //   POST /api/studio-access {action: "goals", slug, goals: [...]}  the client's yearly goals (Blobs "studio-goals"), admin only
+//   POST /api/studio-access {action: "check", slug, places?, side?: day0 | day14, date?, brand?, why?, m?, reach?, useful?}  the trial scorecard (Blobs "studio-check"), admin only.
+//        Claude scores and saves it; GET returns it as studios[].check. Saves merge, so partial ones are safe.
+//   POST /api/studio-access {action: "check", slug, places?, side?: day0 | day14, date?, brand?, why?, m?, reach?, useful?}  the trial scorecard (Blobs "studio-check"), admin only.
+//        Claude scores and saves it; GET returns it as studios[].check. Saves merge, so partial ones are safe.
 //   POST /api/studio-access {action: "shot-save", slug, id, side: before | after, t?, group?, img?, date?, clear?}  before and after screenshots
 //   POST /api/studio-access {action: "shot-get", slug, id, side}   (Blobs "studio-shots": key <slug> = the list, <slug>/<id>/<side> = the JPEG), admin only
 //   POST /api/studio-access {action: "drive-connect"}  returns the Google sign-in link that connects Morgan's Drive for uploads
@@ -142,6 +146,8 @@ function mergeCheck(old, b) {
     const s = { brand: Array(10).fill(null), m: {}, ...(c[b.side] || {}) };
     s.date = date(b.date) || s.date || new Date().toISOString().slice(0, 10);
     if (Array.isArray(b.brand)) s.brand = Array.from({ length: 10 }, (_, i) => ([0, 1, 2].includes(b.brand[i]) ? b.brand[i] : null));
+    if (Array.isArray(b.why)) s.why = Array.from({ length: 10 }, (_, i) => str(b.why[i] || '', 200).trim()); // what each score is based on
+    if (Array.isArray(b.why)) s.why = Array.from({ length: 10 }, (_, i) => str(b.why[i], 200).trim()); // one short reason per brand check
     const m = { ...s.m };
     for (const k of CHECK_KEYS) if (b.m && k in b.m) { const n = num(b.m[k], 1000); if (n == null) delete m[k]; else m[k] = Math.round(n); }
     s.m = m;

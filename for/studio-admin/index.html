@@ -278,7 +278,7 @@ textarea.notes{width:100%;min-height:150px;background:#0f1012;border:1px solid v
 #jbox select.jsel{font-weight:600;padding-right:28px}.jsel.js-sent{color:var(--ink)!important;background:var(--acc)!important;border-color:var(--acc)!important}.jsel.js-ready,.jsel.js-today{color:var(--gold)!important;border-color:rgba(201,178,124,.55)!important}.jsel.js-late{color:var(--red)!important;border-color:rgba(239,95,95,.55)!important}
 .jauto{font-size:12px;font-weight:600;color:var(--acc);border:1px solid rgba(120,183,149,.45);border-radius:999px;padding:6px 12px}
 .jdate{width:138px}.jdl{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
-.plc{display:flex;gap:8px;flex-wrap:wrap}.plc button{padding:6px 13px;font-size:12px}.plc button.on{color:var(--ink);background:var(--acc);border-color:var(--acc)}#chkbox td,#chkbox th{vertical-align:top}#chkbox .hit{color:var(--acc);font-weight:600}#chkbox details{margin-top:14px}#chkbox summary{cursor:pointer;color:var(--mut);font-size:13px}#chkbox td:not(:first-child),#chkbox th:not(:first-child){white-space:nowrap}@media(max-width:600px){#chkbox .tg{display:none}}
+#chkbox td,#chkbox th{vertical-align:top}#chkbox .hit{color:var(--acc);font-weight:600}#chkbox details{margin-top:14px}#chkbox summary{cursor:pointer;color:var(--mut);font-size:13px}#chkbox td:not(:first-child),#chkbox th:not(:first-child){white-space:nowrap}@media(max-width:600px){#chkbox .tg{display:none}}
 button.jic{width:34px;height:34px;padding:0;border-radius:50%;font-size:14px;display:inline-grid;place-items:center}button.sm{padding:6px 13px;font-size:12px}
 .jmore{grid-column:2/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.jmore .jlink{flex:2;min-width:200px}.jmore .jnote{flex:1;min-width:120px}
 .jdn{font-size:12px;font-weight:600;color:var(--acc);background:rgba(120,183,149,.12);border-radius:999px;padding:4px 10px;text-align:center}
@@ -590,20 +590,14 @@ function checkBox(s) {
   const miss = [brandSum(a) == null && 'the 10 brand checks', !jauto(s, 'baseline') && 'the numbers', !(s.shots || []).some((x) => x.before) && 'a before screenshot'].filter(Boolean);
   const sc = (x, i) => (x.brand || [])[i] ?? '-';
   return `<div class="box" id="chkbox"><div class="jhd"><div><h2 style="margin:0">Trial scorecard</h2><p class="m" style="margin:4px 0 0;font-size:13px">${miss.length ? 'Day 0 still needs ' + esc(miss.length > 1 ? miss.slice(0, -1).join(', ') + ' and ' + miss[miss.length - 1] : miss[0]) + '.' : 'The Day 0 record is complete.'}</p></div>
-      <div><div class="k" style="margin-bottom:6px">Place you refresh</div><div class="plc">${Object.entries(PLACE).map(([k2, t]) => `<button data-pl="${k2}" class="${pl.includes(k2) ? 'on' : ''}" aria-pressed="${pl.includes(k2)}">${t}</button>`).join('')}</div></div></div>
+      <div><div class="k" style="margin-bottom:6px">Place you refresh</div><b>${pl.length ? pl.map((k2) => PLACE[k2]).join(', ') : 'Not set yet'}</b></div></div>
     <table class="bt" style="margin-top:14px"><thead><tr><th>Measure</th><th class="tg">Target</th><th>Day 0</th><th>Day ${DN(s)}</th><th>Change</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.label)}</td><td class="tg m">${esc(r.target)}</td><td class="t">${esc(r.a)}</td><td class="t ${r.hit ? 'hit' : ''}">${esc(r.z)}${r.hit ? ' ✓' : ''}</td><td class="t">${esc(r.ch)}</td></tr>`).join('')}</tbody></table>
-    ${pl.length ? '' : '<p class="m" style="margin:10px 0 0;font-size:13px">Pick the place you refresh to see its two checks.</p>'}
+    ${pl.length ? '' : '<p class="m" style="margin:10px 0 0;font-size:13px">Tell Claude which place you refresh, and its two checks show here.</p>'}
     ${reachBlock(c)}
-    <details><summary>See the 10 brand checks</summary><table class="bt"><thead><tr><th>0 missing, 1 partly there, 2 done</th><th>Day 0</th><th>Day ${DN(s)}</th></tr></thead><tbody>${CHECKS.map((t, i) => `<tr><td>${i + 1}. ${esc(t)}</td><td class="t">${sc(a, i)}</td><td class="t">${sc(z, i)}</td></tr>`).join('')}</tbody></table></details>
+    <details><summary>See the 10 brand checks</summary><table class="bt"><thead><tr><th>0 missing, 1 partly there, 2 done</th><th>Day 0</th><th>Day ${DN(s)}</th></tr></thead><tbody>${CHECKS.map((t, i) => `<tr><td>${i + 1}. ${esc(t)}${[[a, 'Day 0'], [z, 'Day ' + DN(s)]].map(([x, d]) => (x.why || [])[i] ? `<br><small class="m">${d}: ${esc(x.why[i])}</small>` : '').join('')}</td><td class="t">${sc(a, i)}</td><td class="t">${sc(z, i)}</td></tr>`).join('')}</tbody></table></details>
     ${c.useful ? `<p style="margin:14px 0 0"><span class="k">What was most useful</span><br>${esc(c.useful)}</p>` : ''}
-    <p class="m" style="margin:12px 0 0;font-size:13px">Claude scores the checks and saves them here. Only you see this.</p><span class="msg" id="cmsg"></span></div>`;
+    <p class="m" style="margin:12px 0 0;font-size:13px">Claude scores the checks and saves them here, so there is nothing to type in. Only you see this.</p></div>`;
 }
-$('#main').addEventListener('click', async (e) => {
-  const b = e.target.closest('#chkbox [data-pl]'); if (!b) return;
-  const s = DATA.studios.find((x) => x.slug === cur()), was = (s.check || {}).places || [], p = b.dataset.pl;
-  const r = await api({ method: 'POST', body: JSON.stringify({ action: 'check', slug: s.slug, places: was.includes(p) ? was.filter((x) => x !== p) : [...was, p] }) }).catch(() => ({ ok: false, body: {} }));
-  if (r.ok) { s.check = r.body.check; $('#chkbox').outerHTML = checkBox(s); } else { $('#cmsg').className = 'msg bad'; $('#cmsg').textContent = r.body.error || 'Could not save.'; }
-});
 
 // ---------- Goals by year and before / after screenshots (admin only) ----------
 function goalsBox(s) {
