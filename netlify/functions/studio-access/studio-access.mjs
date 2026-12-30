@@ -132,6 +132,8 @@ function cleanItems(o) {
 // brand = the 10 brand checks in the order of the SOP, each 0 missing, 1 partly there, 2 done. m = the numbers for the place that gets refreshed.
 const PLACES = ['youtube', 'instagram', 'website', 'google'];
 const CHECK_KEYS = ['yt_links', 'yt_playlists', 'ig_highlights', 'ig_pins', 'web_button', 'web_proof', 'gbp_details', 'gbp_unreplied'];
+// Follow-up numbers (Days 30, 60 and 90): one reading per window, so only windows of the same length get compared.
+const REACH_KEYS = ['yt_link_clicks', 'signups', 'sponsor_inquiries', 'profile_visits', 'link_taps', 'dm_inquiries', 'site_visitors', 'site_clicks', 'site_forms', 'gbp_calls', 'gbp_directions', 'gbp_clicks'];
 function mergeCheck(old, b) {
   const c = { places: [], useful: '', ...(old || {}) };
   if (Array.isArray(b.places)) c.places = PLACES.filter((p) => b.places.includes(p));
@@ -144,6 +146,14 @@ function mergeCheck(old, b) {
     for (const k of CHECK_KEYS) if (b.m && k in b.m) { const n = num(b.m[k], 1000); if (n == null) delete m[k]; else m[k] = Math.round(n); }
     s.m = m;
     c[b.side] = s;
+  }
+  // reach = { from, to, m }: saved by its last day; the same last day again updates it, and an emptied one is removed
+  const r = b.reach || {}, from = date(r.from), to = date(r.to);
+  if (from && to && from <= to) {
+    const list = (c.reach || []).filter((x) => x.to !== to), m = { ...((c.reach || []).find((x) => x.to === to) || {}).m };
+    for (const k of REACH_KEYS) if (r.m && k in r.m) { const n = num(r.m[k]); if (n == null) delete m[k]; else m[k] = Math.round(n); }
+    if (Object.keys(m).length) list.push({ from, to, m });
+    c.reach = list.sort((x, y) => x.to.localeCompare(y.to)).slice(-24);
   }
   return c;
 }
@@ -436,6 +446,7 @@ export default async (req) => {
   }
   if (b.action === 'check') {
     if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
+    if (b.reach && !(date(b.reach.from) && date(b.reach.to) && b.reach.from <= b.reach.to)) return json(400, { error: 'The numbers need a start date and an end date.' });
     const S = getStore('studio-check');
     const check = mergeCheck(await S.get(b.slug, { type: 'json', consistency: 'strong' }), b);
     await S.setJSON(b.slug, check);

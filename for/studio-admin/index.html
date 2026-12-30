@@ -567,6 +567,23 @@ function checkRows(s) {
   return rows.map(([label, target, x, y, ok, f]) => ({ label, target, a: x == null ? '-' : f ? f(x) : String(x), z: y == null ? '-' : f ? f(y) : String(y),
     ch: x == null || y == null ? '-' : f ? (x === y ? 'Same' : y ? 'Fixed' : 'Lost') : x === y ? 'Same' : (y > x ? '+' : '-') + Math.abs(y - x), hit: y != null && ok(y), both: x != null && y != null }));
 }
+// follow-up numbers, oldest window first; the change shows only when the first and latest windows are the same length
+const REACHM = [['yt_link_clicks', 'youtube', 'Main link clicks'], ['signups', 'youtube', 'Sign-ups'], ['sponsor_inquiries', 'youtube', 'Sponsor inquiries'],
+  ['profile_visits', 'instagram', 'Profile visits'], ['link_taps', 'instagram', 'Link taps'], ['dm_inquiries', 'instagram', 'Inquiries by message'],
+  ['site_visitors', 'website', 'Website visitors'], ['site_clicks', 'website', 'Main button clicks'], ['site_forms', 'website', 'Form requests'],
+  ['gbp_calls', 'google', 'Calls'], ['gbp_directions', 'google', 'Direction requests'], ['gbp_clicks', 'google', 'Website clicks from Google']];
+const rdays = (r) => Math.round((new Date(r.to + 'T12:00:00') - new Date(r.from + 'T12:00:00')) / 864e5) + 1;
+function reachBlock(c) {
+  const R = c.reach || [], pl = c.places || []; if (!R.length) return '';
+  const show = R.length > 4 ? [R[0], ...R.slice(-3)] : R, a = show[0], z = show[show.length - 1], fair = show.length > 1 && rdays(a) === rdays(z);
+  const rows = REACHM.filter(([k2, p]) => pl.includes(p) && show.some((r) => r.m[k2] != null)).map(([k2, , label]) => {
+    const x = a.m[k2], y = z.m[k2];
+    return `<tr><td>${label}</td>${show.map((r) => `<td class="t">${r.m[k2] != null ? r.m[k2].toLocaleString('en-US') : '-'}</td>`).join('')}${show.length > 1 ? `<td class="t">${fair && x != null && y != null ? (y === x ? 'Same' : (y > x ? '+' : '-') + Math.abs(y - x).toLocaleString('en-US')) : '-'}</td>` : ''}</tr>`;
+  }).join('');
+  if (!rows) return '';
+  return `<div class="k" style="margin-top:20px">Follow-up numbers</div><div style="overflow-x:auto"><table class="bt"><thead><tr><th>Number</th>${show.map((r) => `<th>${esc(jday(r.from))} to ${esc(jday(r.to))}<br><small>${rdays(r)} days</small></th>`).join('')}${show.length > 1 ? '<th>Change</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>
+    ${show.length > 1 && !fair ? '<p class="m" style="margin:8px 0 0;font-size:13px">The first and latest periods are different lengths, so no change is shown.</p>' : ''}`;
+}
 function checkBox(s) {
   const c = s.check || {}, pl = c.places || [], rows = checkRows(s), a = c.day0 || {}, z = c.day14 || {}, j = jstate(s);
   if (!j) return '';
@@ -576,6 +593,7 @@ function checkBox(s) {
       <div><div class="k" style="margin-bottom:6px">Place you refresh</div><div class="plc">${Object.entries(PLACE).map(([k2, t]) => `<button data-pl="${k2}" class="${pl.includes(k2) ? 'on' : ''}" aria-pressed="${pl.includes(k2)}">${t}</button>`).join('')}</div></div></div>
     <table class="bt" style="margin-top:14px"><thead><tr><th>Measure</th><th class="tg">Target</th><th>Day 0</th><th>Day ${DN(s)}</th><th>Change</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.label)}</td><td class="tg m">${esc(r.target)}</td><td class="t">${esc(r.a)}</td><td class="t ${r.hit ? 'hit' : ''}">${esc(r.z)}${r.hit ? ' ✓' : ''}</td><td class="t">${esc(r.ch)}</td></tr>`).join('')}</tbody></table>
     ${pl.length ? '' : '<p class="m" style="margin:10px 0 0;font-size:13px">Pick the place you refresh to see its two checks.</p>'}
+    ${reachBlock(c)}
     <details><summary>See the 10 brand checks</summary><table class="bt"><thead><tr><th>0 missing, 1 partly there, 2 done</th><th>Day 0</th><th>Day ${DN(s)}</th></tr></thead><tbody>${CHECKS.map((t, i) => `<tr><td>${i + 1}. ${esc(t)}</td><td class="t">${sc(a, i)}</td><td class="t">${sc(z, i)}</td></tr>`).join('')}</tbody></table></details>
     ${c.useful ? `<p style="margin:14px 0 0"><span class="k">What was most useful</span><br>${esc(c.useful)}</p>` : ''}
     <p class="m" style="margin:12px 0 0;font-size:13px">Claude scores the checks and saves them here. Only you see this.</p><span class="msg" id="cmsg"></span></div>`;
