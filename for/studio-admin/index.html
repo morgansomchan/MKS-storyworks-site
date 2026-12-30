@@ -277,7 +277,9 @@ textarea.notes{width:100%;min-height:150px;background:#0f1012;border:1px solid v
 .jbt{display:flex;gap:8px;align-items:center}
 #jbox select.jsel{font-weight:600;padding-right:28px}.jsel.js-sent{color:var(--ink)!important;background:var(--acc)!important;border-color:var(--acc)!important}.jsel.js-ready,.jsel.js-today{color:var(--gold)!important;border-color:rgba(201,178,124,.55)!important}.jsel.js-late{color:var(--red)!important;border-color:rgba(239,95,95,.55)!important}
 .jauto{font-size:12px;font-weight:600;color:var(--acc);border:1px solid rgba(120,183,149,.45);border-radius:999px;padding:6px 12px}
-.jdate{width:138px}button.jic{width:34px;height:34px;padding:0;border-radius:50%;font-size:14px;display:inline-grid;place-items:center}button.sm{padding:6px 13px;font-size:12px}
+.jdate{width:138px}.jdl{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+#chkbox td,#chkbox th{vertical-align:top}#chkbox .hit{color:var(--acc);font-weight:600}#chkbox details{margin-top:14px}#chkbox summary{cursor:pointer;color:var(--mut);font-size:13px}#chkbox td:not(:first-child),#chkbox th:not(:first-child){white-space:nowrap}@media(max-width:600px){#chkbox .tg{display:none}}
+button.jic{width:34px;height:34px;padding:0;border-radius:50%;font-size:14px;display:inline-grid;place-items:center}button.sm{padding:6px 13px;font-size:12px}
 .jmore{grid-column:2/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.jmore .jlink{flex:2;min-width:200px}.jmore .jnote{flex:1;min-width:120px}
 .jdn{font-size:12px;font-weight:600;color:var(--acc);background:rgba(120,183,149,.12);border-radius:999px;padding:4px 10px;text-align:center}
 .jform{display:grid;grid-template-columns:1fr auto auto;gap:10px 14px;align-items:end;background:var(--card2);border:1px solid var(--acc);border-radius:14px;padding:14px;margin:0 0 8px}.jform .jft{grid-column:1/-1;font-size:14px!important;padding:10px 12px!important}
@@ -342,6 +344,7 @@ button.jaddb{width:100%;margin:6px 0 0 26px;width:calc(100% - 26px);background:n
 
 <script>
 const $ = (s, r = document) => r.querySelector(s);
+const DN = (s) => (s.trial && s.trial.days) || 14; // the day of the final review
 const LV = [['cold', 'Before booking'], ['warm', 'After booking'], ['full', 'Free trial']];
 const LVN = Object.fromEntries(LV);
 const STAGE = { cold: 0, warm: 1, full: 2 };
@@ -539,6 +542,63 @@ function benchBox(s) {
   </div>`;
 }
 
+// ---------- Trial scorecard: the same checks on Day 0 and at the final review (admin only, saved through the API, action "check") ----------
+const PLACE = { youtube: 'YouTube channel', instagram: 'Instagram', website: 'Website home page', google: 'Google profile' };
+const CHECKS = ['Name and handle match everywhere', 'Profile image matches everywhere', 'Banner or cover says what they are about', 'Bio says who, for whom and why to follow', 'One main link works and leads to the goal',
+  'Colors and fonts match', 'Best content is easy to find', 'Proof is visible', 'Easy to see how to get in touch', 'Website or link page matches, with one next step'];
+// [key, place, label, target, met?]
+const CHECKM = [
+  ['yt_links', 'youtube', 'Working channel links', '1 or more', (v) => v >= 1], ['yt_playlists', 'youtube', 'Playlists for the best topics', '3 or more', (v) => v >= 3],
+  ['ig_highlights', 'instagram', 'Labeled highlights', '4 or more', (v) => v >= 4], ['ig_pins', 'instagram', 'Pinned posts that support the goal', '3 of 3', (v) => v >= 3],
+  ['web_button', 'website', 'Main button shows first on a phone', 'Yes', (v) => v >= 1], ['web_proof', 'website', 'Proof on the home page', '3 or more', (v) => v >= 3],
+  ['gbp_details', 'google', 'Correct profile details', '5 of 5', (v) => v >= 5], ['gbp_unreplied', 'google', 'Reviews without a reply', '0', (v) => v === 0],
+];
+const brandSum = (x) => x && (x.brand || []).length === 10 && x.brand.every((n) => n != null) ? x.brand.reduce((a, n) => a + n, 0) : null; // no total until all 10 are scored
+// Day 0 is complete with the numbers, one before screenshot and all 10 brand checks; the date is the last of the three
+function recordDone(s) {
+  const n = jauto(s, 'baseline'), c = (s.check || {}).day0, sh = (s.shots || []).filter((x) => x.before).map((x) => x.before.date).sort()[0];
+  return n && sh && brandSum(c) != null ? [n, sh, c.date].sort().pop() : '';
+}
+function checkRows(s) {
+  const c = s.check || {}, a = c.day0 || {}, z = c.day14 || {}, j = jstate(s), am = a.m || {}, zm = z.m || {};
+  const rows = [['Brand check, out of 20', '17 or more', brandSum(a), brandSum(z), (v) => v >= 17]];
+  if (j) rows.push(['Deliverables finished', `${j.total} of ${j.total}`, 0, j.done, (v) => v >= j.total]);
+  for (const [k2, p, label, target, ok] of CHECKM) if ((c.places || []).includes(p)) rows.push([label, target, am[k2] ?? null, zm[k2] ?? null, ok, k2 === 'web_button' ? (v) => (v ? 'Yes' : 'No') : null]);
+  return rows.map(([label, target, x, y, ok, f]) => ({ label, target, a: x == null ? '-' : f ? f(x) : String(x), z: y == null ? '-' : f ? f(y) : String(y),
+    ch: x == null || y == null ? '-' : f ? (x === y ? 'Same' : y ? 'Fixed' : 'Lost') : x === y ? 'Same' : (y > x ? '+' : '-') + Math.abs(y - x), hit: y != null && ok(y), both: x != null && y != null }));
+}
+// follow-up numbers, oldest window first; the change shows only when the first and latest windows are the same length
+const REACHM = [['yt_link_clicks', 'youtube', 'Main link clicks'], ['signups', 'youtube', 'Sign-ups'], ['sponsor_inquiries', 'youtube', 'Sponsor inquiries'],
+  ['profile_visits', 'instagram', 'Profile visits'], ['link_taps', 'instagram', 'Link taps'], ['dm_inquiries', 'instagram', 'Inquiries by message'],
+  ['site_visitors', 'website', 'Website visitors'], ['site_clicks', 'website', 'Main button clicks'], ['site_forms', 'website', 'Form requests'],
+  ['gbp_calls', 'google', 'Calls'], ['gbp_directions', 'google', 'Direction requests'], ['gbp_clicks', 'google', 'Website clicks from Google']];
+const rdays = (r) => Math.round((new Date(r.to + 'T12:00:00') - new Date(r.from + 'T12:00:00')) / 864e5) + 1;
+function reachBlock(c) {
+  const R = c.reach || [], pl = c.places || []; if (!R.length) return '';
+  const show = R.length > 4 ? [R[0], ...R.slice(-3)] : R, a = show[0], z = show[show.length - 1], fair = show.length > 1 && rdays(a) === rdays(z);
+  const rows = REACHM.filter(([k2, p]) => pl.includes(p) && show.some((r) => r.m[k2] != null)).map(([k2, , label]) => {
+    const x = a.m[k2], y = z.m[k2];
+    return `<tr><td>${label}</td>${show.map((r) => `<td class="t">${r.m[k2] != null ? r.m[k2].toLocaleString('en-US') : '-'}</td>`).join('')}${show.length > 1 ? `<td class="t">${fair && x != null && y != null ? (y === x ? 'Same' : (y > x ? '+' : '-') + Math.abs(y - x).toLocaleString('en-US')) : '-'}</td>` : ''}</tr>`;
+  }).join('');
+  if (!rows) return '';
+  return `<div class="k" style="margin-top:20px">Follow-up numbers</div><div style="overflow-x:auto"><table class="bt"><thead><tr><th>Number</th>${show.map((r) => `<th>${esc(jday(r.from))} to ${esc(jday(r.to))}<br><small>${rdays(r)} days</small></th>`).join('')}${show.length > 1 ? '<th>Change</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>
+    ${show.length > 1 && !fair ? '<p class="m" style="margin:8px 0 0;font-size:13px">The first and latest periods are different lengths, so no change is shown.</p>' : ''}`;
+}
+function checkBox(s) {
+  const c = s.check || {}, pl = c.places || [], rows = checkRows(s), a = c.day0 || {}, z = c.day14 || {}, j = jstate(s);
+  if (!j) return '';
+  const miss = [brandSum(a) == null && 'the 10 brand checks', !jauto(s, 'baseline') && 'the numbers', !(s.shots || []).some((x) => x.before) && 'a before screenshot'].filter(Boolean);
+  const sc = (x, i) => (x.brand || [])[i] ?? '-';
+  return `<div class="box" id="chkbox"><div class="jhd"><div><h2 style="margin:0">Trial scorecard</h2><p class="m" style="margin:4px 0 0;font-size:13px">${miss.length ? 'Day 0 still needs ' + esc(miss.length > 1 ? miss.slice(0, -1).join(', ') + ' and ' + miss[miss.length - 1] : miss[0]) + '.' : 'The Day 0 record is complete.'}</p></div>
+      <div><div class="k" style="margin-bottom:6px">Place you refresh</div><b>${pl.length ? pl.map((k2) => PLACE[k2]).join(', ') : 'Not set yet'}</b></div></div>
+    <table class="bt" style="margin-top:14px"><thead><tr><th>Measure</th><th class="tg">Target</th><th>Day 0</th><th>Day ${DN(s)}</th><th>Change</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.label)}</td><td class="tg m">${esc(r.target)}</td><td class="t">${esc(r.a)}</td><td class="t ${r.hit ? 'hit' : ''}">${esc(r.z)}${r.hit ? ' ✓' : ''}</td><td class="t">${esc(r.ch)}</td></tr>`).join('')}</tbody></table>
+    ${pl.length ? '' : '<p class="m" style="margin:10px 0 0;font-size:13px">Tell Claude which place you refresh, and its two checks show here.</p>'}
+    ${reachBlock(c)}
+    <details><summary>See the 10 brand checks</summary><table class="bt"><thead><tr><th>0 missing, 1 partly there, 2 done</th><th>Day 0</th><th>Day ${DN(s)}</th></tr></thead><tbody>${CHECKS.map((t, i) => `<tr><td>${i + 1}. ${esc(t)}${[[a, 'Day 0'], [z, 'Day ' + DN(s)]].map(([x, d]) => (x.why || [])[i] ? `<br><small class="m">${d}: ${esc(x.why[i])}</small>` : '').join('')}</td><td class="t">${sc(a, i)}</td><td class="t">${sc(z, i)}</td></tr>`).join('')}</tbody></table></details>
+    ${c.useful ? `<p style="margin:14px 0 0"><span class="k">What was most useful</span><br>${esc(c.useful)}</p>` : ''}
+    <p class="m" style="margin:12px 0 0;font-size:13px">Claude scores the checks and saves them here, so there is nothing to type in. Only you see this.</p></div>`;
+}
+
 // ---------- Goals by year and before / after screenshots (admin only) ----------
 function goalsBox(s) {
   const G = s.goals || [], booked = igNow(s, 'speaking') || 0;
@@ -625,6 +685,7 @@ function day30Report(s) {
       + (X.extra != null ? `<p><b>${sgn(X.extra)} views</b> above your typical video${X.rpm.real && X.ytUsd != null ? `, about <b>${money(X.ytUsd)}</b> in YouTube revenue at your RPM of $${(+X.rpm.v).toFixed(2)}` : ''}.</p>` : '') : '')
     + (X.inc ? `<p><b>${money(X.inc)}</b> in sponsor and other income we brought in.</p>` : '')
     + (shipL ? `<h2>What we shipped</h2><table><tbody>${shipL}</tbody></table>` : '');
+  const chk = checkRows(s).filter((r) => r.both).map((r) => `<tr><td>${esc(r.label)}</td><td>${esc(r.a)}</td><td>${esc(r.z)}</td><td class="${r.hit ? 'up' : ''}">${esc(r.ch)}</td></tr>`).join('');
   const w = window.open('', '_blank');
   w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(s.name)} · Day ${N} report</title>
 <style>body{font:15px/1.5 Inter,system-ui,sans-serif;color:#141414;max-width:760px;margin:40px auto;padding:0 24px}
@@ -636,8 +697,9 @@ table{width:100%;border-collapse:collapse;margin:8px 0 24px}th,td{text-align:lef
 @media print{body{margin:0 auto}}</style>
 <h1>${esc(s.name)}: your first ${N} days</h1><div class="sub">Day 0: ${d0} · Report date: ${today} · Prepared by MKS Storyworks</div>
 <div class="hs">${ig ? hero('speaking', 'Speaking events', 'i') + hero('coaching', 'Coaching calls', 'i') + hero('followers', 'Followers', 'n1') : hero('typical', 'Typical views', 'n') + hero('subs', 'Subscribers', 'n') + hero('yt_revenue', 'Monthly revenue', '$')}</div>
+${chk ? `<h2>Your brand, before and after</h2><table><thead><tr><th>Measure</th><th>Day 0</th><th>Day ${N}</th><th>Change</th></tr></thead><tbody>${chk}</tbody></table>` : ''}
 ${shipBlock}
-<h2>Day 0 vs today</h2><table><thead><tr><th>Metric</th><th>Day 0</th><th>Today</th><th>Change</th></tr></thead><tbody>${rows || '<tr><td colspan=4>No numbers yet.</td></tr>'}</tbody></table>
+<h2>Day 0 vs today</h2>${chk ? '<p style="color:#666;margin:0">These are early signs. People need time to see the new brand, so we compare them again at Days 30, 60 and 90.</p>' : ''}<table><thead><tr><th>Metric</th><th>Day 0</th><th>Today</th><th>Change</th></tr></thead><tbody>${rows || '<tr><td colspan=4>No numbers yet.</td></tr>'}</tbody></table>
 ${peers ? `<h2>How the comparison channels sit today</h2><table><thead><tr><th>Channel</th><th>Subs</th><th>Typical views</th><th>Views per sub</th></tr></thead><tbody>${peers}</tbody></table>` : ''}
 <div class="foot">${ig ? 'Typical Reel views = the middle of the last 12 Reels. Numbers from Instagram Insights and Squarespace Analytics.' : 'Typical views = the middle of the last 12 long videos. Revenue, RPM and click-through come from YouTube Analytics (28 days, baseline = the 28 days before Day 0).'}</div>
 <script>setTimeout(()=>print(),300)<\/script>`);
@@ -684,7 +746,7 @@ function select(slug) {
       <div class="msg" id="lvmsg" style="grid-column:1/-1"></div>
     </div>
 
-    ${isActive(s) ? journeyBox(s) : ''}
+    ${isActive(s) ? journeyBox(s) + checkBox(s) : ''}
     ${isActive(s) || (s.results && (s.results.videos.length || s.results.log.length)) ? resultsBox(s) : ''}
     <div class="kpis">
       <div class="kpi"><div class="k">Page opens</div><div class="n">${st.opens || 0}</div><div class="s">${last7} in the last 7 days</div></div>
@@ -990,7 +1052,7 @@ async function loadCalls() {
 
 // ---------- Journey: what every client gets after signing, and whether each client is ahead, on pace or behind ----------
 // Steps are set on a 14-day trial; longer trials (Harry, Alexa: 30) stretch the same days. "Paused" shifts every due date (holidays).
-const JAUTO = { '': 'I tick it myself', trial: 'When their trial starts', baseline: 'When Day 0 is saved', kickoff: 'When the kickoff form is sent', assets: 'When the upload box is sent', video1: 'When 1 MKS video is tagged', video2: 'When 2 MKS videos are tagged' };
+const JAUTO = { '': 'I tick it myself', trial: 'When their trial starts', baseline: 'When Day 0 numbers are saved', record: 'When the Day 0 record is complete', kickoff: 'When the kickoff form is sent', assets: 'When the upload box is sent', video1: 'When 1 MKS video is tagged', video2: 'When 2 MKS videos are tagged' };
 const JPHASE = [[0, 'Start'], [1, 'Kickoff'], [4, 'First week'], [8, 'Second week'], [14, 'Wrap-up']];
 const jphase = (d) => JPHASE.filter(([n]) => d >= n).pop()[1];
 const JWHO = { mks: 'You', client: 'Client', both: 'Both' };
@@ -1007,6 +1069,7 @@ function jauto(s, a) {
   return a === 'trial' ? (s.trial && s.trial.start ? iso10(s.trial.start) : '')
     : a === 'baseline' && isIG(s) ? (b && b.first.followers && b.first.site_visitors ? [b.first.followers, b.first.site_visitors].sort().pop() : '')
     : a === 'baseline' ? (b && b.day0 ? b.day0 : R.bench.h48 ? iso10(s.trial ? s.trial.start : Date.now()) : '')
+    : a === 'record' ? recordDone(s)
     : a === 'kickoff' || a === 'assets' ? ((docs[a] || {}).sent ? iso10(docs[a].sent) : '')
     : a === 'video1' ? (vids[0] || '') : a === 'video2' ? (vids[1] || '') : '';
 }
@@ -1017,8 +1080,9 @@ function jstate(s) {
   const start = new Date(t.start); start.setHours(12, 0, 0, 0);
   const today = ymd(new Date()), dayN = Math.max(0, Math.floor((Date.now() - start) / 864e5) - (J.pause || 0));
   const rows = (s.own_steps || jsteps().filter((st) => japplies(st, s))).slice().sort((a, b) => a.day - b.day).map((st) => {
-    const it = items[st.id] || {}, dd = Math.round(st.day * scale);
-    const due = ymd(new Date(start.getTime() + (dd + (J.pause || 0)) * 864e5));
+    const it = items[st.id] || {}, d0 = Math.round(st.day * scale);
+    const due = it.due || ymd(new Date(start.getTime() + (d0 + (J.pause || 0)) * 864e5)); // it.due = a date Morgan set for this client
+    const dd = it.due ? Math.round((new Date(it.due + 'T12:00:00') - start) / 864e5) : d0;
     const a0 = st.auto ? jauto(s, st.auto) : '', auto = a0 && a0 <= today ? a0 : '', sent = it.sent || auto;
     const state = it.skip ? 'skip' : sent ? 'sent' : it.ready ? 'ready' : due < today ? 'late' : due === today ? 'today' : 'todo';
     const late = sent && sent > due ? Math.round((new Date(sent) - new Date(due)) / 864e5) : 0;
@@ -1056,14 +1120,14 @@ function journeyBox(s) {
         ${r.it.link ? `<a href="${esc(r.it.link)}" target="_blank" rel="noopener" class="jl">↗ Open file</a>` : ''}${r.it.note ? `<span class="jn">${esc(r.it.note)}</span>` : ''}</div>
       <div class="jbt">${r.autoSent ? `<span class="jauto" title="${esc(JAUTO[r.st.auto])}">✓ Sent · auto</span>` : sel(r)}
         ${r.it.sent ? `<input type="date" class="jdate" value="${esc(r.it.sent)}" title="Date sent">` : ''}
-        <button class="jic" data-j="more" title="${s.own_steps ? 'Edit the step, add a link or note' : 'Add a link or note'}">${s.own_steps || r.it.link || r.it.note ? '✎' : '🔗'}</button></div>
-      <div class="jmore hid"><input class="jlink" placeholder="Link to the file (Drive, Canva, PDF)" value="${esc(r.it.link || '')}"><input class="jnote" placeholder="Note" value="${esc(r.it.note || '')}">${s.own_steps ? jown(s, r.st) : ''}<button class="sm p" data-j="savemore">Save</button><button class="lnk" data-j="more">Cancel</button>${s.own_steps ? '<button class="lnk jdanger" data-j="delstep">Remove step</button>' : ''}</div>
+        <button class="jic" data-j="more" title="${s.own_steps ? 'Edit the step, add a link or note' : 'Change the due date, add a link or note'}">✎</button></div>
+      <div class="jmore hid"><input class="jlink" placeholder="Link to the file (Drive, Canva, PDF)" value="${esc(r.it.link || '')}"><input class="jnote" placeholder="Note" value="${esc(r.it.note || '')}">${s.own_steps ? '' : `<label class="jdl">Due <input type="date" class="jdue" value="${esc(r.due)}" data-was="${esc(r.due)}"></label>`}${s.own_steps ? jown(s, r.st) : ''}<button class="sm p" data-j="savemore">Save</button><button class="lnk" data-j="more">Cancel</button>${s.own_steps ? '<button class="lnk jdanger" data-j="delstep">Remove step</button>' : ''}</div>
     </div>`;
   const groups = jgroup(j.rows, (r) => r.st.day).map((g) => `<div class="jph ${g.p === j.stage ? 'now' : ''}"><div class="jphh"><b>${esc(g.p)}${g.p === j.stage ? ' · now' : ''}</b><span>${esc(jday(g.rows[0].due))}${g.rows.length > 1 && g.rows[g.rows.length - 1].due !== g.rows[0].due ? ' to ' + esc(jday(g.rows[g.rows.length - 1].due)) : ''}</span></div>${g.rows.map(row).join('')}</div>`).join('');
   const PZ = [0, 3, 5, 7, 10, 14, 15, 21, 30];
   if (!PZ.includes(j.pause)) PZ.push(j.pause);
   return `<div class="box" id="jbox">
-    <div class="jhd"><div><h2 style="margin:0">Deliverables</h2><p class="m" style="margin:4px 0 0;font-size:13px">${stageTag2(j)} · Day ${Math.min(j.dayN, j.days)} of ${j.days} · ${j.done} of ${j.total} sent</p></div>
+    <div class="jhd"><div><h2 style="margin:0">Deliverables</h2><p class="m" style="margin:4px 0 0;font-size:13px">${stageTag2(j)} · Day ${Math.min(j.dayN, j.days)} of ${j.days} · ${j.done} of ${j.total} done</p></div>
       <div class="row">${paceTag(j)}<select class="jpause" title="Days the clock stopped (holidays). Pushes every due date back.">${PZ.sort((a, b) => a - b).map((n) => `<option value="${n}" ${n === j.pause ? 'selected' : ''}>${n ? 'Paused ' + n + ' days' : 'No pause'}</option>`).join('')}</select>${s.own_steps ? '<button class="sm" data-j="addstep">+ Add a step</button>' : '<a class="btn sm" href="#journey">Edit steps</a>'}</div></div>
     <div class="jbar"><i style="width:${Math.round(j.done / Math.max(1, j.total) * 100)}%"></i><em style="left:${Math.min(100, Math.round(j.dayN / j.days * 100))}%"><span>Today</span></em></div>
     <div class="jtl">${groups}</div><div class="msg" id="jmsg"></div></div>`;
@@ -1089,7 +1153,7 @@ $('#main').addEventListener('click', async (e) => {
   const row = b.closest('.jitem'), it = s.journey.items[row.dataset.id] = s.journey.items[row.dataset.id] || {};
   if (b.dataset.j === 'more') { row.querySelector('.jmore').classList.toggle('hid'); return; }
   it.link = row.querySelector('.jlink').value.trim(); it.note = row.querySelector('.jnote').value.trim();
-  if (!s.own_steps) return saveJourney(s);
+  if (!s.own_steps) { const d = row.querySelector('.jdue'); if (!d.value) delete it.due; else if (d.value !== d.dataset.was) it.due = d.value; return saveJourney(s); }
   const t = row.querySelector('.jot').value.trim(), day = +row.querySelector('.jod').value, who = row.querySelector('.jow').value;
   await saveJourney(s, 'Saved. Their page shows it too.', s.own_steps.map((x) => x.id === row.dataset.id ? { ...x, t: t || x.t, day, who } : x));
 });
@@ -1151,7 +1215,7 @@ $('#v-journey').addEventListener('click', async (e) => {
     const id = f.dataset.id;
     if (a === 'del') { if (!confirm('Remove this step for every client?')) return; steps = steps.filter((x) => x.id !== id); }
     if (a === 'save') {
-      const x = { id: id === 'new' ? 's' + Date.now().toString(36) : id, t: f.querySelector('.jft').value.trim(), day: +f.querySelector('.jfd').value, auto: f.querySelector('.jfa').value,
+      const x = { ...(steps.find((y) => y.id === id) || {}), id: id === 'new' ? 's' + Date.now().toString(36) : id, t: f.querySelector('.jft').value.trim(), day: +f.querySelector('.jfd').value, auto: f.querySelector('.jfa').value,
         for: f.querySelector('.jff').value, only: [...f.querySelectorAll('.jpick input:checked')].map((c) => c.value) };
       if (!x.t) { f.querySelector('.jft').focus(); return; }
       steps = id === 'new' ? [...steps, x] : steps.map((y) => y.id === id ? x : y);
@@ -1405,7 +1469,7 @@ const TOOLKIT = [
     { img: 'kickoff', t: 'Kickoff questionnaire', how: 'send', when: 'Right after the call.', what: '16 questions in 6 parts, filled in on their page. Answers show on their creator page.' },
     { img: 'upload', t: 'Brand files upload', how: 'send', when: 'With the kickoff.', what: 'Logos, photos and clips go straight to their Drive folder.' },
     { t: 'Brand guide', how: 'skill', cmd: '/brand-guide', when: 'Week 1, once they pick a look.', what: 'The new identity, not the flaws: who they are, logo, colors, fonts, voice, thumbnail and title rules, series badge.', isnew: true },
-    { img: 'plan', t: 'Video plan', how: 'here', link: '#creators', when: 'Week 1 to 3.', what: 'Ideas per creator with a proven example and why it worked. On each creator page.' },
+    { img: 'plan', t: 'Video plan', how: 'here', link: '#creators', when: 'Day 12, for the starter plan.', what: 'Ideas per creator with a proven example and why it worked. On each creator page.' },
     { img: 'day30', t: 'Day 14 report', how: 'here', link: '#creators', when: 'Day 14 review call.', what: 'Day 0 vs today on every number, as a PDF. Creator page, Benchmarks.' },
   ]],
   ['Running the business', 'Clients, money and setup.', [

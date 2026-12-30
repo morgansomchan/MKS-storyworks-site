@@ -27,7 +27,7 @@ KICKOFF = json.loads((ROOT / "for" / "_src" / "kickoff.json").read_text())
 E = html.escape  # plain text fields are escaped; *_html fields are trusted markup we write
 VIEWS = ("cold", "warm", "full")
 # founding spots shown on the end card; set SPOTS_LEFT to a number only while it is true
-SPOTS_TOTAL, SPOTS_LEFT = 5, 3
+SPOTS_TOTAL, SPOTS_LEFT = 5, 2
 # free trial length: 14 days, except creators promised the original 30 ("trial_days": 30 in their JSON)
 TRIAL_DAYS = 14
 
@@ -40,18 +40,29 @@ def after_trial(d, x):
     return "money" in tl or "kit" in tl or "graphics" in tl
 
 
+def trial_files(d):
+    """14-day creators: the file cards show what the free trial delivers (Free trial SOP), then what comes after it."""
+    if d.get("trial_days", TRIAL_DAYS) >= 30 or not d.get("locked"):
+        return
+    new = {"brand deck": ("New brand identity", "Up to 3 options built around you. You pick 1"),
+           "performance report": ("Channel refresh", "Banner, bio, links and playlists, live on your channel"),
+           "90-day calendar": ("Starter plan", "One page to run with: 5 video ideas and a series for later")}
+    out = [dict(x, title=new[x["title"].lower()][0], text=new[x["title"].lower()][1]) if x["title"].lower() in new and not x.get("file") else x for x in d["locked"]]
+    d["locked"] = sorted(out, key=lambda x: after_trial(d, x))
+
+
 def trialize(html, d):
     """14-day creators: the 30-day founding month copy becomes the 14-day free trial."""
     if d.get("trial_days", TRIAL_DAYS) >= 30:
         return html
     for a, b in [
         ("Week 1: your brand deck and series kit. Weeks 2 and 3: two videos packaged and thumbnail-tested. Week 4: your money plan and sponsor one-pager. The first 30 days are on me.",
-         "Week 1: your brand deck, performance report and 90-day plan. Week 2: two videos packaged and thumbnail-tested, then we review your numbers on day 14. The first 14 days are on me."),
+         f"Week 1: your brand audit and a new brand identity. Week 2: your channel refresh{d.get('trial_extra', '')} and a one-page starter plan. On day 14 we compare before and after. The first 14 days are on me."),
         ("Claim free 30 days", "Claim free 14 days"), ("first 30 days", "first 14 days"),
         ("Founding month", "Free trial"), ("founding month", "free trial"),
         # money plan and kits come after the trial
         ("Your series kit: thumbnail template, end cards and IG covers, your 90-day calendar and money tracker.",
-         "Your brand deck, performance report and 90-day calendar."),
+         "Your new brand identity, your channel refresh and a one-page starter plan."),
         ("Money · in your free trial", "Money · after the trial"),
     ]:
         html = html.replace(a, b)
@@ -447,6 +458,7 @@ def kickoff_tab(d):
 
 
 def render(d, view=None, base="", preview=False):
+    trial_files(d)
     global VIEW_DIR
     VIEW_DIR = str(ROOT / "for" / f"{d['slug']}-{d['code']}")
     view = view or d.get("access", "warm")

@@ -31,7 +31,7 @@ const COPY = {
     body: (s) => [
       `Welcome in, ${s.first}. Your ${term(s)} has started and every part of your studio page is now open.`,
       term(s) === 'free trial'
-        ? 'That includes the full 90-day plan, your earnings tracker and your trial files as they land: the brand deck, the performance report and the 90-day calendar.'
+        ? 'Your trial files land there as they are ready: your brand audit, your new brand identity, your channel refresh and a one-page starter plan.'
         : 'That includes the full 90-day plan, your money plan and earnings tracker, and your handoff files: the brand deck, the series kit, on-screen graphics and the 90-day calendar.',
       'This page is where we work from now on. I update it as we go, so keep the link close.',
     ],

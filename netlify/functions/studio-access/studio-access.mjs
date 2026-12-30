@@ -26,10 +26,14 @@
 //   POST /api/studio-access {action: "journey", steps: [...]}  saves the client journey (what every client gets and on which day)
 //   POST /api/studio-access {action: "journey", slug, items: {...}, pause?}  one client's deliverables: ready / sent / skipped dates
 //        steps: {id, t, day, auto, for: '' | d14 | d30 | pick, only: [slugs]}
-//        (Blobs "studio-journey": key "@steps" = the journey, key <slug> = that client's checklist)
+//        (Blobs "studio-journey": key "@steps-2027" = the journey, key <slug> = that client's checklist)
 //        Instagram clients have their own list: {slug, items, pause?, steps: [...]} saves it, without steps the saved list stays
 //   POST /api/studio-access {action: "ig", slug, date, metrics: {...}}  Instagram and website numbers for one day (Blobs "studio-ig"); empty metrics removes the day
 //   POST /api/studio-access {action: "goals", slug, goals: [...]}  the client's yearly goals (Blobs "studio-goals"), admin only
+//   POST /api/studio-access {action: "check", slug, places?, side?: day0 | day14, date?, brand?, why?, m?, reach?, useful?}  the trial scorecard (Blobs "studio-check"), admin only.
+//        Claude scores and saves it; GET returns it as studios[].check. Saves merge, so partial ones are safe.
+//   POST /api/studio-access {action: "check", slug, places?, side?: day0 | day14, date?, brand?, why?, m?, reach?, useful?}  the trial scorecard (Blobs "studio-check"), admin only.
+//        Claude scores and saves it; GET returns it as studios[].check. Saves merge, so partial ones are safe.
 //   POST /api/studio-access {action: "shot-save", slug, id, side: before | after, t?, group?, img?, date?, clear?}  before and after screenshots
 //   POST /api/studio-access {action: "shot-get", slug, id, side}   (Blobs "studio-shots": key <slug> = the list, <slug>/<id>/<side> = the JPEG), admin only
 //   POST /api/studio-access {action: "drive-connect"}  returns the Google sign-in link that connects Morgan's Drive for uploads
@@ -87,24 +91,26 @@ function cleanResults(r) {
   };
 }
 
-// The client journey: what every client gets after signing and on which day of a 14-day trial.
-// Longer trials (Harry and Alexa: 30 days) stretch the same days to fit. Morgan edits it in the admin Journey view.
-// "auto" ticks a step from data the admin already has: trial = trial started, baseline = Day 0 saved,
-// kickoff / assets = that Client resource was sent, video1 / video2 = that many MKS videos tagged in Results.
+// The client journey: the seven steps of the free trial, with the day each is due in a 14-day trial (Free trial SOP, Dec 30).
+// Longer trials (Harry and Alexa: 30 days) stretch the same days to fit, and one client's due date can be moved on their
+// checklist. Morgan edits the steps in the admin Journey view.
+// "auto" ticks a step from data the admin already has: trial = trial started, baseline = Day 0 numbers saved,
+// record = Day 0 numbers, a before screenshot and all 10 brand checks saved, kickoff / assets = that Client resource
+// was sent, video1 / video2 = that many MKS videos tagged in Results.
 const JOURNEY = [
-  { id: 'portal', t: 'Portal access (studio page opened to Free trial)', day: 0, auto: 'trial' },
-  { id: 'day0', t: 'Day 0 benchmark saved', day: 0, auto: 'baseline' },
-  { id: 'kickoff', t: 'Kickoff questionnaire sent', day: 1, auto: 'kickoff' },
-  { id: 'call', t: 'Kickoff call', day: 2 },
+  { id: 'day0', t: 'Day 0 record (numbers, before screenshots, brand check)', day: 0, auto: 'record' },
+  { id: 'goal', t: 'Goal and access (one main goal, the place to refresh, logins)', day: 2, who: 'both' },
   { id: 'audit', t: 'Brand audit report', day: 5 },
-  { id: 'rebrand', t: 'Rebrand deck / brand guide', day: 7 },
-  { id: 'plan90', t: '90-day plan', day: 7 },
-  { id: 'video1', t: 'Video 1 packaged (title, thumbnail, intro)', day: 10, auto: 'video1' },
-  { id: 'video2', t: 'Video 2 packaged', day: 13, auto: 'video2' },
-  { id: 'perf', t: 'Performance report', day: 13 },
-  { id: 'review', t: 'End-of-trial review call', day: 14 },
+  { id: 'look', t: 'New brand identity picked', day: 7, who: 'both' },
+  { id: 'videos2', t: 'Two videos already shot: angle, titles and thumbnail concepts', day: 9, for: 'pick', only: ['not-a-scratch-golfer-hcpw'] },
+  { id: 'refresh', t: 'Profile or page refresh, live', day: 11 },
+  { id: 'signup', t: 'Sign-up page for the main link', day: 11, for: 'pick', only: ['not-a-scratch-golfer-hcpw'] },
+  { id: 'plan', t: 'Starter plan (one page: 5 ideas and a suggested series)', day: 12 },
+  { id: 'review', t: 'Final review: before and after, next step', day: 14, who: 'both' },
 ];
-const AUTOS = ['', 'trial', 'baseline', 'kickoff', 'assets', 'video1', 'video2'];
+// Steps edited in the admin. The first key ('@steps') held the old two-video trial, so it is no longer read.
+const STEPS_KEY = '@steps-2027';
+const AUTOS = ['', 'trial', 'baseline', 'record', 'kickoff', 'assets', 'video1', 'video2'];
 function cleanSteps(a) {
   const seen = new Set();
   return (Array.isArray(a) ? a : []).slice(0, 60).map((x) => ({
@@ -120,10 +126,42 @@ function cleanItems(o) {
   const out = {};
   for (const [id, v] of Object.entries(o && typeof o === 'object' ? o : {}).slice(0, 100)) {
     if (!/^[\w-]{1,20}$/.test(id) || !v) continue;
-    const x = { ready: date(v.ready), sent: date(v.sent), skip: v.skip === true, link: str(v.link, 500), note: str(v.note, 300) };
-    if (x.ready || x.sent || x.skip || x.link || x.note) out[id] = Object.fromEntries(Object.entries(x).filter(([, y]) => y));
+    const x = { ready: date(v.ready), sent: date(v.sent), due: date(v.due), skip: v.skip === true, link: str(v.link, 500), note: str(v.note, 300) };
+    if (x.ready || x.sent || x.due || x.skip || x.link || x.note) out[id] = Object.fromEntries(Object.entries(x).filter(([, y]) => y));
   }
   return out;
+}
+
+// The trial scorecard: the same checks on Day 0 and at the final review (Blobs "studio-check"). Admin only.
+// brand = the 10 brand checks in the order of the SOP, each 0 missing, 1 partly there, 2 done. m = the numbers for the place that gets refreshed.
+const PLACES = ['youtube', 'instagram', 'website', 'google'];
+const CHECK_KEYS = ['yt_links', 'yt_playlists', 'ig_highlights', 'ig_pins', 'web_button', 'web_proof', 'gbp_details', 'gbp_unreplied'];
+// Follow-up numbers (Days 30, 60 and 90): one reading per window, so only windows of the same length get compared.
+const REACH_KEYS = ['yt_link_clicks', 'signups', 'sponsor_inquiries', 'profile_visits', 'link_taps', 'dm_inquiries', 'site_visitors', 'site_clicks', 'site_forms', 'gbp_calls', 'gbp_directions', 'gbp_clicks'];
+function mergeCheck(old, b) {
+  const c = { places: [], useful: '', ...(old || {}) };
+  if (Array.isArray(b.places)) c.places = PLACES.filter((p) => b.places.includes(p));
+  if (typeof b.useful === 'string') c.useful = str(b.useful, 600).trim();
+  if (['day0', 'day14'].includes(b.side)) {
+    const s = { brand: Array(10).fill(null), m: {}, ...(c[b.side] || {}) };
+    s.date = date(b.date) || s.date || new Date().toISOString().slice(0, 10);
+    if (Array.isArray(b.brand)) s.brand = Array.from({ length: 10 }, (_, i) => ([0, 1, 2].includes(b.brand[i]) ? b.brand[i] : null));
+    if (Array.isArray(b.why)) s.why = Array.from({ length: 10 }, (_, i) => str(b.why[i] || '', 200).trim()); // what each score is based on
+    if (Array.isArray(b.why)) s.why = Array.from({ length: 10 }, (_, i) => str(b.why[i], 200).trim()); // one short reason per brand check
+    const m = { ...s.m };
+    for (const k of CHECK_KEYS) if (b.m && k in b.m) { const n = num(b.m[k], 1000); if (n == null) delete m[k]; else m[k] = Math.round(n); }
+    s.m = m;
+    c[b.side] = s;
+  }
+  // reach = { from, to, m }: saved by its last day; the same last day again updates it, and an emptied one is removed
+  const r = b.reach || {}, from = date(r.from), to = date(r.to);
+  if (from && to && from <= to) {
+    const list = (c.reach || []).filter((x) => x.to !== to), m = { ...((c.reach || []).find((x) => x.to === to) || {}).m };
+    for (const k of REACH_KEYS) if (r.m && k in r.m) { const n = num(r.m[k]); if (n == null) delete m[k]; else m[k] = Math.round(n); }
+    if (Object.keys(m).length) list.push({ from, to, m });
+    c.reach = list.sort((x, y) => x.to.localeCompare(y.to)).slice(-24);
+  }
+  return c;
 }
 
 const LEVELS = ['cold', 'warm', 'full'];
@@ -194,7 +232,7 @@ export default async (req) => {
         js('studio-share', slug), js('studio-yt-auth', slug), txt('studio-tier', slug), opt(getDocs(slug)),
         txt('studio-notes', slug), js('studio-income', slug), allPeers,
       ]);
-      const [results, vidhist, journey, igSaved, goals, shots] = await Promise.all([js('studio-results', slug), js('studio-vidhist', slug), js('studio-journey', slug), jsNow('studio-ig', slug), jsNow('studio-goals', slug), jsNow('studio-shots', slug)]);
+      const [results, vidhist, journey, igSaved, goals, shots, check] = await Promise.all([js('studio-results', slug), js('studio-vidhist', slug), js('studio-journey', slug), jsNow('studio-ig', slug), jsNow('studio-goals', slug), jsNow('studio-shots', slug), jsNow('studio-check', slug)]);
       const ig = isIG(s) ? igBench(s, igSaved) : null;
       const h = hist || {}, days = Object.keys(h).sort().slice(-180), peers = all || {};
       return {
@@ -227,6 +265,7 @@ export default async (req) => {
         social: ig ? null : igBench({}, igSaved), // a YouTube creator's Instagram numbers, admin only
         goals: goals || [],
         shots: shots || [],
+        check: check || null,
         own_steps: ig ? (journey && journey.steps) || s.steps : null,
       };
     };
@@ -235,7 +274,7 @@ export default async (req) => {
       js('studio-research', 'feed'),
       js('studio-ideas', 'all'),
       driveStatus().catch(() => ({ connected: false })),
-      js('studio-journey', '@steps'),
+      js('studio-journey', STEPS_KEY),
       js('studio-playbook', 'lesson'),
     ]);
     const resources = RESOURCES.map((r) => ({ id: r.id, title: r.title, kind: r.kind, desc: r.desc }));
@@ -398,7 +437,7 @@ export default async (req) => {
     if (!b.slug) {
       const steps = b.reset ? JOURNEY : cleanSteps(b.steps);
       if (!steps.length) return json(400, { error: 'the journey needs at least one step' });
-      if (b.reset) await J.delete('@steps'); else await J.setJSON('@steps', steps);
+      if (b.reset) await J.delete(STEPS_KEY); else await J.setJSON(STEPS_KEY, steps);
       return json(200, { journey: steps });
     }
     if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
@@ -410,6 +449,14 @@ export default async (req) => {
     }
     await J.setJSON(b.slug, j);
     return json(200, { slug: b.slug, journey: j, own_steps: isIG(studios[b.slug]) ? j.steps || studios[b.slug].steps : null });
+  }
+  if (b.action === 'check') {
+    if (!studios[b.slug]) return json(404, { error: 'unknown studio' });
+    if (b.reach && !(date(b.reach.from) && date(b.reach.to) && b.reach.from <= b.reach.to)) return json(400, { error: 'The numbers need a start date and an end date.' });
+    const S = getStore('studio-check');
+    const check = mergeCheck(await S.get(b.slug, { type: 'json', consistency: 'strong' }), b);
+    await S.setJSON(b.slug, check);
+    return json(200, { slug: b.slug, check });
   }
   if (b.action === 'goals') {
     if (!studios[b.slug]) return json(404, { error: 'unknown studio' });

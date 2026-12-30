@@ -86,4 +86,6 @@ Each video tagged in admin under "Results from your work" can carry a title styl
 - The page opens with the link alone and this repo is public: only followers and typical Reel views (middle of the last 12) always show. Private numbers go in admin, never in the JSON, and show only with Share ticked.
 - `files[].file` turns a planned file into an open link (`files/<name>` in the client's folder). Shared logic: `for/_src/client.mjs`, copied into the functions by the build.
 
+The free trial has seven steps (`JOURNEY` in `studio-access.mjs`) and a **Trial scorecard** in admin: 10 brand checks (0 to 2 each) plus two numbers for the place that gets refreshed, on Day 0 and at the final review (Blobs `studio-check`, action `check` with `side` day0 / day14, `brand`, `why` (one short reason per brand check), `m`, `places`, `useful`). Follow-up numbers for Days 30, 60 and 90 go in the same action as `reach: { from, to, m }`, one per 14-day window, starting with the 14 days before Day 0. Claude scores and saves everything through the API; the admin box is view only. Never put them in this repo.
+
 Every client in admin has two more admin-only boxes: **Goals** (Blobs `studio-goals`) and **Before and after** screenshots (Blobs `studio-shots`). Neither is sent to the client's page. Keep goals, numbers and screenshots out of this repo, because it is public.
