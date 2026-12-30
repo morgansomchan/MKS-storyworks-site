@@ -97,7 +97,7 @@ const JOURNEY = [
   { id: 'day0', t: 'Day 0 record (numbers, before screenshots, brand check)', day: 0, auto: 'record' },
   { id: 'goal', t: 'Goal and access (one main goal, the place to refresh, logins)', day: 2, who: 'both' },
   { id: 'audit', t: 'Brand audit report', day: 5 },
-  { id: 'look', t: 'Refreshed brand identity picked', day: 7, who: 'both' },
+  { id: 'look', t: 'New brand identity picked', day: 7, who: 'both' },
   { id: 'videos2', t: 'Two videos already shot: angle, titles and thumbnail concepts', day: 9, for: 'pick', only: ['not-a-scratch-golfer-hcpw'] },
   { id: 'refresh', t: 'Profile or page refresh, live', day: 11 },
   { id: 'signup', t: 'Sign-up page for the main link', day: 11, for: 'pick', only: ['not-a-scratch-golfer-hcpw'] },
