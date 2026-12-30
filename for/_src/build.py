@@ -44,7 +44,7 @@ def trial_files(d):
     """14-day creators: the file cards show what the free trial delivers (Free trial SOP), then what comes after it."""
     if d.get("trial_days", TRIAL_DAYS) >= 30 or not d.get("locked"):
         return
-    new = {"brand deck": ("New look", "Up to 3 options built around you. You pick 1"),
+    new = {"brand deck": ("Refreshed brand identity", "Up to 3 options built around you. You pick 1"),
            "performance report": ("Channel refresh", "Banner, bio, links and playlists, live on your channel"),
            "90-day calendar": ("Starter plan", "One page to run with: 5 video ideas and a series for later")}
     out = [dict(x, title=new[x["title"].lower()][0], text=new[x["title"].lower()][1]) if x["title"].lower() in new and not x.get("file") else x for x in d["locked"]]
@@ -57,12 +57,12 @@ def trialize(html, d):
         return html
     for a, b in [
         ("Week 1: your brand deck and series kit. Weeks 2 and 3: two videos packaged and thumbnail-tested. Week 4: your money plan and sponsor one-pager. The first 30 days are on me.",
-         f"Week 1: your brand audit and a new look. Week 2: your channel refresh{d.get('trial_extra', '')} and a one-page starter plan. On day 14 we compare before and after. The first 14 days are on me."),
+         f"Week 1: your brand audit and a refreshed brand identity. Week 2: your channel refresh{d.get('trial_extra', '')} and a one-page starter plan. On day 14 we compare before and after. The first 14 days are on me."),
         ("Claim free 30 days", "Claim free 14 days"), ("first 30 days", "first 14 days"),
         ("Founding month", "Free trial"), ("founding month", "free trial"),
         # money plan and kits come after the trial
         ("Your series kit: thumbnail template, end cards and IG covers, your 90-day calendar and money tracker.",
-         "Your new look, your channel refresh and a one-page starter plan."),
+         "Your refreshed brand identity, your channel refresh and a one-page starter plan."),
         ("Money · in your free trial", "Money · after the trial"),
     ]:
         html = html.replace(a, b)
