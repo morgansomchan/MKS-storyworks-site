@@ -1979,3 +1979,11 @@ img,svg{ display:block; max-width:100%; }
 /* 14-day trial: kit tiles that come with the retainer */
 .gk .gk-after{ display:inline-block; margin-left:8px; padding:1px 8px; border:1px solid rgba(201,178,124,.55); border-radius:999px; color:#c9b27c; font-style:normal; font-size:.68rem; font-weight:500; letter-spacing:.04em; vertical-align:1px; }
 .go-get--ret{ margin-top:18px; }
+
+/* Golf hero: Morgan up front */
+.gh-me{ display:flex; align-items:center; gap:18px; margin:0 0 28px; max-width:520px; }
+.gh-me-photo{ flex:0 0 84px; width:84px; height:84px; border-radius:50%; overflow:hidden; position:relative; border:1px solid var(--card-line); }
+.gh-me-photo img{ position:absolute; width:300%; max-width:none; height:auto; left:-70%; top:-98%; }
+.gh-me p{ margin:0; color:var(--dim); font-size:1rem; line-height:1.5; }
+.gh-me b{ color:var(--paper); font-weight:500; }
+@media (max-width:760px){ .gh .gh-me{ order:1; margin:0 0 22px; gap:14px; align-items:flex-start; } .gh-me-photo{ flex-basis:72px; width:72px; height:72px; } .gh-me p{ font-size:.95rem; } }
