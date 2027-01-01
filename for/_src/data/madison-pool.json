@@ -33,9 +33,9 @@
   "img": "series.jpg",
   "badge": "Pure Golf · Ep. 4",
   "thumb_html": "",
-  "thumb_label": "Series look",
+  "thumb_label": "Series name",
   "thumb_title": "Number the episodes.",
-  "thumb_text": "Your quiet thumbnails already look like a show. A Pure Golf badge and an episode number tell a new viewer there's more to binge.",
+  "thumb_text": "Your quiet videos already feel like a show. The Pure Golf name and an episode number tell a new viewer there's more to binge.",
   "episodes": [
    [
     "Ep. 4",
@@ -80,7 +80,7 @@
     "Resorts already host you. A named series is easy to sell as a package."
    ]
   ],
-  "how": "\"Pure Golf, Ep. N\" in every title and thumbnail, a pinned playlist linked on every end screen, and one new episode a month alongside your matches."
+  "how": "\"Pure Golf, Ep. N\" in every title, a pinned playlist linked on every end screen, and one new episode a month alongside your matches."
  },
  "ideas": {
   "date": "Dec 12",
@@ -580,8 +580,7 @@
   "title": "Vlogs read like a diary. Matches read like a promise.",
   "now": "\"Is this the best golf destination in the US?\" got 33K. Beautiful shots, but nothing tells a stranger it's part of something they can binge.",
   "try": "\"Pure Golf, Ep. 5: 9 Holes in the Red Rocks (No Talking)\"",
-  "now_img": "v/mc-rQRpEdeg.jpg",
-  "try_img": "try.jpg"
+  "now_img": "v/mc-rQRpEdeg.jpg"
  },
  "support": {
   "title": "Make it easy to follow, and support, the show",

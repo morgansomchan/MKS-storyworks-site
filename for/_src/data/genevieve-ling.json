@@ -33,9 +33,9 @@
   "img": "series.jpg",
   "badge": "Golf with Gen · Ep. 1",
   "thumb_html": "",
-  "thumb_label": "Series look",
-  "thumb_title": "One name, one number, one look.",
-  "thumb_text": "A series badge and an episode number tell a new viewer there's an Ep. 1 to start from.",
+  "thumb_label": "Series name",
+  "thumb_title": "One name, one number.",
+  "thumb_text": "A series name and an episode number tell a new viewer there's an Ep. 1 to start from.",
   "episodes": [
    [
     "Ep. 1",
@@ -80,7 +80,7 @@
     "A finale that lands, good year or hard one."
    ]
   ],
-  "how": "The series name and episode number in every title and thumbnail, a pinned playlist linked on every end screen, and one look so fans spot it in their feed."
+  "how": "The series name and episode number in every title, a pinned playlist linked on every end screen so fans can find the next one."
  },
  "ideas": {
   "date": "Dec 12",
@@ -564,9 +564,8 @@
  "packaging": {
   "title": "Your series is hiding in plain sight.",
   "now": "\"Golf with Gen: CTBC Ladies Open Tournament Vlog (Day 2)\" A great week on tour, but nothing tells viewers where it sits in your season.",
-  "try": "One series name, one badge and an episode number on every Golf with Gen video.",
-  "now_img": "v/XaGXvxauqzo.jpg",
-  "try_img": "try.jpg"
+  "try": "One series name and an episode number in every Golf with Gen video.",
+  "now_img": "v/XaGXvxauqzo.jpg"
  },
  "support": {
   "title": "Turn viewers into fans who come back",

@@ -32,9 +32,9 @@
   "img": "series.jpg",
   "badge": "9 Holes 9 Rules · S2 Ep. 1",
   "thumb_html": "",
-  "thumb_label": "Series look",
-  "thumb_title": "Put the episode on the thumbnail.",
-  "thumb_text": "Your rule-in-big-type thumbnails already work. One shared frame and an episode number tell fans it's the same show.",
+  "thumb_label": "Series name",
+  "thumb_title": "Put the episode in the title.",
+  "thumb_text": "Your rules already work. One title pattern and an episode number tell fans it's the same show.",
   "episodes": [
    [
     "Ep. 1",
@@ -79,7 +79,7 @@
     "The top of the table comes back for a season finale."
    ]
   ],
-  "how": "One title pattern ending in the episode number, the same thumbnail frame, and a pinned 9 Holes 9 Rules playlist linked from every end screen."
+  "how": "One title pattern ending in the episode number, and a pinned 9 Holes 9 Rules playlist linked from every end screen."
  },
  "ideas": {
   "date": "Dec 12",
@@ -600,10 +600,9 @@
  },
  "packaging": {
   "title": "A stranger should know it's the same show",
-  "now": "Big rule-in-type thumbnails that work. But the title changes between episodes and nothing is numbered, so it looks like separate videos.",
+  "now": "The title changes between episodes and nothing is numbered, so it looks like separate videos.",
   "try": "\"9 Holes 9 Rules ft. Si Woo Kim (S2 Ep. 1)\"",
-  "now_img": "v/N_qVCNeFvpk.jpg",
-  "try_img": "try.jpg"
+  "now_img": "v/N_qVCNeFvpk.jpg"
  },
  "support": {
   "title": "Make it easy to follow, and support, the show",

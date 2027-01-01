@@ -817,7 +817,7 @@ function assignedBox(s) {
           <label>Title<textarea data-f="why_title" placeholder="What the title promises, in how few words">${esc(i.why_title || '')}</textarea></label>
           <label>Thumbnail<textarea data-f="why_thumb" placeholder="Face, emotion, one object, 3 words max">${esc(i.why_thumb || '')}</textarea></label>
           <div class="k" style="margin-top:12px">How we make it golf, for ${esc(s.name.split(' ')[0])}</div>
-          <textarea data-f="apply" class="vpa" placeholder="The golf version: setup, stakes, title and thumbnail">${esc(i.apply || i.note || '')}</textarea>
+          <textarea data-f="apply" class="vpa" placeholder="The golf version: setup, stakes, title">${esc(i.apply || i.note || '')}</textarea>
           <div class="row" style="justify-content:flex-end;gap:8px"><span class="msg vmsg"></span><button class="vsave">Save</button></div>
         </div></div></div>`; };
   return `<div class="box" id="asgbox"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Video plan</h2><p class="msg" style="margin:4px 0 0">Only you see this. Tag the type and the closest proven video shows up. Break down why it worked, then the golf version.</p></div><a class="btn sm" href="#research">Find in Research</a></div>
@@ -1468,7 +1468,7 @@ const TOOLKIT = [
   ['Free trial', 'The free 14 days.', [
     { img: 'kickoff', t: 'Kickoff questionnaire', how: 'send', when: 'Right after the call.', what: '16 questions in 6 parts, filled in on their page. Answers show on their creator page.' },
     { img: 'upload', t: 'Brand files upload', how: 'send', when: 'With the kickoff.', what: 'Logos, photos and clips go straight to their Drive folder.' },
-    { t: 'Brand guide', how: 'skill', cmd: '/brand-guide', when: 'Week 1, once they pick a look.', what: 'The new identity, not the flaws: who they are, logo, colors, fonts, voice, thumbnail and title rules, series badge.', isnew: true },
+    { t: 'Brand guide', how: 'skill', cmd: '/brand-guide', when: 'Week 1, once they pick a look.', what: 'The new identity, not the flaws: who they are, logo, colors, fonts, voice, title rules, on-screen graphics.', isnew: true },
     { img: 'plan', t: 'Video plan', how: 'here', link: '#creators', when: 'Day 12, for the starter plan.', what: 'Ideas per creator with a proven example and why it worked. On each creator page.' },
     { img: 'day30', t: 'Day 14 report', how: 'here', link: '#creators', when: 'Day 14 review call.', what: 'Day 0 vs today on every number, as a PDF. Creator page, Benchmarks.' },
   ]],
@@ -1626,7 +1626,7 @@ function resultsBox(s) {
         <span>${c.views != null && c.bench ? pctTxt(c.lift) + ' vs ' + k(c.bench) : c.bench ? 'bar ' + k(c.bench) : 'no benchmark'}</span>
         <span class="m">${c.ctr != null ? 'CTR ' + (+c.ctr).toFixed(1) + '%' : ''}${c.ctr != null && c.avd != null ? ' · ' : ''}${c.avd != null ? 'AVD ' + mmss(c.avd) : ''}</span></div>`).join('')}</div>
       <div class="rva"><button class="lnk rnote">${v.note ? 'Edit notes' : 'Add notes'}</button><button class="lnk rbab">${hasBefore(v) ? 'Edit before and after' : 'Add before and after'}</button><button class="lnk rvdel">Remove</button></div>
-      <div class="rnf hid"><textarea placeholder="Details: titles tested and which won, thumbnail versions, what changed in the intro or edit, why, anything to remember for the report">${esc(v.note || '')}</textarea><button class="p rnsave">Save notes</button></div>
+      <div class="rnf hid"><textarea placeholder="Details: titles tested and which won, what changed in the intro or edit, why, anything to remember for the report">${esc(v.note || '')}</textarea><button class="p rnsave">Save notes</button></div>
       <div class="rbaf hid"><label>Their original title<input class="rbt" maxlength="200" placeholder="What it was called before you changed it" value="${esc((v.before || {}).title || '')}"></label>
         <label>Their original thumbnail ${(v.before || {}).img ? '(saved, pick a file to replace it)' : ''}<input class="rbi" type="file" accept="image/*"></label>
         <label>Why you changed it<input class="rbw" maxlength="500" placeholder="One line, e.g. the bet was buried, so I put it first" value="${esc((v.before || {}).why || '')}"></label><button class="p rbasave">Save</button></div>
@@ -1647,10 +1647,10 @@ function resultsBox(s) {
     <div class="rsec"><h3>MKS videos</h3><span class="m">Views read every hour for 3 days, then every 6 hours, until day 28. CTR and AVD fill in when they connect YouTube.</span></div>
     <div class="rvs">${vrows || '<p class="empty" style="margin:6px 0">No videos tagged yet. Add the first video you touched below. It starts counting from its publish time, even if it is scheduled.</p>'}</div>
     <div class="radd"><input class="rvid" placeholder="YouTube link or video ID (scheduled is fine)">
-      <div class="rwk">${Object.entries(WORKN).map(([w, t]) => `<label><input type="checkbox" value="${w}"> ${t}</label>`).join('')}</div>
+      <div class="rwk">${Object.entries(WORKN).filter(([w]) => w !== 'thumbnail').map(([w, t]) => `<label><input type="checkbox" value="${w}"> ${t}</label>`).join('')}</div>
       <div class="rtg"><select class="rvts" aria-label="Title style">${tagOpts(TSTYLE, '', 'Title style...')}</select><select class="rvtt" aria-label="Thumbnail type">${tagOpts(TTYPE, '', 'Thumbnail type...')}</select></div>
       <input class="rvot" maxlength="200" placeholder="Their original title, before you changed it (optional)">
-      <textarea class="rvnote" placeholder="Notes (optional): what you did and why. e.g. Tested 5 titles, picked #2 'I Played a 7 Handicap With Only 3 Clubs'. Thumbnail B (both faces + 3 clubs). Cut the intro from 90s to 40s."></textarea><button class="p rvadd">Tag video</button></div>
+      <textarea class="rvnote" placeholder="Notes (optional): what you did and why. e.g. Tested 5 titles, picked #2 'I Played a 7 Handicap With Only 3 Clubs'. Cut the intro from 90s to 40s."></textarea><button class="p rvadd">Tag video</button></div>
 
     <div class="rbench"><b>Benchmark</b> (a typical video of theirs before you): ${benchSet ? `48h ${k(B.h48)} · 7 days ${k(B.d7)} · 28 days ${k(B.d28)}${B.ctr != null ? ' · CTR ' + (+B.ctr).toFixed(1) + '%' : ''}${B.avd != null ? ' · AVD ' + mmss(B.avd) : ''}${B.note ? ` <span class="m">(${esc(B.note)})</span>` : ''}` : '<span class="dn">not set, so no lift can be counted</span>'}</div>
 
@@ -1708,7 +1708,7 @@ $('#main').addEventListener('click', (e) => {
     if (!id) return bad('Paste a YouTube link or the 11-character video ID.');
     if (R.videos.some((x) => x.id === id)) return bad('Already tracking that video.');
     const work = [...box.querySelectorAll('.rwk input:checked')].map((i) => i.value);
-    if (!work.length) return bad('Tick what you did to it (title, thumbnail, ...).');
+    if (!work.length) return bad('Tick what you did to it (title, intro, ...).');
     R.videos.push({ id, work, tstyle: box.querySelector('.rvts').value, ttype: box.querySelector('.rvtt').value, note: box.querySelector('.rvnote').value.trim(), added: ymd(new Date()), manual: {}, before: { title: box.querySelector('.rvot').value.trim() } });
     saveResults(s, R, 'Tracking it. Views come in every hour once it is live.'); return;
   }

@@ -35,9 +35,9 @@
   "img": "series.jpg",
   "badge": "Dimchae Majors · Ep. 1",
   "thumb_html": "Who wins <i>the season?</i>",
-  "thumb_label": "Series look",
-  "thumb_title": "Put the season on the thumbnail.",
-  "thumb_text": "Your thumbnails already sell the rivalry. A season badge tells a new viewer there's an Ep. 1 to start from and a table to follow.",
+  "thumb_label": "Series name",
+  "thumb_title": "Put the season in the title.",
+  "thumb_text": "Your matches already sell the rivalry. A season name tells a new viewer there's an Ep. 1 to start from and a table to follow.",
   "episodes": [
    [
     "Ep. 1",
@@ -82,7 +82,7 @@
     "Your Q School road runs through the season, so the crew is rooting for you too."
    ]
   ],
-  "how": "The season name and major number in every title and thumbnail, a pinned playlist linked on every end screen, and the points table on screen at the end of each major."
+  "how": "The season name and major number in every title, a pinned playlist linked on every end screen, and the points table on screen at the end of each major."
  },
  "ideas": {
   "date": "Dec 12",
@@ -632,10 +632,9 @@
  },
  "packaging": {
   "title": "A stranger should know which season they're in",
-  "now": "Strong thumbnails and titles that sell the rivalry. But only one title names a series and none are numbered, so a new viewer can't find Ep. 1.",
+  "now": "Titles that sell the rivalry. But only one names a series and none are numbered, so a new viewer can't find Ep. 1.",
   "try": "\"Dimchae Majors, Ep. 3: Can We Make Someone Lose On Purpose?\"",
-  "now_img": "v/v3WES24lueQ.jpg",
-  "try_img": "try.jpg"
+  "now_img": "v/v3WES24lueQ.jpg"
  },
  "support": {
   "title": "Make it easy to follow, and support, the season",

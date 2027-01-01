@@ -97,11 +97,6 @@ def book_url(slug_code):
     return f"{CALENDLY}?utm_source=studio&utm_content={slug_code}"
 
 
-def tm(badge, thumb_html):
-    u = f"<u>{E(badge)}</u>" if badge else ""
-    return f'<div class="tm">{u}<b>{thumb_html}</b></div>'
-
-
 def card_lock(x, msg):
     return (f'<div class="c lock"><div class="im" data-lock="{E(msg)}"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async"></div>'
             f'<div class="t">{E(x["title"])}<span>{E(x["text"])}</span></div></div>')
@@ -497,7 +492,7 @@ def render(d, view=None, base="", preview=False):
         f'<a class="c" {view_attrs(x["file"], x["title"])}><div class="im"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async"></div>'
         f'<div class="t">{E(x["title"])}<span>{E(x["kind"])} · {E(x["date"])} · {"Watch" if x["file"].endswith(".mp4") else "View or download"}</span></div></a>'
         for x in d["sent"])
-    ic_img = ide["items"][0]["img"] if ide.get("card_title") else ((d.get("packaging") or {}).get("try_img") or se["img"])
+    ic_img = ide["items"][0]["img"] if ide.get("card_title") else ((d.get("packaging") or {}).get("now_img") or se["img"])
     idea_card = (f'<a class="c" href="#resources"><div class="im"><img src="img/{ic_img}" alt=""></div>'
                  f'<div class="t">{E(ide.get("card_title") or ("Your series plan" if d.get("has_series") else "Your first series"))}<span>{E(d.get("series_name", ""))}</span><span class="new">New · {E(ide["date"])}</span></div></a>')
     if full:
@@ -531,7 +526,7 @@ def render(d, view=None, base="", preview=False):
             rows = [(f'{w[0]}: {w[1]}', ", ".join(w[3]) if len(w) > 3 else "", "#schedule", False) for w in pl["phases"][0]["weeks"]]
         ft = d["featured"]
         feat_im = (f'<div class="im"><img src="img/{E(ft["img"])}" alt="">' + (f'<span class="ftag">{E(ft["tag"])}</span>' if ft.get("tag") else "") + '</div>' if ft.get("img")
-                   else f'<div class="im"><img src="img/{se["img"]}" alt="">{tm(se["badge"], se["thumb_html"])}</div>')
+                   else f'<div class="im"><img src="img/{se["img"]}" alt=""></div>')
         since = ('<div class="sec since" id="since"><div class="lbl acc">Since we started</div><h3 id="since-h">Where we started, and where you are now</h3>'
                  '<div class="sncs" id="sncs">'
                  + "".join(f'<div class="snc" data-k="{k}"><div class="lbl">{lab}</div><div class="n">{val}</div><div class="sn-d"><span>{sub}</span></div></div>'
@@ -583,17 +578,17 @@ def render(d, view=None, base="", preview=False):
         eps = "".join(f'<div class="ep"><div class="lbl">{E(a)}</div><b>{E(b)}</b><span>{E(c)}</span></div>' for a, b, c in se["episodes"])
         pillars = "".join(f'<div class="pil"><div class="lbl acc">{E(a)}</div><b>{E(b)}</b><p>{E(c)}</p></div>' for a, b, c in se.get("pillars", []))
         resources = (f'<div class="sec"><div class="lbl acc">New · {E(se["date"])}</div><h2>{se["title_html"]}</h2><p class="lead">{E(se["lead"])}</p>'
-                     f'<div class="feat" style="margin-top:20px"><div class="im"><img src="img/{se["img"]}" alt="" loading="lazy" decoding="async">{tm(se["badge"], se["thumb_html"])}</div>'
+                     f'<div class="feat" style="margin-top:20px"><div class="im"><img src="img/{se["img"]}" alt="" loading="lazy" decoding="async"></div>'
                      f'<div class="tx"><div class="lbl">{E(se["thumb_label"])}</div><h3>{E(se["thumb_title"])}</h3><p>{E(se["thumb_text"])}</p></div></div>'
                      + (f'<div class="pils">{pillars}</div>' if pillars else '') + (f'<div class="lbl" style="margin-top:26px">Episode map</div><div class="eps">{eps}</div>' if eps else '')
                      + (f'<p class="howto"><b>How:</b> {E(se["how"])}</p>' if se.get("how") else "") + '</div>')
         pk = d.get("packaging")
         if pk:
-            resources += (f'<div class="sec"><div class="lbl">Packaging</div><h2>{E(pk["title"])}</h2><div class="nt">'
-                          f'<div class="ntc"><div class="lbl">Now</div><div class="im"><img src="img/{pk["now_img"]}" alt="" loading="lazy"></div><p>{E(pk["now"])}</p></div>'
-                          f'<div class="ntc try"><div class="lbl acc">Try</div><div class="im" style="position:relative">{(f'<img src="img/{pk["try_img"]}" alt="" loading="lazy">') if pk.get("try_img") else (f'<img src="img/{se["img"]}" alt="" loading="lazy">' + tm(se["badge"], se["thumb_html"]))}</div><p>{E(pk["try"])}</p></div></div></div>')
+            resources += (f'<div class="sec"><div class="lbl">Titles</div><h2>{E(pk["title"])}</h2><div class="nt">'
+                          f'<div class="ntc"><div class="lbl">Now</div><p>{E(pk["now"])}</p></div>'
+                          f'<div class="ntc try"><div class="lbl acc">Try</div><p>{E(pk["try"])}</p></div></div></div>')
         ideas = "".join(
-            f'<div class="c"><div class="im" style="position:relative"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async">{tm(x["badge"], x["thumb_html"])}</div>'
+            f'<div class="c"><div class="im" style="position:relative"><img src="img/{x["img"]}" alt="" loading="lazy" decoding="async"></div>'
             f'<div class="t">{E(x["title"])}<span>{E(x["text"])}</span><span class="why">{E(x["why"])}</span></div></div>' for x in ide["items"])
         resources += (f'<div class="sec"><div class="lbl acc">New · {E(ide["date"])}</div><h2>{E(ide["title"])}</h2><p class="lead">{E(ide["lead"])}</p>'
                       f'<div class="icw"><div class="cards icar" style="grid-template-columns:repeat(3,1fr);margin-top:20px">{ideas}</div>'
