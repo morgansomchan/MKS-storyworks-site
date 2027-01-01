@@ -33,9 +33,9 @@
   "img": "series.jpg",
   "badge": "Road to the Tour · Stop 1",
   "thumb_html": "",
-  "thumb_label": "Series look",
-  "thumb_title": "Put the stop on the thumbnail.",
-  "thumb_text": "Your vs. thumbnails already work. A Road to the Tour badge and a stop number tell a new viewer there's a season to catch up on.",
+  "thumb_label": "Series name",
+  "thumb_title": "Put the stop in the title.",
+  "thumb_text": "Your matchups already work. A Road to the Tour name and a stop number tell a new viewer there's a season to catch up on.",
   "episodes": [
    [
     "Stop 1",
@@ -80,7 +80,7 @@
     "The qualifier, filmed start to finish."
    ]
   ],
-  "how": "\"Road to the Tour, Stop N\" in every title and thumbnail, the opponent named in the title, a pinned season playlist and an end screen to the next stop."
+  "how": "\"Road to the Tour, Stop N\" in every title, the opponent named in the title, a pinned season playlist and an end screen to the next stop."
  },
  "ideas": {
   "date": "Dec 12",
@@ -578,8 +578,7 @@
   "title": "A stranger should know there's a season",
   "now": "Clear matchups and big faces. But nothing is numbered, so a new viewer has no reason to go back to the start or wait for the next one.",
   "try": "\"Road to the Tour, Stop 2: Can I Beat a PGA Tour Winner? (Stroke Play)\"",
-  "now_img": "v/eM1XbOLm62A.jpg",
-  "try_img": "try.jpg"
+  "now_img": "v/eM1XbOLm62A.jpg"
  },
  "support": {
   "title": "Make it easy to follow, and support, the season",

@@ -32,9 +32,9 @@
   "img": "series.jpg",
   "badge": "Golf Dates #2",
   "thumb_html": "",
-  "thumb_label": "Series look",
-  "thumb_title": "Put the number on the thumbnail.",
-  "thumb_text": "Your date thumbnail already works. A Golf Dates badge and a number tell a new viewer there's an Ep. 1 to go back to.",
+  "thumb_label": "Series name",
+  "thumb_title": "Put the number in the title.",
+  "thumb_text": "Your date videos already work. The Golf Dates name and a number tell a new viewer there's an Ep. 1 to go back to.",
   "episodes": [
    [
     "#1",
@@ -79,7 +79,7 @@
     "The Second Date: the top of the leaderboard comes back."
    ]
   ],
-  "how": "\"Golf Dates #N\" in every title and thumbnail, the guest named in the title, a pinned Golf Dates playlist and an end screen to the next date."
+  "how": "\"Golf Dates #N\" in every title, the guest named in the title, a pinned Golf Dates playlist and an end screen to the next date."
  },
  "ideas": {
   "date": "Dec 12",
@@ -589,8 +589,7 @@
   "title": "A stranger should know there's a series",
   "now": "Strong faces and matchups. But nothing is numbered and the playlists are small or stale, so a new viewer has nowhere obvious to go next.",
   "try": "\"Golf Dates #2: She Bet Dinner I Couldn't Break 40 (ft. Guest)\"",
-  "now_img": "v/vBUyG9OtWtQ.jpg",
-  "try_img": "try.jpg"
+  "now_img": "v/vBUyG9OtWtQ.jpg"
  },
  "support": {
   "title": "Make it easy to follow, and support, the series",

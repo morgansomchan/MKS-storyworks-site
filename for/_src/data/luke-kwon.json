@@ -35,7 +35,7 @@
   "thumb_html": "",
   "thumb_label": "Concept in progress",
   "thumb_title": "Make the big trips look like events.",
-  "thumb_text": "Japan, Korea, London and NZ are your best binge content. One name, a numbered episode and one look turn one view into five.",
+  "thumb_text": "Japan, Korea, London and NZ are your best binge content. One name and a numbered episode turn one view into five.",
   "episodes": [],
   "pillars": [],
   "how": ""
@@ -294,7 +294,7 @@
      [
       "Week 3",
       "Your first series, Ep. 1",
-      "One name, one look, episode number on the thumbnail.",
+      "One name, with the episode number in the title.",
       [
        "Long video",
        "Playlist"
@@ -542,10 +542,9 @@
  },
  "packaging": {
   "title": "Your big trips don't look like events yet.",
-  "now": "\"My FIRST EVER golf video in KOREA!\" Great thumbnail, but nothing tells a new viewer it's part one of a trip they can binge.",
-  "try": "One series name and an episode number on every trip video, in one look.",
-  "now_img": "v/RGiP5DDTyto.jpg",
-  "try_img": "try.jpg"
+  "now": "\"My FIRST EVER golf video in KOREA!\" Nothing tells a new viewer it's part one of a trip they can binge.",
+  "try": "One series name and an episode number in every trip title.",
+  "now_img": "v/RGiP5DDTyto.jpg"
  },
  "support": {
   "title": "Turn crew viewers into your subscribers",
@@ -560,7 +559,7 @@
    ],
    [
     "One brand",
-    "The LK mark and one accent everywhere: thumbnails, Shorts, site and Instagram."
+    "The LK mark and one accent everywhere: Shorts, site and Instagram."
    ],
    [
     "One home",

@@ -33,9 +33,9 @@
   "img": "series.jpg",
   "badge": "Eric Breaks 80 · Ep. 1",
   "thumb_html": "",
-  "thumb_label": "Series look",
-  "thumb_title": "One name, one number, one look.",
-  "thumb_text": "A series badge and an episode number tell a new viewer there's an Ep. 1 to start from.",
+  "thumb_label": "Series name",
+  "thumb_title": "One name, one number.",
+  "thumb_text": "A series name and an episode number tell a new viewer there's an Ep. 1 to start from.",
   "episodes": [
    [
     "Ep. 1",
@@ -80,7 +80,7 @@
     "The round where you break it, or don't."
    ]
   ],
-  "how": "The series name and episode number in every title and thumbnail, a pinned playlist linked on every end screen, and one look so fans spot it in their feed."
+  "how": "The series name and episode number in every title, a pinned playlist linked on every end screen so fans can find the next one."
  },
  "ideas": {
   "date": "Dec 12",
@@ -563,10 +563,9 @@
  },
  "packaging": {
   "title": "Your series is hiding in plain sight.",
-  "now": "\"Can We Break 35 From The Front Tees?\" Strong thumbnail, but nothing ties it to the next attempt, so viewers don't know there's a season.",
-  "try": "One series name, one badge and an episode number on every Eric Breaks 80 video.",
-  "now_img": "v/rPX0eOcNW_w.jpg",
-  "try_img": "try.jpg"
+  "now": "\"Can We Break 35 From The Front Tees?\" A strong hook, but nothing ties it to the next attempt, so viewers don't know there's a season.",
+  "try": "One series name and an episode number in every Eric Breaks 80 video.",
+  "now_img": "v/rPX0eOcNW_w.jpg"
  },
  "support": {
   "title": "Turn viewers into fans who come back",
@@ -597,7 +596,7 @@
  ],
  "targets": [
   [
-   "Turn the scoring attempts into one named journey with your handicap on thumbnails",
+   "Turn the scoring attempts into one named journey with your handicap in the titles",
    "1 hr",
    "Eric",
    "Next upload"

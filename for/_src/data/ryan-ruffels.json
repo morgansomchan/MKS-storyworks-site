@@ -33,9 +33,9 @@
   "img": "series.jpg",
   "badge": "From YouTube to the PGA Tour · Ep. 1",
   "thumb_html": "",
-  "thumb_label": "Series look",
-  "thumb_title": "Name the goal on the thumbnail.",
-  "thumb_text": "Your match thumbnails already work. A series badge and an episode number tell a new viewer there's an Ep. 1 to start from.",
+  "thumb_label": "Series name",
+  "thumb_title": "Name the goal in the title.",
+  "thumb_text": "Your matches already work. A series name and an episode number tell a new viewer there's an Ep. 1 to start from.",
   "episodes": [
    [
     "Ep. 1",
@@ -80,7 +80,7 @@
     "Card or no card, the finale lands, and viewers feel it with you."
    ]
   ],
-  "how": "The series name and episode number in every title and thumbnail, a pinned playlist linked on every end screen, and a running scoreboard on screen so the stakes carry over."
+  "how": "The series name and episode number in every title, a pinned playlist linked on every end screen, and a running scoreboard on screen so the stakes carry over."
  },
  "ideas": {
   "date": "Dec 12",
@@ -584,8 +584,7 @@
   "title": "Your matches look like events. Your story doesn't.",
   "now": "\"Why I Missed The Cut On The PGA Tour\" got 37K, your lowest. A great story, packaged like a diary entry, with no opponent and no episode to start from.",
   "try": "\"From YouTube to the PGA Tour, Ep. 1: Training for Q School\"",
-  "now_img": "v/5i4dk8Lya64.jpg",
-  "try_img": "try.jpg"
+  "now_img": "v/5i4dk8Lya64.jpg"
  },
  "support": {
   "title": "Make it easy to follow, and support, the season",

@@ -33,9 +33,9 @@
   "img": "series.jpg",
   "badge": "Survive Sunday · 2027",
   "thumb_html": "",
-  "thumb_label": "Series look",
-  "thumb_title": "One name, one number, one look.",
-  "thumb_text": "Your tour-venue thumbnails already work. A season badge and episode number tell new viewers there's an Ep. 1 to start from.",
+  "thumb_label": "Series name",
+  "thumb_title": "One name, one number.",
+  "thumb_text": "Your tour-venue videos already work. A season name and episode number tell new viewers there's an Ep. 1 to start from.",
   "episodes": [
    [
     "Ep. 1",
@@ -80,7 +80,7 @@
     "A finale at The Open that settles the season."
    ]
   ],
-  "how": "The series name and episode number in every title and thumbnail, one playlist pinned on your home page, and partner uploads that point back to your full episode."
+  "how": "The series name and episode number in every title, one playlist pinned on your home page, and partner uploads that point back to your full episode."
  },
  "ideas": {
   "date": "Dec 12",
@@ -575,10 +575,9 @@
  },
  "packaging": {
   "title": "Your series are hiding in plain sight.",
-  "now": "\"Can We Survive Sunday @ East Lake?\" Great thumbnail, but it sits in a different playlist from Ep. 1, so new viewers can't binge the season.",
-  "try": "One series name, one season badge and an episode number on every Survive Sunday video.",
-  "now_img": "v/DBIcnpJi1-k.jpg",
-  "try_img": "try.jpg"
+  "now": "\"Can We Survive Sunday @ East Lake?\" A great challenge, but it sits in a different playlist from Ep. 1, so new viewers can't binge the season.",
+  "try": "One series name and an episode number in every Survive Sunday video.",
+  "now_img": "v/DBIcnpJi1-k.jpg"
  },
  "support": {
   "title": "Turn match viewers into season fans",

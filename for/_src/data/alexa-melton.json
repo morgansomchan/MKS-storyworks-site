@@ -36,9 +36,9 @@
   "img": "series.jpg",
   "badge": "Road to the LPGA · Ep. 1",
   "thumb_html": "Training for<br><i>the Epson Tour</i>",
-  "thumb_label": "Series look",
-  "thumb_title": "Name the goal on the thumbnail.",
-  "thumb_text": "Name the goal on the thumbnail. The series badge tells a new viewer there's an episode 1 to start from.",
+  "thumb_label": "Series name",
+  "thumb_title": "Name the goal in the title.",
+  "thumb_text": "The series name tells a new viewer there's an episode 1 to start from.",
   "episodes": [
    [
     "Ep. 1",
@@ -83,7 +83,7 @@
     "Win or lose, you're different by the end, and viewers feel it with you."
    ]
   ],
-  "how": "The series name and episode number in every title and thumbnail, a pinned playlist linked on every end screen, and a running scorecard on screen so the stakes carry over."
+  "how": "The series name and episode number in every title, a pinned playlist linked on every end screen, and a running scorecard on screen so the stakes carry over."
  },
  "ideas": {
   "date": "Dec 12",
@@ -602,7 +602,7 @@
  },
  "packaging": {
   "title": "A stranger should know what they'll watch",
-  "now": "Great shots of you, but no words on them, and titles like \"bruh\" and \"Ruh roh\". A new viewer can't picture the video.",
+  "now": "Titles like \"bruh\" and \"Ruh roh\". A new viewer can't picture the video.",
   "try": "\"Road to the LPGA, Ep. 1: Training for the Epson Tour\"",
   "now_img": "v/p33q1mnk9i0.jpg"
  },
@@ -878,7 +878,7 @@
   ],
   "note": "Public YouTube channel pages, Dec 12, 2026. Typical = median views of recent long videos over 3 weeks old (YouTube rounds them). Videos a month = long uploads in the last 90 days. Biggest hit = most viewed of those recent long videos."
  },
- "insights_best_tip": "Make the next chapter of the Q School story and title it like a follow-up. Use a new thumbnail, not the same smiling selfie: show you stressed or gutted, because the title promises something went wrong.",
+ "insights_best_tip": "Make the next chapter of the Q School story and title it like a follow-up. Open on the moment it went wrong, because the title promises it.",
  "flow": {
   "label": "Your money map",
   "title_plain": "How viewers and brands move through your channel",
