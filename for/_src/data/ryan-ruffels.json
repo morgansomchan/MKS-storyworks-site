@@ -24,7 +24,7 @@
  "featured": {
   "label": "Series plan · Dec 12",
   "title": "Your road back, run like a match.",
-  "text": "Training, the stakes, every stage and the payoff, with a running scoreboard fans can follow to the finale. Episode map and thumbnail look inside."
+  "text": "Training, the stakes, every stage and the payoff, with a running scoreboard fans can follow to the finale. Episode map and series look inside."
  },
  "series": {
   "date": "Dec 12",
@@ -143,7 +143,7 @@
   {
    "img": "lock-3.jpg",
    "title": "Season kit",
-   "text": "Series badge, thumbnail frame and IG covers"
+   "text": "Series badge, on-screen graphics and IG covers"
   },
   {
    "img": "lock-4.jpg",
@@ -175,7 +175,7 @@
    false
   ],
   [
-   "Next drop: series thumbnail frame",
+   "Next drop: series badge",
    "Coming soon",
    "",
    false
@@ -343,8 +343,8 @@
      ],
      [
       "Week 4",
-      "Thumbnail test",
-      "Three thumbnails in YouTube's Test and Compare. Season scoreboard on the Community tab.",
+      "Title test",
+      "Three titles in YouTube's Test and Compare. Season scoreboard on the Community tab.",
       [
        "Testing",
        "Community"

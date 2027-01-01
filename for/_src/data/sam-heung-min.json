@@ -23,7 +23,7 @@
  "featured": {
   "label": "Series plan · Dec 12",
   "title": "Golf Dates, run as a series.",
-  "text": "Same setup every date, a number on every episode and a leaderboard that builds to a Second Date finale. Episode map and Ep. 2 thumbnail inside."
+  "text": "Same setup every date, a number on every episode and a leaderboard that builds to a Second Date finale. Episode map and series look inside."
  },
  "series": {
   "date": "Dec 12",
@@ -142,7 +142,7 @@
   {
    "img": "lock-3.jpg",
    "title": "Series kit",
-   "text": "Golf Dates badge, thumbnail frame and IG covers"
+   "text": "Golf Dates badge, on-screen graphics and IG covers"
   },
   {
    "img": "lock-4.jpg",
@@ -174,7 +174,7 @@
    false
   ],
   [
-   "Next drop: Golf Dates thumbnail frame",
+   "Next drop: Golf Dates badge",
    "Coming soon",
    "",
    false
@@ -332,8 +332,8 @@
      ],
      [
       "Week 4",
-      "Thumbnail test and a sign-up",
-      "Three thumbnails in Test and Compare. A free sign-up goes in the pinned comment.",
+      "Title test and a sign-up",
+      "Three titles in Test and Compare. A free sign-up goes in the pinned comment.",
       [
        "Testing",
        "Email list"
@@ -633,7 +633,7 @@
    "This week"
   ],
   [
-   "Series tag and number in titles and thumbnails",
+   "Series tag and number in every title",
    "Per video",
    "Sam or MKS",
    "Next upload"

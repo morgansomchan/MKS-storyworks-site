@@ -24,7 +24,7 @@
  "featured": {
   "label": "Series plan · Dec 12",
   "title": "One goal for the season.",
-  "text": "Break 80, with the score tracked every episode. Episode map and thumbnail look inside."
+  "text": "Break 80, with the score tracked every episode. Episode map and series look inside."
  },
  "series": {
   "date": "Dec 12",
@@ -127,7 +127,7 @@
   {
    "img": "lock-1.jpg",
    "title": "Brand deck",
-   "text": "One mark, one color and one thumbnail frame"
+   "text": "One mark, one color and one series look"
   },
   {
    "img": "lock-2.jpg",
@@ -137,7 +137,7 @@
   {
    "img": "lock-3.jpg",
    "title": "Series kit",
-   "text": "Eric Breaks 80: badge, thumbnail frame and IG covers"
+   "text": "Eric Breaks 80: badge, on-screen graphics and IG covers"
   },
   {
    "img": "lock-4.jpg",
@@ -169,7 +169,7 @@
    false
   ],
   [
-   "Next drop: Eric Breaks 80 thumbnail frame",
+   "Next drop: Eric Breaks 80 badge",
    "Coming soon",
    "",
    false
@@ -329,15 +329,15 @@
      [
       "Week 3",
       "Series look",
-      "Badge and thumbnail frame for Eric Breaks 80.",
+      "Badge and on-screen graphics for Eric Breaks 80.",
       [
        "Brand system"
       ]
      ],
      [
       "Week 4",
-      "Thumbnail test",
-      "Three thumbnails in YouTube's Test and Compare.",
+      "Title test",
+      "Three titles in YouTube's Test and Compare.",
       [
        "Testing"
       ]

@@ -56,12 +56,12 @@ def trialize(html, d):
     if d.get("trial_days", TRIAL_DAYS) >= 30:
         return html
     for a, b in [
-        ("Week 1: your brand deck and series kit. Weeks 2 and 3: two videos packaged and thumbnail-tested. Week 4: your money plan and sponsor one-pager. The first 30 days are on me.",
+        ("Week 1: your brand deck and series kit. Weeks 2 and 3: two videos packaged and title-tested. Week 4: your money plan and sponsor one-pager. The first 30 days are on me.",
          f"Week 1: your brand audit and a new brand identity. Week 2: your channel refresh{d.get('trial_extra', '')} and a one-page starter plan. On day 14 we compare before and after. The first 14 days are on me."),
         ("Claim free 30 days", "Claim free 14 days"), ("first 30 days", "first 14 days"),
         ("Founding month", "Free trial"), ("founding month", "free trial"),
         # money plan and kits come after the trial
-        ("Your series kit: thumbnail template, end cards and IG covers, your 90-day calendar and money tracker.",
+        ("Your series kit: on-screen graphics, end cards and IG covers, your 90-day calendar and money tracker.",
          "Your new brand identity, your channel refresh and a one-page starter plan."),
         ("Money · in your free trial", "Money · after the trial"),
     ]:
@@ -158,7 +158,7 @@ def card_open(x, url, note):
 
 # ---------- placeholder teasers that sit blurred behind a lock (no real locked data) ----------
 def tz_calendar():
-    pills = {1: ("Plan the month", "e"), 2: ("Long video", ""), 4: ("Shorts", "s"), 6: ("Thumbnail test", "e"), 9: ("Long video", ""),
+    pills = {1: ("Plan the month", "e"), 2: ("Long video", ""), 4: ("Shorts", "s"), 6: ("Title test", "e"), 9: ("Long video", ""),
              11: ("Shorts", "s"), 12: ("Email", "e"), 16: ("Long video", ""), 18: ("Shorts", "s"), 20: ("Community post", "e"),
              23: ("Long video", ""), 25: ("Email", "e"), 26: ("Shorts", "s"), 30: ("Long video", ""), 32: ("Monthly report", "e")}
     cells = "".join(f'<div class="tzd"><span>{i + 1 if i < 31 else i - 30}</span>' + (f'<i class="{pills[i][1]}">{pills[i][0]}</i>' if i in pills else "") + "</div>" for i in range(35))
@@ -565,18 +565,18 @@ def render(d, view=None, base="", preview=False):
     ep1 = (se["episodes"][0][1] if se.get("episodes") else "your first episode")
     if cold:
         overview += (f'<div class="sec endc"><div><div class="lbl acc">Free 20-minute call</div><h2>Map your series with me.</h2>'
-                     f'<p class="lead">In 20 minutes we map {E(d.get("series_name") or re.sub(r"<[^>]+>", "", se.get("title_html", "")).replace("The series: ", "") or ("your series" if d.get("has_series") else "your first series"))} together, and you leave with your Ep. 1 thumbnail for “{E(ep1)}”. '
+                     f'<p class="lead">In 20 minutes we map {E(d.get("series_name") or re.sub(r"<[^>]+>", "", se.get("title_html", "")).replace("The series: ", "") or ("your series" if d.get("has_series") else "your first series"))} together, and you leave with your Ep. 1 concept for “{E(ep1)}”. '
                      f'If you want to keep going, your first 30 days are free.</p><p class="spots">{E(spot_line)}</p></div>'
                      f'<a class="gbtn" href="{E(book)}" target="_blank" rel="noopener">Claim free 30 days</a></div>')
     elif warm:
         overview += (f'<div class="sec endc"><div><div class="lbl acc">Your founding month</div><h2>Ready when you are.</h2>'
-                     f'<p class="lead">Week 1: your brand deck and series kit. Weeks 2 and 3: two videos packaged and thumbnail-tested. Week 4: your money plan and sponsor one-pager. The first 30 days are on me.</p>'
+                     f'<p class="lead">Week 1: your brand deck and series kit. Weeks 2 and 3: two videos packaged and title-tested. Week 4: your money plan and sponsor one-pager. The first 30 days are on me.</p>'
                      f'<p class="spots">{E(spot_line)}</p></div>'
                      f'<a class="gbtn" href="{E(book)}" target="_blank" rel="noopener">Book your kickoff call</a></div>')
 
     # ---------- RESOURCES ----------
     if False:
-        resources = G("Your plan", [(f'Series plan: {d.get("series_name", "Road to the LPGA")}, {len(se["episodes"])}-episode map' if se["episodes"] else "Your first series, mapped out with Morgan"), "Ep. 1 thumbnail mock and the packaging fix",
+        resources = G("Your plan", [(f'Series plan: {d.get("series_name", "Road to the LPGA")}, {len(se["episodes"])}-episode map' if se["episodes"] else "Your first series, mapped out with Morgan"), "The series look and the packaging fix",
                                     f'{len(ide["items"])} video ideas built on your best videos', d.get("support_gate_line", "How fans follow and support the journey")],
                       tz_cards(vimg[2:5]))
     else:
@@ -603,7 +603,7 @@ def render(d, view=None, base="", preview=False):
             items = "".join(f'<div class="st"><b>{E(a)}</b><p>{E(b)}</p></div>' for a, b in sp["items"])
             resources += f'<div class="sec"><div class="lbl">Fans and income</div><h2>{E(sp["title"])}</h2><div class="streams" style="margin-top:16px">{items}</div></div>'
         if cold:
-            resources += qlock("Made for you", ["Your series kit: thumbnail template, end cards and IG covers", "your 90-day calendar and money tracker"])
+            resources += qlock("Made for you", ["Your series kit: on-screen graphics, end cards and IG covers", "your 90-day calendar and money tracker"])
     if d["sent"]:
         sent_sec = f'<div class="sec"><div class="lbl acc">{E(d.get("sent_label", "Sent to you"))}</div><h2>{E("Your audit and deck" if cold else d.get("sent_title", "Earlier work"))}</h2>' + ('<p class="lead">Everything from your report and deck, open here. Read it on the page or download it.</p>' if cold else '') + f'<div class="cards" style="margin-top:16px">{sent}</div></div>'
         resources = (sent_sec + resources) if cold else (resources + sent_sec)

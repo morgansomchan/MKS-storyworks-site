@@ -140,7 +140,7 @@
   {
    "img": "lock-1.jpg",
    "title": "Brand deck",
-   "text": "One mark, one color and one thumbnail frame"
+   "text": "One mark, one color and one series look"
   },
   {
    "img": "lock-2.jpg",
@@ -150,7 +150,7 @@
   {
    "img": "lock-3.jpg",
    "title": "Series kit",
-   "text": "Honest Handicap: badge, thumbnail frame and IG covers"
+   "text": "Honest Handicap: badge, on-screen graphics and IG covers"
   },
   {
    "img": "lock-4.jpg",
@@ -182,7 +182,7 @@
    false
   ],
   [
-   "Next drop: Honest Handicap thumbnail frame",
+   "Next drop: Honest Handicap badge",
    "Coming soon",
    "",
    false
@@ -342,15 +342,15 @@
      [
       "Week 3",
       "Series look",
-      "Badge and thumbnail frame for Honest Handicap.",
+      "Badge and on-screen graphics for Honest Handicap.",
       [
        "Brand system"
       ]
      ],
      [
       "Week 4",
-      "Thumbnail test",
-      "Three thumbnails in YouTube's Test and Compare.",
+      "Title test",
+      "Three titles in YouTube's Test and Compare.",
       [
        "Testing"
       ]
