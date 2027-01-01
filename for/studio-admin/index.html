@@ -291,6 +291,15 @@ button.jaddb{width:100%;margin:6px 0 0 26px;width:calc(100% - 26px);background:n
 .jdots{display:flex;gap:5px}.jdots i{flex:1;height:8px;border-radius:9px;background:#2f3035}.jdots .js-sent{background:var(--acc)}.jdots .js-ready,.jdots .js-today{background:var(--gold)}.jdots .js-late{background:var(--red)}.jdots .js-skip{background:transparent;border:1px dashed #3a3b40}
 .jcn{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut)}.jcn b{color:var(--txt);font-weight:600}.jcn .r{color:var(--red)}.jcn em{font-style:normal;font-weight:600;color:var(--txt)}
 @media (max-width:760px){.jitem{grid-template-columns:12px 1fr}.jbt{grid-column:2;flex-wrap:wrap}.jform{grid-template-columns:1fr}.jstep{grid-template-columns:56px 1fr auto}}
+/* brand trials */
+#v-trials input{background:#0f1012;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;color-scheme:dark}
+#v-trials input[type=number]{width:84px}#v-trials input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.btk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 14px}.btk>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.btk .n{font:400 34px/1.1 Newsreader,Georgia,serif;margin:6px 0 4px}.btk .n small{font-size:20px;color:var(--mut)}.btk p{margin:0;font-size:13px;color:var(--mut)}
+.btt{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.btt th{text-align:left;font-size:12px;font-weight:500;color:var(--mut);padding:6px 10px 6px 0;border-bottom:1px solid var(--line)}.btt td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line)}.btt tr:last-child td{border-bottom:0}
+.btt small{display:block;color:var(--mut);font-size:12px}.btw{overflow-x:auto}.btof{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.btadd{display:grid;grid-template-columns:150px minmax(0,2fr) minmax(0,1fr) auto;gap:8px;margin:12px 0}.btlog{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}.btlog small{color:var(--mut);font-size:12px;display:block}
+@media (max-width:760px){.btk,.btadd{grid-template-columns:minmax(0,1fr)}.btt.stack thead{display:none}.btt.stack tr{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.btt.stack td{display:block;padding:0;border:0}.btt.stack td:first-child{grid-column:1/-1}.btt.stack td[data-l]:before{content:attr(data-l);display:block;font-size:12px;color:var(--mut);margin-bottom:4px}}
 </style>
 </head>
 <body>
@@ -312,6 +321,7 @@ button.jaddb{width:100%;margin:6px 0 0 26px;width:calc(100% - 26px);background:n
       <a href="#portfolio" data-v="portfolio"><i>▦</i>Portfolio</a>
       <a href="#creators" data-v="creators"><i>◉</i>Creators</a>
       <a href="#playbook" data-v="playbook"><i>◆</i>Playbook</a>
+      <a href="#trials" data-v="trials"><i>◈</i>Brand trials</a>
       <a href="#research" data-v="research"><i>✦</i>Research</a>
       <a href="#journey" data-v="journey"><i>➜</i>Client journey<span class="cnt hot" id="njour"></span></a>
       <a href="#resources" data-v="resources"><i>❏</i>Client resources<span class="cnt hot" id="ndocs"></span></a>
@@ -328,6 +338,7 @@ button.jaddb{width:100%;margin:6px 0 0 26px;width:calc(100% - 26px);background:n
     <main id="main" class="hid"></main>
     <section id="v-research" class="hid"></section>
     <section id="v-playbook" class="hid"></section>
+    <section id="v-trials" class="hid"></section>
     <section id="v-journey" class="hid"></section>
     <section id="v-resources" class="hid"></section>
     <section id="v-toolkit" class="hid"></section>
@@ -422,11 +433,11 @@ async function refresh(force) {
   const r = await api().catch(() => ({ ok: false }));
   REFRESHING = false; b.disabled = false; b.textContent = 'Refresh';
   if (!r.ok) { $('#fresh').textContent = 'Could not refresh'; return; }
-  const y = window.scrollY; apply(r.body); route(); window.scrollTo(0, y);
+  const y = window.scrollY; BT = null; apply(r.body); route(); window.scrollTo(0, y);
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - FETCHED > 60e3) refresh(); });
 setInterval(() => { freshLabel(); if (document.visibilityState === 'visible' && Date.now() - FETCHED > 180e3) refresh(); }, 30e3);
-const VIEWS = ['portfolio', 'creators', 'research', 'playbook', 'journey', 'resources', 'toolkit', 'ideas', 'calls', 'settings'];
+const VIEWS = ['portfolio', 'creators', 'research', 'playbook', 'trials', 'journey', 'resources', 'toolkit', 'ideas', 'calls', 'settings'];
 function route() {
   let h = hv();
   if (h && !h.startsWith('c/') && !VIEWS.includes(h) && DATA.studios.find((x) => x.slug === h)) { location.replace('#c/' + h); return; } // old links
@@ -435,7 +446,7 @@ function route() {
   VIEWS.forEach((x) => $('#v-' + x).classList.toggle('hid', x !== v || !!detail));
   $('#main').classList.toggle('hid', !detail);
   document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
-  if (detail) select(slug); else ({ portfolio: renderPortfolio, creators: renderCreators, research: renderResearch, playbook: renderPlaybook, journey: renderJourney, resources: renderResources, toolkit: renderToolkit, ideas: renderIdeas, calls: renderCalls, settings: renderSettings })[v]();
+  if (detail) select(slug); else ({ portfolio: renderPortfolio, creators: renderCreators, research: renderResearch, playbook: renderPlaybook, trials: renderTrials, journey: renderJourney, resources: renderResources, toolkit: renderToolkit, ideas: renderIdeas, calls: renderCalls, settings: renderSettings })[v]();
   counts(); window.scrollTo(0, 0);
 }
 function renderList() {
@@ -450,6 +461,78 @@ function renderList() {
       </div></a>`; }).join('') || '<p class="empty">No studios yet.</p>';
 }
 window.addEventListener('hashchange', () => { if (DATA) route(); });
+
+// ---------- Brand trials: paid trials with a brand, before and after, admin only (Blobs "brand-trials") ----------
+let BT = null, BTI = 0, BTBUSY = false;
+const btApi = (opts = {}) => fetch('/api/brand-trials', { ...opts, headers: { Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' } }).then(async (r) => ({ ok: r.ok, status: r.status, body: await r.json().catch(() => ({})) }));
+const btDay = (d) => d ? day(d + 'T12:00:00') : '', btNum = (n) => n == null ? '-' : Number(n).toLocaleString('en-US');
+const btAvg = (a) => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length * 10) / 10 : null;
+const btPct = (x) => x.n && x.right != null ? Math.round(x.right / x.n * 100) : null;
+const btDiff = (a, b, u = '') => a == null || b == null ? '<span class="m">-</span>' : `<b class="${b > a ? 'up' : b < a ? 'dn' : ''}">${b > a ? '+' : ''}${btNum(Math.round((b - a) * 10) / 10)}${u}</b>`;
+async function renderTrials() {
+  const box = $('#v-trials'), head = '<div class="vh"><div><h1>Brand trials</h1><p class="sub">Before and after for paid brand trials. Only you can see this.</p></div></div>';
+  if (!BT) {
+    box.innerHTML = head + '<p class="empty"><span class="spin"></span>Loading...</p>';
+    const r = await btApi().catch(() => ({ ok: false }));
+    if (!r.ok) { box.innerHTML = head + '<p class="empty">Could not load your brand trials. Press Refresh to try again.</p>'; return; }
+    BT = r.body.trials || [];
+  }
+  const t = BT[BTI] || BT[0];
+  if (!t) { box.innerHTML = head + '<p class="empty">No brand trials yet. Ask Claude to add one.</p>'; return; }
+  const today = ymd(new Date()), at = (d) => Date.parse(d + 'T00:00:00Z') / 864e5, left = at(t.review) - at(today), all = at(t.review) - at(t.start), pct = Math.min(100, Math.max(0, 100 - left / all * 100));
+  const S = t.people.map((p) => ({ p, ...t.scores[p.id] })), both = S.filter((s) => s.before != null && s.after != null);
+  const b0 = btAvg(S.filter((s) => s.before != null).map((s) => s.before)), b1 = btAvg(both.map((s) => s.after)), lt = t.tests[0], p0 = lt && btPct(lt.before), p1 = lt && btPct(lt.after);
+  const done = t.approvals.filter((a) => t.people.every((p) => a.yes[p.id])).length, big = (a, b, u) => `<div class="n">${a == null ? '-' : a + u} <small>to</small> ${b == null ? '-' : `<span class="${a != null && b > a ? 'up' : ''}">${b}${u}</span>`}</div>`;
+  const inp = (path, v, attr = '') => `<input type="number" min="0" inputmode="decimal" data-bt="${path}" value="${v ?? ''}" ${attr}>`;
+  const cnt = (x, side) => `<span class="btof">${inp(`tests.${x.id}.${side}.right`, x[side].right, `aria-label="${esc(x.title)}, ${side}, right answers"`)} of ${inp(`tests.${x.id}.${side}.n`, x[side].n, `aria-label="${esc(x.title)}, ${side}, people asked"`)}</span><small>${btPct(x[side]) != null ? `${btPct(x[side])}% right${x[side].date ? ', ' + btDay(x[side].date) : ''}${x.min && x[side].n < x.min ? `. Ask at least ${x.min}` : ''}` : 'Not done yet'}</small>`;
+  const groups = [...new Set(t.numbers.map((n) => n.group))];
+  box.innerHTML = head + `${BT.length > 1 ? `<div class="seg" style="margin-bottom:14px">${BT.map((x, i) => `<button data-bti="${i}" class="${x === t ? 'on' : ''}">${esc(x.name)}</button>`).join('')}</div>` : ''}
+    <div class="box"><div class="jhd"><div><h2 style="margin:0">${esc(t.name)}</h2><p class="m" style="margin:6px 0 0">${esc(t.goal)}</p></div><span class="trial ${left < 0 ? 'over' : left <= 10 ? 'soon' : ''}">${left > 0 ? `${left} days to the review` : left === 0 ? 'Review is today' : 'Review date passed'}</span></div>
+      <div class="tbar"><b style="width:${pct}%"></b></div><span class="m" style="font-size:13px">${btDay(t.start)} to ${btDay(t.review)}</span><div class="msg" id="btmsg" role="status"></div></div>
+    <div class="btk"><div><div class="k">Their own score</div>${big(b0, b1, '')}<p>Average out of 10, before and after</p></div>
+      ${lt ? `<div><div class="k">${esc(lt.title)}</div>${big(p0, p1, '%')}<p>Golfers who got it right</p></div>` : ''}
+      <div><div class="k">Approved by everyone</div><div class="n">${done} <small>of</small> ${t.approvals.length}</div><p>Each yes has a date</p></div></div>
+    <div class="box"><h2>Their own score</h2><p class="m" style="margin:0">Ask before they see any work, then again at the review.</p><table class="btt"><thead><tr><th>Who</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody>
+      ${S.map((s) => `<tr><td><b>${esc(s.p.name)}</b></td><td>${inp(`scores.${s.p.id}.before`, s.before, `max="10" step="0.5" aria-label="${esc(s.p.name)}, before"`)}<small>${btDay(s.before_date)}</small></td><td>${inp(`scores.${s.p.id}.after`, s.after, `max="10" step="0.5" aria-label="${esc(s.p.name)}, after"`)}<small>${btDay(s.after_date)}</small></td><td>${btDiff(s.before, s.after)}</td></tr>`).join('')}</tbody></table></div>
+    ${t.tests.map((x) => `<div class="box"><h2>${esc(x.title)}</h2><p class="m" style="margin:0">${esc(x.how)}</p><table class="btt stack"><thead><tr><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody><tr><td data-l="Before">${cnt(x, 'before')}</td><td data-l="After">${cnt(x, 'after')}</td><td data-l="Change">${btDiff(btPct(x.before), btPct(x.after), ' points')}</td></tr></tbody></table></div>`).join('')}
+    <div class="box"><h2>Approvals</h2><p class="m" style="margin:0">Tap a name on the day they say yes.</p><table class="btt stack"><tbody>${t.approvals.map((a) => `<tr><td><b>${esc(a.title)}</b></td>${t.people.map((p) => `<td><button class="sm ${a.yes[p.id] ? 'on' : ''}" data-yes="${a.id}|${p.id}" aria-pressed="${!!a.yes[p.id]}">${esc(p.name)}${a.yes[p.id] ? ' · ' + btDay(a.yes[p.id]) : ''}</button></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="box"><h2>Work log</h2><p class="m" style="margin:0">Each line keeps the time it was first saved.</p>
+      <form class="btadd" id="btadd"><input type="date" name="date" value="${today}" aria-label="Date" required><input name="text" placeholder="What you delivered" aria-label="What you delivered" maxlength="400" required><input name="link" type="url" pattern="https://.*" placeholder="https:// link, optional" aria-label="Link"><button class="p">Add</button></form>
+      ${[...t.log].sort((a, b) => b.date.localeCompare(a.date) || b.saved.localeCompare(a.saved)).map((l) => `<div class="btlog"><span class="m">${btDay(l.date)}</span><div>${l.link ? `<a href="${esc(l.link)}" target="_blank" rel="noopener">${esc(l.text)}</a>` : esc(l.text)}<small>Saved ${esc(when(l.saved))}${l.edited ? `, edited ${esc(when(l.edited))}` : ''}</small></div><button class="jic" data-del="${l.id}" aria-label="Remove ${esc(l.text)}">✕</button></div>`).join('') || '<p class="empty">Nothing logged yet.</p>'}</div>
+    <div class="box"><h2>Numbers to watch</h2><p class="m" style="margin:0">Context only. Too much else moves these to claim them as your result.</p><table class="btt"><thead><tr><th>Number</th><th>Before</th><th>Now</th><th>Change</th></tr></thead><tbody>
+      ${groups.map((g) => `<tr><th colspan="4" style="padding-top:16px;color:var(--acc)">${esc(g)}</th></tr>` + t.numbers.filter((n) => n.group === g).map((n) => `<tr><td>${esc(n.label)}</td><td>${n.before != null ? btNum(n.before) : inp(`numbers.${n.id}.before`, null, `aria-label="${esc(n.label)}, before"`)}<small>${btDay(n.before_date)}</small></td><td>${inp(`numbers.${n.id}.now`, n.now, `aria-label="${esc(n.label)}, now"`)}<small>${btDay(n.now_date)}</small></td><td>${btDiff(n.before, n.now)}</td></tr>`).join('')).join('')}</tbody></table></div>
+    ${t.changes.length ? `<div class="box"><h2>Changed "before" numbers</h2>${t.changes.map((c) => `<div class="btlog"><span class="m">${esc(day(c.at))}</span><div>${esc(c.what)}<small>${esc(c.from)} became ${esc(c.to)}</small></div></div>`).join('')}</div>` : ''}`;
+}
+// edit = a function that changes a copy of the trial; the page shows only what the server saved
+async function btSave(edit) {
+  if (BTBUSY) return;
+  const cur = BT[BTI] || BT[0], t = structuredClone(cur); edit(t); BTBUSY = true;
+  const r = await btApi({ method: 'POST', body: JSON.stringify({ trial: t }) }).catch(() => ({ ok: false, body: {} }));
+  BTBUSY = false;
+  if (r.body.trial) BT[BT.indexOf(cur)] = r.body.trial;
+  const y = window.scrollY; await renderTrials(); window.scrollTo(0, y);
+  const m = $('#btmsg'); m.className = 'msg ' + (r.ok ? 'good' : 'bad'); m.textContent = r.ok ? 'Saved' : r.body.error || 'Not saved. Check your connection and try again.';
+}
+$('#v-trials').addEventListener('change', (e) => {
+  const path = e.target.dataset.bt; if (!path) return;
+  if (!e.target.checkValidity()) { e.target.reportValidity(); return; }
+  const v = e.target.value === '' ? null : Number(e.target.value), now = ymd(new Date()), [kind, id, a, b] = path.split('.');
+  btSave((t) => {
+    if (kind === 'tests') { const s = t.tests.find((x) => x.id === id)[a]; s[b] = v; s.date = now; return; }
+    const s = kind === 'scores' ? t.scores[id] : t.numbers.find((x) => x.id === id);
+    s[a] = v; s[a + '_date'] = v == null ? '' : now;
+  });
+});
+$('#v-trials').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.bti) { BTI = Number(b.dataset.bti); renderTrials(); return; }
+  if (b.dataset.yes) { const [id, p] = b.dataset.yes.split('|'); btSave((t) => { const a = t.approvals.find((x) => x.id === id); if (a.yes[p]) delete a.yes[p]; else a.yes[p] = ymd(new Date()); }); }
+  if (b.dataset.del) btSave((t) => { t.log = t.log.filter((l) => l.id !== b.dataset.del); });
+});
+$('#v-trials').addEventListener('submit', (e) => {
+  e.preventDefault(); const f = new FormData(e.target);
+  btSave((t) => t.log.push({ id: Date.now().toString(36), date: f.get('date'), text: f.get('text'), link: f.get('link') }));
+});
 
 // ---------- Benchmarks: Day 0 (free trial start) vs today, admin only ----------
 const isIG = (s) => s.kind === 'instagram'; // Instagram and website clients: no YouTube anywhere on their page
