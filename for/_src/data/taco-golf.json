@@ -23,7 +23,7 @@
  "featured": {
   "label": "Series plan · Dec 12",
   "title": "9 Holes 9 Rules, run as a season.",
-  "text": "One title format, numbered episodes, a guest every episode and a season scoreboard that builds to a finale. Episode map and Ep. 1 thumbnail inside."
+  "text": "One title format, numbered episodes, a guest every episode and a season scoreboard that builds to a finale. Episode map and series look inside."
  },
  "series": {
   "date": "Dec 12",
@@ -32,7 +32,7 @@
   "img": "series.jpg",
   "badge": "9 Holes 9 Rules · S2 Ep. 1",
   "thumb_html": "",
-  "thumb_label": "Ep. 1 thumbnail mock",
+  "thumb_label": "Series look",
   "thumb_title": "Put the episode on the thumbnail.",
   "thumb_text": "Your rule-in-big-type thumbnails already work. One shared frame and an episode number tell fans it's the same show.",
   "episodes": [
@@ -149,7 +149,7 @@
   {
    "img": "lock-3.jpg",
    "title": "Season kit",
-   "text": "Thumbnail frame, episode badge and IG covers"
+   "text": "Episode badge, on-screen graphics and IG covers"
   },
   {
    "img": "lock-4.jpg",
@@ -183,7 +183,7 @@
    false
   ],
   [
-   "Next drop: Season 2 thumbnail frame",
+   "Next drop: Season 2 badge",
    "Coming soon",
    "",
    false
@@ -345,8 +345,8 @@
      ],
      [
       "Week 4",
-      "Thumbnail test and a sign-up",
-      "Three thumbnails in Test and Compare. A free season list goes in the pinned comment.",
+      "Title test and a sign-up",
+      "Three titles in Test and Compare. A free season list goes in the pinned comment.",
       [
        "Testing",
        "Email list"

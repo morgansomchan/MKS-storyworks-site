@@ -24,12 +24,12 @@
  "featured": {
   "label": "Your first series · Concept in progress",
   "title": "Your next series, mapped out together.",
-  "text": "We'll shape it around what already works on your channel. The episode map and thumbnail look land here once it's set."
+  "text": "We'll shape it around what already works on your channel. The episode map and series look land here once it's set."
  },
  "series": {
   "date": "Dec 12",
   "title_html": "Your first series: <em>in progress.</em>",
-  "lead": "We'll shape your first series together, around what already works on your channel. The name, episode map and thumbnail look land here once it's set.",
+  "lead": "We'll shape your first series together, around what already works on your channel. The name, episode map and series look land here once it's set.",
   "img": "series.jpg",
   "badge": "",
   "thumb_html": "",
@@ -108,7 +108,7 @@
   {
    "img": "lock-3.jpg",
    "title": "Your new series kit",
-   "text": "Badge, thumbnail frame and IG covers for your first series"
+   "text": "Badge, on-screen graphics and IG covers for your first series"
   },
   {
    "img": "lock-4.jpg",
@@ -302,8 +302,8 @@
      ],
      [
       "Week 4",
-      "Thumbnail test",
-      "Three thumbnails in YouTube's Test and Compare.",
+      "Title test",
+      "Three titles in YouTube's Test and Compare.",
       [
        "Testing"
       ]
@@ -588,7 +588,7 @@
    "This week"
   ],
   [
-   "Pick one accent color and carry the LK mark onto thumbnails",
+   "Pick one accent color and carry the LK mark across the channel",
    "1 week",
    "MKS",
    "This month"

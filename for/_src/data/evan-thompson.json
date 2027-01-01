@@ -24,7 +24,7 @@
  "featured": {
   "label": "Series plan · Dec 12",
   "title": "Your pro journey, run as a season.",
-  "text": "Every match becomes a stop on the Road to the Tour, with your scoring average on screen and a goal fans can follow to the finale. Episode map and thumbnail look inside."
+  "text": "Every match becomes a stop on the Road to the Tour, with your scoring average on screen and a goal fans can follow to the finale. Episode map and series look inside."
  },
  "series": {
   "date": "Dec 12",
@@ -136,7 +136,7 @@
   {
    "img": "lock-3.jpg",
    "title": "Season kit",
-   "text": "Road to the Tour badge, thumbnail frame and IG covers"
+   "text": "Road to the Tour badge, on-screen graphics and IG covers"
   },
   {
    "img": "lock-4.jpg",
@@ -168,7 +168,7 @@
    false
   ],
   [
-   "Next drop: Road to the Tour thumbnail frame",
+   "Next drop: Road to the Tour badge",
    "Coming soon",
    "",
    false
@@ -343,8 +343,8 @@
      ],
      [
       "Week 4",
-      "Thumbnail test",
-      "Three thumbnails in YouTube's Test and Compare. Season standings on the Community tab.",
+      "Title test",
+      "Three titles in YouTube's Test and Compare. Season standings on the Community tab.",
       [
        "Testing",
        "Community"
@@ -622,7 +622,7 @@
    "This week"
   ],
   [
-   "Season tag and stop number in titles and thumbnails",
+   "Season tag and stop number in every title",
    "Per video",
    "Evan or MKS",
    "Next upload"

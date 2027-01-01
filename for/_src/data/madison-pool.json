@@ -24,7 +24,7 @@
  "featured": {
   "label": "Series plan · Dec 12",
   "title": "Your quiet rounds, made into a show.",
-  "text": "One stunning course a month, the same ritual every time and numbered episodes fans can binge. Episode map and thumbnail look inside."
+  "text": "One stunning course a month, the same ritual every time and numbered episodes fans can binge. Episode map and series look inside."
  },
  "series": {
   "date": "Dec 12",
@@ -145,7 +145,7 @@
   {
    "img": "lock-3.jpg",
    "title": "Season kit",
-   "text": "Pure Golf badge, thumbnail frame and IG covers"
+   "text": "Pure Golf badge, on-screen graphics and IG covers"
   },
   {
    "img": "lock-4.jpg",
@@ -177,7 +177,7 @@
    false
   ],
   [
-   "Next drop: Pure Golf thumbnail frame",
+   "Next drop: Pure Golf badge",
    "Coming soon",
    "",
    false
@@ -345,8 +345,8 @@
      ],
      [
       "Week 4",
-      "Thumbnail test",
-      "Three thumbnails in YouTube's Test and Compare. Next episode teased on the Community tab.",
+      "Title test",
+      "Three titles in YouTube's Test and Compare. Next episode teased on the Community tab.",
       [
        "Testing",
        "Community"

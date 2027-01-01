@@ -24,7 +24,7 @@
  "featured": {
   "label": "Series plan · Dec 12",
   "title": "Shee Sisters Island Hop.",
-  "text": "One island per episode, a sister scoreboard and a finale. Episode map and thumbnail look inside."
+  "text": "One island per episode, a sister scoreboard and a finale. Episode map and series look inside."
  },
  "series": {
   "date": "Dec 12",
@@ -127,7 +127,7 @@
   {
    "img": "lock-1.jpg",
    "title": "Brand deck",
-   "text": "One mark, one color and one thumbnail frame"
+   "text": "One mark, one color and one series look"
   },
   {
    "img": "lock-2.jpg",
@@ -137,7 +137,7 @@
   {
    "img": "lock-3.jpg",
    "title": "Series kit",
-   "text": "Island Hop: badge, thumbnail frame and IG covers"
+   "text": "Island Hop: badge, on-screen graphics and IG covers"
   },
   {
    "img": "lock-4.jpg",
@@ -169,7 +169,7 @@
    false
   ],
   [
-   "Next drop: Island Hop thumbnail frame",
+   "Next drop: Island Hop badge",
    "Coming soon",
    "",
    false
@@ -329,15 +329,15 @@
      [
       "Week 3",
       "Series look",
-      "Badge and thumbnail frame for Island Hop.",
+      "Badge and on-screen graphics for Island Hop.",
       [
        "Brand system"
       ]
      ],
      [
       "Week 4",
-      "Thumbnail test",
-      "Three thumbnails in YouTube's Test and Compare.",
+      "Title test",
+      "Three titles in YouTube's Test and Compare.",
       [
        "Testing"
       ]

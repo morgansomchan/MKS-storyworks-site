@@ -36,7 +36,7 @@
   "img": "series.jpg",
   "badge": "Road to the LPGA · Ep. 1",
   "thumb_html": "Training for<br><i>the Epson Tour</i>",
-  "thumb_label": "Ep. 1 thumbnail mock",
+  "thumb_label": "Series look",
   "thumb_title": "Name the goal on the thumbnail.",
   "thumb_text": "Name the goal on the thumbnail. The series badge tells a new viewer there's an episode 1 to start from.",
   "episodes": [
@@ -148,7 +148,7 @@
   {
    "img": "lock-4.jpg",
    "title": "Series kit",
-   "text": "Thumbnail template, end cards and IG covers"
+   "text": "On-screen graphics, end cards and IG covers"
   },
   {
    "img": "lock-5.jpg",
@@ -343,8 +343,8 @@
      ],
      [
       "Week 4",
-      "Ep. 2 goes up, with a thumbnail test",
-      "Three thumbnails in YouTube's Test and Compare. Memberships turned on with two simple perks.",
+      "Ep. 2 goes up, with a title test",
+      "Three titles in YouTube's Test and Compare. Memberships turned on with two simple perks.",
       [
        "Long video",
        "Memberships"
@@ -647,7 +647,7 @@
    "Dec 22"
   ],
   [
-   "Name the series in titles and thumbnails, plus a pinned playlist",
+   "Name the series in every title, plus a pinned playlist",
    "1 hr",
    "Alexa or MKS",
    "Jan 2"

@@ -26,7 +26,7 @@
  "featured": {
   "label": "Series plan · Dec 11",
   "title": "Your majors, packaged as a season.",
-  "text": "One season name, numbered majors and a points table that carries over, so every video sends viewers to the next one. Episode map and Ep. 1 thumbnail inside."
+  "text": "One season name, numbered majors and a points table that carries over, so every video sends viewers to the next one. Episode map and series look inside."
  },
  "series": {
   "date": "Dec 11",
@@ -167,7 +167,7 @@
   {
    "img": "lock-3.jpg",
    "title": "Season kit",
-   "text": "Thumbnail template, season badge and IG covers"
+   "text": "Season badge, on-screen graphics and IG covers"
   },
   {
    "img": "lock-4.jpg",
@@ -201,7 +201,7 @@
    false
   ],
   [
-   "Next drop: season thumbnail pack",
+   "Next drop: season graphics pack",
    "Coming soon",
    "",
    false
@@ -369,8 +369,8 @@
      ],
      [
       "Week 4",
-      "Major 1 goes up, with a thumbnail test",
-      "Three thumbnails in YouTube's Test and Compare. Season standings posted on the Community tab and Instagram.",
+      "Major 1 goes up, with a title test",
+      "Three titles in YouTube's Test and Compare. Season standings posted on the Community tab and Instagram.",
       [
        "Long video",
        "Standings"
@@ -672,7 +672,7 @@
    "This week"
   ],
   [
-   "Name the season in titles and thumbnails, plus a pinned playlist",
+   "Name the season in every title, plus a pinned playlist",
    "1 hr",
    "Harry or MKS",
    "Next upload"
